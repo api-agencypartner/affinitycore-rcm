@@ -1,5 +1,5 @@
 'use client';
-import { IntroBlock, specialtyIntro } from '../components/IntroBlock';
+import { IntroBlock, specialtyIntro, SpecialtyCodes } from '../components/IntroBlock';
 import { COPY_V2_SPECIALTIES, specialtyV2 } from '../data/copy-v2/specialties';
 import { PageGuide, specialtyGuide, type SpecialtyGuideCopy } from '../components/PageGuide';
 import { HeroCapture } from '../components/HeroCapture';
@@ -382,7 +382,7 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <Hero s={s} />
-      <IntroBlock d={{ ...specialtyIntro(s), ...c.intro }} />
+      <IntroBlock d={{ ...specialtyIntro(s), ...c.intro }} aside={<SpecialtyCodes s={s} />} />
       {tpl ? (<>
         <SpecializedServices name={label} t={tpl} />
         <OurSolution name={label} t={tpl} />

@@ -55,7 +55,7 @@ function StudyItem({ x, i }: { x: { icon: string; t: string; d: string }; i: num
       className="cvs__item group [display:flex] [flex-direction:column] [gap:1.2rem] [padding:2.8rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_#ece8fa] [transition:border-color_0.35s,_box-shadow_0.35s,_transform_0.35s] [&:hover]:[border-color:#cbbdfd] [&:hover]:[transform:translateY(-0.4rem)] [&:hover]:[box-shadow:0_2.4rem_5rem_-2.8rem_rgba(106,65,249,0.45)] [@media(max-width:_1099px)]:[padding:2.2rem]">
       <div className="[display:flex] [align-items:center] [justify-content:space-between]">
         <span aria-hidden className="[display:grid] [place-items:center] [width:4.8rem] [height:4.8rem] [border-radius:1.4rem] [background:#f1edff] [color:var(--purple)] [transition:background_0.35s,_color_0.35s] group-hover:[background:var(--purple)] group-hover:[color:#fff] [&_svg]:[width:2.4rem] [&_svg]:[height:2.4rem] [&_svg]:[stroke-width:1.7]"><Icon /></span>
-        <span aria-hidden className="[font-family:var(--f-mono)] [font-size:max(1.3rem,12px)] [color:#a3a0b5]">{String(i + 1).padStart(2, '0')}</span>
+        <span aria-hidden className="[font-family:var(--f-mono)] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">{String(i + 1).padStart(2, '0')}</span>
       </div>
       <h3 className="[margin-top:0.8rem] [font-size:max(2.2rem,18px)] [font-weight:500] [letter-spacing:-0.03rem] [color:var(--ink-2)] [line-height:1.25]">{x.t}</h3>
       <p className="[font-size:max(1.6rem,15px)] [line-height:1.6] [color:#4a4f63]">{x.d}</p>
@@ -183,7 +183,7 @@ export function EhrFlow({ t }: { t: SpecialtyTemplate }) {
           ))}
           <li>
             <Link to="/contact" className="[display:flex] [flex-direction:column] [align-items:center] [justify-content:center] [gap:0.6rem] [height:100%] [aspect-ratio:16/10] [padding:2rem] [text-align:center] [color:var(--purple)] [&:hover_.cve-plus]:[background:var(--purple)] [&:hover_.cve-plus]:[color:#fff] [@media(max-width:_640px)]:[padding:14px]">
-              <span className="cve-plus [display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:50%] [border:1px_solid_#d9d0fb] [transition:background_0.3s,_color_0.3s]"><Plus size={18} aria-hidden /></span>
+              <span className="cve-plus [flex:none] [display:grid] [place-items:center] [width:max(3.6rem,32px)] [height:max(3.6rem,32px)] [aspect-ratio:1] [border-radius:50%] [border:1px_solid_#d9d0fb] [transition:background_0.3s,_color_0.3s]"><Plus size={18} aria-hidden /></span>
               <span className="[font-size:max(1.5rem,14px)] [font-weight:500] [line-height:1.3]">Using another system?<br />Ask us</span>
             </Link>
           </li>

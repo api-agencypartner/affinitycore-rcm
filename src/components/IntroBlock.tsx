@@ -101,6 +101,20 @@ export const specialtyIntro = (s: SpecialtyFull): Intro => {
   };
 };
 
+/** Specialty pages: the three codes the intro names, as a scannable list that sits under the heading on desktop
+ *  (the left column was empty below the heading). Hidden below 1100px, where the copy follows straight on. */
+export function SpecialtyCodes({ s }: { s: SpecialtyFull }) {
+  const rows = s.ledger.rows.slice(0, 3);
+  return (
+    <div className="ib-codes [@media(max-width:_1099px)]:[display:none]">
+      <p className="ib-codes__label [font-family:var(--f-mono)] [font-size:max(1.3rem,12px)] [letter-spacing:0.06em] [text-transform:uppercase] [color:#636673]">Codes we check on every claim</p>
+      <ul className="ib-codes__list [margin-top:1.6rem] [max-width:56rem] [border-top:1px_solid_#ece8fa] [&_li]:[display:grid] [&_li]:[grid-template-columns:auto_minmax(0,_1fr)] [&_li]:[align-items:center] [&_li]:[gap:2rem] [&_li]:[padding:1.6rem_0] [&_li]:[border-bottom:1px_solid_#ece8fa] [&_code]:[box-sizing:content-box] [&_code]:[min-width:6ch] [&_code]:[padding:0.6rem_1.2rem] [&_code]:[border-radius:0.8rem] [&_code]:[background:#f1edff] [&_code]:[color:var(--purple)] [&_code]:[font-size:max(1.6rem,14px)] [&_code]:[text-align:center] [&_code]:[white-space:nowrap] [&_span]:[font-size:max(1.7rem,15px)] [&_span]:[line-height:1.4] [&_span]:[color:var(--ink-2)]">
+        {rows.map((r) => <li key={r.code}><code>{r.code}</code><span>{r.name}</span></li>)}
+      </ul>
+    </div>
+  );
+}
+
 export const stateIntro = (s: StatePage): Intro => {
   const f = (k: string) => s.facts.find((x) => x.k === k);
   const med = f('Medicare'), mcd = f('Medicaid'), pp0 = f('Prompt pay'), pp = pp0 && /\d/.test(pp0.title) ? pp0 : undefined;
