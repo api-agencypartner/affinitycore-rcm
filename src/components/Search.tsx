@@ -38,7 +38,7 @@ function buildIndex(): Entry[] {
 
   add('Page', 'Home', 'Revenue cycle management for medical practices', '/', 'rcm medical billing company');
   add('Page', 'All services', 'Ten services, from credentialing to appeals', '/services', 'rcm billing coding');
-  add('Page', 'All specialties', '23 specialties, each billed its own way', '/specialties');
+  add('Page', 'All specialties', `${SPECIALTIES.length} specialties, each billed its own way`, '/specialties');
   add('Page', 'Case studies', 'Before-and-after results from real practices', '/case-studies', 'results proof');
   add('Page', 'Blog', 'Plain-English guides to getting paid', '/blog', 'articles guides news');
   add('Page', 'Careers', 'Open roles on the billing team', '/careers', 'jobs hiring work');

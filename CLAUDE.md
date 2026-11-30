@@ -51,7 +51,7 @@ Every page ends **FAQ → CTA → Footer**. Section `id`s matter: `#assessment` 
 
 - **Home `/`** (rendered via `HomeV2` = copy v2): Hero (carousel media, capture field, HIPAA "Certified by") → About (why practices switch) → Specialities → Process → Services (bento) → Platforms (EHR pills on arcs) → Testimonials → StatesFold → Assessment (estimator + form) → FAQ → CTA.
 - **Service `/services/[slug]`** (10): Hero (ClaimFocus close-up of the CMS-1500 boxes + capture) → IntroBlock → ProblemWork → HowWeWork (sticky document story) → EhrStrip → SpecialtyChips → MidCta → Rail → Proof (case cards) → PageGuide → Assessment `formFirst` → FAQ → CTA.
-- **Specialty `/specialties/[slug]`** (23, all on the cardiology template since 28 Nov): Hero (signature widget per slug) → IntroBlock → SpecializedServices → OurSolution (6 steps) → LeakList → EhrWall → StatesFold `pills dark` → Assessment → FAQ → RelatedSpecialties → CTA. The pre-template fold set (Handle, EhrStrip, Proof, MidCta, PageGuide, AlsoBilled) is still in the code as the fallback when a slug has no template entry.
+- **Specialty `/specialties/[slug]`** (23 original + the Dec 2026 expansion, all on the cardiology template; plan and status in `docs/SPECIALTIES-EXPANSION.md`): Hero (signature widget per slug) → IntroBlock → SpecializedServices → OurSolution (6 steps) → LeakList → EhrWall → StatesFold `pills dark` → Assessment → FAQ → RelatedSpecialties → CTA. The pre-template fold set (Handle, EhrStrip, Proof, MidCta, PageGuide, AlsoBilled) is still in the code as the fallback when a slug has no template entry.
 - **Hubs**: `/services` (X-ray of a claim hero, "Follow the claim" pinned board, leak Sankey, need picker, engagement table), `/specialties` (rulebook deck, grouped index with search), `/states` (map hero, MAC contractor cards, finder), `/case-studies`, `/blog` (6 per page, `?page=N`).
 - **Other**: `/states/[slug]` (50), `/case-studies/[slug]`, `/blog/[slug]`, `/about`, `/careers`, `/contact`, `/privacy-policy`, `/terms`, `/accessibility`, `/thank-you`, 404.
 - **Unlisted, noindex**: `/preview/copy-v2/**`, `/preview/medical-billing-copy` (delete when the test is done), `/specialties/cardiology-billing-services` (redirects to `/specialties/cardiology/`).
@@ -107,7 +107,8 @@ All copy lives in `src/data/`. Views only lay it out. Change words in data, not 
 | File | Content |
 |---|---|
 | `services.ts` | 10 services: hero, queue widget, stat, calculator, document story, steps, FAQs, closing, SEO. |
-| `specialties.ts` + `sp-primary.ts`, `sp-medical.ts`, `sp-surgical.ts`, `sp-behavioral-hospital.ts` | 23 specialties (`SpecialtyFull`): ledger codes, wave, photo, auth, FAQs, closing, SEO. Shared bits in `specialtyKit.ts`. |
+| `specialties.ts` + `sp-primary.ts`, `sp-medical.ts`, `sp-surgical.ts`, `sp-behavioral-hospital.ts` | The original 23 specialties (`SpecialtyFull`), 8 `GROUPS`, `parent` links. Shared bits in `specialtyKit.ts`. |
+| `sp-new/*.ts` | Dec 2026 specialties as compact `NewSpecialty` entries (copy, SEO, codes, leaks, template, FAQs), expanded in `specialties.ts`. |
 | `sp-folds.ts` | Per-specialty leak waterfall + two-claims example (illustrative numbers). |
 | `sp-template.ts`, `sp-template-a.ts`, `sp-template-b.ts` | Specialty template copy: heading lines, intro, EHR line, services grid (lucide icon name, title, desc), 6 process steps, optional related. |
 | `copy-v2/*.ts` / `.json` | Marketing copy rewrites that are **live** on home, all services and all specialties (`serviceV2()`, `specialtyV2()`, `HOME_V2`, `CARDIOLOGY_B_META`). Check here first when editing page copy, the base data may be overridden. |
@@ -117,7 +118,7 @@ All copy lives in `src/data/`. Views only lay it out. Change words in data, not 
 
 **Copy voice.** Plain US English, specific and numeric, written to a practice owner: "We make sure you get paid", "Send us a month of claims. We'll show you every line we'd change." Short sentences, no hype words, curly quotes and apostrophes (’ “ ”), en dash for ranges. Unverified claims get `[Confirm with Affinity Core]` in data (hidden on the site) and a line in `docs/CONTENT-TO-CONFIRM.md`.
 
-**Fixed facts.** Phone 214-851-2698 (footer also lists 214-851-2695). Email info@affinitycorebillers.com. US-based, "working in your time zone", 30+ team, HIPAA compliant (BAA with every client), $20B+ collections managed, 40+ years RCM. Plano, TX office (CT). 10 services, 23 specialties, 50 states.
+**Fixed facts.** Phone 214-851-2698 (footer also lists 214-851-2695). Email info@affinitycorebillers.com. US-based, "working in your time zone", 30+ team, HIPAA compliant (BAA with every client), $20B+ collections managed, 40+ years RCM. Plano, TX office (CT). 10 services, 50 states; the specialty count is computed from the data (`SPECIALTIES.length`), never hard-coded.
 
 **SEO.** Each route sets title/description/canonical in its `page.tsx` (`generateMetadata`). Views also write JSON-LD (Service + BreadcrumbList + FAQPage) via `pageJsonLd()`. Copy must be in the server HTML: render text in markup, not only after interaction. Preview pages stay `noindex`. Not done yet: sitemap.xml, robots.txt, Organization JSON-LD, OG images for non-article pages.
 
@@ -142,7 +143,7 @@ Skip links, visible focus ring (3px purple, white on dark), fields get a purple 
 - **Change copy**: find the string in `src/data/copy-v2/` first, then the base data file; edit there. Rebuild.
 - **Add or change a fold on one page type**: edit the view's return (section 3 order), build the fold in `src/components/` with a BEM block name nobody uses yet (grep it), reuse `SEC`/`H2`/`LEAD` sizing, `Eyebrow` + `SplitWords` heading, content in `src/data/`. Check the fill rhythm against the folds above and below.
 - **Add an animation**: use tokens from `motion.ts`, gate on `useMotionOff()`, pause off screen, test at 1920, 1440, 1100, iPad (820/1180), 390 phone.
-- **Add a specialty**: add its `SpecialtyFull` in the right `sp-*.ts`, a `sp-folds.ts` entry, a template entry in `sp-template-a/b.ts`, a photo at `src/assets/sp/<slug>.webp` (+ focal point in `SP_POS` in `SpecialtyPage.tsx`), a widget in `SpecialtyWidgets.tsx`, line art in `SpecialtyArt.tsx`.
+- **Add a specialty**: one `NewSpecialty` entry in `src/data/sp-new/<group>.ts` (registered in `sp-new/index.ts`), a hero widget in `SpecialtyWidgets2.tsx` (`SIGNATURE_NEW`), a photo in `src/assets/sp/<slug>.webp` imported in `sp-new/photos.ts`. Full steps, Envato licensing and the group plan: `docs/SPECIALTIES-EXPANSION.md`. Parent/child: set `parent` on the child; list children in the parent's `tpl.related` with `relatedLines`.
 - **Add a page**: `src/app/<route>/page.tsx` with metadata → view in `src/views/` → add to Nav groups (`sections/Nav.tsx`) and footer (`sections/Closing.tsx`) if it should be linked.
 - **Before pushing**: `npm run build` passes, check the pages you touched on desktop and phone, no console errors, no new horizontal scroll.
 

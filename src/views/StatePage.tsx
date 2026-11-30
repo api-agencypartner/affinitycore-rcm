@@ -1,4 +1,5 @@
 'use client';
+import { SPECIALTIES } from '../data/specialties';
 /**
  * State landing page (/states/<slug>). Built to convert from local search and PPC:
  * hero with the ask and the phone, the state's own billing rules, specialties, services, local coverage,
@@ -85,7 +86,7 @@ function Specialties({ s }: { s: State }) {
           <Eyebrow>{`/ Specialties we bill in ${s.name}`}</Eyebrow>
           <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={[`What ${s.name} practices`, 'hand us most.']} stagger={0.04} />
         </div>
-        <Link to="/specialties" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">All 23 specialties <ArrowRight size={18} /></Link>
+        <Link to="/specialties" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">All {SPECIALTIES.length} specialties <ArrowRight size={18} /></Link>
       </div>
       <div className="stp-sp__grid [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:1.6rem] [margin-top:4.8rem] [&>div]:[min-width:0] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[gap:1.2rem] [@media(max-width:_767px)]:[margin-top:3.2rem]">
         {sp.map((x, i) => {

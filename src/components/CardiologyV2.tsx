@@ -196,7 +196,7 @@ export function EhrFlow({ t }: { t: SpecialtyTemplate }) {
 /* 4. Related specialties ----------------------------------------------------------------------- */
 
 export function ServiceBuilder({ name, t, related }: Props & { related: string[] }) {
-  const list = (t.related ?? related.map((slug) => [slug, ''] as [string, string])).slice(0, 3).map(([slug, d]) => {
+  const list = (t.related ?? related.map((slug) => [slug, ''] as [string, string])).slice(0, 4).map(([slug, d]) => {
     const r = getSpecialtyLite(slug);
     return r ? { name: r.name, to: `/specialties/${r.slug}`, Icon: r.icon, d: d || r.watch } : null;
   }).filter((x) => !!x);
@@ -204,12 +204,12 @@ export function ServiceBuilder({ name, t, related }: Props & { related: string[]
     <section className={`cvb ${SEC}`} id="related-specialties">
       <div className="cvb__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:4rem] [align-items:end] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:1.6rem]">
         <div className="[display:flex] [flex-direction:column] [gap:1.6rem]">
-          <Eyebrow>/ Related specialties</Eyebrow>
-          <SplitWords className={H2} lines={['Related specialties we bill', `alongside ${lower(name)}.`]} stagger={0.04} />
+          <Eyebrow>{t.relatedLines ? `/ ${name} specialties` : '/ Related specialties'}</Eyebrow>
+          <SplitWords className={H2} lines={t.relatedLines ?? ['Related specialties we bill', `alongside ${lower(name)}.`]} stagger={0.04} />
         </div>
-        <p className={`${LEAD} [max-width:52rem] [justify-self:end] [@media(max-width:_1099px)]:[justify-self:start]`}>Many groups bill more than one specialty. One team can bill every specialty your group runs, with one report across all of them.</p>
+        <p className={`${LEAD} [max-width:52rem] [justify-self:end] [@media(max-width:_1099px)]:[justify-self:start]`}>{t.relatedIntro ?? 'Many groups bill more than one specialty. One team can bill every specialty your group runs, with one report across all of them.'}</p>
       </div>
-      <ul className="cvb__list [margin-top:4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
+      <ul className={`cvb__list [margin-top:4rem] [display:grid] ${list.length === 4 ? '[grid-template-columns:repeat(4,_minmax(0,_1fr))]' : '[grid-template-columns:repeat(3,_minmax(0,_1fr))]'} [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]`}>
         {list.map((r) => (
           <li key={r.name}>
             <Link to={r.to} className="group [position:relative] [display:flex] [flex-direction:column] [gap:1.2rem] [height:100%] [padding:2.8rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_#ece8fa] [transition:border-color_0.3s,_box-shadow_0.3s,_transform_0.3s] [&:hover]:[border-color:var(--purple)] [&:hover]:[transform:translateY(-0.4rem)] [&:hover]:[box-shadow:0_2rem_5rem_-2.4rem_rgba(106,65,249,0.45)] [@media(max-width:_1099px)]:[padding:2.2rem]">

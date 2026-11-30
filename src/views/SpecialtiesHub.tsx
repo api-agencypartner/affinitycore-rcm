@@ -138,6 +138,7 @@ function Tile({ s, lens, focus }: { s: SpecialtyLite; lens: RuleId | null; focus
         {s.page && <span className="xt__go [width:3.6rem] [height:3.6rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [.xt:hover_&]:[transform:rotate(-45deg)] [.xt_&]:[display:none] [@media(max-width:_1099px)]:[.xt_&]:[display:grid] [@media(max-width:_1099px)]:[.xt_&]:[width:auto] [@media(max-width:_1099px)]:[.xt_&]:[height:auto] [@media(max-width:_1099px)]:[.xt_&]:[border-radius:0] [@media(max-width:_1099px)]:[.xt_&]:[background:none] [@media(max-width:_1099px)]:[.xt_&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.xt_&]:[transform:none] [@media(max-width:_1099px)]:[.xt_&_svg]:[width:2rem] [@media(max-width:_1099px)]:[.xt_&_svg]:[height:2rem] [@media(max-width:_767px)]:[width:2.8rem] [@media(max-width:_767px)]:[height:2.8rem] [background:var(--grad)] [border-color:transparent]"><ArrowRight size={16} /></span>}
       </span>
       <b className="xt__name [font-weight:500] [font-size:2.2rem] [line-height:1.15] [letter-spacing:-0.03rem] [@media(max-width:_1099px)]:[font-size:max(1.9rem,16px)] [@media(max-width:_767px)]:[font-size:max(1.6rem,15px)] [@media(max-width:_767px)]:[line-height:1.3]">{s.name}</b>
+      {s.parent && <small className="xt__parent [margin-top:-0.6rem] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#69657a]">Part of {getSpecialtyLite(s.parent)?.name ?? ''}</small>}
       <span className="xt__body [margin-top:auto] [min-height:6.2rem] [display:flex] [align-items:flex-end] [overflow:hidden] [@media(max-width:_767px)]:[display:none]">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={mode + (lens ?? '')} className={String.raw`xt__swap [display:flex] [flex-wrap:wrap] [gap:0.6rem] [font-size:max(1.45rem,14px)] [line-height:1.4] [color:#5b5f72] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.3rem,13px)] [&_code]:[color:var(--purple)] [&_code]:[background:#fff] [&_code]:[border:1px_solid_var(--lav-border)] [&_code]:[border-radius:0.6rem] [&_code]:[padding:0.3rem_0.7rem] [.xt:hover_&_code]:[background:#f6f3ff] [.xt.is-hit_&]:[color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:max(1.3rem,13px)] xt__swap--${mode}`}
@@ -383,7 +384,7 @@ function Guide() {
         <blockquote className="sg__quote [margin:4rem_0_0] [padding:3.2rem_3.6rem] [border-radius:2.4rem] [background:linear-gradient(150deg,_#7a55ff,_var(--purple)_50%,_#5430e6)] [color:#fff] [font-family:var(--f-jak)] [font-weight:500] [font-size:2.6rem] [line-height:1.35] [letter-spacing:-0.04rem] [@media(max-width:_767px)]:[padding:2.4rem] [@media(max-width:_767px)]:[font-size:2.1rem]">Every denial has a cause. In specialty billing, the cause is almost always a rule the biller didn’t know applied.</blockquote>
 
         <h3 id="sg-breaks">Where specialty claims break</h3>
-        <p>Across the 23 specialties we bill, the same six pressure points cause most denials and underpayments:</p>
+        <p>Across the {SPECIALTIES.length} specialties we bill, the same six pressure points cause most denials and underpayments:</p>
         <ul className="sg__breaks [list-style:none] [padding:0] [margin:2.4rem_0_0] [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1.6rem] [&_li]:[padding:2.4rem] [&_li]:[border-radius:2rem] [&_li]:[background:#f8f6ff] [&_li]:[border:1px_solid_#eee9ff] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(2rem,16px)] [&_b]:[color:var(--ink-2)] [&_code]:[display:inline-block] [&_code]:[margin-top:0.8rem] [&_code]:[padding:0.3rem_0.8rem] [&_code]:[border-radius:0.6rem] [&_code]:[background:#fff] [&_code]:[border:1px_solid_#e6dfff] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.2rem,12px)] [&_code]:[color:var(--purple)] [&_p]:[margin-top:1.2rem] [&_p]:[font-size:max(1.5rem,14px)] [&_p]:[line-height:1.6] [&_p]:[color:#5b5f72] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [.pg\_\_sec_&]:[margin-top:2rem] [@media(max-width:_1099px)]:[&_p]:[font-size:16px]!">
           {BREAKS.map(([t, codes, body]) => <li key={t}><b>{t}</b><code>{codes}</code><p>{body}</p></li>)}
         </ul>
@@ -421,7 +422,7 @@ export function SpecialtiesHub() {
     document.title = 'Medical Billing by Specialty · Affinity Core';
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', 'Specialty-specific medical billing and coding for 23 specialties, from cardiology and anesthesia to mental health and wound care.');
+    m.setAttribute('content', `Specialty-specific medical billing and coding for ${SPECIALTIES.length} specialties, from cardiology and anesthesia to mental health and wound care.`);
   }, []);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">

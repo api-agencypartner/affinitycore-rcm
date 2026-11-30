@@ -9,6 +9,7 @@ import { ArrowRight, Check, ChevronLeft, ExternalLink } from 'lucide-react';
 import { Button, Eyebrow, Reveal, SplitWords } from '../components/ui';
 import { CTA, FAQ } from '../sections/Closing';
 import { SIGNATURE } from '../components/SpecialtyWidgets';
+import { SIGNATURE_NEW } from '../components/SpecialtyWidgets2';
 import { ART, LedgerArt } from '../components/SpecialtyArt';
 import { Assessment } from '../sections/Assessment';
 import { Problem, HowWeWork } from './ServicePage';
@@ -23,7 +24,8 @@ import { StatesFold } from '../sections/StatesFold';
 import { HomeCopyCtx } from '../copyContext';
 import { searchFaqs, pageJsonLd, setJsonLd } from '../data/seo';
 import { Link } from '../router';
-import { getSpecialty, getSpecialtyLite, type SpecialtyFull, type AuthReq, type Wave, type SpPhoto } from '../data/specialties';
+import { NEW_IMG } from '../data/sp-new/photos';
+import { getSpecialty, getSpecialtyLite, NEW_BY_SLUG, type SpecialtyFull, type AuthReq, type Wave, type SpPhoto } from '../data/specialties';
 import { ease } from '../motion';
 import h1 from '../assets/hero-1.jpg';
 import h2 from '../assets/hero-2.jpg';
@@ -147,8 +149,8 @@ function Hero({ s }: { s: SpecialtyFull }) {
   return (
     <section className="sp-hero [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:center] [padding:16.4rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[min-height:0]">
       <div className="sp-hero__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
-        <motion.nav className="crumbs [display:flex] [align-items:center] [gap:1rem] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#636673] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:0.4rem] [&_a]:[color:var(--purple)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} aria-label="Breadcrumb">
-          <Link to="/specialties"><ChevronLeft size={16} /> Specialties</Link><span>/</span><span>{s.name}</span>
+        <motion.nav className="crumbs [display:flex] [flex-wrap:wrap] [align-items:center] [gap:1rem] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#636673] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:0.4rem] [&_a]:[color:var(--purple)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} aria-label="Breadcrumb">
+          <Link to="/specialties"><ChevronLeft size={16} /> Specialties</Link><span>/</span>{(() => { const p = getSpecialtyLite(getSpecialtyLite(s.slug)?.parent ?? ''); return p ? <><Link to={`/specialties/${p.slug}`}>{p.name}</Link><span>/</span></> : null; })()}<span>{s.name}</span>
         </motion.nav>
         <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={s.heroTitle} bold={[s.heroAccent]} />
         <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>{s.heroSub}</motion.p>
@@ -160,10 +162,10 @@ function Hero({ s }: { s: SpecialtyFull }) {
       <div className="sp-hero__stage [position:relative] [height:72rem] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[gap:2rem] [@media(min-width:_768px)_and_(max-width:_1099px)]:[width:100%] [@media(min-width:_768px)_and_(max-width:_1099px)]:[max-width:72rem] [@media(min-width:_768px)_and_(max-width:_1099px)]:[justify-self:center]">
         <motion.div className="sp-hero__photo [position:absolute] [inset:0_0_0_12rem] [border-radius:2.4rem] [overflow:hidden] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[object-position:60%_30%] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[inset:auto] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[aspect-ratio:4_/_3]" initial={{ clipPath: 'inset(10% 10% 10% 10% round 2.4rem)', opacity: 0 }} animate={{ clipPath: 'inset(0% 0% 0% 0% round 2.4rem)', opacity: 1 }}
           transition={{ duration: 1.4, ease: ease.curtain, delay: 0.2 }}>
-          <img src={SP_IMG[s.slug] ?? PHOTOS[s.photo]} alt={s.photoAlt} style={SP_POS[s.slug] ? { objectPosition: SP_POS[s.slug] } : undefined} />
+          <img src={SP_IMG[s.slug] ?? NEW_IMG[s.slug] ?? PHOTOS[s.photo]} alt={s.photoAlt} style={(SP_POS[s.slug] ?? NEW_BY_SLUG[s.slug]?.pos) ? { objectPosition: SP_POS[s.slug] ?? NEW_BY_SLUG[s.slug]?.pos } : undefined} />
         </motion.div>
         <motion.div className="sp-hero__widget xp-hero__widget [position:absolute] [left:0] [bottom:5rem] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[left:auto] [@media(max-width:_1099px)]:[bottom:auto] [@media(max-width:_1099px)]:[margin-top:-10rem] [width:52rem] [@media(max-width:_1099px)]:[width:100%]" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.8 }}>
-          {SIGNATURE[s.slug] ? (() => { const Sig = SIGNATURE[s.slug]; return <Sig />; })() : <BeatStrip s={s} />}
+          {(SIGNATURE[s.slug] ?? SIGNATURE_NEW[s.slug]) ? (() => { const Sig = SIGNATURE[s.slug] ?? SIGNATURE_NEW[s.slug]; return <Sig />; })() : <BeatStrip s={s} />}
         </motion.div>
         <motion.div className="hero-chip sp-hero__chip [position:absolute] [display:flex] [align-items:center] [gap:1.2rem] [padding:2.4rem] [border-radius:1.4rem] [background:rgba(248,_246,_255,_0.8)] [backdrop-filter:blur(1.2rem)] [color:var(--navy)] [white-space:nowrap] [z-index:4] [&_strong]:[display:block] [&_strong]:[font-weight:500] [&_strong]:[font-size:2.4rem] [&_strong]:[line-height:2.2rem] [&_strong]:[margin-bottom:0.8rem] [&_small]:[display:block] [&_small]:[font-size:max(1.4rem,14px)] [&_small]:[line-height:1.8rem] [right:2.4rem] [top:2.4rem] [@media(max-width:_1099px)]:[display:none] [.sp-hero\_\_stage--x_&]:[z-index:3]" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.1 }}>
           <span><strong>{s.chip[0]}</strong><small>{s.chip[1]}</small></span>
@@ -347,6 +349,8 @@ export type SpecialtyPageCopy = {
 };
 
 export function SpecialtyPage({ slug }: { slug: string }) {
+  const n = NEW_BY_SLUG[slug];
+  if (n) return <SpecialtyPageView s={getSpecialty(slug)!} copy={{ title: n.title, intro: n.intro }} />;
   if (!COPY_V2_SPECIALTIES.includes(slug)) return <SpecialtyPageView s={getSpecialty(slug)!} />;
   const { s, copy } = specialtyV2(slug);
   if (slug === 'cardiology') {

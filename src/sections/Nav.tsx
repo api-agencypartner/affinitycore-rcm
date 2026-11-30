@@ -2,17 +2,16 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import {
   RefreshCw, Receipt, FileCheck2, ShieldAlert, Hourglass, BadgeCheck, UserCheck, ClipboardCheck, MessageSquareText, PhoneCall,
-  Scissors, Flower2, Ribbon, Brain, Salad, Radiation, Droplets, Bandage, BrainCircuit, Microscope, Pill, Footprints, HeartPulse, Eye,
-  Siren, Droplet, Stethoscope, Activity, Venus, Baby, Syringe, Bone, ScanFace, ArrowRight, BarChart3, BookOpen, Users, Menu as MenuIcon, X, Plus,
+  ArrowRight, BarChart3, BookOpen, Users, Menu as MenuIcon, X, Plus,
 } from 'lucide-react';
 import { Button, Logo, UsFlag } from '../components/ui';
 import { SERVICES as SVC_DATA } from '../data/services';
-import { getSpecialtyLite, SPECIALTIES as SP_ALL } from '../data/specialties';
+import { SPECIALTIES as SP_ALL, GROUPS as SP_GROUPS } from '../data/specialties';
 import { SearchButton } from '../components/Search';
 import { StateFlag } from '../components/StateFlag';
 import { STATES as STATE_DATA, FEATURED as STATE_FEATURED, SHOW_STATES } from '../data/states';
 const STATE_TOP = STATE_FEATURED.map((slug) => STATE_DATA.find((x) => x.slug === slug)!);
-import { slugify, u, go } from '../router';
+import { u, go } from '../router';
 
 // lets menu links close the panel after navigating
 let closeAll = () => {};
@@ -38,14 +37,6 @@ const SERVICES: [ReactNode, string, string][] = [
   [<Hourglass />, 'A/R Recovery', 'Collect aged and unpaid claims'],
   [<UserCheck />, 'Medical Billing Audits', 'Find leaks before payers do'],
   [<PhoneCall />, 'Peer-to-Peer Review', 'Denials prepped for the physician call'],
-];
-const SPECIALTIES: [ReactNode, string][] = [
-  [<Scissors />, 'Ambulatory Surgery Centers'], [<Flower2 />, 'Allergy & Immunology'], [<Syringe />, 'Anesthesia'], [<HeartPulse />, 'Cardiology'],
-  [<ScanFace />, 'Dermatology'], [<Salad />, 'Gastroenterology'], [<Stethoscope />, 'Internal Medicine'], [<BrainCircuit />, 'Mental Health'],
-  [<Droplet />, 'Nephrology'], [<Brain />, 'Neurology'], [<Venus />, 'Obstetrics & Gynecology'], [<Ribbon />, 'Oncology'],
-  [<Eye />, 'Ophthalmology'], [<Bone />, 'Orthopedics'], [<Activity />, 'Pain Management'], [<Microscope />, 'Pathology'],
-  [<Baby />, 'Pediatrics'], [<Footprints />, 'Podiatry'], [<Pill />, 'Psychiatry'], [<Radiation />, 'Radiology'],
-  [<Siren />, 'Urgent Care'], [<Droplets />, 'Urology'], [<Bandage />, 'Wound Care'],
 ];
 
 type Menu = 'services' | 'specialties' | 'states' | 'insights' | null;
@@ -83,22 +74,34 @@ function ServicesMenu() {
   );
 }
 
-/** Built specialty pages open directly; the rest open the overview focused on that specialty. */
-const specHref = (name: string) => {
-  const slug = slugify(name);
-  return getSpecialtyLite(slug)?.page ? u(`/specialties/${slug}`) : u(`/specialties?focus=${slug}`);
-};
 
 function SpecialtiesMenu() {
+  /* Grouped by specialty group; sub-specialties live on their parent's page, so parents show how many they cover. */
+  const groups = SP_GROUPS.map((g) => ({ g, items: SP_ALL.filter((x) => x.group === g && !x.parent) })).filter((x) => x.items.length);
   return (
-    <div className="dd__specs [width:120rem] [padding:2.4rem]">
-      <motion.ul className="dd__spec-grid [display:grid] [grid-template-columns:repeat(4,_1fr)] [gap:0.2rem_0.8rem]" variants={list} initial="hidden" animate="show">
-        {SPECIALTIES.map(([icon, t]) => (
-          <motion.li key={t} variants={itemV}>
-            <a href={specHref(t)} className="dd__spec [&:hover]:[background:#f7f5ff] [display:flex] [align-items:center] [gap:1.2rem] [padding:0.9rem_1rem] [border-radius:1.2rem] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [transition:background_0.3s]" onClick={() => closeAll()}><span className="dd__icon dd__icon--sm [background:#f1edff] [color:var(--purple)] [display:grid] [place-items:center] [flex-shrink:0] [transition:background_0.3s,_color_0.3s] [&_svg]:[stroke-width:1.7] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [&_svg]:[width:1.9rem] [&_svg]:[height:1.9rem] [.dd\_\_svc:hover_&]:[background:var(--purple)] [.dd\_\_svc:hover_&]:[color:#fff] [.dd\_\_spec:hover_&]:[background:var(--purple)] [.dd\_\_spec:hover_&]:[color:#fff] [.dd\_\_insight_&]:[margin-bottom:0.8rem] [.dd\_\_insight:hover_&]:[background:var(--purple)] [.dd\_\_insight:hover_&]:[color:#fff]">{icon}</span>{t}</a>
-          </motion.li>
+    <div className="dd__specs [width:120rem] [max-width:calc(100vw_-_4rem)] [padding:2.4rem] [max-height:calc(100svh_-_12rem)] [overflow-y:auto] [overscroll-behavior:contain]">
+      <motion.div className="dd__spec-cols [columns:4] [column-gap:2.4rem]" variants={list} initial="hidden" animate="show">
+        {groups.map(({ g, items }) => (
+          <motion.section key={g} variants={itemV} className="dd__spec-group [break-inside:avoid] [padding-bottom:2rem]" aria-label={g}>
+            <p className="[padding:0_1rem_0.6rem] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#69657a]">{g}</p>
+            <ul>
+              {items.map((x) => {
+                const kids = SP_ALL.filter((c) => c.parent === x.slug).length;
+                const Icon = x.icon;
+                return (
+                  <li key={x.slug}>
+                    <a href={x.page ? u(`/specialties/${x.slug}`) : u(`/specialties?focus=${x.slug}`)} className="dd__spec [display:flex] [align-items:center] [gap:1rem] [padding:0.7rem_1rem] [border-radius:1rem] [font-size:max(1.6rem,15px)] [line-height:1.3] [color:var(--ink-2)] [transition:background_0.3s,_color_0.3s] [&:hover]:[background:#f7f5ff] [&:hover]:[color:var(--purple)]" onClick={() => closeAll()}>
+                      <Icon aria-hidden className="[flex:none] [width:1.8rem] [height:1.8rem] [color:var(--purple)] [stroke-width:1.7]" />
+                      <span>{x.name}</span>
+                      {kids > 0 && <small className="[margin-left:auto] [padding:0.1rem_0.7rem] [border-radius:2rem] [background:#f1edff] [font-family:var(--f-mono)] [font-size:max(1.1rem,11px)] [color:var(--purple)]" aria-label={`${kids} sub-specialties`}>+{kids}</small>}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.section>
         ))}
-      </motion.ul>
+      </motion.div>
       <a href={u("/specialties")} className="dd__foot [display:flex] [justify-content:space-between] [align-items:center] [margin-top:1.6rem] [padding:1.6rem_2rem] [border-radius:1.4rem] [background:#f7f5ff] [font-size:max(1.7rem,15px)] [color:#4a4f63] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.6rem] [&_span]:[color:var(--purple)] [&_span]:[font-weight:600] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [.dd\_\_states_&]:[margin-top:1.2rem]" onClick={() => closeAll()}>Don’t see your specialty? We likely bill for it. <span>Talk to us <ArrowRight /></span></a>
     </div>
   );
@@ -156,7 +159,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
   const [sec, setSec] = useState<string | null>('services');
   const groups: { id: string; label: string; all?: [string, string]; links: [string, string][] }[] = [
     { id: 'services', label: 'Services', all: [u('/services'), 'All services'], links: SVC_DATA.map((x) => [u(`/services/${x.slug}`), x.name]) },
-    { id: 'specialties', label: 'Specialties', all: [u('/specialties'), 'All 23 specialties'], links: SP_ALL.filter((x) => x.page).map((x) => [u(`/specialties/${x.slug}`), x.name]) },
+    { id: 'specialties', label: 'Specialties', all: [u('/specialties'), `All ${SP_ALL.length} specialties`], links: SP_ALL.filter((x) => x.page && !x.parent).map((x) => [u(`/specialties/${x.slug}`), x.name]) },
     ...(SHOW_STATES ? [{ id: 'states', label: 'States', all: [u('/states'), 'All 50 states'] as [string, string], links: STATE_TOP.map((x) => [u(`/states/${x.slug}`), x.name] as [string, string]) }] : []),
     { id: 'company', label: 'Insights & company', links: [[u('/case-studies'), 'Case Studies'], [u('/blog'), 'Blog'], [u('/about'), 'About us'], [u('/careers'), 'Careers'], [u('/contact'), 'Contact']] },
   ];

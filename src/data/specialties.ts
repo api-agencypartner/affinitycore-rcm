@@ -28,7 +28,10 @@ export const RULES: { id: RuleId; label: string; chip: string; short: string; wh
   { id: 'drugs', label: 'Drug and supply units', chip: 'Drug units', short: 'Drug units', why: 'Drugs are billed in HCPCS units with NDCs and waste modifiers. Units that don’t match the vial are underpaid or denied.' },
 ];
 
-export const GROUPS = ['Primary & urgent', 'Medical specialties', 'Surgical & procedural', 'Behavioral health', 'Hospital-based & diagnostic'] as const;
+export const GROUPS = [
+  'Primary & urgent', 'Medical specialties', 'Surgical & procedural', 'Rehab & therapy', 'Behavioral health',
+  'Laboratory & diagnostic', 'Post-acute & long-term care', 'Suppliers, dental & transport',
+] as const;
 export type Group = (typeof GROUPS)[number];
 
 export type SpecialtyLite = {
@@ -40,6 +43,8 @@ export type SpecialtyLite = {
   watch: string;
   rules: Partial<Record<RuleId, string>>;
   page?: boolean;
+  /** Parent specialty page (e.g. physical-therapy-billing → rehab-billing). Children are listed under their parent. */
+  parent?: string;
 };
 
 export const SPECIALTIES: SpecialtyLite[] = [
@@ -131,16 +136,16 @@ export const SPECIALTIES: SpecialtyLite[] = [
     watch: 'Psychotherapy added to a med-management visit needs its own documented minutes, separate from the visit.',
     rules: { time: 'Psychotherapy add-ons (90833 / 90836 / 90838) by minutes', drugs: 'Long-acting injectables billed per unit' } },
 
-  /* ---- Hospital-based & diagnostic ---- */
-  { slug: 'anesthesia', name: 'Anesthesia', group: 'Hospital-based & diagnostic', icon: Syringe,
+  /* ---- Anesthesia (surgical), radiology and pathology (laboratory & diagnostic) ---- */
+  { slug: 'anesthesia', name: 'Anesthesia', group: 'Surgical & procedural', icon: Syringe,
     codes: [['00790', 'Anesthesia, upper abdominal laparoscopy'], ['01402', 'Anesthesia, total knee']],
     watch: 'Payment is base units plus time units. Start and stop times have to be in the record, to the minute.',
     rules: { time: 'Base units + 15-minute time units', auth: 'Follows the surgeon’s authorization' } },
-  { slug: 'radiology', name: 'Radiology', group: 'Hospital-based & diagnostic', icon: Radiation,
+  { slug: 'radiology', name: 'Radiology', group: 'Laboratory & diagnostic', icon: Radiation,
     codes: [['70553', 'MRI brain, with and without contrast'], ['74177', 'CT abdomen and pelvis, with contrast']],
     watch: 'If the ordered study and the performed study differ, the authorization may not cover what was done.',
     rules: { auth: 'MRI, CT and PET almost always need approval', split: '-26 for reads, TC for the equipment owner', drugs: 'Contrast billed separately in office settings' } },
-  { slug: 'pathology', name: 'Pathology', group: 'Hospital-based & diagnostic', icon: Microscope,
+  { slug: 'pathology', name: 'Pathology', group: 'Laboratory & diagnostic', icon: Microscope,
     codes: [['88305', 'Surgical pathology, gross and micro'], ['88342', 'Immunohistochemistry, first stain']],
     watch: '88305 is billed per specimen. Units have to match the specimens listed on the report.',
     rules: { split: '-26 for the read, TC for the lab' } },
@@ -367,10 +372,37 @@ import { MEDICAL_PAGES } from './sp-medical';
 import { SURGICAL_PAGES } from './sp-surgical';
 import { BEHAVIORAL_HOSPITAL_PAGES } from './sp-behavioral-hospital';
 import { FOLDS } from './sp-folds';
+import { NEW_SPECIALTIES } from './sp-new';
+import { LEAK_NOTE, LEAK_SOURCE, type NewSpecialty } from './sp-new/kit';
 
 export const SPECIALTY_PAGES: Record<string, SpecialtyFull> = Object.fromEntries(
   [CARDIOLOGY, ...PRIMARY_PAGES, ...MEDICAL_PAGES, ...SURGICAL_PAGES, ...BEHAVIORAL_HOSPITAL_PAGES].map((p) => [p.slug, p]),
 );
+/* ---- Pages added in Dec 2026 (sp-new): compact entries expanded into the same shapes as the originals ---- */
+const BASE = PRIMARY_PAGES[0]; // internal medicine: donor for the legacy fields the template page no longer shows
+const toFull = (n: NewSpecialty): SpecialtyFull => ({
+  ...BASE,
+  slug: n.slug, name: n.name, short: n.short, wave: 'pulse', photo: 'h1', photoAlt: n.photoAlt,
+  seoTitle: n.title, seoDescription: n.seoDescription,
+  heroTitle: n.heroTitle, heroAccent: n.heroAccent, heroSub: n.heroSub, chip: n.chip,
+  beats: n.codes.slice(0, 5).map((c) => ({ code: c.code, label: c.name.split(',')[0], status: 'Coded' })),
+  ledger: { eyebrow: '/ Codes we see every day', lines: ['Codes we see every day,', 'and what trips each one.'], intro: n.codesIntro, rows: n.codes },
+  auth: undefined, claim: undefined,
+  leak: { eyebrow: '/ Where the money goes', note: LEAK_NOTE, source: LEAK_SOURCE, ...n.leak },
+  faqs: n.faqs, faqLines: n.faqLines,
+  closing: { eyebrow: `/ Free ${n.short && /^[A-Z/]+$/.test(n.short) ? n.short : n.name.toLowerCase()} claim review`, lines: n.closing },
+  related: n.related,
+});
+NEW_SPECIALTIES.forEach((n) => {
+  SPECIALTIES.push({ slug: n.slug, name: n.name, group: n.group, icon: n.icon, parent: n.parent, codes: n.codes.slice(0, 2).map((c) => [c.code, c.name] as [string, string]), watch: n.watch, rules: n.rules });
+  SPECIALTY_PAGES[n.slug] = toFull(n);
+  if (n.aliases) ALIASES[n.slug] = n.aliases;
+});
+/** Specialty pages added in Dec 2026, by slug (title and intro copy for the page). */
+export const NEW_BY_SLUG: Record<string, NewSpecialty> = Object.fromEntries(NEW_SPECIALTIES.map((n) => [n.slug, n]));
+/** Children of a parent specialty, in list order. */
+export const childrenOf = (slug: string) => SPECIALTIES.filter((s) => s.parent === slug);
+
 // specialty-only folds (leak waterfall + two claims)
 Object.entries(FOLDS).forEach(([k, v]) => { const p = SPECIALTY_PAGES[k]; if (p) { p.leak ??= v.leak; p.claim ??= v.claim; } });
 // every specialty with written content gets its own page

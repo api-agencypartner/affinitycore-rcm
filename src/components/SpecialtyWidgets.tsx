@@ -22,7 +22,7 @@ function useTick(n: number, ms: number) {
   return { ref, k };
 }
 
-function Shell({ wref, label, value, unit, children, lines }: {
+export function Shell({ wref, label, value, unit, children, lines }: {
   wref: React.RefObject<HTMLDivElement | null>; label: string; value: ReactNode; unit?: string; children: ReactNode;
   lines: [string, string, boolean][];
 }) {

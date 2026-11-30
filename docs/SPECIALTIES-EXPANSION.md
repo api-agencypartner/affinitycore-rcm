@@ -1,0 +1,49 @@
+# Specialty expansion (Dec 2026): 46 new pages
+
+Ali's list of 46 new specialty pages, built in batches by group on the existing specialty template.
+Slugs are used exactly as given (`/specialties/physical-therapy-billing/`). Parents list their children; children
+show a three-level breadcrumb and link back to the parent and siblings.
+
+## How a new page is made
+1. **Content:** one `NewSpecialty` entry (`src/data/sp-new/kit.ts` type) in the group's file under `src/data/sp-new/`,
+   exported in that file's array and added to `NEW_SPECIALTIES` in `src/data/sp-new/index.ts`.
+   `specialties.ts` expands it into the overview tile, the page data and the template folds. Nothing else to wire.
+   - Research the codes and rules first (CMS, AMA, specialty society pages). Current-year figures only after checking
+     (e.g. the 2026 KX threshold is $2,480).
+   - SEO: `title` is the full <title> ("X Billing Services | X Medical Billing & Coding"), `seoDescription` ≤ 160 chars,
+     `aliases` = the words people search with. Keep each page distinct from overlapping ones (psychology vs psychiatry,
+     primary care vs internal medicine, sports medicine/spine vs orthopedics): different codes, leaks and keywords.
+   - Leaks are illustrative and labelled on the page; the fifth leak is the shared `DENIALS`.
+2. **Hero widget:** add a component to `src/components/SpecialtyWidgets2.tsx` and register it in `SIGNATURE_NEW`.
+   It should animate the rule that defines the specialty, use `useLoop` (end state when motion is off) and the
+   shared glass `Shell`. Purple palette only.
+3. **Photo:** Envato Elements in the Claude desktop browser (Ali is signed in). Open the item, Download, license to the
+   existing project **"Affinity Core Website"**. Files land in `~/Downloads`; move them to
+   `~/Downloads/affinity-envato/specialty-2/<slug>.jpg`, then export to `src/assets/sp/<slug>.webp`
+   (1400 px wide, WebP q76) and add the import to `src/data/sp-new/photos.ts`. Set `pos` (object-position) so the
+   subject clears the widget (bottom left) and the chip (top right). Prefer bright, modern, documentary photos;
+   skip dated or dark ones.
+4. **Check:** `npm run build`; responsive script at 7 sizes (1920, 1440, 1180, 820, 768, 393, 384): no horizontal
+   overflow, no wrapping code chips; axe WCAG 2.2 AA scan at desktop and phone; look at the hero and widgets.
+
+## Groups and status
+Existing pages are in brackets. **P** = parent, indented = its children.
+
+| Group | Pages | Status |
+|---|---|---|
+| Rehab & therapy | **P** rehab-billing · physical-therapy-billing · occupational-therapy-billing · speech-therapy-billing; chiropractic-billing; acupuncture-billing-services | Rehab family done (batch 1); chiropractic, acupuncture to do |
+| Laboratory & diagnostic | **P** laboratory-billing · clinical-lab-billing-services · molecular-lab-billing · toxicology-lab-billing · genetic-genomic-testing-billing; [radiology, pathology] | To do |
+| Behavioral health | **P** psychology-billing · substance-abuse-billing-services · aba-therapy-billing · intensive-outpatient-partial-hospitalization-billing; [mental health, psychiatry] | To do |
+| Primary & urgent | **P** primary-care-billing · family-practice-medical-billing · geriatrics-medical-billing-services · ccm-billing; telehealth-billing; fqhc-billing-services; [internal medicine, pediatrics, urgent care] | To do |
+| Post-acute & long-term care | home-health-billing; **P** nursing-home-billing · skilled-nursing-facility-billing; **P** hospice-billing-services · palliative-care-billing | To do |
+| Surgical & procedural | **P** general-surgery-billing · thoracic-surgery-billing · plastic-surgery-billing · neurosurgery-billing; vascular-surgery-billing; **P** sports-medicine-billing-services · traumatology-medical-billing-services · spine-surgery-billing; [ASC, orthopedics, dermatology, ophthalmology, pain, podiatry, urology, wound care, anesthesia] | To do |
+| Medical specialties | hepatology-billing-services; pulmonology-billing; endocrinology-billing; rheumatology-billing; infectious-disease-billing; hematology-billing; [cardiology, GI, nephrology, neurology, oncology, allergy, OB/GYN] | To do |
+| Suppliers, dental & transport | **P** dme-billing · prostheses-billing · orthotics-billing; hearing-care-billing; dental-billing; ems-billing-services | To do |
+
+Groups with no pages yet don't render on the hub or in the nav, so batches can ship one at a time.
+
+## Site-wide changes made with batch 1
+- 8 groups (was 5). Anesthesia moved to Surgical & procedural; radiology and pathology to Laboratory & diagnostic.
+- Specialties nav menu is built from the data: grouped columns, top-level pages only, parents show "+N".
+- Hub tiles for children say "Part of <parent>". Counts ("All N specialties", About stat, meta) are computed.
+- Intro block auto-links no longer link a specialty name inside a hyphenated term ("speech-language pathology").

@@ -20,7 +20,7 @@ const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 let _t: Target[] | null = null;
 const targets = (): Target[] => (_t ??= [
   ...SERVICES.map((x) => ({ to: `/services/${x.slug}`, re: new RegExp(`\\b(${[x.name, ...(SERVICE_ALIASES[x.slug] ?? [])].map(esc).join('|')})\\b`, 'i') })),
-  ...SPECIALTIES.map((x) => ({ to: `/specialties/${x.slug}`, re: new RegExp(`\\b(${[x.name].map(esc).join('|')})(?= billing| practices| claims|\\b)`, 'i') })),
+  ...SPECIALTIES.map((x) => ({ to: `/specialties/${x.slug}`, re: new RegExp(`(?<![-\\w])(${[x.name].map(esc).join('|')})(?= billing| practices| claims|\\b)`, 'i') })),
   ...STATES.map((x) => ({ to: `/states/${x.slug}`, re: new RegExp(`\\b(${esc(x.name)})(?= practices)`, 'i') })),
   { to: '#assessment', re: /\b(free review of one month of your claims|free revenue assessment)\b/i },
 ]);

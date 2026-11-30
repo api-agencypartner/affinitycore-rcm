@@ -1,4 +1,5 @@
 'use client';
+import { SPECIALTIES } from '../data/specialties';
 /**
  * About page (/about). The story is told from the practice's side: what happens on your account while you see patients.
  *  1. Hero: "a day on your account" timeline that plays beside the headline
@@ -217,7 +218,7 @@ const NUMS: { v: number; pre?: string; suf?: string; k: string }[] = [
   { v: 98, suf: '%', k: 'Clean claim rate' },
   { v: 30, pre: '<', k: 'Average days in A/R' },
   { v: 30, suf: '+', k: 'US-based billers and coders' },
-  { v: 23, k: 'Specialties billed' },
+  { v: SPECIALTIES.length, k: 'Specialties billed' },
   { v: 50, k: 'States served' },
 ];
 function Numbers() {
