@@ -37,6 +37,14 @@ import endo from '../../assets/sp/endocrinology-billing.webp';
 import rheum from '../../assets/sp/rheumatology-billing.webp';
 import infect from '../../assets/sp/infectious-disease-billing.webp';
 import hemat from '../../assets/sp/hematology-billing.webp';
+import dme from '../../assets/sp/dme-billing.webp';
+import prosth from '../../assets/sp/prostheses-billing.webp';
+import orthot from '../../assets/sp/orthotics-billing.webp';
+import hearing from '../../assets/sp/hearing-care-billing.webp';
+import dental from '../../assets/sp/dental-billing.webp';
+import ems from '../../assets/sp/ems-billing-services.webp';
+import chiro from '../../assets/sp/chiropractic-billing.webp';
+import acu from '../../assets/sp/acupuncture-billing-services.webp';
 
 export const NEW_IMG: Record<string, string> = {
   'rehab-billing': rehab, 'physical-therapy-billing': pt, 'occupational-therapy-billing': ot, 'speech-therapy-billing': speech,
@@ -62,4 +70,12 @@ export const NEW_IMG: Record<string, string> = {
   'rheumatology-billing': rheum,
   'infectious-disease-billing': infect,
   'hematology-billing': hemat,
+  'dme-billing': dme,
+  'prostheses-billing': prosth,
+  'orthotics-billing': orthot,
+  'hearing-care-billing': hearing,
+  'dental-billing': dental,
+  'ems-billing-services': ems,
+  'chiropractic-billing': chiro,
+  'acupuncture-billing-services': acu,
 };

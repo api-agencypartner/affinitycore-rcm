@@ -504,7 +504,7 @@ const TRAUMA: NewSpecialty = {
   ],
   faqLines: ['What trauma practices', 'ask us.'],
   closing: ['Send us a month', 'of injury claims.'],
-  related: ['sports-medicine-billing-services', 'orthopedics', 'urgent-care'],
+  related: ['sports-medicine-billing-services', 'orthopedics', 'ems-billing-services'],
 };
 
 const SPINE: NewSpecialty = {

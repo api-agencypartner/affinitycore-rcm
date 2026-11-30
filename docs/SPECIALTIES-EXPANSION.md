@@ -31,14 +31,14 @@ Existing pages are in brackets. **P** = parent, indented = its children.
 
 | Group | Pages | Status |
 |---|---|---|
-| Rehab & therapy | **P** rehab-billing · physical-therapy-billing · occupational-therapy-billing · speech-therapy-billing; chiropractic-billing; acupuncture-billing-services | Rehab family done (batch 1); chiropractic, acupuncture to do |
+| Rehab & therapy | **P** rehab-billing · physical-therapy-billing · occupational-therapy-billing · speech-therapy-billing; chiropractic-billing; acupuncture-billing-services | Done (batches 1 and 8) |
 | Laboratory & diagnostic | **P** laboratory-billing · clinical-lab-billing-services · molecular-lab-billing · toxicology-lab-billing · genetic-genomic-testing-billing; [radiology, pathology] | Done (batch 2) |
 | Behavioral health | **P** psychology-billing · substance-abuse-billing-services · aba-therapy-billing · intensive-outpatient-partial-hospitalization-billing; [mental health, psychiatry] | Done (batch 3) |
 | Primary & urgent | **P** primary-care-billing · family-practice-medical-billing · geriatrics-medical-billing-services · ccm-billing; telehealth-billing; fqhc-billing-services; [internal medicine, pediatrics, urgent care] | Done (batch 4) |
 | Post-acute & long-term care | home-health-billing; **P** nursing-home-billing · skilled-nursing-facility-billing; **P** hospice-billing-services · palliative-care-billing | Done (batch 5) |
 | Surgical & procedural | **P** general-surgery-billing · thoracic-surgery-billing · plastic-surgery-billing · neurosurgery-billing; vascular-surgery-billing; **P** sports-medicine-billing-services · traumatology-medical-billing-services · spine-surgery-billing; [ASC, orthopedics, dermatology, ophthalmology, pain, podiatry, urology, wound care, anesthesia] | Done (batch 6) |
 | Medical specialties | hepatology-billing-services; pulmonology-billing; endocrinology-billing; rheumatology-billing; infectious-disease-billing; hematology-billing; [cardiology, GI, nephrology, neurology, oncology, allergy, OB/GYN] | Done (batch 7) |
-| Suppliers, dental & transport | **P** dme-billing · prostheses-billing · orthotics-billing; hearing-care-billing; dental-billing; ems-billing-services | To do |
+| Suppliers, dental & transport | **P** dme-billing · prostheses-billing · orthotics-billing; hearing-care-billing; dental-billing; ems-billing-services | Done (batch 8) |
 
 Groups with no pages yet don't render on the hub or in the nav, so batches can ship one at a time.
 
@@ -83,3 +83,9 @@ Groups with no pages yet don't render on the hub or in the nav, so batches can s
 
 - Envato downloads stall when several are triggered at once. License one item, wait ~20 s for the file, then the next.
 - New shared widget parts in SpecialtyWidgets2: `Rows` (lines that light up) and `Meter` (bar + dashed thresholds + one-line caption). Use them for new widgets.
+
+## Notes from batch 8 (all 46 pages built)
+
+- Chiropractic and Acupuncture sit in Rehab & therapy as standalone pages; everything else in batch 8 is in Suppliers, dental & transport (DME is the parent of Prostheses and Orthotics).
+- Branch chain, each built on the previous: specialties/behavioral → primary-care → post-acute → surgical → medical → suppliers. Merging `specialties/suppliers` into main ships all of them.
+- Dated figures to refresh: FQHC PPS rate (January), hospice rates and cap (October), Medicare telehealth flexibilities (through Dec 31, 2027).

@@ -806,6 +806,140 @@ function IronUnits() {
   );
 }
 
+/* ---------- DME: a capped rental, month by month, with the stage modifier ---------- */
+function RentalMonths() {
+  const { ref, k } = useLoop(14, 550);
+  const m = Math.min(13, k + 1);
+  const mod = m === 1 ? 'KH' : m <= 3 ? 'KI' : 'KJ';
+  return (
+    <Shell wref={ref} label="CPAP · E0601 · capped rental" value={`Month ${m}`} lines={[['SWO', 'Written order on file', true], ['Usage', 'Compliance met before month 4', m >= 4], ['Owned', m === 13 ? 'Title passes to the patient' : 'After month 13', m === 13]]}>
+      <div className="sw-dme [display:flex] [flex-direction:column] [gap:1rem]">
+        <div className="[display:grid] [grid-template-columns:repeat(13,_minmax(0,_1fr))] [gap:0.3rem]">
+          {Array.from({ length: 13 }, (_, i) => (
+            <span key={i} className={`[height:2.4rem] [border-radius:0.5rem] [transition:background_0.3s] ${i < m ? (i === 0 ? '[background:var(--purple)]' : i < 3 ? '[background:#8a6bff]' : '[background:#b7a3ff]') : '[background:#ece6ff]'}`} />
+          ))}
+        </div>
+        <p className="sw-note [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)] [&_b]:[font-family:var(--f-mono)] [&_b]:[font-weight:500]">Month {m} bills as <b>E0601-{mod}</b></p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Prostheses: the K-level decides which components are covered ---------- */
+const K_PARTS: [string, string, number][] = [['L5970', 'SACH-type foot', 1], ['L5981', 'Dynamic, flex-walk foot', 3], ['L5856', 'Microprocessor knee', 3], ['L5973', 'Powered ankle-foot', 3]];
+function KLevel() {
+  const { ref, k } = useLoop(4, 1300);
+  const lv = k + 1;
+  const ok = K_PARTS.filter(([, , min]) => lv >= min).length;
+  return (
+    <Shell wref={ref} label="Lower-limb prosthesis · K-level" value={`K${lv}`} lines={[['MD notes', 'Physician record supports the level', true], ['Auth', 'Prior auth for listed parts', lv >= 3], ['KX', 'LCD requirements met', true]]}>
+      <ul className="sw-k [display:flex] [flex-direction:column] [gap:0.5rem]">
+        {K_PARTS.map(([c, l, min]) => {
+          const on = lv >= min;
+          return (
+            <li key={c} className={`[display:grid] [grid-template-columns:minmax(0,_1fr)_auto] [align-items:center] [gap:1rem] [padding:0.7rem_1rem] [border-radius:0.8rem] [font-size:max(1.2rem,12px)] [transition:opacity_0.4s,_background_0.4s] ${on ? '[background:#fff] [box-shadow:inset_0_0_0_1px_#cfc2ff]' : '[background:#f6f3ff] [opacity:0.55]'}`}>
+              <span className="[min-width:0]"><code className="[font-family:var(--f-mono)] [color:var(--purple)] [margin-right:0.8rem]">{c}</code><span className="[color:var(--ink-2)]">{l}</span></span>
+              <b className={`[font-family:var(--f-mono)] [font-weight:500] [white-space:nowrap] ${on ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{on ? 'covered' : `K${min}+`}</b>
+            </li>
+          );
+        })}
+      </ul>
+      <span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip-path:inset(50%)]">{ok} components covered at K{lv}</span>
+    </Shell>
+  );
+}
+
+/* ---------- Orthotics: how the brace was provided decides the code ---------- */
+function FitType() {
+  const { ref, k } = useLoop(2, 1800);
+  const fitted = k === 1;
+  return (
+    <Shell wref={ref} label="Knee orthosis · hinged" value={fitted ? 'L1832' : 'L1833'} lines={[['OTS', 'Minimal self-adjustment', !fitted], ['Fitted', 'Trimmed and adjusted by an orthotist', fitted], ['Notes', fitted ? 'Fitting and credentials recorded' : 'Delivery and use instructions', true]]}>
+      <div className="sw-fit [display:grid] [grid-template-columns:1fr_1fr] [gap:0.6rem]">
+        {[['Off the shelf', 'L1833'], ['Custom fitted', 'L1832']].map(([l, c], i) => (
+          <div key={c} className={`[display:flex] [flex-direction:column] [gap:0.4rem] [padding:1.2rem] [border-radius:1rem] [transition:background_0.4s,_color_0.4s,_box-shadow_0.4s] ${(i === 1) === fitted ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:var(--ink-2)] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>
+            <span className="[font-size:max(1.25rem,12px)]">{l}</span>
+            <b className="[font-family:var(--f-mono)] [font-weight:500] [font-size:max(1.6rem,15px)]">{c}</b>
+          </div>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Hearing care: tests to Medicare, the aid to the hearing benefit ---------- */
+function HearingRoute() {
+  const { ref, k } = useLoop(5, 1000);
+  const n = Math.min(4, k + 1);
+  return (
+    <Shell wref={ref} label="New hearing loss · Medicare Advantage" value={n} unit={n === 1 ? 'line' : 'lines'} lines={[['AB', 'Direct access, once in 12 months', true], ['Benefit', '$1,500 hearing aid allowance', n >= 3], ['OM', 'Aids never sent to Original Medicare', true]]}>
+      <Rows rows={[['92557-AB', 'Audiometry', 'medical'], ['92567', 'Tympanometry', 'medical'], ['V5261', 'Binaural BTE aids', 'benefit'], ['V5011', 'Fitting', 'benefit']]} n={n} />
+    </Shell>
+  );
+}
+
+/* ---------- Dental: scaling and root planing coded per quadrant ---------- */
+const QUADS: [string, number][] = [['UR', 5], ['UL', 2], ['LL', 0], ['LR', 4]];
+function Quadrants() {
+  const { ref, k } = useLoop(6, 900);
+  const n = Math.min(4, k);
+  const code = (t: number) => (t >= 4 ? 'D4341' : t >= 1 ? 'D4342' : '—');
+  return (
+    <Shell wref={ref} label="Perio chart · pockets 4 mm+" value={n} unit={n === 1 ? 'quadrant' : 'quadrants'} lines={[['Chart', 'Pocket depths attached', true], ['X-rays', 'Within 24 months', true], ['D4910', 'Perio maintenance after', n === 4]]}>
+      <div className="sw-quad [display:grid] [grid-template-columns:1fr_1fr] [gap:0.6rem]">
+        {QUADS.map(([q, t], i) => (
+          <div key={q} className={`[display:flex] [justify-content:space-between] [align-items:baseline] [gap:0.8rem] [padding:1rem_1.2rem] [border-radius:1rem] [font-size:max(1.2rem,12px)] [transition:background_0.4s,_opacity_0.4s] ${i < n ? '[background:#fff] [box-shadow:inset_0_0_0_1px_#cfc2ff]' : '[background:#f6f3ff] [opacity:0.5]'}`}>
+            <span className="[color:var(--ink-2)]"><b className="[font-weight:600]">{q}</b> · {t} {t === 1 ? 'tooth' : 'teeth'}</span>
+            <code className="[font-family:var(--f-mono)] [color:var(--purple)]">{i < n ? code(t) : ''}</code>
+          </div>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- EMS: a run report becomes three claim lines ---------- */
+function RunReport() {
+  const { ref, k } = useLoop(5, 1000);
+  const n = Math.min(3, k + 1);
+  return (
+    <Shell wref={ref} label="Run 26-11842 · chest pain" value={n} unit={n === 1 ? 'line' : 'lines'} lines={[['ALS', 'IV, cardiac monitor, 12-lead', true], ['Miles', 'Loaded miles only, to the tenth', n >= 2], ['PCS', 'Not needed: emergency', true]]}>
+      <Rows rows={[['A0427-RH', 'ALS1 emergency, home to hospital', '× 1'], ['A0425-RH', 'Ground mileage', '× 8.4'], ['Dx', 'Chest pain, from the report', 'R07.9']]} n={n} />
+    </Shell>
+  );
+}
+
+/* ---------- Chiropractic: regions treated set the CMT code ---------- */
+const REGIONS = ['Cervical', 'Thoracic', 'Lumbar', 'Sacral', 'Pelvic'];
+function SpineRegions() {
+  const { ref, k } = useLoop(5, 900);
+  const n = Math.min(3, k + 1);
+  const code = n <= 2 ? '98940' : n <= 4 ? '98941' : '98942';
+  return (
+    <Shell wref={ref} label="Active care · visit 4 of 12" value={code} unit="AT" lines={[['PART', 'Findings for each region', true], ['AT', 'Active, corrective treatment', true], ['GA', 'Only for maintenance, with ABN', false]]}>
+      <div className="sw-reg [display:flex] [flex-direction:column] [gap:1rem]">
+        <div className="[display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:0.4rem]">
+          {REGIONS.map((r, i) => (
+            <span key={r} className={`[display:grid] [place-items:center] [padding:0.9rem_0.2rem] [border-radius:0.8rem] [font-size:max(1.05rem,11px)] [transition:background_0.35s,_color_0.35s] ${i < n ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:#6b6f7c] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>{r}</span>
+          ))}
+        </div>
+        <p className="sw-note [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)] [&_b]:[font-family:var(--f-mono)] [&_b]:[font-weight:500]">{n} {n === 1 ? 'region' : 'regions'} · bills as <b>{code}-AT</b></p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Acupuncture: Medicare's chronic low back pain visits ---------- */
+function AcuVisits() {
+  const { ref, k } = useLoop(9, 700);
+  const v = Math.min(20, k * 3);
+  return (
+    <Shell wref={ref} label="Medicare · chronic low back pain" value={v} unit="visits" lines={[['12', 'Visits in the first 90 days', v >= 12], ['+8', 'If the patient is improving', v > 12], ['20', 'Yearly maximum', v === 20]]}>
+      <Meter v={v} max={22} marks={[[12, '12'], [20, '20']]} caption={v > 12 ? <><b>Improving</b> · 8 more allowed</> : <>First 12 visits in 90 days</>} />
+    </Shell>
+  );
+}
+
 export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'rehab-billing': Threshold, 'physical-therapy-billing': EightMinute, 'occupational-therapy-billing': Deficits, 'speech-therapy-billing': PerSession,
   'laboratory-billing': Requisition, 'clinical-lab-billing-services': Panel, 'molecular-lab-billing': ZCode,
@@ -821,4 +955,6 @@ export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'traumatology-medical-billing-services': WhoPays, 'spine-surgery-billing': AcdfStack,
   'hepatology-billing-services': Elasto, 'pulmonology-billing': PftStack, 'endocrinology-billing': CgmHours,
   'rheumatology-billing': BiologicUnits, 'infectious-disease-billing': ConsultCodes, 'hematology-billing': IronUnits,
+  'dme-billing': RentalMonths, 'prostheses-billing': KLevel, 'orthotics-billing': FitType, 'hearing-care-billing': HearingRoute,
+  'dental-billing': Quadrants, 'ems-billing-services': RunReport, 'chiropractic-billing': SpineRegions, 'acupuncture-billing-services': AcuVisits,
 };
