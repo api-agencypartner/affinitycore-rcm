@@ -226,8 +226,114 @@ function AuthGate() {
   );
 }
 
+/* ---------- Psychology: testing evaluation hours add up from every activity ---------- */
+const TEST_ACTS: [string, number][] = [['Integration of results', 60], ['Interpretation', 45], ['Report writing', 60], ['Feedback session', 30]];
+function TestingHours() {
+  const { ref, k } = useLoop(6, 900);
+  const n = Math.min(4, k);
+  const mins = TEST_ACTS.slice(0, n).reduce((t, [, m]) => t + m, 0);
+  const hours = mins / 60;
+  const add = mins >= 91 ? Math.floor((mins - 60 + 29) / 60) : 0; // each additional hour once past its midpoint
+  const units = mins >= 31 ? `96130 + ${add} × 96131` : '—';
+  return (
+    <Shell wref={ref} label="Psychological evaluation · report" value={`${hours.toFixed(2).replace(/\.?0+$/, '')} h`} lines={[['96130', 'Evaluation, first hour', mins >= 31], ['96131', `Each added hour · × ${add}`, n === 4], ['96136', 'Tests given by the psychologist', true]]}>
+      <div className="sw-test [display:flex] [flex-direction:column] [gap:0.6rem]"><ul className="[display:flex] [flex-direction:column] [gap:0.6rem]">
+        {TEST_ACTS.map(([a, m], i) => (
+          <li key={a} className="[display:grid] [grid-template-columns:minmax(0,_1fr)_4.4em] [align-items:center] [gap:1rem] [font-size:max(1.25rem,12px)]">
+            <span className="[position:relative] [display:block] [padding:0.7rem_1rem] [border-radius:0.8rem] [overflow:hidden] [background:#fff] [box-shadow:inset_0_0_0_1px_#e6dfff] [color:var(--ink-2)]">
+              <i className="[position:absolute] [inset:0_auto_0_0] [background:#ebe5ff] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: i < n ? `${(m / 60) * 100}%` : '0%' }} />
+              <span className="[position:relative]">{a}</span>
+            </span>
+            <small className={`${MONO} [text-align:right] [font-variant-numeric:tabular-nums]`}>{i < n ? `${m} min` : '—'}</small>
+          </li>
+        ))}
+        </ul>
+        <p className="sw-note [margin-top:0.2rem] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)] [&_b]:[font-family:var(--f-mono)]">Bills as <b>{units}</b></p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Substance abuse: a week of daily dosing is one Medicare OTP bundle ---------- */
+const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+function OtpWeek() {
+  const { ref, k } = useLoop(9, 700);
+  const n = Math.min(7, k);
+  const done = n === 7;
+  return (
+    <Shell wref={ref} label="Medicare OTP · methadone" value={done ? 1 : `${n}/7`} unit={done ? 'claim' : 'days'} lines={[['G2067', 'Weekly bundle, methadone', done], ['Incl.', 'Counseling and drug tests inside it', true], ['Part 2', 'Patient consent on file', true]]}>
+      <div className="sw-otp [display:flex] [flex-direction:column] [gap:0.8rem]">
+        <div className="[display:grid] [grid-template-columns:repeat(7,_minmax(0,_1fr))] [gap:0.5rem]">
+          {WEEK.map((d, i) => (
+            <span key={d} className={`[display:flex] [flex-direction:column] [align-items:center] [gap:0.4rem] [padding:0.8rem_0] [border-radius:0.8rem] [font-size:max(1.1rem,11px)] [transition:background_0.35s,_color_0.35s] ${i < n ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:#6b6f7c] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>
+              <b className="[font-weight:500]">{d}</b><i className={`[width:0.6rem] [height:0.6rem] [border-radius:50%] ${i < n ? '[background:#fff]' : '[background:#d9d0fb]'}`} />
+            </span>
+          ))}
+        </div>
+        <p className="sw-note [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)]">{done ? <><b>7 dosing days</b> · billed as one weekly bundle</> : <>Daily dosing, counseling and tests roll into one weekly claim</>}</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- ABA: units used against the week's authorization, by code ---------- */
+const ABA_AUTH: [string, string, number, number][] = [['97153', 'RBT treatment', 80, 62], ['97155', 'BCBA protocol', 12, 9], ['97156', 'Family guidance', 4, 2]];
+function AbaUnits() {
+  const { ref, k } = useLoop(8, 750);
+  const f = Math.min(1, k / 6);
+  const left = ABA_AUTH.reduce((t, [, , a, u]) => t + a - Math.round(u * f), 0);
+  return (
+    <Shell wref={ref} label="Client J.R. · this week" value={left} unit="left" lines={[['97153', `${Math.round(62 * f)} of 80 units`, f === 1], ['97155', 'No overlap with RBT minutes', f === 1], ['HN', 'Credential modifier set', true]]}>
+      <div className="sw-aba [display:flex] [flex-direction:column] [gap:0.8rem]">
+        {ABA_AUTH.map(([c, l, a, u]) => {
+          const used = Math.round(u * f);
+          return (
+            <div key={c} className="[display:grid] [grid-template-columns:auto_minmax(0,_1fr)_auto] [align-items:center] [gap:1rem] [font-size:max(1.2rem,12px)]">
+              <code className="[font-family:var(--f-mono)] [color:var(--purple)] [min-width:5ch]">{c}</code>
+              <span className="[position:relative] [height:1rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]" role="img" aria-label={`${l}: ${used} of ${a} units`}>
+                <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${(used / a) * 100}%` }} />
+              </span>
+              <small className={`${MONO} [font-variant-numeric:tabular-nums] [white-space:nowrap]`}>{used}/{a}</small>
+            </div>
+          );
+        })}
+        <p className="sw-note [font-size:max(1.3rem,13px)] [color:#575568]">Sessions past the authorization are flagged before they’re scheduled</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- IOP & PHP: weekly hours against the 9-hour and 20-hour minimums ---------- */
+const PHP_DAYS: [string, number][] = [['Mon', 6], ['Tue', 5], ['Wed', 6], ['Thu', 4], ['Fri', 3]];
+function ProgramWeek() {
+  const { ref, k } = useLoop(7, 850);
+  const n = Math.min(5, k);
+  const hrs = PHP_DAYS.slice(0, n).reduce((t, [, h]) => t + h, 0);
+  const MAX = 26;
+  const level = hrs >= 20 ? 'PHP' : hrs >= 9 ? 'IOP' : '—';
+  return (
+    <Shell wref={ref} label="Patient week · day program" value={`${hrs} h`} unit={level === '—' ? undefined : level} lines={[['CC 41', 'Partial hospitalization claim', hrs >= 20], ['Cert', 'Physician certification current', true], ['Plan', 'Individual plan of care on file', true]]}>
+      <div className="sw-php [position:relative] [padding:2.8rem_0_2.6rem]">
+        <div className="[display:flex] [height:1.4rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden] [gap:2px]">
+          {PHP_DAYS.map(([d, h], i) => (
+            <i key={d} className="[display:block] [height:100%] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: i < n ? `${(h / MAX) * 100}%` : '0%' }} />
+          ))}
+        </div>
+        {[[9, 'IOP 9 h'], [20, 'PHP 20 h']].map(([v, l]) => (
+          <span key={l} className="[position:absolute] [top:0] [bottom:0] [width:0] [border-left:1.5px_dashed_#b7a3ff]" style={{ left: `${((v as number) / MAX) * 100}%` }}>
+            <small className={`[position:absolute] [top:0] [translate:-50%_0] [white-space:nowrap] ${MONO} ${hrs >= (v as number) ? '[color:var(--purple)]!' : ''}`}>{l}</small>
+          </span>
+        ))}
+        <p className={`[position:absolute] [left:0] [bottom:0] ${MONO}`}>{n ? `${n} program ${n === 1 ? 'day' : 'days'} this week` : 'Week starting'}</p>
+      </div>
+    </Shell>
+  );
+}
+
 export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'rehab-billing': Threshold, 'physical-therapy-billing': EightMinute, 'occupational-therapy-billing': Deficits, 'speech-therapy-billing': PerSession,
   'laboratory-billing': Requisition, 'clinical-lab-billing-services': Panel, 'molecular-lab-billing': ZCode,
   'toxicology-lab-billing': DrugClasses, 'genetic-genomic-testing-billing': AuthGate,
+  'psychology-billing': TestingHours, 'substance-abuse-billing-services': OtpWeek, 'aba-therapy-billing': AbaUnits,
+  'intensive-outpatient-partial-hospitalization-billing': ProgramWeek,
 };
