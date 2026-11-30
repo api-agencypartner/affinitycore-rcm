@@ -31,6 +31,12 @@ import vascular from '../../assets/sp/vascular-surgery-billing.webp';
 import sportsmed from '../../assets/sp/sports-medicine-billing-services.webp';
 import trauma from '../../assets/sp/traumatology-medical-billing-services.webp';
 import spine from '../../assets/sp/spine-surgery-billing.webp';
+import hepat from '../../assets/sp/hepatology-billing-services.webp';
+import pulmo from '../../assets/sp/pulmonology-billing.webp';
+import endo from '../../assets/sp/endocrinology-billing.webp';
+import rheum from '../../assets/sp/rheumatology-billing.webp';
+import infect from '../../assets/sp/infectious-disease-billing.webp';
+import hemat from '../../assets/sp/hematology-billing.webp';
 
 export const NEW_IMG: Record<string, string> = {
   'rehab-billing': rehab, 'physical-therapy-billing': pt, 'occupational-therapy-billing': ot, 'speech-therapy-billing': speech,
@@ -50,4 +56,10 @@ export const NEW_IMG: Record<string, string> = {
   'sports-medicine-billing-services': sportsmed,
   'traumatology-medical-billing-services': trauma,
   'spine-surgery-billing': spine,
+  'hepatology-billing-services': hepat,
+  'pulmonology-billing': pulmo,
+  'endocrinology-billing': endo,
+  'rheumatology-billing': rheum,
+  'infectious-disease-billing': infect,
+  'hematology-billing': hemat,
 };

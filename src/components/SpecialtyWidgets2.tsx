@@ -3,7 +3,7 @@
  * Hero signature widgets for the specialty pages added in Dec 2026 (sp-new). Same glass card (Shell) as the originals.
  * Each loops only while on screen; with motion off it shows its end state, so the point still reads.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useInView } from 'motion/react';
 import { Shell } from './SpecialtyWidgets';
 import { useMotionOff } from '../motionPref';
@@ -721,6 +721,91 @@ function AcdfStack() {
   );
 }
 
+/* ---------- Shared: a value filling a bar against one or two dashed thresholds, with a one-line caption ---------- */
+function Meter({ v, max, marks, caption }: { v: number; max: number; marks: [number, string][]; caption: ReactNode }) {
+  return (
+    <div className="sw-meter [position:relative] [padding:2.6rem_0_2.6rem]">
+      <div className="[position:relative] [height:1.2rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]">
+        <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${Math.min(100, (v / max) * 100)}%` }} />
+      </div>
+      {marks.map(([m, l]) => (
+        <span key={l} className="[position:absolute] [top:0] [bottom:2.6rem] [width:0] [border-left:1.5px_dashed_#b7a3ff]" style={{ left: `${(m / max) * 100}%` }}>
+          <small className={`[position:absolute] [top:0] ${m / max > 0.85 ? '[translate:-100%_0]' : '[translate:-50%_0]'} [white-space:nowrap] ${MONO} ${v >= m ? '[color:var(--purple)]!' : ''}`}>{l}</small>
+        </span>
+      ))}
+      <p className="sw-note [position:absolute] [left:0] [bottom:0] [white-space:nowrap] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)]">{caption}</p>
+    </div>
+  );
+}
+
+/* ---------- Hepatology: an elastography reading lands in a fibrosis band ---------- */
+function Elasto() {
+  const { ref, k } = useLoop(8, 750);
+  const kpa = Math.min(11.2, Math.round(k * 1.6 * 10) / 10);
+  const band = kpa >= 12.5 ? 'F4' : kpa >= 8 ? 'F2–F3' : 'F0–F1';
+  return (
+    <Shell wref={ref} label="Transient elastography · 91200" value={kpa.toFixed(1)} unit="kPa" lines={[['91200', 'Result recorded in the note', true], ['K75.81', 'Diagnosis with stage', kpa >= 8], ['Auth', 'Stage attached to the drug request', kpa >= 8]]}>
+      <Meter v={kpa} max={20} marks={[[8, '8 kPa'], [12.5, '12.5']]} caption={<><b>{band}</b> · illustrative cut-offs</>} />
+    </Shell>
+  );
+}
+
+/* ---------- Pulmonology: a PFT panel, with spirometry bundled into 94060 ---------- */
+function PftStack() {
+  const { ref, k } = useLoop(6, 900);
+  const n = Math.min(4, k + 1);
+  return (
+    <Shell wref={ref} label="Full PFT panel · one session" value={Math.min(3, n)} unit="billed" lines={[['94060', 'Includes plain spirometry', true], ['Add-on', 'DLCO with its primary test', n >= 3], ['-26', 'Interpretation only, hospital lab', false]]}>
+      <Rows rows={[['94060', 'Spirometry, pre and post', 'billed'], ['94726', 'Lung volumes, pleth', 'billed'], ['94729', 'DLCO, add-on', 'billed'], ['94010', 'Plain spirometry', 'bundled']]} n={n} hi={n === 4 ? 3 : undefined} />
+    </Shell>
+  );
+}
+
+/* ---------- Endocrinology: CGM data hours before interpretation can be billed ---------- */
+function CgmHours() {
+  const { ref, k } = useLoop(8, 750);
+  const h = Math.min(96, k * 14);
+  const ok = h >= 72;
+  return (
+    <Shell wref={ref} label="Personal CGM · this period" value={h} unit="hours" lines={[['95249', 'Start-up billed once, at setup', true], ['95251', ok ? 'Interpretation billable' : 'Needs 72 hours of data', ok], ['30 d', 'Last billed 31 days ago', true]]}>
+      <Meter v={h} max={110} marks={[[72, '72 h']]} caption={ok ? <><b>95251</b> · ready to bill</> : <>Collecting sensor data</>} />
+    </Shell>
+  );
+}
+
+/* ---------- Rheumatology: a weight-based biologic dose becomes units ---------- */
+function BiologicUnits() {
+  const { ref, k } = useLoop(6, 900);
+  const n = Math.min(4, k + 1);
+  return (
+    <Shell wref={ref} label="Infliximab · 80 kg patient" value={n >= 3 ? '× 40' : '400 mg'} lines={[['Auth', 'Dose 3 of 6 approved', true], ['NDC', 'Product and quantity on the claim', n >= 3], ['JZ', 'No drug discarded', n === 4]]}>
+      <Rows rows={[['Dose', '5 mg/kg × 80 kg', '400 mg'], ['Vials', '4 × 100 mg, none left', '0 waste'], ['J1745', 'Per 10 mg', '× 40'], ['JZ', 'Medicare waste modifier', 'added']]} n={n} hi={n >= 3 ? 2 : undefined} />
+    </Shell>
+  );
+}
+
+/* ---------- Infectious disease: the same consult, coded per payer ---------- */
+function ConsultCodes() {
+  const { ref, k } = useLoop(4, 1300);
+  const n = Math.min(3, k + 1);
+  return (
+    <Shell wref={ref} label="Inpatient ID consult · 5-day stay" value={n === 3 ? 5 : 1} unit={n === 3 ? 'visits' : 'visit'} lines={[['Policy', 'Consult rules checked per payer', true], ['99232', 'Every rounding day captured', n === 3], ['G0316', 'Prolonged time when it applies', false]]}>
+      <Rows rows={[['99223', 'Day 1 · Medicare', 'initial care'], ['99254', 'Day 1 · plan that pays consults', 'consult'], ['99232', 'Days 2–5 · follow-up', '× 4']]} n={n} />
+    </Shell>
+  );
+}
+
+/* ---------- Hematology: IV iron is billed per milligram ---------- */
+function IronUnits() {
+  const { ref, k } = useLoop(7, 800);
+  const mg = Math.min(750, k * 150);
+  return (
+    <Shell wref={ref} label="Ferric carboxymaltose · dose 1 of 2" value={mg} unit="units" lines={[['J1439', 'Per 1 mg, so units = mg', true], ['96365', 'IV infusion, first hour', true], ['JZ', 'Full vial used, nothing discarded', mg === 750]]}>
+      <Meter v={mg} max={1000} marks={[[750, '750 mg']]} caption={mg === 750 ? <><b>J1439 × 750</b> · one vial</> : <>{mg} mg infused</>} />
+    </Shell>
+  );
+}
+
 export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'rehab-billing': Threshold, 'physical-therapy-billing': EightMinute, 'occupational-therapy-billing': Deficits, 'speech-therapy-billing': PerSession,
   'laboratory-billing': Requisition, 'clinical-lab-billing-services': Panel, 'molecular-lab-billing': ZCode,
@@ -734,4 +819,6 @@ export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'general-surgery-billing': GlobalClock, 'thoracic-surgery-billing': MultiProc, 'plastic-surgery-billing': CoverCheck,
   'neurosurgery-billing': CoSurgeons, 'vascular-surgery-billing': Reflux, 'sports-medicine-billing-services': DrugUnits,
   'traumatology-medical-billing-services': WhoPays, 'spine-surgery-billing': AcdfStack,
+  'hepatology-billing-services': Elasto, 'pulmonology-billing': PftStack, 'endocrinology-billing': CgmHours,
+  'rheumatology-billing': BiologicUnits, 'infectious-disease-billing': ConsultCodes, 'hematology-billing': IronUnits,
 };

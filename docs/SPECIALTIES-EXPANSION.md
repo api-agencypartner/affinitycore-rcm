@@ -37,7 +37,7 @@ Existing pages are in brackets. **P** = parent, indented = its children.
 | Primary & urgent | **P** primary-care-billing · family-practice-medical-billing · geriatrics-medical-billing-services · ccm-billing; telehealth-billing; fqhc-billing-services; [internal medicine, pediatrics, urgent care] | Done (batch 4) |
 | Post-acute & long-term care | home-health-billing; **P** nursing-home-billing · skilled-nursing-facility-billing; **P** hospice-billing-services · palliative-care-billing | Done (batch 5) |
 | Surgical & procedural | **P** general-surgery-billing · thoracic-surgery-billing · plastic-surgery-billing · neurosurgery-billing; vascular-surgery-billing; **P** sports-medicine-billing-services · traumatology-medical-billing-services · spine-surgery-billing; [ASC, orthopedics, dermatology, ophthalmology, pain, podiatry, urology, wound care, anesthesia] | Done (batch 6) |
-| Medical specialties | hepatology-billing-services; pulmonology-billing; endocrinology-billing; rheumatology-billing; infectious-disease-billing; hematology-billing; [cardiology, GI, nephrology, neurology, oncology, allergy, OB/GYN] | To do |
+| Medical specialties | hepatology-billing-services; pulmonology-billing; endocrinology-billing; rheumatology-billing; infectious-disease-billing; hematology-billing; [cardiology, GI, nephrology, neurology, oncology, allergy, OB/GYN] | Done (batch 7) |
 | Suppliers, dental & transport | **P** dme-billing · prostheses-billing · orthotics-billing; hearing-care-billing; dental-billing; ems-billing-services | To do |
 
 Groups with no pages yet don't render on the hub or in the nav, so batches can ship one at a time.
@@ -78,3 +78,8 @@ Groups with no pages yet don't render on the hub or in the nav, so batches can s
 - Thoracic and Traumatology `related` lists point at existing pages for now; switch them to pulmonology-billing and ems-billing-services when those pages ship.
 - Envato once delivered the wrong file for an item (a swimming pool photo for "head MRI"). Always check the downloaded file name before renaming it.
 - Widget captions under a bar are absolutely positioned: keep them under ~32 characters so they stay on one line at 384px.
+
+## Notes from batch 7
+
+- Envato downloads stall when several are triggered at once. License one item, wait ~20 s for the file, then the next.
+- New shared widget parts in SpecialtyWidgets2: `Rows` (lines that light up) and `Meter` (bar + dashed thresholds + one-line caption). Use them for new widgets.

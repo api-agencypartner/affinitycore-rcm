@@ -147,7 +147,7 @@ const THORACIC: NewSpecialty = {
   ],
   faqLines: ['What thoracic surgeons', 'ask us.'],
   closing: ['Send us a month', 'of thoracic cases.'],
-  related: ['general-surgery-billing', 'cardiology', 'neurosurgery-billing'],
+  related: ['general-surgery-billing', 'pulmonology-billing', 'cardiology'],
 };
 
 const PLASTIC: NewSpecialty = {
