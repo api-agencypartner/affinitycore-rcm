@@ -70,6 +70,7 @@ function ServicesMenu() {
         <span>Find out where your revenue is leaking, with numbers from your own claims.</span>
         <span className="dd__feature-link [margin-top:auto] [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:600] [font-size:max(1.7rem,15px)] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.dd\_\_feature:hover_&_svg]:[transform:translateX(0.6rem)] [.dd\_\_insight_&]:[color:var(--purple)] [.dd\_\_insight_&]:[margin-top:0.8rem]">Get yours <ArrowRight /></span>
       </motion.a>
+      <a href={u('/services')} className="dd__foot [grid-column:1/-1] [margin-top:-0.8rem]! [display:flex] [justify-content:space-between] [align-items:center] [margin-top:1.6rem] [padding:1.6rem_2rem] [border-radius:1.4rem] [background:#f7f5ff] [font-size:max(1.7rem,15px)] [color:#4a4f63] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.6rem] [&_span]:[color:var(--purple)] [&_span]:[font-weight:600] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [.dd\_\_states_&]:[margin-top:1.2rem]" onClick={() => closeAll()}>One team for the whole revenue cycle, or just the part you need. <span>View all {SVC_DATA.length} services <ArrowRight /></span></a>
     </div>
   );
 }
@@ -102,7 +103,7 @@ function SpecialtiesMenu() {
           </motion.section>
         ))}
       </motion.div>
-      <a href={u("/specialties")} className="dd__foot [display:flex] [justify-content:space-between] [align-items:center] [margin-top:1.6rem] [padding:1.6rem_2rem] [border-radius:1.4rem] [background:#f7f5ff] [font-size:max(1.7rem,15px)] [color:#4a4f63] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.6rem] [&_span]:[color:var(--purple)] [&_span]:[font-weight:600] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [.dd\_\_states_&]:[margin-top:1.2rem]" onClick={() => closeAll()}>Don’t see your specialty? We likely bill for it. <span>Talk to us <ArrowRight /></span></a>
+      <a href={u("/specialties")} className="dd__foot [display:flex] [justify-content:space-between] [align-items:center] [margin-top:1.6rem] [padding:1.6rem_2rem] [border-radius:1.4rem] [background:#f7f5ff] [font-size:max(1.7rem,15px)] [color:#4a4f63] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.6rem] [&_span]:[color:var(--purple)] [&_span]:[font-weight:600] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [.dd\_\_states_&]:[margin-top:1.2rem]" onClick={() => closeAll()}>Don’t see your specialty? We likely bill for it. <span>View all {SP_ALL.length} specialties <ArrowRight /></span></a>
     </div>
   );
 }
@@ -158,8 +159,8 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
   useDialogFocus(panel);
   const [sec, setSec] = useState<string | null>('services');
   const groups: { id: string; label: string; all?: [string, string]; links: [string, string][] }[] = [
-    { id: 'services', label: 'Services', all: [u('/services'), 'All services'], links: SVC_DATA.map((x) => [u(`/services/${x.slug}`), x.name]) },
-    { id: 'specialties', label: 'Specialties', all: [u('/specialties'), `All ${SP_ALL.length} specialties`], links: SP_ALL.filter((x) => x.page && !x.parent).map((x) => [u(`/specialties/${x.slug}`), x.name]) },
+    { id: 'services', label: 'Services', all: [u('/services'), `View all ${SVC_DATA.length} services`], links: SVC_DATA.map((x) => [u(`/services/${x.slug}`), x.name]) },
+    { id: 'specialties', label: 'Specialties', all: [u('/specialties'), `View all ${SP_ALL.length} specialties`], links: SP_ALL.filter((x) => x.page && !x.parent).map((x) => [u(`/specialties/${x.slug}`), x.name]) },
     ...(SHOW_STATES ? [{ id: 'states', label: 'States', all: [u('/states'), 'All 50 states'] as [string, string], links: STATE_TOP.map((x) => [u(`/states/${x.slug}`), x.name] as [string, string]) }] : []),
     { id: 'company', label: 'Insights & company', links: [[u('/case-studies'), 'Case Studies'], [u('/blog'), 'Blog'], [u('/about'), 'About us'], [u('/careers'), 'Careers'], [u('/contact'), 'Contact']] },
   ];
