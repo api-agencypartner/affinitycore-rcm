@@ -27,4 +27,5 @@ Tailwind CSS v4, utilities only — there are no component stylesheets.
 - Tailwind scans the whole project; `@source not inline(...)` blocks utility names that clash with old class names
   (`container`, `h-40`, `h-56`, `h-64`).
 
-Design rules, fold order and history: `HANDOFF.md`.
+Working guide (design system, fold order, content map, motion rules, recipes): `CLAUDE.md`.
+Decision log from the prototype stage: `docs/DESIGN-HISTORY.md`.

@@ -1,0 +1,154 @@
+# Affinity Core RCM site — working guide
+
+Read this before changing anything in this repo. It describes the site as it is **now** (Next.js 15 + Tailwind v4,
+Nov 2026). The older design log lives in `docs/DESIGN-HISTORY.md`: its design rules still hold, but its file paths
+come from the earlier Vite prototype.
+
+- Live: https://api-agencypartner.github.io/affinitycore-rcm/ (moves to rcm.affinitycore.co later)
+- Owner: Ali (Assistant Lead, design team, Partner Interactive). Client: Affinity Core (medical billing / RCM, US practices).
+- Figma source of the homepage: file "Affinity Core - Rebrand". The homepage design is signed off; change it only when asked.
+
+## 1. Run, build, deploy
+
+```bash
+npm ci
+npm run dev        # http://localhost:3000/affinitycore-rcm/
+npm run build      # static export to out/ (must pass before every push)
+```
+
+- Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). Treat `main` as production:
+  work on a branch, build, then merge.
+- `next.config.mjs`: `output: 'export'`, `basePath` from `NEXT_PUBLIC_BASE` (default `/affinitycore-rcm`; set `''` on the
+  client domain), `trailingSlash: true`. Imported images and videos resolve to plain URL strings (`<img src={x}>`).
+  `?raw` imports return file text (used for the inline logo SVG).
+- Commit messages follow the existing style: one plain sentence naming the page and what changed,
+  e.g. `Careers: role filter tabs scroll horizontally on tablet and phone`.
+
+## 2. Where things live
+
+| Path | What |
+|---|---|
+| `src/app/**/page.tsx` | Routes. Server files: metadata (title, description, canonical) + `generateStaticParams`. They render a view. |
+| `src/views/` | One component per page type: `Home`, `ServicesHub`, `ServicePage`, `SpecialtiesHub`, `SpecialtyPage`, `StatesHub`, `StatePage`, `CaseStudies`, `Blog`, `About`, `Careers`, `Contact`, `Legal`, `ThankYou`, `NotFound`, `CopyV2` (copy-v2 wrappers), `ContentTests`. |
+| `src/sections/` | Homepage folds, also reused elsewhere: `Hero`, `HeroCarousel`, `Loader`, `Nav`, `About`, `Specialities`, `Process`, `Services`, `Platforms`, `Testimonials`, `StatesFold`, `Assessment`, `PeerReview`, `Closing` (FAQ, CTA, Footer). |
+| `src/components/` | Shared UI and child-page folds: `ui.tsx` (Button, Eyebrow, Reveal, SplitWords, CountUp, Logo, SkinRange, Req, UsFlag), `ChildFolds` (TrustRow, MidCta, Switching, SpecialtyChips), `CardiologyV2` (the specialty template folds), `SpecialtyFolds` (LeakFall, TwoClaims), `SpecialtyWidgets`, `SpecialtyArt`, `ClaimXray`, `ClaimFocus`, `IntroBlock`, `PageGuide`, `Search`, `A11y`, `USMap`, `BlogCover`, `GhlForm` (unused), … |
+| `src/data/` | **All content.** Strapi-ready shapes. See section 6. |
+| `src/Shell.tsx` | Client shell: loader, nav, Lenis smooth scroll, home page curtain, footer, search, back-to-top, off-screen animation pausing, link interception. |
+| `src/router.tsx` | `Link`, `u()` (base-path aware href), `go()`, `goAnchor()` (cross-page `#anchor`), `slugify`. Old `#/path` links redirect. |
+| `src/motion.ts` | Motion tokens: `ease`, `dur`, `spring`, `fadeUp`, `stagger`, `vp`, `SMOOTH`, `LOADER`, `HERO`. |
+| `src/motionPref.ts` | `useMotionOff()` / `isMotionOff()`: one switch for OS reduced motion + the footer "Pause animations" toggle. |
+| `src/copyContext.tsx` | `HomeCopyCtx`: optional copy overrides for homepage sections (used by copy-v2 and template headings). |
+| `src/app/globals.css` | Tailwind setup, `--spacing: 0.1rem`, a11y rules, a few unlayered responsive fixes. |
+| `src/app/base.css` | Tokens (CSS variables), element defaults, keyframes, runtime-only modifier classes (`@layer overrides`). |
+| `src/styles/pages.css` | The only plain stylesheet: legal pages, thank-you, 404. |
+| `src/assets/` | Images, logos, videos (Envato licensed to project "Affinity Core Website"). `src/assets/sp/<slug>.webp` = specialty hero photos. |
+| `public/` | Favicons, state flags, Medicare contractor (MAC) logos, blog cover images. |
+| `docs/CONTENT-TO-CONFIRM.md` | Claims still waiting on the client. |
+
+## 3. Pages and fold order
+
+Every page ends **FAQ → CTA → Footer**. Section `id`s matter: `#assessment` is the default target of every `Button`.
+
+- **Home `/`** (rendered via `HomeV2` = copy v2): Hero (carousel media, capture field, HIPAA "Certified by") → About (why practices switch) → Specialities → Process → Services (bento) → Platforms (EHR pills on arcs) → Testimonials → StatesFold → Assessment (estimator + form) → FAQ → CTA.
+- **Service `/services/[slug]`** (10): Hero (ClaimFocus close-up of the CMS-1500 boxes + capture) → IntroBlock → ProblemWork → HowWeWork (sticky document story) → EhrStrip → SpecialtyChips → MidCta → Rail → Proof (case cards) → PageGuide → Assessment `formFirst` → FAQ → CTA.
+- **Specialty `/specialties/[slug]`** (23, all on the cardiology template since 28 Nov): Hero (signature widget per slug) → IntroBlock → SpecializedServices → OurSolution (6 steps) → LeakList → EhrWall → StatesFold `pills dark` → Assessment → FAQ → RelatedSpecialties → CTA. The pre-template fold set (Handle, EhrStrip, Proof, MidCta, PageGuide, AlsoBilled) is still in the code as the fallback when a slug has no template entry.
+- **Hubs**: `/services` (X-ray of a claim hero, "Follow the claim" pinned board, leak Sankey, need picker, engagement table), `/specialties` (rulebook deck, grouped index with search), `/states` (map hero, MAC contractor cards, finder), `/case-studies`, `/blog` (6 per page, `?page=N`).
+- **Other**: `/states/[slug]` (50), `/case-studies/[slug]`, `/blog/[slug]`, `/about`, `/careers`, `/contact`, `/privacy-policy`, `/terms`, `/accessibility`, `/thank-you`, 404.
+- **Unlisted, noindex**: `/preview/copy-v2/**`, `/preview/medical-billing-copy` (delete when the test is done), `/specialties/cardiology-billing-services` (redirects to `/specialties/cardiology/`).
+- **Loader**: plays only when the site is entered on `/` (`LOADER_WORDS` in Shell). Child pages open straight to content. The purple curtain runs on the home page only.
+
+## 4. Design system
+
+**Scale.** `html` font-size is `clamp(7px, 100vw/192, 11px)`, 9px below 1100px. So **1rem ≈ 10px at 1920**: design px ÷ 10 = rem. Tailwind `--spacing` is `0.1rem`, so `p-24` = 2.4rem = 24 design px.
+
+**Breakpoints** (written as arbitrary media variants): `≤480`, `≤640` (phone), `≤767`, `641–1099` (tablet), `≤1099` (below desktop), `≥1100` (desktop, includes iPad landscape), `1100–1599` (small laptop). Text never goes below 16px on phones (`max(1.8rem,16px)` pattern).
+
+**Gutter.** `--gutter`: 12rem (120px) on desktop, 6rem at 1100–1599, 2rem below 1100 (32px on tablet via globals.css). Sections use `padding-inline: var(--gutter)`.
+
+**Colour** (`base.css`):
+- Purple `--purple #6a41f9`, `--purple-2 #8a6bff`, gradients `--grad` (vertical) / `--grad-x` (horizontal) #8a6bff → #6a41f9 for fills inside widgets.
+- Ink `--ink #17181b`, `--ink-2 #192533` (headings), `--ink-3 #272727` (hero title). Body copy `#4a4f63`, muted `#6b6f7c`.
+- Surfaces: `--panel #f9f8ff`, `--lav` (20% lavender), `--lav-border #e6dfff`, `--navy #111645`, footer `--foot #140b30`. `--soft-bg` + `--soft-grain` for soft lavender bands.
+- Purple palette only. No magenta or cyan accents, no red/green icons on dark. Red/green appear only as small bad/good status tags.
+
+**Type.** Two fonts: Rethink Sans (400/500/600/700) for everything, Roboto Mono for eyebrows, labels, codes, numbers in UI chips.
+- Home hero title 6.12rem / 1.06 / -0.18rem, weight 500. Section heading **5.6rem** / 1.06 / -0.14rem, weight 500, `--ink-2`, `text-wrap: balance` (3.8rem ≤1099, 3.2rem ≤640). One section heading size site-wide.
+- Lead copy `max(1.8rem,16px)` / 1.6, `#4a4f63`.
+- Eyebrow: `<Eyebrow>/ Label</Eyebrow>`, mono, uppercase, scrambles in on view.
+- Headings that animate use `SplitWords` (masked word rise); `bold` words get weight 600 (in the hero: a purple shimmer).
+
+**Shape.** Radii in use: 0.6, 1, 1.6, 2, 2.4, 3.2rem; pills `11.7rem`/`999px`. Panels are rounded insets, not full-width filled bands.
+
+**Section rhythm.** Section top padding 14rem desktop / 8rem mobile (some 10–12rem). Never put two filled (dark or tinted) folds next to each other. The specialty template uses light → light → colour rhythm (tinted or dark band every third fold).
+
+**Buttons.** Always use `Button` from `ui.tsx`: purple pill + arrow circle with the liquid "goo" neck on hover (filter only while hovered). Variants: `outline`, `light` (on purple), `block`, `wide`. Default action goes to `#assessment`; pass `to="/path"` or `onClick`.
+
+**Imagery.** Real photography (Envato / RAW), documentary feel, soft purple grade on case covers. Frosted glass = pre-blurred `fluted-frost*.jpg` under a white overlay, never live `backdrop-filter` on large panels. Fluted purple glass, lavender grain and silky/glow loops (`src/assets/*.mp4`) are the texture set. Icons: `lucide-react`, purple.
+
+**Every fold needs a concept.** Not a generic section: a working widget, real (or labelled illustrative) data, and motion that explains something (claim x-ray, leak waterfall, two claims, auth clock, beat strip…). No AI-slop layouts, no stock "feature grid with icons" unless it does a job.
+
+## 5. Styling rules (Tailwind v4, utilities only)
+
+- No component stylesheets. Styling is **arbitrary-value utilities placed next to a BEM hook class**:
+  `className="hero__stat [display:flex] [gap:0.2rem] [@media(max-width:_1099px)]:[gap:2.4rem]"`.
+  Keep the BEM name (`block__element`) first: JS, tests and parent-scoped variants target it.
+- Spaces inside values are `_`; a literal underscore is `\_`, so class strings that contain `\_` are wrapped in ``String.raw`…` ``.
+- Parent-scoped variants style a shared component in one context: `[.nav_&]:[height:4.8rem]`, `[.btn--outline_&]:[…]`.
+- Class names built at runtime or from template strings go in `@layer overrides` in `base.css` (they are invisible to Tailwind's scanner).
+- `@source not inline(...)` in globals.css blocks utilities that clash with old class names (`container`, `h-40`, `h-56`, `h-64`). If a new BEM name collides with a Tailwind utility, add it there.
+- **Grep a class prefix before using it.** Past bugs: `sw` vs `sw__viz`, `cx` (ClaimXray) vs case card `.cx`.
+- New tokens go in `base.css :root`, not hard-coded across files.
+- The CardiologyV2 file shows the clean way for a new fold: shared constants `SEC`, `H2`, `LEAD`, `MONO` reused across its folds. Copy that pattern.
+
+## 6. Content and data
+
+All copy lives in `src/data/`. Views only lay it out. Change words in data, not in JSX, wherever the data exists.
+
+| File | Content |
+|---|---|
+| `services.ts` | 10 services: hero, queue widget, stat, calculator, document story, steps, FAQs, closing, SEO. |
+| `specialties.ts` + `sp-primary.ts`, `sp-medical.ts`, `sp-surgical.ts`, `sp-behavioral-hospital.ts` | 23 specialties (`SpecialtyFull`): ledger codes, wave, photo, auth, FAQs, closing, SEO. Shared bits in `specialtyKit.ts`. |
+| `sp-folds.ts` | Per-specialty leak waterfall + two-claims example (illustrative numbers). |
+| `sp-template.ts`, `sp-template-a.ts`, `sp-template-b.ts` | Specialty template copy: heading lines, intro, EHR line, services grid (lucide icon name, title, desc), 6 process steps, optional related. |
+| `copy-v2/*.ts` / `.json` | Marketing copy rewrites that are **live** on home, all services and all specialties (`serviceV2()`, `specialtyV2()`, `HOME_V2`, `CARDIOLOGY_B_META`). Check here first when editing page copy, the base data may be overridden. |
+| `states.ts`, `states-all.ts`, `usMap.ts`, `macLogos.ts` | 50 state pages, featured states, map paths, Medicare contractors. `SHOW_STATES` toggles states site-wide. |
+| `insights.ts` | Case studies and blog articles. **Case figures are illustrative until the client approves.** |
+| `careers.ts`, `legal.ts`, `seo.ts` (EHR list, `searchFaqs`, JSON-LD), `estimate.ts`, `lead.ts`, `content-tests.ts` | |
+
+**Copy voice.** Plain US English, specific and numeric, written to a practice owner: "We make sure you get paid", "Send us a month of claims. We'll show you every line we'd change." Short sentences, no hype words, curly quotes and apostrophes (’ “ ”), en dash for ranges. Unverified claims get `[Confirm with Affinity Core]` in data (hidden on the site) and a line in `docs/CONTENT-TO-CONFIRM.md`.
+
+**Fixed facts.** Phone 214-851-2698 (footer also lists 214-851-2695). Email info@affinitycorebillers.com. US-based, "working in your time zone", 30+ team, HIPAA compliant (BAA with every client), $20B+ collections managed, 40+ years RCM. Plano, TX office (CT). 10 services, 23 specialties, 50 states.
+
+**SEO.** Each route sets title/description/canonical in its `page.tsx` (`generateMetadata`). Views also write JSON-LD (Service + BreadcrumbList + FAQPage) via `pageJsonLd()`. Copy must be in the server HTML: render text in markup, not only after interaction. Preview pages stay `noindex`. Not done yet: sitemap.xml, robots.txt, Organization JSON-LD, OG images for non-article pages.
+
+**Forms.** Contact + Assessment are our own designed forms. They do not post anywhere yet: `saveStep1` fires `ac:lead-step1`, submit routes to `/thank-you`. Hidden `source` (`service:<slug>`, `specialty:<slug>`) and `estimate` fields exist for CRM mapping. `GhlForm.tsx` holds a ready GoHighLevel embed (form `kqH0bBYXUvdSDkNhyt0a`) for when Ali says to swap.
+
+## 7. Motion rules
+
+- Libraries: `motion` (`motion/react`) for everything, Lenis for smooth scroll (driven from Motion's `frame.update`, lerp 0.12, wheel 1). No GSAP.
+- Take timings from `src/motion.ts`: `ease.out` (expo-out) default, `ease.inOut` for loops/scrubs, `ease.curtain` for large surfaces; `dur.md` 0.95s for reveals; springs `spring.pop` / `spring.soft`. Add new tokens there instead of inline numbers.
+- Reveals: `Reveal`, `SplitWords`, `CountUp`, `Eyebrow` from `ui.tsx`, viewport `vp` (`once: true, amount: 0.25`). Reveals play once.
+- Feel: smooth, subtle, physical. No overlapping cards during transitions, no bouncy gimmicks, nothing that hides content.
+- Every animation respects `useMotionOff()` (OS reduced motion + site Pause toggle). Autoplaying loops must stop when it's on and show the end state.
+- Performance: loops pause off screen (Shell sets `[data-off]` on sections; CSS loops pause automatically; JS loops check visibility). `will-change` only on elements moved every scroll frame. No live `backdrop-filter` on big panels. SVG filters only while visible/hovered.
+- Scroll-linked effects use `useScroll` / `useTransform` (native scroll, so they stay in sync with Lenis).
+
+## 8. Accessibility (WCAG 2.1/2.2 AA, done in Nov; keep it)
+
+Skip links, visible focus ring (3px purple, white on dark), fields get a purple border + 15% glow, keyboard-operable menus and dialogs, Pause animations toggle in the footer, contrast-checked text. Range inputs use `SkinRange` (invisible native input on top). Required fields use `<Req>` + `required`. New interactive widgets need keyboard and screen-reader paths and a reduced-motion state.
+
+## 9. Recipes
+
+- **Change copy**: find the string in `src/data/copy-v2/` first, then the base data file; edit there. Rebuild.
+- **Add or change a fold on one page type**: edit the view's return (section 3 order), build the fold in `src/components/` with a BEM block name nobody uses yet (grep it), reuse `SEC`/`H2`/`LEAD` sizing, `Eyebrow` + `SplitWords` heading, content in `src/data/`. Check the fill rhythm against the folds above and below.
+- **Add an animation**: use tokens from `motion.ts`, gate on `useMotionOff()`, pause off screen, test at 1920, 1440, 1100, iPad (820/1180), 390 phone.
+- **Add a specialty**: add its `SpecialtyFull` in the right `sp-*.ts`, a `sp-folds.ts` entry, a template entry in `sp-template-a/b.ts`, a photo at `src/assets/sp/<slug>.webp` (+ focal point in `SP_POS` in `SpecialtyPage.tsx`), a widget in `SpecialtyWidgets.tsx`, line art in `SpecialtyArt.tsx`.
+- **Add a page**: `src/app/<route>/page.tsx` with metadata → view in `src/views/` → add to Nav groups (`sections/Nav.tsx`) and footer (`sections/Closing.tsx`) if it should be linked.
+- **Before pushing**: `npm run build` passes, check the pages you touched on desktop and phone, no console errors, no new horizontal scroll.
+
+## 10. Open items (Nov 2026)
+
+- Client confirmations: `docs/CONTENT-TO-CONFIRM.md`, real case studies and photos, specialties count ("23" vs "25+"), pricing and switching-time answers.
+- Wire forms to GoHighLevel/CRM; sitemap.xml + robots.txt + Organization JSON-LD; move to rcm.affinitycore.co (`NEXT_PUBLIC_BASE=''`), then Strapi (data shapes are ready) and AWS deploy by their DevOps.
+- Hi-res footer badges (Clutch, CPC, HIPAA). Remove `/preview/medical-billing-copy` when its test ends.
+- Next brand project: the parent site affinitycore.co (data operations) is a separate build; RCM links there open this site.

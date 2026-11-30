@@ -1,6 +1,8 @@
-# Affinity Core website — handoff brief
+# Affinity Core RCM — design history (v1–v58, Sep–Oct 2026)
 
-Paste this file (and attach `affinity-core-src.zip`) at the start of a new chat.
+> Log of decisions from the Vite prototype stage. The design rules and the reasons behind folds still apply.
+> File paths, hash routes (`#/services`), `App.tsx`, `pages/` and the CSS files named here are from the old build:
+> the site is now Next.js + Tailwind v4 with real URLs. For how the code works today, read `CLAUDE.md` in the repo root.
 
 ## What exists
 - **Prototype link (homepage + Services, one site):** https://claude.ai/artifact/UYYNm2arqYiEiqeRSPEAQp
