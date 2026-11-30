@@ -330,10 +330,144 @@ function ProgramWeek() {
   );
 }
 
+/* ---------- Primary care: one visit note sorts into a preventive line, a problem line and G2211 ---------- */
+const PC_ITEMS: [string, string, string][] = [['Annual physical, age 52', '99396', 'Preventive'], ['BP up · med changed', '99214-25', 'Problem visit'], ['Ongoing PCP relationship', 'G2211', 'Complexity add-on']];
+function SameDay() {
+  const { ref, k } = useLoop(6, 900);
+  const n = Math.min(3, k);
+  return (
+    <Shell wref={ref} label="One appointment · 9:40 AM" value={n} unit={n === 1 ? 'line' : 'lines'} lines={[['25', 'Problem visit split from the physical', n >= 2], ['G2211', 'Allowed with 25 alongside preventive', n === 3], ['Elig', 'Physical covered this year', true]]}>
+      <ul className="sw-pc [display:flex] [flex-direction:column] [gap:0.6rem]">
+        {PC_ITEMS.map(([t, c, l], i) => (
+          <li key={c} className={`[display:grid] [grid-template-columns:minmax(0,_1fr)_auto] [align-items:center] [gap:1rem] [padding:0.8rem_1rem] [border-radius:0.8rem] [font-size:max(1.25rem,12px)] [transition:background_0.4s,_box-shadow_0.4s] ${i < n ? '[background:#fff] [box-shadow:inset_0_0_0_1px_#cfc2ff]' : '[background:#f6f3ff] [box-shadow:inset_0_0_0_1px_#ece6ff]'}`}>
+            <span className="[min-width:0]"><span className="[display:block] [color:var(--ink-2)]">{t}</span><small className={MONO}>{l}</small></span>
+            <code className={`[font-family:var(--f-mono)] [white-space:nowrap] [transition:color_0.4s] ${i < n ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{i < n ? c : '—'}</code>
+          </li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}
+
+/* ---------- Family practice: the patient's age picks the preventive code and the vaccine admin codes ---------- */
+const AGES: [number, string, string][] = [[2, '99392', '90460 + 90461'], [8, '99393', '90460 + 90461'], [15, '99394', '90460 + 90461'], [28, '99395', '90471 + 90472'], [52, '99396', '90471 + 90472'], [70, 'G0439', '90471']];
+function AgeBands() {
+  const { ref, k } = useLoop(AGES.length, 1100);
+  const [age, prev, vax] = AGES[k];
+  const kid = age <= 18;
+  return (
+    <Shell wref={ref} label={kid ? 'Well-child visit' : age >= 65 ? 'Medicare wellness visit' : 'Adult physical'} value={age} unit="yrs" lines={[[prev, age >= 65 ? 'AWV, not a physical, for Medicare' : 'Preventive code for this age', true], [kid ? '90460' : '90471', kid ? 'Vaccine admin with counseling, 0–18' : 'Vaccine admin, no counseling code', true], ['VFC', kid ? 'Admin only for VFC stock' : 'Not applicable', kid]]}>
+      <div className="sw-age [display:flex] [flex-direction:column] [gap:1rem]">
+        <div className="[position:relative] [display:grid] [grid-template-columns:repeat(6,_minmax(0,_1fr))] [gap:0.4rem]">
+          {AGES.map(([a], i) => (
+            <span key={a} className={`[display:grid] [place-items:center] [padding:0.8rem_0] [border-radius:0.8rem] [font-size:max(1.15rem,11px)] [font-variant-numeric:tabular-nums] [transition:background_0.35s,_color_0.35s] ${i === k ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:#6b6f7c] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>{a}</span>
+          ))}
+        </div>
+        <p className="sw-note [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)] [&_b]:[font-family:var(--f-mono)] [&_b]:[font-weight:500]">Bills as <b>{prev}</b> · vaccines <b>{vax}</b></p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Geriatrics: the TCM clock from discharge to the face-to-face visit ---------- */
+const TCM_EVENTS: [number, string][] = [[0, 'Discharged'], [6, 'Seen · day 6']];
+function TcmClock() {
+  const { ref, k } = useLoop(9, 700);
+  const day = Math.min(14, k * 2);
+  const seen = day >= 6;
+  return (
+    <Shell wref={ref} label="Transitional care · Mrs. L." value={`Day ${day}`} lines={[['2 bd', 'Contact within two business days', day >= 1], ['7 d', 'Seen within 7 days, high complexity', seen], ['99496', seen ? 'TCM billed at the visit' : 'Waiting for the visit', seen]]}>
+      <div className="sw-tcm [position:relative] [padding:2.6rem_0_2.8rem]">
+        <div className="[position:relative] [height:1rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]">
+          <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${(day / 14) * 100}%` }} />
+        </div>
+        {[[7, '7 days'], [14, '14 days']].map(([v, l]) => (
+          <span key={l} className="[position:absolute] [top:0] [bottom:2.8rem] [width:0] [border-left:1.5px_dashed_#b7a3ff]" style={{ left: `${((v as number) / 14) * 100}%` }}>
+            <small className={`[position:absolute] [top:0] ${v === 14 ? '[translate:-100%_0]' : '[translate:-50%_0]'} [white-space:nowrap] ${MONO}`}>{l}</small>
+          </span>
+        ))}
+        {TCM_EVENTS.map(([d, l], i) => (
+          <span key={l} className={`[position:absolute] [bottom:0] [white-space:nowrap] [transition:opacity_0.4s] ${MONO} ${day >= d ? '[opacity:1] [color:var(--purple)]!' : '[opacity:0]'}`} style={{ left: `${(d / 14) * 100}%`, translate: i === 0 ? '0 0' : '-50% 0' }} aria-hidden={day < d}>{l}</span>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- CCM: staff minutes add up through the month and cross each billing threshold ---------- */
+function CcmMinutes() {
+  const { ref, k } = useLoop(9, 750);
+  const mins = Math.min(47, k * 6);
+  const adds = mins >= 60 ? 2 : mins >= 40 ? 1 : 0;
+  const code = mins < 20 ? 'Not billable yet' : adds ? `99490 + 99439${adds > 1 ? ' × 2' : ''}` : '99490';
+  return (
+    <Shell wref={ref} label="CCM · November · R. Diaz" value={`${mins}`} unit="min" lines={[['99490', 'First 20 minutes of staff time', mins >= 20], ['99439', 'Each additional 20 minutes', mins >= 40], ['Consent', 'Documented, care plan on file', true]]}>
+      <div className="sw-ccm [position:relative] [padding:2.6rem_0_2.6rem]">
+        <div className="[position:relative] [height:1.2rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]">
+          <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${(mins / 60) * 100}%` }} />
+        </div>
+        {[20, 40, 60].map((v) => (
+          <span key={v} className="[position:absolute] [top:0] [bottom:2.6rem] [width:0] [border-left:1.5px_dashed_#b7a3ff]" style={{ left: `${(v / 60) * 100}%` }}>
+            <small className={`[position:absolute] [top:0] ${v === 60 ? '[translate:-100%_0]' : '[translate:-50%_0]'} [white-space:nowrap] ${MONO} ${mins >= v ? '[color:var(--purple)]!' : ''}`}>{v} min</small>
+          </span>
+        ))}
+        <p className="sw-note [position:absolute] [left:0] [bottom:0] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)] [&_b]:[font-family:var(--f-mono)] [&_b]:[font-weight:500]">Bills as <b>{code}</b></p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Telehealth: the same video visit becomes a different claim line for each payer ---------- */
+const TELE_ROWS: [string, string, string][] = [['Medicare · video, home', '99214', 'POS 10'], ['Medicare · audio-only', '99214-93', 'POS 10'], ['Plan A · new codes', '98006', 'POS 10'], ['Plan B · E/M + 95', '99214-95', 'POS 02']];
+function PayerLines() {
+  const { ref, k } = useLoop(TELE_ROWS.length + 1, 1000);
+  const n = Math.min(TELE_ROWS.length, k + 1);
+  return (
+    <Shell wref={ref} label="Established visit · moderate MDM" value={n} unit={n === 1 ? 'payer' : 'payers'} lines={[['POS', 'Where the patient was, not the doctor', true], ['93', 'Audio-only flagged', n >= 2], ['98000s', 'Never sent to Medicare', true]]}>
+      <ul className="sw-tele [display:flex] [flex-direction:column] [gap:0.5rem]">
+        {TELE_ROWS.map(([p, c, pos], i) => (
+          <li key={p} className={`[display:grid] [grid-template-columns:minmax(0,_1fr)_auto_auto] [align-items:center] [gap:1rem] [padding:0.7rem_1rem] [border-radius:0.8rem] [font-size:max(1.2rem,12px)] [transition:opacity_0.4s,_box-shadow_0.4s] ${i < n ? '[opacity:1] [background:#fff] [box-shadow:inset_0_0_0_1px_#cfc2ff]' : '[opacity:0.45] [background:#f6f3ff]'}`}>
+            <span className="[color:var(--ink-2)] [min-width:0]">{p}</span>
+            <code className="[font-family:var(--f-mono)] [color:var(--purple)] [white-space:nowrap]">{c}</code>
+            <small className={`${MONO} [white-space:nowrap]`}>{pos}</small>
+          </li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}
+
+/* ---------- FQHC: a visit's service lines roll up into one PPS encounter ---------- */
+const FQ_LINES: [string, string, number][] = [['99214', 'Office visit', 210], ['G2211', 'Complexity add-on', 18], ['90471', 'Vaccine admin', 28], ['81002', 'Urinalysis', 12]];
+function Encounter() {
+  const { ref, k } = useLoop(7, 850);
+  const n = Math.min(4, k);
+  const done = k >= 5;
+  const total = FQ_LINES.slice(0, n).reduce((t, [, , c]) => t + c, 0);
+  return (
+    <Shell wref={ref} label="Medicare · TOB 771" value={done ? 1 : n} unit={done ? 'encounter' : n === 1 ? 'line' : 'lines'} lines={[['G0467', 'Payment code, established patient', done], ['QV', 'Qualifying visit 99214 on the claim', n >= 1], ['PPS', '$207.72 base, adjusted by location', done]]}>
+      <div className="sw-fq [display:flex] [flex-direction:column] [gap:0.5rem]">
+        <ul className="[display:flex] [flex-direction:column] [gap:0.4rem]">
+          {FQ_LINES.map(([c, l, chg], i) => (
+            <li key={c} className={`[display:grid] [grid-template-columns:6ch_minmax(0,_1fr)_auto] [align-items:center] [gap:1rem] [padding:0.5rem_1rem] [border-radius:0.6rem] [font-size:max(1.2rem,12px)] [transition:opacity_0.4s] ${i < n ? '[opacity:1] [background:#fff]' : '[opacity:0.4] [background:#f6f3ff]'}`}>
+              <code className="[font-family:var(--f-mono)] [color:var(--purple)]">{c}</code><span className="[color:var(--ink-2)] [min-width:0]">{l}</span><small className={`${MONO} [font-variant-numeric:tabular-nums]`}>{usd(chg)}</small>
+            </li>
+          ))}
+        </ul>
+        <p className={`sw-note [display:flex] [justify-content:space-between] [gap:1rem] [padding:0.8rem_1rem] [border-radius:0.8rem] [font-size:max(1.3rem,13px)] [transition:background_0.4s,_color_0.4s] ${done ? '[background:var(--purple)] [color:#fff]' : '[background:#ece6ff] [color:#575568]'}`}>
+          <span>{done ? 'One encounter · G0467' : 'Charges on the claim'}</span><b className="[font-family:var(--f-mono)] [font-weight:500] [font-variant-numeric:tabular-nums]">{usd(total)}</b>
+        </p>
+      </div>
+    </Shell>
+  );
+}
+
 export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'rehab-billing': Threshold, 'physical-therapy-billing': EightMinute, 'occupational-therapy-billing': Deficits, 'speech-therapy-billing': PerSession,
   'laboratory-billing': Requisition, 'clinical-lab-billing-services': Panel, 'molecular-lab-billing': ZCode,
   'toxicology-lab-billing': DrugClasses, 'genetic-genomic-testing-billing': AuthGate,
   'psychology-billing': TestingHours, 'substance-abuse-billing-services': OtpWeek, 'aba-therapy-billing': AbaUnits,
   'intensive-outpatient-partial-hospitalization-billing': ProgramWeek,
+  'primary-care-billing': SameDay, 'family-practice-medical-billing': AgeBands, 'geriatrics-medical-billing-services': TcmClock,
+  'ccm-billing': CcmMinutes, 'telehealth-billing': PayerLines, 'fqhc-billing-services': Encounter,
 };

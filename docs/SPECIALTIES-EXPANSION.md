@@ -34,7 +34,7 @@ Existing pages are in brackets. **P** = parent, indented = its children.
 | Rehab & therapy | **P** rehab-billing · physical-therapy-billing · occupational-therapy-billing · speech-therapy-billing; chiropractic-billing; acupuncture-billing-services | Rehab family done (batch 1); chiropractic, acupuncture to do |
 | Laboratory & diagnostic | **P** laboratory-billing · clinical-lab-billing-services · molecular-lab-billing · toxicology-lab-billing · genetic-genomic-testing-billing; [radiology, pathology] | Done (batch 2) |
 | Behavioral health | **P** psychology-billing · substance-abuse-billing-services · aba-therapy-billing · intensive-outpatient-partial-hospitalization-billing; [mental health, psychiatry] | Done (batch 3) |
-| Primary & urgent | **P** primary-care-billing · family-practice-medical-billing · geriatrics-medical-billing-services · ccm-billing; telehealth-billing; fqhc-billing-services; [internal medicine, pediatrics, urgent care] | To do |
+| Primary & urgent | **P** primary-care-billing · family-practice-medical-billing · geriatrics-medical-billing-services · ccm-billing; telehealth-billing; fqhc-billing-services; [internal medicine, pediatrics, urgent care] | Done (batch 4) |
 | Post-acute & long-term care | home-health-billing; **P** nursing-home-billing · skilled-nursing-facility-billing; **P** hospice-billing-services · palliative-care-billing | To do |
 | Surgical & procedural | **P** general-surgery-billing · thoracic-surgery-billing · plastic-surgery-billing · neurosurgery-billing; vascular-surgery-billing; **P** sports-medicine-billing-services · traumatology-medical-billing-services · spine-surgery-billing; [ASC, orthopedics, dermatology, ophthalmology, pain, podiatry, urology, wound care, anesthesia] | To do |
 | Medical specialties | hepatology-billing-services; pulmonology-billing; endocrinology-billing; rheumatology-billing; infectious-disease-billing; hematology-billing; [cardiology, GI, nephrology, neurology, oncology, allergy, OB/GYN] | To do |
@@ -61,3 +61,9 @@ Groups with no pages yet don't render on the hub or in the nav, so batches can s
   42 CFR Part 2 final rule compliance date Feb 16, 2026 (single consent for treatment, payment, operations);
   TRICARE and many payers don't pay 97153 and 97155 for the same minutes.
 - Widget values must stay short (one word or a number plus a short unit) or they wrap at 384px.
+
+## Notes from batch 4
+
+- Telehealth facts change often. Checked Nov 2026: Medicare wants 99202–99215 with POS 10 (home) or 02, no 95 needed on video, 93 for audio-only, and doesn't pay 98000–98015. Flexibilities run through Dec 31, 2027 (Consolidated Appropriations Act 2026). Re-check before editing that page.
+- FQHC: 2026 PPS base $207.72; G0511 retired Oct 1, 2025 (individual CCM/PCM/APCM codes now). Update the figure each January.
+- Widget dashed threshold lines stop above the caption row (`bottom` = the caption padding) so they never cross text.

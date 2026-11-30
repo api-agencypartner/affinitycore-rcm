@@ -2,6 +2,7 @@
 import { REHAB_PAGES } from './rehab';
 import { LAB_PAGES } from './lab';
 import { BEHAVIORAL_PAGES } from './behavioral';
+import { PRIMARY_NEW_PAGES } from './primary';
 import type { NewSpecialty } from './kit';
 
-export const NEW_SPECIALTIES: NewSpecialty[] = [...REHAB_PAGES, ...LAB_PAGES, ...BEHAVIORAL_PAGES];
+export const NEW_SPECIALTIES: NewSpecialty[] = [...REHAB_PAGES, ...LAB_PAGES, ...BEHAVIORAL_PAGES, ...PRIMARY_NEW_PAGES];

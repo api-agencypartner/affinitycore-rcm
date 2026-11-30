@@ -12,6 +12,12 @@ import psych from '../../assets/sp/psychology-billing.webp';
 import sud from '../../assets/sp/substance-abuse-billing-services.webp';
 import aba from '../../assets/sp/aba-therapy-billing.webp';
 import iop from '../../assets/sp/intensive-outpatient-partial-hospitalization-billing.webp';
+import pcp from '../../assets/sp/primary-care-billing.webp';
+import family from '../../assets/sp/family-practice-medical-billing.webp';
+import geri from '../../assets/sp/geriatrics-medical-billing-services.webp';
+import ccm from '../../assets/sp/ccm-billing.webp';
+import tele from '../../assets/sp/telehealth-billing.webp';
+import fqhc from '../../assets/sp/fqhc-billing-services.webp';
 
 export const NEW_IMG: Record<string, string> = {
   'rehab-billing': rehab, 'physical-therapy-billing': pt, 'occupational-therapy-billing': ot, 'speech-therapy-billing': speech,
@@ -19,4 +25,6 @@ export const NEW_IMG: Record<string, string> = {
   'toxicology-lab-billing': tox, 'genetic-genomic-testing-billing': genetic,
   'psychology-billing': psych, 'substance-abuse-billing-services': sud, 'aba-therapy-billing': aba,
   'intensive-outpatient-partial-hospitalization-billing': iop,
+  'primary-care-billing': pcp, 'family-practice-medical-billing': family, 'geriatrics-medical-billing-services': geri,
+  'ccm-billing': ccm, 'telehealth-billing': tele, 'fqhc-billing-services': fqhc,
 };
