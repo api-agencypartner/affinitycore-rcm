@@ -129,6 +129,105 @@ function PerSession() {
   );
 }
 
+/* ---------- Laboratory: a requisition passes five checks before it becomes a claim ---------- */
+const REQ_CHECKS = ['Ordering NPI', 'Diagnosis', 'CLIA number', 'ABN on file', 'Z-Code'];
+function Requisition() {
+  const { ref, k } = useLoop(7, 800);
+  const n = Math.min(k, 5);
+  return (
+    <Shell wref={ref} label="Requisition R-20418 · 3 tests" value={`${n}/5`} unit="checks" lines={[['80053', 'CMP · all 14 analytes', n >= 2], ['87633', 'Respiratory panel · Z-Code', n >= 5], ['36415', 'Venipuncture', true]]}>
+      <ul className="sw-req [display:flex] [flex-direction:column] [gap:0.6rem]">
+        {REQ_CHECKS.map((c, i) => (
+          <li key={c} className={`[display:flex] [align-items:center] [justify-content:space-between] [padding:0.7rem_1rem] [border-radius:0.8rem] [border:1px_solid] [font-size:max(1.25rem,12px)] [transition:background_0.4s,_border-color_0.4s,_color_0.4s] ${i < n ? '[background:#f1edff] [border-color:#d9d0fb] [color:var(--ink-2)]' : '[background:#fff] [border-color:#ece8fa] [color:#6b6f7c]'}`}>
+            <span>{c}</span><b className={`[font-family:var(--f-mono)] [font-weight:500] ${i < n ? '[color:var(--purple)]' : ''}`}>{i < n ? '✓ on file' : 'checking'}</b>
+          </li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}
+
+/* ---------- Clinical lab: a panel is billed as a panel only when every analyte ran ---------- */
+const CMP = ['Glu', 'BUN', 'Cr', 'Na', 'K', 'Cl', 'CO2', 'Ca', 'TP', 'Alb', 'Bili', 'ALP', 'AST', 'ALT'];
+function Panel() {
+  const { ref, k } = useLoop(9, 650);
+  const n = Math.min(14, k * 2);
+  const full = n === 14;
+  return (
+    <Shell wref={ref} label="Comprehensive metabolic panel" value={full ? '80053' : `${n}/14`} lines={[['80053', full ? 'All 14 ran · bill as panel' : `${n} of 14 · not a panel yet`, full], ['85025', 'CBC with automated diff', true], ['36415', 'Venipuncture', true]]}>
+      <div className="sw-cmp [display:grid] [grid-template-columns:repeat(7,_minmax(0,_1fr))] [gap:0.5rem]">
+        {CMP.map((a, i) => (
+          <span key={a} className={`[display:grid] [place-items:center] [min-height:3.6rem] [border-radius:0.7rem] [font-family:var(--f-mono)] [font-size:max(1.1rem,11px)] [transition:background_0.35s,_color_0.35s] ${i < n ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:#6b6f7c] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>{a}</span>
+        ))}
+        <p className="sw-note [grid-column:1_/_-1] [margin-top:0.4rem] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)]">{full ? <><b>14 of 14</b> analytes · billed as 80053</> : <>One missing analyte and each test is billed singly</>}</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Molecular lab: the DEX Z-Code goes on the claim line ---------- */
+const ZC = 'ZB7K4';
+function ZCode() {
+  const { ref, k } = useLoop(9, 600);
+  const typed = Math.max(0, Math.min(5, k - 2));
+  const done = typed === 5;
+  return (
+    <Shell wref={ref} label="Molecular claim · line 1" value={done ? 'Accepted' : 'Hold'} lines={[['81479', 'Unlisted molecular test', done], ['Z-Code', 'In the claim line note', done], ['NPI', 'Matches the DEX registration', done]]}>
+      <div className="sw-zc [display:flex] [flex-direction:column] [gap:0.8rem]">
+        <div className="[display:grid] [grid-template-columns:auto_auto_minmax(0,_1fr)] [gap:0.6rem] [align-items:stretch] [font-size:max(1.2rem,12px)]">
+          {[['CPT', '81479'], ['Units', '1']].map(([l, v]) => (
+            <span key={l} className="[display:flex] [flex-direction:column] [gap:0.2rem] [padding:0.7rem_1rem] [border-radius:0.8rem] [background:#fff] [box-shadow:inset_0_0_0_1px_#e6dfff]"><small className={MONO}>{l}</small><b className="[font-family:var(--f-mono)] [font-weight:500] [color:var(--ink-2)]">{v}</b></span>
+          ))}
+          <span className={`[display:flex] [flex-direction:column] [gap:0.2rem] [padding:0.7rem_1rem] [border-radius:0.8rem] [transition:background_0.4s] ${done ? '[background:#f1edff] [box-shadow:inset_0_0_0_1.5px_var(--purple)]' : '[background:#fff] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>
+            <small className={MONO}>Z-Code</small>
+            <b className="[font-family:var(--f-mono)] [font-weight:500] [color:var(--purple)] [letter-spacing:0.12em]">{ZC.slice(0, typed)}<span className="[color:#d9d0fb]">{'·····'.slice(typed)}</span></b>
+          </span>
+        </div>
+        <p className="sw-note [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)]">{done ? <><b>Accepted</b> · Z-Code matched to CPT and NPI</> : <>No Z-Code yet · would return unprocessable</>} <span className={MONO}>(illustrative)</span></p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Toxicology: definitive testing is coded by the drug classes confirmed ---------- */
+const CLASSES = ['Opiates', 'Oxycodone', 'Fentanyl', 'Buprenorphine', 'Methadone', 'Benzodiazepines', 'Amphetamines', 'Cocaine', 'Cannabinoids', 'Barbiturates', 'Tramadol', 'Gabapentin'];
+function DrugClasses() {
+  const { ref, k } = useLoop(11, 600);
+  const n = Math.min(9, k);
+  const code = n === 0 ? '—' : n <= 7 ? 'G0480' : 'G0481';
+  return (
+    <Shell wref={ref} label="Definitive testing · ordered classes" value={code} lines={[['80307', 'Presumptive screen · 1 per day', true], [code === '—' ? 'G0480' : code, `${n} classes confirmed`, n === 9], ['SVT', 'Validity testing · included, not billed', true]]}>
+      <div className="sw-tox [display:flex] [flex-wrap:wrap] [gap:0.5rem]">
+        {CLASSES.map((c, i) => (
+          <span key={c} className={`[padding:0.5rem_0.9rem] [border-radius:2rem] [font-size:max(1.15rem,11px)] [transition:background_0.35s,_color_0.35s] ${i < n ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:#6b6f7c] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>{c}</span>
+        ))}
+        <p className="sw-note [width:100%] [margin-top:0.4rem] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)] [&_b]:[font-family:var(--f-mono)]"><b>{n}</b> of 9 ordered · 1–7 is G0480, 8–14 is G0481</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Genetic testing: the specimen waits for the authorization ---------- */
+const GATE = ['Order received', 'Criteria met · family history', 'Auth requested · lab benefit manager', 'Approved · 81162 × 1', 'Specimen released to the lab'];
+function AuthGate() {
+  const { ref, k } = useLoop(7, 900);
+  const n = Math.min(5, k);
+  return (
+    <Shell wref={ref} label="Hereditary cancer panel · BRCA1/2" value={n >= 4 ? 'Approved' : 'Pending'} lines={[['81162', 'Code and units match the auth', n >= 5], ['Hx', 'Personal and family history on file', n >= 2], ['Z-Code', 'Attached where required', n >= 5]]}>
+      <ol className="sw-gate [display:flex] [flex-direction:column] [gap:0.5rem]">
+        {GATE.map((g, i) => (
+          <li key={g} className="[display:flex] [align-items:center] [gap:1rem] [font-size:max(1.25rem,12px)]">
+            <i className={`[flex:none] [width:1.4rem] [height:1.4rem] [border-radius:50%] [transition:background_0.35s,_box-shadow_0.35s] ${i < n ? '[background:var(--purple)]' : '[background:#fff] [box-shadow:inset_0_0_0_1.5px_#d9d0fb]'}`} />
+            <span className={i < n ? '[color:var(--ink-2)]' : '[color:#6b6f7c]'}>{g}</span>
+          </li>
+        ))}
+      </ol>
+    </Shell>
+  );
+}
+
 export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'rehab-billing': Threshold, 'physical-therapy-billing': EightMinute, 'occupational-therapy-billing': Deficits, 'speech-therapy-billing': PerSession,
+  'laboratory-billing': Requisition, 'clinical-lab-billing-services': Panel, 'molecular-lab-billing': ZCode,
+  'toxicology-lab-billing': DrugClasses, 'genetic-genomic-testing-billing': AuthGate,
 };

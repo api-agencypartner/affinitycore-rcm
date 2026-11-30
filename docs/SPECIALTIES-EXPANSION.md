@@ -32,7 +32,7 @@ Existing pages are in brackets. **P** = parent, indented = its children.
 | Group | Pages | Status |
 |---|---|---|
 | Rehab & therapy | **P** rehab-billing · physical-therapy-billing · occupational-therapy-billing · speech-therapy-billing; chiropractic-billing; acupuncture-billing-services | Rehab family done (batch 1); chiropractic, acupuncture to do |
-| Laboratory & diagnostic | **P** laboratory-billing · clinical-lab-billing-services · molecular-lab-billing · toxicology-lab-billing · genetic-genomic-testing-billing; [radiology, pathology] | To do |
+| Laboratory & diagnostic | **P** laboratory-billing · clinical-lab-billing-services · molecular-lab-billing · toxicology-lab-billing · genetic-genomic-testing-billing; [radiology, pathology] | Done (batch 2) |
 | Behavioral health | **P** psychology-billing · substance-abuse-billing-services · aba-therapy-billing · intensive-outpatient-partial-hospitalization-billing; [mental health, psychiatry] | To do |
 | Primary & urgent | **P** primary-care-billing · family-practice-medical-billing · geriatrics-medical-billing-services · ccm-billing; telehealth-billing; fqhc-billing-services; [internal medicine, pediatrics, urgent care] | To do |
 | Post-acute & long-term care | home-health-billing; **P** nursing-home-billing · skilled-nursing-facility-billing; **P** hospice-billing-services · palliative-care-billing | To do |
@@ -47,3 +47,10 @@ Groups with no pages yet don't render on the hub or in the nav, so batches can s
 - Specialties nav menu is built from the data: grouped columns, top-level pages only, parents show "+N".
 - Hub tiles for children say "Part of <parent>". Counts ("All N specialties", About stat, meta) are computed.
 - Intro block auto-links no longer link a specialty name inside a hyphenated term ("speech-language pathology").
+
+## Notes from batch 2
+- Inactive widget text uses #6b6f7c (AA on white); #8a83a8 fails at small sizes.
+- Intro copy is auto-linked to specialty pages by name: avoid generic uses of a specialty name in intro text
+  (e.g. "unlisted molecular pathology" linked to Pathology).
+- Lab facts used (2026): no CLFS cuts in 2026, reductions phase in from 2027; MolDX states return molecular claims
+  without a DEX Z-Code as unprocessable; definitive drug testing G0480–G0483 by drug classes (1–7, 8–14, 15–21, 22+).
