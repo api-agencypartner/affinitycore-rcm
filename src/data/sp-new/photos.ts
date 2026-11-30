@@ -23,6 +23,14 @@ import nh from '../../assets/sp/nursing-home-billing.webp';
 import snf from '../../assets/sp/skilled-nursing-facility-billing.webp';
 import hospice from '../../assets/sp/hospice-billing-services.webp';
 import palliative from '../../assets/sp/palliative-care-billing.webp';
+import gensurg from '../../assets/sp/general-surgery-billing.webp';
+import thoracic from '../../assets/sp/thoracic-surgery-billing.webp';
+import plastic from '../../assets/sp/plastic-surgery-billing.webp';
+import neurosurg from '../../assets/sp/neurosurgery-billing.webp';
+import vascular from '../../assets/sp/vascular-surgery-billing.webp';
+import sportsmed from '../../assets/sp/sports-medicine-billing-services.webp';
+import trauma from '../../assets/sp/traumatology-medical-billing-services.webp';
+import spine from '../../assets/sp/spine-surgery-billing.webp';
 
 export const NEW_IMG: Record<string, string> = {
   'rehab-billing': rehab, 'physical-therapy-billing': pt, 'occupational-therapy-billing': ot, 'speech-therapy-billing': speech,
@@ -34,4 +42,12 @@ export const NEW_IMG: Record<string, string> = {
   'ccm-billing': ccm, 'telehealth-billing': tele, 'fqhc-billing-services': fqhc,
   'home-health-billing': hh, 'nursing-home-billing': nh, 'skilled-nursing-facility-billing': snf,
   'hospice-billing-services': hospice, 'palliative-care-billing': palliative,
+  'general-surgery-billing': gensurg,
+  'thoracic-surgery-billing': thoracic,
+  'plastic-surgery-billing': plastic,
+  'neurosurgery-billing': neurosurg,
+  'vascular-surgery-billing': vascular,
+  'sports-medicine-billing-services': sportsmed,
+  'traumatology-medical-billing-services': trauma,
+  'spine-surgery-billing': spine,
 };

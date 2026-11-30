@@ -567,6 +567,160 @@ function GvGw() {
   );
 }
 
+/* ---------- Shared: rows that light up one by one (code, label, value) ---------- */
+function Rows({ rows, n, hi }: { rows: [string, string, string][]; n: number; hi?: number }) {
+  return (
+    <ul className="sw-rows [display:flex] [flex-direction:column] [gap:0.5rem]">
+      {rows.map(([c, l, v], i) => (
+        <li key={c + l} className={`[display:grid] [grid-template-columns:minmax(0,_1fr)_auto] [align-items:center] [gap:1rem] [padding:0.7rem_1rem] [border-radius:0.8rem] [font-size:max(1.2rem,12px)] [transition:opacity_0.4s,_background_0.4s,_color_0.4s,_box-shadow_0.4s] ${i >= n ? '[opacity:0.45] [background:#f6f3ff]' : i === hi ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>
+          <span className="[min-width:0]"><code className={`[font-family:var(--f-mono)] [margin-right:0.8rem] ${i === hi && i < n ? '' : '[color:var(--purple)]'}`}>{c}</code><span className={i === hi && i < n ? '' : '[color:var(--ink-2)]'}>{l}</span></span>
+          <b className="[font-family:var(--f-mono)] [font-weight:500] [font-variant-numeric:tabular-nums] [white-space:nowrap]">{i < n ? v : '—'}</b>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ---------- General surgery: what happens inside a 90-day global ---------- */
+const GLOBAL_EV: [number, string, string][] = [[0, '47562', 'Surgery'], [12, '99024', 'Post-op, bundled'], [41, '99213-24', 'Unrelated visit'], [63, '-78', 'Return to OR']];
+function GlobalClock() {
+  const { ref, k } = useLoop(9, 750);
+  const day = Math.min(90, k * 12);
+  const n = GLOBAL_EV.filter(([d]) => d <= day).length;
+  return (
+    <Shell wref={ref} label="Lap chole · 90-day global" value={`Day ${day}`} lines={[['-57', 'Decision visit billed the day before', true], ['99024', 'Routine post-op care, no charge', n >= 2], ['-24 / -78', 'Outside care billed separately', n >= 3]]}>
+      <div className="sw-glob [display:flex] [flex-direction:column] [gap:1rem]">
+        <div className="[position:relative] [height:1rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]">
+          <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${(day / 90) * 100}%` }} />
+        </div>
+        <Rows rows={GLOBAL_EV.map(([d, c, l]) => [c, l, `day ${d}`])} n={n} />
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Thoracic: multiple procedures ranked, add-on paid in full ---------- */
+function MultiProc() {
+  const { ref, k } = useLoop(5, 1000);
+  const n = Math.min(3, k + 1);
+  return (
+    <Shell wref={ref} label="One case · ranked by value" value={n} unit={n === 1 ? 'line' : 'lines'} lines={[['1st', 'Highest-value procedure at 100%', true], ['-51', 'Next procedures at 50%', n >= 2], ['Add-on', 'Exempt from the reduction', n === 3]]}>
+      <Rows rows={[['32663', 'VATS lobectomy', '100%'], ['31652-51', 'EBUS bronchoscopy', '50%'], ['32674', 'Node dissection, add-on', '100%']]} n={n} hi={n === 3 ? 2 : undefined} />
+    </Shell>
+  );
+}
+
+/* ---------- Plastic surgery: criteria decide covered vs self-pay ---------- */
+const PS_CRIT = ['Photos, front and side', 'Est. grams over the plan’s table', 'Symptoms for 6+ months', 'Conservative care tried'];
+function CoverCheck() {
+  const { ref, k } = useLoop(7, 800);
+  const n = Math.min(4, k);
+  const ok = n === 4;
+  return (
+    <Shell wref={ref} label="Breast reduction · prior auth" value={ok ? 'Covered' : `${n}/4`} lines={[['19318', 'Reduction, billed to the plan', ok], ['Lipo', 'Cosmetic part, self-pay estimate', ok], ['WHCRA', 'Not needed for this case', false]]}>
+      <ul className="sw-ps [display:flex] [flex-direction:column] [gap:0.5rem]">
+        {PS_CRIT.map((c, i) => (
+          <li key={c} className={`[display:flex] [align-items:center] [gap:0.8rem] [font-size:max(1.25rem,12px)] [transition:color_0.4s] ${i < n ? '[color:var(--ink-2)]' : '[color:#6b6f7c]'}`}>
+            <i className={`[flex:none] [display:grid] [place-items:center] [width:1.8rem] [height:1.8rem] [border-radius:50%] [font-style:normal] [font-size:1.1rem] [transition:background_0.35s,_color_0.35s] ${i < n ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [box-shadow:inset_0_0_0_1px_#d9d0fb] [color:transparent]'}`} aria-hidden>✓</i>{c}
+          </li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}
+
+/* ---------- Neurosurgery: two co-surgeons, each paid 62.5% ---------- */
+function CoSurgeons() {
+  const { ref, k } = useLoop(5, 1000);
+  const f = Math.min(1, k / 3);
+  const pct = Math.round(62.5 * f * 10) / 10;
+  return (
+    <Shell wref={ref} label="Co-surgery · 22558 + 22585" value={`${pct}%`} unit="each" lines={[['-62', 'Both surgeons bill the same codes', true], ['Notes', 'Each documents their own part', f === 1], ['Ind. 1/2', 'Co-surgery allowed for these codes', true]]}>
+      <div className="sw-co [display:flex] [flex-direction:column] [gap:0.8rem]">
+        {['Neurosurgeon · fusion', 'Spine approach surgeon · exposure'].map((l) => (
+          <div key={l} className="[display:flex] [flex-direction:column] [gap:0.4rem] [font-size:max(1.2rem,12px)]">
+            <span className="[color:var(--ink-2)]">{l}</span>
+            <span className="[position:relative] [height:1rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]" role="img" aria-label={`${l}: ${pct}% of the fee`}>
+              <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${pct}%` }} />
+            </span>
+          </div>
+        ))}
+        <p className="sw-note [font-size:max(1.3rem,13px)] [color:#575568]">Together 125% of one surgeon’s fee</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Vascular: duplex reflux time crosses the policy line ---------- */
+function Reflux() {
+  const { ref, k } = useLoop(8, 750);
+  const ms = Math.min(1200, k * 200);
+  const MAX = 1400;
+  const ok = ms > 500;
+  return (
+    <Shell wref={ref} label="Venous duplex · right GSV" value={`${ms}`} unit="ms" lines={[['93970', 'Duplex, complete bilateral', true], ['Comp.', '12 weeks of compression on file', true], ['36475', ok ? 'Ablation meets the criteria' : 'Not yet supported', ok]]}>
+      <div className="sw-vein [position:relative] [padding:2.6rem_0_2.6rem]">
+        <div className="[position:relative] [height:1.2rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]">
+          <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${(ms / MAX) * 100}%` }} />
+        </div>
+        <span className="[position:absolute] [top:0] [bottom:2.6rem] [width:0] [border-left:1.5px_dashed_#b7a3ff]" style={{ left: `${(500 / MAX) * 100}%` }}>
+          <small className={`[position:absolute] [top:0] [translate:-50%_0] [white-space:nowrap] ${MONO} ${ok ? '[color:var(--purple)]!' : ''}`}>500 ms</small>
+        </span>
+        <p className="sw-note [position:absolute] [left:0] [bottom:0] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)]">{ok ? <><b>Reflux confirmed</b> · meets policy</> : <>Reflux time on duplex</>}</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Sports medicine: dose in mg becomes HCPCS units ---------- */
+function DrugUnits() {
+  const { ref, k } = useLoop(6, 850);
+  const mg = Math.min(40, k * 10);
+  const u = mg / 10;
+  return (
+    <Shell wref={ref} label="Knee injection · Kenalog" value={u} unit={u === 1 ? 'unit' : 'units'} lines={[['20611', 'Injection with ultrasound, image saved', true], ['J3301', 'Triamcinolone, per 10 mg', true], ['NDC', 'Drug code and quantity on the claim', true]]}>
+      <div className="sw-drug [display:flex] [flex-direction:column] [gap:1rem]">
+        <div className="[display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:0.5rem]">
+          {[10, 20, 30, 40].map((v) => (
+            <span key={v} className={`[display:grid] [place-items:center] [padding:1rem_0] [border-radius:0.8rem] [font-size:max(1.2rem,12px)] [font-variant-numeric:tabular-nums] [transition:background_0.35s,_color_0.35s] ${v <= mg ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:#6b6f7c] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>{v} mg</span>
+          ))}
+        </div>
+        <p className="sw-note [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)] [&_b]:[font-family:var(--f-mono)] [&_b]:[font-weight:500]">{mg} mg given · bills as <b>J3301 × {u}</b></p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Traumatology: how the injury happened decides who pays first ---------- */
+const TR_CASES: [string, string, string][] = [['Car accident', 'Auto PIP / MedPay', 'Health plan second'], ['Hurt at work', 'Workers’ comp', 'Comp only'], ['Fall at home', 'Health plan', 'As usual']];
+function WhoPays() {
+  const { ref, k } = useLoop(TR_CASES.length, 1500);
+  return (
+    <Shell wref={ref} label="Hip fracture · 27245" value={TR_CASES[k][0].split(' ')[0]} lines={[['COB', 'Injury cause asked at registration', true], ['Claim #', k === 2 ? 'Not needed' : 'Carrier claim number on file', k !== 2], ['-57', 'ED decision visit billed', true]]}>
+      <ul className="sw-who [display:flex] [flex-direction:column] [gap:0.5rem]">
+        {TR_CASES.map(([c, p, n], i) => (
+          <li key={c} className={`[display:grid] [grid-template-columns:minmax(0,_1fr)_auto] [align-items:center] [gap:1rem] [padding:0.7rem_1rem] [border-radius:0.8rem] [font-size:max(1.2rem,12px)] [transition:background_0.4s,_box-shadow_0.4s,_opacity_0.4s] ${i === k ? '[background:#fff] [box-shadow:inset_0_0_0_1.5px_var(--purple)]' : '[background:#f6f3ff] [opacity:0.8]'}`}>
+            <span className="[min-width:0]"><span className="[display:block] [color:var(--ink-2)]">{c}</span><small className={MONO}>{n}</small></span>
+            <b className="[font-weight:500] [color:var(--purple)] [white-space:nowrap]">{p}</b>
+          </li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}
+
+/* ---------- Spine: a 3-level ACDF builds a stack of codes ---------- */
+const ACDF: [string, string, string][] = [['22551', 'ACDF, first interspace · C4–5', '× 1'], ['22552', 'Each added interspace · C5–6, C6–7', '× 2'], ['22853', 'Interbody device, per interspace', '× 3'], ['22846', 'Plate C4–C7 · 4 segments', '× 1'], ['20930', 'Allograft, morselized', '× 1']];
+function AcdfStack() {
+  const { ref, k } = useLoop(7, 800);
+  const n = Math.min(ACDF.length, k + 1);
+  return (
+    <Shell wref={ref} label="3-level ACDF · C4–C7" value={n} unit={n === 1 ? 'code' : 'codes'} lines={[['Auth', 'Levels match the approval', true], ['Add-ons', 'No 51 on level add-ons', n >= 2], ['NCCI', 'Checked level by level', n === ACDF.length]]}>
+      <Rows rows={ACDF} n={n} />
+    </Shell>
+  );
+}
+
 export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'rehab-billing': Threshold, 'physical-therapy-billing': EightMinute, 'occupational-therapy-billing': Deficits, 'speech-therapy-billing': PerSession,
   'laboratory-billing': Requisition, 'clinical-lab-billing-services': Panel, 'molecular-lab-billing': ZCode,
@@ -577,4 +731,7 @@ export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'ccm-billing': CcmMinutes, 'telehealth-billing': PayerLines, 'fqhc-billing-services': Encounter,
   'home-health-billing': LupaLine, 'nursing-home-billing': Liability, 'skilled-nursing-facility-billing': BenefitDays,
   'hospice-billing-services': RhcTiers, 'palliative-care-billing': GvGw,
+  'general-surgery-billing': GlobalClock, 'thoracic-surgery-billing': MultiProc, 'plastic-surgery-billing': CoverCheck,
+  'neurosurgery-billing': CoSurgeons, 'vascular-surgery-billing': Reflux, 'sports-medicine-billing-services': DrugUnits,
+  'traumatology-medical-billing-services': WhoPays, 'spine-surgery-billing': AcdfStack,
 };

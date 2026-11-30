@@ -36,7 +36,7 @@ Existing pages are in brackets. **P** = parent, indented = its children.
 | Behavioral health | **P** psychology-billing · substance-abuse-billing-services · aba-therapy-billing · intensive-outpatient-partial-hospitalization-billing; [mental health, psychiatry] | Done (batch 3) |
 | Primary & urgent | **P** primary-care-billing · family-practice-medical-billing · geriatrics-medical-billing-services · ccm-billing; telehealth-billing; fqhc-billing-services; [internal medicine, pediatrics, urgent care] | Done (batch 4) |
 | Post-acute & long-term care | home-health-billing; **P** nursing-home-billing · skilled-nursing-facility-billing; **P** hospice-billing-services · palliative-care-billing | Done (batch 5) |
-| Surgical & procedural | **P** general-surgery-billing · thoracic-surgery-billing · plastic-surgery-billing · neurosurgery-billing; vascular-surgery-billing; **P** sports-medicine-billing-services · traumatology-medical-billing-services · spine-surgery-billing; [ASC, orthopedics, dermatology, ophthalmology, pain, podiatry, urology, wound care, anesthesia] | To do |
+| Surgical & procedural | **P** general-surgery-billing · thoracic-surgery-billing · plastic-surgery-billing · neurosurgery-billing; vascular-surgery-billing; **P** sports-medicine-billing-services · traumatology-medical-billing-services · spine-surgery-billing; [ASC, orthopedics, dermatology, ophthalmology, pain, podiatry, urology, wound care, anesthesia] | Done (batch 6) |
 | Medical specialties | hepatology-billing-services; pulmonology-billing; endocrinology-billing; rheumatology-billing; infectious-disease-billing; hematology-billing; [cardiology, GI, nephrology, neurology, oncology, allergy, OB/GYN] | To do |
 | Suppliers, dental & transport | **P** dme-billing · prostheses-billing · orthotics-billing; hearing-care-billing; dental-billing; ems-billing-services | To do |
 
@@ -72,3 +72,9 @@ Groups with no pages yet don't render on the hub or in the nav, so batches can s
 
 - Rates quoted on the hospice page are FY 2027 (Oct 2026–Sep 2027): RHC $236.35 / $186.35, cap $36,174.75. Update each October from the hospice final rule.
 - Home health and SNF pages avoid dollar rates on purpose (they change every year); the widgets use structure (LUPA line, day 21, day 100).
+
+## Notes from batch 6
+
+- Thoracic and Traumatology `related` lists point at existing pages for now; switch them to pulmonology-billing and ems-billing-services when those pages ship.
+- Envato once delivered the wrong file for an item (a swimming pool photo for "head MRI"). Always check the downloaded file name before renaming it.
+- Widget captions under a bar are absolutely positioned: keep them under ~32 characters so they stay on one line at 384px.
