@@ -18,6 +18,11 @@ import geri from '../../assets/sp/geriatrics-medical-billing-services.webp';
 import ccm from '../../assets/sp/ccm-billing.webp';
 import tele from '../../assets/sp/telehealth-billing.webp';
 import fqhc from '../../assets/sp/fqhc-billing-services.webp';
+import hh from '../../assets/sp/home-health-billing.webp';
+import nh from '../../assets/sp/nursing-home-billing.webp';
+import snf from '../../assets/sp/skilled-nursing-facility-billing.webp';
+import hospice from '../../assets/sp/hospice-billing-services.webp';
+import palliative from '../../assets/sp/palliative-care-billing.webp';
 
 export const NEW_IMG: Record<string, string> = {
   'rehab-billing': rehab, 'physical-therapy-billing': pt, 'occupational-therapy-billing': ot, 'speech-therapy-billing': speech,
@@ -27,4 +32,6 @@ export const NEW_IMG: Record<string, string> = {
   'intensive-outpatient-partial-hospitalization-billing': iop,
   'primary-care-billing': pcp, 'family-practice-medical-billing': family, 'geriatrics-medical-billing-services': geri,
   'ccm-billing': ccm, 'telehealth-billing': tele, 'fqhc-billing-services': fqhc,
+  'home-health-billing': hh, 'nursing-home-billing': nh, 'skilled-nursing-facility-billing': snf,
+  'hospice-billing-services': hospice, 'palliative-care-billing': palliative,
 };

@@ -35,7 +35,7 @@ Existing pages are in brackets. **P** = parent, indented = its children.
 | Laboratory & diagnostic | **P** laboratory-billing · clinical-lab-billing-services · molecular-lab-billing · toxicology-lab-billing · genetic-genomic-testing-billing; [radiology, pathology] | Done (batch 2) |
 | Behavioral health | **P** psychology-billing · substance-abuse-billing-services · aba-therapy-billing · intensive-outpatient-partial-hospitalization-billing; [mental health, psychiatry] | Done (batch 3) |
 | Primary & urgent | **P** primary-care-billing · family-practice-medical-billing · geriatrics-medical-billing-services · ccm-billing; telehealth-billing; fqhc-billing-services; [internal medicine, pediatrics, urgent care] | Done (batch 4) |
-| Post-acute & long-term care | home-health-billing; **P** nursing-home-billing · skilled-nursing-facility-billing; **P** hospice-billing-services · palliative-care-billing | To do |
+| Post-acute & long-term care | home-health-billing; **P** nursing-home-billing · skilled-nursing-facility-billing; **P** hospice-billing-services · palliative-care-billing | Done (batch 5) |
 | Surgical & procedural | **P** general-surgery-billing · thoracic-surgery-billing · plastic-surgery-billing · neurosurgery-billing; vascular-surgery-billing; **P** sports-medicine-billing-services · traumatology-medical-billing-services · spine-surgery-billing; [ASC, orthopedics, dermatology, ophthalmology, pain, podiatry, urology, wound care, anesthesia] | To do |
 | Medical specialties | hepatology-billing-services; pulmonology-billing; endocrinology-billing; rheumatology-billing; infectious-disease-billing; hematology-billing; [cardiology, GI, nephrology, neurology, oncology, allergy, OB/GYN] | To do |
 | Suppliers, dental & transport | **P** dme-billing · prostheses-billing · orthotics-billing; hearing-care-billing; dental-billing; ems-billing-services | To do |
@@ -67,3 +67,8 @@ Groups with no pages yet don't render on the hub or in the nav, so batches can s
 - Telehealth facts change often. Checked Nov 2026: Medicare wants 99202–99215 with POS 10 (home) or 02, no 95 needed on video, 93 for audio-only, and doesn't pay 98000–98015. Flexibilities run through Dec 31, 2027 (Consolidated Appropriations Act 2026). Re-check before editing that page.
 - FQHC: 2026 PPS base $207.72; G0511 retired Oct 1, 2025 (individual CCM/PCM/APCM codes now). Update the figure each January.
 - Widget dashed threshold lines stop above the caption row (`bottom` = the caption padding) so they never cross text.
+
+## Notes from batch 5
+
+- Rates quoted on the hospice page are FY 2027 (Oct 2026–Sep 2027): RHC $236.35 / $186.35, cap $36,174.75. Update each October from the hospice final rule.
+- Home health and SNF pages avoid dollar rates on purpose (they change every year); the widgets use structure (LUPA line, day 21, day 100).

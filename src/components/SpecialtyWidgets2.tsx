@@ -462,6 +462,111 @@ function Encounter() {
   );
 }
 
+/* ---------- Home health: visits in a 30-day period against the LUPA line ---------- */
+const HH_VISITS = [2, 5, 9, 13, 17, 23];
+function LupaLine() {
+  const { ref, k } = useLoop(8, 800);
+  const n = Math.min(HH_VISITS.length, k);
+  const T = 4;
+  const clear = n >= T;
+  return (
+    <Shell wref={ref} label="30-day period · HIPPS 2HC21" value={n} unit={n === 1 ? 'visit' : 'visits'} lines={[['NOA', 'Filed on day 2', true], ['LUPA', clear ? 'Threshold met · full period' : `${T - n} more to clear the line`, clear], ['485', 'Plan of care signed', n === HH_VISITS.length]]}>
+      <div className="sw-hh [position:relative] [padding:2.6rem_0_2.6rem]">
+        <div className="[position:relative] [height:1.2rem] [border-radius:1rem] [background:#ece6ff]">
+          {HH_VISITS.map((d, i) => (
+            <i key={d} className={`[position:absolute] [top:50%] [width:1.4rem] [height:1.4rem] [border-radius:50%] [translate:-50%_-50%] [border:2px_solid_#fff] [transition:background_0.35s,_scale_0.35s] ${i < n ? '[background:var(--purple)] [scale:1]' : '[background:#d9d0fb] [scale:0.7]'}`} style={{ left: `${(d / 30) * 100}%` }} />
+          ))}
+        </div>
+        {[[0, 'Day 1'], [30, 'Day 30']].map(([v, l]) => (
+          <small key={l} className={`[position:absolute] [top:0] ${v ? '[right:0]' : '[left:0]'} ${MONO}`}>{l}</small>
+        ))}
+        <p className="sw-note [position:absolute] [left:0] [bottom:0] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)]">{clear ? <><b>{n} of {T}+</b> visits · paid as a full period</> : <><b>{n} of {T}</b> visits · would pay per visit</>}</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Nursing home: a Medicaid month is room and board minus the resident's liability ---------- */
+function Liability() {
+  const { ref, k } = useLoop(6, 900);
+  const RATE = 245, DAYS = 30, LIAB = 1240;
+  const days = Math.min(DAYS, k * 8);
+  const gross = days * RATE;
+  const done = k >= 4;
+  const rows: [string, string, string, boolean][] = [['0120', `Room and board × ${days}`, usd(gross), true], ['VC 31', 'Patient liability', `−${usd(LIAB)}`, done], ['Medicaid', 'Pays the rest', usd(gross - LIAB), done]];
+  return (
+    <Shell wref={ref} label="Resident E.M. · November" value={done ? usd(gross - LIAB) : `${days} d`} lines={[['Elig', 'Medicaid approved, level of care on file', true], ['VC 31', 'Liability matches the state notice', done], ['Bed hold', 'No leave days this month', true]]}>
+      <ul className="sw-nh [display:flex] [flex-direction:column] [gap:0.5rem]">
+        {rows.map(([c, l, v, on], i) => (
+          <li key={c} className={`[display:grid] [grid-template-columns:8.5ch_minmax(0,_1fr)_auto] [align-items:center] [gap:1rem] [padding:0.7rem_1rem] [border-radius:0.8rem] [font-size:max(1.25rem,12px)] [transition:opacity_0.4s,_background_0.4s,_color_0.4s] ${!on ? '[opacity:0.4] [background:#f6f3ff]' : i === 2 ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [box-shadow:inset_0_0_0_1px_#e6dfff]'}`}>
+            <code className={`[font-family:var(--f-mono)] ${i === 2 && on ? '' : '[color:var(--purple)]'}`}>{c}</code><span className={`[min-width:0] ${i === 2 && on ? '' : '[color:var(--ink-2)]'}`}>{l}</span><b className="[font-family:var(--f-mono)] [font-weight:500] [font-variant-numeric:tabular-nums]">{v}</b>
+          </li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}
+
+/* ---------- SNF: benefit days in a Part A stay, with coinsurance from day 21 ---------- */
+function BenefitDays() {
+  const { ref, k } = useLoop(8, 800);
+  const day = Math.min(42, 1 + k * 6);
+  const coins = day > 20;
+  return (
+    <Shell wref={ref} label="Part A stay · after 4 inpatient days" value={`Day ${day}`} lines={[['3-day', 'Qualifying stay confirmed', true], ['HIPPS', 'Matches the accepted 5-day MDS', true], ['Coins', coins ? `${day - 20} days billed to the supplement` : 'Starts on day 21', coins]]}>
+      <div className="sw-snf [position:relative] [padding:2.6rem_0_2.6rem]">
+        <div className="[position:relative] [height:1.2rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]">
+          <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${(day / 100) * 100}%` }} />
+        </div>
+        {[[20, 'Day 21'], [100, 'Day 100']].map(([v, l]) => (
+          <span key={l} className="[position:absolute] [top:0] [bottom:2.6rem] [width:0] [border-left:1.5px_dashed_#b7a3ff]" style={{ left: `${((v as number) / 100) * 100}%` }}>
+            <small className={`[position:absolute] [top:0] ${v === 100 ? '[translate:-100%_0]' : '[translate:-50%_0]'} [white-space:nowrap] ${MONO} ${v === 20 && coins ? '[color:var(--purple)]!' : ''}`}>{l}</small>
+          </span>
+        ))}
+        <p className="sw-note [position:absolute] [left:0] [bottom:0] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)]">{coins ? <><b>Coinsurance days</b> · billed to the secondary</> : <>Medicare pays in full through day 20</>}</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Hospice: routine home care steps down after day 60 ---------- */
+function RhcTiers() {
+  const { ref, k } = useLoop(9, 750);
+  const day = Math.min(84, 12 + k * 9);
+  const high = day <= 60;
+  return (
+    <Shell wref={ref} label="Routine home care · FY 2027" value={high ? '$236.35' : '$186.35'} unit="/ day" lines={[['NOE', 'Filed within five days', true], ['0651', `Day ${day} of the election`, true], ['F2F', 'Due before benefit period 3', false]]}>
+      <div className="sw-rhc [position:relative] [padding:2.6rem_0_2.6rem]">
+        <div className="[position:relative] [height:1.2rem] [border-radius:1rem] [background:#ece6ff] [overflow:hidden]">
+          <i className="[position:absolute] [inset:0_auto_0_0] [border-radius:inherit] [background:var(--grad-x)] [transition:width_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${(day / 90) * 100}%` }} />
+        </div>
+        <span className="[position:absolute] [top:0] [bottom:2.6rem] [width:0] [border-left:1.5px_dashed_#b7a3ff]" style={{ left: `${(60 / 90) * 100}%` }}>
+          <small className={`[position:absolute] [top:0] [translate:-50%_0] [white-space:nowrap] ${MONO} ${!high ? '[color:var(--purple)]!' : ''}`}>Day 61</small>
+        </span>
+        <p className="sw-note [position:absolute] [left:0] [bottom:0] [font-size:max(1.3rem,13px)] [color:#575568] [&_b]:[color:var(--purple)]">{high ? <><b>Days 1–60</b> · higher daily rate</> : <><b>Day 61 on</b> · lower daily rate</>}</p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Palliative care: hospice status decides the modifier ---------- */
+const PAL_CASES: [string, string, string][] = [['Not on hospice', '99350', 'Billed as usual'], ['On hospice · our MD is attending · related', '99350-GV', 'Paid outside the hospice'], ['On hospice · unrelated problem', '99350-GW', 'Paid outside the hospice']];
+function GvGw() {
+  const { ref, k } = useLoop(PAL_CASES.length, 1400);
+  return (
+    <Shell wref={ref} label="Home visit · 75 minutes" value={PAL_CASES[k][1].split('-')[1] ?? '—'} lines={[['Status', 'Hospice election checked first', true], ['GV', 'Attending, related to terminal condition', k === 1], ['GW', 'Unrelated to terminal condition', k === 2]]}>
+      <ul className="sw-pal [display:flex] [flex-direction:column] [gap:0.5rem]">
+        {PAL_CASES.map(([c, code, l], i) => (
+          <li key={c} className={`[display:grid] [grid-template-columns:minmax(0,_1fr)_auto] [align-items:center] [gap:1rem] [padding:0.7rem_1rem] [border-radius:0.8rem] [font-size:max(1.2rem,12px)] [transition:background_0.4s,_box-shadow_0.4s,_opacity_0.4s] ${i === k ? '[background:#fff] [box-shadow:inset_0_0_0_1.5px_var(--purple)]' : '[background:#f6f3ff] [opacity:0.8]'}`}>
+            <span className="[min-width:0]"><span className="[display:block] [color:var(--ink-2)]">{c}</span><small className={MONO}>{l}</small></span>
+            <code className="[font-family:var(--f-mono)] [color:var(--purple)] [white-space:nowrap]">{code}</code>
+          </li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}
+
 export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'rehab-billing': Threshold, 'physical-therapy-billing': EightMinute, 'occupational-therapy-billing': Deficits, 'speech-therapy-billing': PerSession,
   'laboratory-billing': Requisition, 'clinical-lab-billing-services': Panel, 'molecular-lab-billing': ZCode,
@@ -470,4 +575,6 @@ export const SIGNATURE_NEW: Record<string, () => JSX.Element> = {
   'intensive-outpatient-partial-hospitalization-billing': ProgramWeek,
   'primary-care-billing': SameDay, 'family-practice-medical-billing': AgeBands, 'geriatrics-medical-billing-services': TcmClock,
   'ccm-billing': CcmMinutes, 'telehealth-billing': PayerLines, 'fqhc-billing-services': Encounter,
+  'home-health-billing': LupaLine, 'nursing-home-billing': Liability, 'skilled-nursing-facility-billing': BenefitDays,
+  'hospice-billing-services': RhcTiers, 'palliative-care-billing': GvGw,
 };
