@@ -77,6 +77,9 @@
 @keyframes leak-drip { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(5rem); opacity: 0; } }
 @keyframes jy-pulse { 50% { box-shadow: 0 0 0 0.8rem rgba(43, 196, 138, 0); } }
 @keyframes jy-ring { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+/* SpecialtyWall: each track holds two copies, so moving by half (plus half a gap) loops seamlessly */
+@keyframes spw-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 0.8rem)); } }
+@keyframes spw-down { from { transform: translateY(calc(-50% - 0.8rem)); } to { transform: translateY(0); } }
 @keyframes jy-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-2.5%, 1.5%, 0); } }
 @keyframes rl-pulse { 50% { box-shadow: 0 0 0 1.4rem rgba(106, 65, 249, 0.06); } }
 @keyframes xt-pulse { 0% { box-shadow: 0 0 0 0 rgba(106, 65, 249, 0.35); } 100% { box-shadow: 0 0 0 1.6rem rgba(106, 65, 249, 0); } }

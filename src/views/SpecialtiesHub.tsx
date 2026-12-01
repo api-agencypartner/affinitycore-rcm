@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, LayoutGroup, animate, useInView, useMotionValue, type AnimationPlaybackControls } from 'motion/react';
+import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
 import { ArrowRight, BookOpen, Check, CheckCircle2, X, Search } from 'lucide-react';
 import { Button, Eyebrow, Reveal, SplitWords, CountUp } from '../components/ui';
 import { ScrollArrows } from '../components/ScrollArrows';
@@ -15,6 +15,7 @@ import fluted from '../assets/fluted-frost.jpg';
 import { useTouch } from '../components/useNarrow';
 import { useMotionOff } from '../motionPref';
 import { specialtyPhoto } from '../data/sp-photos';
+import { SpecialtyWall } from '../components/SpecialtyWall';
 
 const CONFIRM = '';
 const ruleShort = (id: RuleId) => RULES.find((r) => r.id === id)!.short;
@@ -41,33 +42,18 @@ function RuleCard({ s }: { s: SpecialtyLite }) {
   );
 }
 
-const RB_SLIDE = 4.5; // seconds per rulebook card
-
-function Rulebook() {
+function RulebookV1() {
   const [i, setI] = useState(0);
-  const [hover, setHover] = useState(false);
-  const [tabHidden, setTabHidden] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.35 });
+  const [paused, setPaused] = useState(false);
   const motionOff = useMotionOff();
-  /* timer works like the homepage carousel: one linear tween per card drives the bar, completing it advances */
-  const progress = useMotionValue(0);
-  const ctrl = useRef<AnimationPlaybackControls | null>(null);
   useEffect(() => {
-    const on = () => setTabHidden(document.hidden);
-    document.addEventListener('visibilitychange', on);
-    return () => document.removeEventListener('visibilitychange', on);
-  }, []);
-  useEffect(() => {
-    progress.set(0);
-    ctrl.current = animate(progress, 1, { duration: RB_SLIDE, ease: 'linear', onComplete: () => setI((v) => (v + 1) % DECK.length) });
-    return () => ctrl.current?.stop();
-  }, [i, progress]);
-  const paused = hover || !inView || tabHidden || motionOff;
-  useEffect(() => { if (paused) ctrl.current?.pause(); else ctrl.current?.play(); }, [paused, i]);
+    if (paused || motionOff) return;
+    const id = setInterval(() => setI((v) => (v + 1) % DECK.length), 3200);
+    return () => clearInterval(id);
+  }, [paused, motionOff]);
   const s = DECK[i];
   return (
-    <div ref={ref} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocusCapture={() => setHover(true)} onBlurCapture={() => setHover(false)} className="rb [position:relative] [height:min(68rem,_calc(100svh_-_20rem))] [min-height:58rem] [border-radius:4rem] [overflow:hidden] [isolation:isolate] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [display:flex] [flex-direction:column] [justify-content:center] [align-items:center] [padding:6rem_4rem_4rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background:rgba(255,_255,_255,_0.62)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[padding:9rem_2rem_6rem] [@media(max-width:_1099px)]:[border-radius:2.8rem]">
+    <div className="rb [position:relative] [height:min(68rem,_calc(100svh_-_20rem))] [min-height:58rem] [border-radius:4rem] [overflow:hidden] [isolation:isolate] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [display:flex] [flex-direction:column] [justify-content:center] [align-items:center] [padding:6rem_4rem_4rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background:rgba(255,_255,_255,_0.62)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[padding:9rem_2rem_6rem] [@media(max-width:_1099px)]:[border-radius:2.8rem]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="rb__bg [position:absolute] [inset:0] [z-index:-2] [overflow:hidden] [&_img]:[position:absolute] [&_img]:[inset:-4%] [&_img]:[width:108%] [&_img]:[height:108%] [&_img]:[max-width:none] [&_img]:[object-fit:cover] [&_img]:[object-position:30%_50%] [&_img]:[animation:jy-drift_26s_ease-in-out_infinite_alternate] [@media(prefers-reduced-motion:_reduce)]:[&_img]:[animation:none]" aria-hidden><img src={fluted} alt="" /></div>
       <div className="rb__count [position:absolute] [left:4rem] [top:3.6rem] [display:flex] [align-items:baseline] [gap:1rem] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#8a83a8] [@media(max-width:_1099px)]:[left:2.4rem] [@media(max-width:_1099px)]:[top:2.4rem]" aria-hidden>
         <span className="rb__count-n [position:relative] [display:inline-block] [height:4.4rem] [overflow:hidden] [&_b]:[display:block] [&_b]:[font-family:var(--f-sans)] [&_b]:[font-weight:500] [&_b]:[font-size:4.4rem] [&_b]:[line-height:1] [&_b]:[letter-spacing:-0.1rem] [&_b]:[color:var(--purple)]">
@@ -92,9 +78,8 @@ function Rulebook() {
       <div className="rb__dots [position:absolute] [left:4rem] [right:4rem] [bottom:3.2rem] [display:grid] [grid-template-columns:repeat(7,_1fr)] [gap:0.8rem] [&_button]:[position:relative] [&_button]:[height:0.4rem] [&_button]:[border-radius:1rem] [&_button]:[background:rgba(106,_65,_249,_0.16)] [&_button]:[overflow:hidden] [&_button]:[padding:0] [&_button::after]:[content:''] [&_button::after]:[position:absolute] [&_button::after]:[inset:-1.2rem_0] [&_i]:[position:absolute] [&_i]:[inset:0] [&_i]:[transform-origin:left] [&_button:focus-visible]:[outline:2px_solid_var(--purple)] [&_button:focus-visible]:[outline-offset:4px]! [@media(max-width:_1099px)]:[left:2.4rem] [@media(max-width:_1099px)]:[right:2.4rem] [@media(max-width:_1099px)]:[bottom:2.4rem] [&_i]:[background:var(--grad-x)]" role="tablist" aria-label="Specialty examples">
         {DECK.map((d, k) => (
           <button key={d.slug} role="tab" aria-selected={k === i} aria-label={d.name} className={k === i ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''} onClick={() => setI(k)}>
-            {k === i
-              ? <motion.i style={{ scaleX: motionOff ? 1 : progress }} />
-              : <motion.i initial={false} animate={{ scaleX: k < i ? 1 : 0 }} transition={{ duration: 0.4, ease: ease.out }} />}
+            {k === i && !paused && <motion.i key={i} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 3.2, ease: 'linear' }} />}
+            {k === i && paused && <i style={{ transform: 'scaleX(1)' }} />}
           </button>
         ))}
       </div>
@@ -102,7 +87,7 @@ function Rulebook() {
   );
 }
 
-function Hero() {
+function Hero({ v2 }: { v2: boolean }) {
   return (
     <section className="xh [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1.05fr)] [gap:6rem] [align-items:center] [padding:14rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[gap:4rem]">
       <div className="xh__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
@@ -117,7 +102,7 @@ function Hero() {
         </motion.div>
       </div>
       <motion.div className="xh__stage [position:relative] [.csh_&]:[align-self:center]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
-        <Rulebook />
+        {v2 ? <SpecialtyWall /> : <RulebookV1 />}
       </motion.div>
     </section>
   );
@@ -143,13 +128,13 @@ function SpecialtySearch({ q, setQ }: { q: string; setQ: (v: string) => void }) 
   );
 }
 
-function Tile({ s, lens, focus }: { s: SpecialtyLite; lens: RuleId | null; focus: boolean }) {
+function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null; focus: boolean; pics: boolean }) {
   const Icon = s.icon;
   const hit = lens ? !!s.rules[lens] : true;
   const [hover, setHover] = useState(false);
   const mode = lens ? (hit ? 'rule' : 'miss') : hover ? 'watch' : 'codes';
   /* the specialty photo fades in behind the card on hover/focus; the <img> mounts on first hover so 69 photos don't load up front */
-  const photo = specialtyPhoto(s.slug);
+  const photo = pics ? specialtyPhoto(s.slug) : undefined;
   const [seen, setSeen] = useState(false);
   const pic = !!photo && hover && !lens;
   const body = (
@@ -190,7 +175,7 @@ function Tile({ s, lens, focus }: { s: SpecialtyLite; lens: RuleId | null; focus
   );
 }
 
-function Index() {
+function Index({ v2 }: { v2: boolean }) {
   const touch = useTouch();
   const [lens, setLens] = useState<RuleId | null>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
@@ -258,7 +243,7 @@ function Index() {
             <p className="xi__glabel [padding-top:1.6rem] [padding-right:2rem] [line-height:1.5] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:var(--ink-2)] [&_span]:[margin-left:0.6rem] [&_span]:[color:#69657a] [@media(max-width:_1099px)]:[padding-top:0.4rem]">{g} <span>{shown.filter((s) => s.group === g).length}</span></p>
             <motion.ul className="xi__grid [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_767px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_767px)]:[gap:1rem]" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}>
-              {shown.filter((s) => s.group === g).map((s) => <Tile key={s.slug} s={s} lens={lens} focus={focus === s.slug} />)}
+              {shown.filter((s) => s.group === g).map((s) => <Tile key={s.slug} s={s} lens={lens} focus={focus === s.slug} pics={v2} />)}
             </motion.ul>
           </div>
         ))}
@@ -443,7 +428,8 @@ const FAQS = [
   ['How do you keep up with coding changes?', 'CPT codes update every January and ICD-10 every October, and payers change policies all year. We turn each change into a claim-scrubber rule before it costs you.'],
 ];
 
-export function SpecialtiesHub() {
+/** v2: preview at /specialties-2/ (specialty photo wall in the hero, photo on card hover). */
+export function SpecialtiesHub({ v2 = false }: { v2?: boolean } = {}) {
   useEffect(() => {
     document.title = 'Medical Billing by Specialty · Affinity Core';
     let m = document.querySelector('meta[name="description"]');
@@ -452,8 +438,8 @@ export function SpecialtiesHub() {
   }, []);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
-      <Hero />
-      <Index />
+      <Hero v2={v2} />
+      <Index v2={v2} />
       <Guide />
       <Proof />
       <Assessment />
