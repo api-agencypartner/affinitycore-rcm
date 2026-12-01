@@ -6,7 +6,6 @@ import { Button, Eyebrow, Reveal, SplitWords, CountUp } from '../components/ui';
 import { ScrollArrows } from '../components/ScrollArrows';
 import { CTA, FAQ } from '../sections/Closing';
 import { Assessment } from '../sections/Assessment';
-import { Proof } from './ServicesHub';
 import { Link } from '../router';
 import { SPECIALTIES, GROUPS, RULES, SPOT, ERROR_TYPES, getSpecialtyLite, matches, type RuleId, type SpecialtyLite } from '../data/specialties';
 import { ease } from '../motion';
@@ -23,70 +22,7 @@ const ruleShort = (id: RuleId) => RULES.find((r) => r.id === id)!.short;
 /** "?focus=slug" on the hash (from nav / footer links) */
 const readFocus = () => (typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('focus'));
 
-/* ================= 1. Hero: the rulebook deck ================= */
-const DECK = ['cardiology', 'mental-health', 'anesthesia', 'orthopedics', 'gastroenterology', 'radiology', 'oncology'].map((s) => getSpecialtyLite(s)!);
-
-function RuleCard({ s }: { s: SpecialtyLite }) {
-  const Icon = s.icon;
-  const [code, label] = s.codes[0];
-  return (
-    <>
-      <div className="rb__top [display:flex] [align-items:center] [gap:1.6rem]">
-        <span className="rb__icon [width:5.2rem] [height:5.2rem] [flex:0_0_5.2rem] [border-radius:1.6rem] [display:grid] [place-items:center] [background:#f1edff] [color:var(--purple)] [&_svg]:[width:2.6rem] [&_svg]:[height:2.6rem] [&_svg]:[stroke-width:1.6]"><Icon /></span>
-        <span className="rb__name [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:2.8rem] [&_b]:[letter-spacing:-0.04rem] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.25rem,12px)] [&_small]:[text-transform:uppercase] [&_small]:[letter-spacing:0.06em] [&_small]:[color:#636673]"><b>{s.name}</b><small>{s.group}</small></span>
-      </div>
-      <div className="rb__code [display:flex] [align-items:baseline] [gap:1.6rem] [padding:2rem_0] [border-top:1px_dashed_#e2def0] [border-bottom:1px_dashed_#e2def0] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:4.8rem] [&_code]:[line-height:1] [&_code]:[letter-spacing:-0.1rem] [&_code]:[color:var(--purple)] [&_span]:[font-size:max(1.6rem,15px)] [&_span]:[color:#5b5f72] [@media(max-width:_1099px)]:[&_code]:[font-size:3.6rem]"><code>{code}</code><span>{label}</span></div>
-      <div className="rb__watch [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.2rem,12px)] [&_small]:[text-transform:uppercase] [&_small]:[letter-spacing:0.08em] [&_small]:[color:var(--purple)] [&_p]:[margin-top:0.8rem] [&_p]:[font-size:max(2rem,16px)] [&_p]:[line-height:1.45] [&_p]:[letter-spacing:-0.02rem] [@media(max-width:_1099px)]:[&_p]:[font-size:max(1.8rem,16px)]"><small>Watch for</small><p>{s.watch}</p></div>
-      <ul className="rb__rules [display:flex] [flex-wrap:wrap] [gap:0.8rem] [&_li]:[padding:0.6rem_1.2rem] [&_li]:[border-radius:3rem] [&_li]:[background:#f6f3ff] [&_li]:[border:1px_solid_var(--lav-border)] [&_li]:[font-size:max(1.35rem,13px)] [&_li]:[color:#4a4f63]">{(Object.keys(s.rules) as RuleId[]).map((r) => <li key={r}>{ruleShort(r)}</li>)}</ul>
-    </>
-  );
-}
-
-function RulebookV1() {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const motionOff = useMotionOff();
-  useEffect(() => {
-    if (paused || motionOff) return;
-    const id = setInterval(() => setI((v) => (v + 1) % DECK.length), 3200);
-    return () => clearInterval(id);
-  }, [paused, motionOff]);
-  const s = DECK[i];
-  return (
-    <div className="rb [position:relative] [height:min(68rem,_calc(100svh_-_20rem))] [min-height:58rem] [border-radius:4rem] [overflow:hidden] [isolation:isolate] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [display:flex] [flex-direction:column] [justify-content:center] [align-items:center] [padding:6rem_4rem_4rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background:rgba(255,_255,_255,_0.62)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[padding:9rem_2rem_6rem] [@media(max-width:_1099px)]:[border-radius:2.8rem]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="rb__bg [position:absolute] [inset:0] [z-index:-2] [overflow:hidden] [&_img]:[position:absolute] [&_img]:[inset:-4%] [&_img]:[width:108%] [&_img]:[height:108%] [&_img]:[max-width:none] [&_img]:[object-fit:cover] [&_img]:[object-position:30%_50%] [&_img]:[animation:jy-drift_26s_ease-in-out_infinite_alternate] [@media(prefers-reduced-motion:_reduce)]:[&_img]:[animation:none]" aria-hidden><img src={fluted} alt="" /></div>
-      <div className="rb__count [position:absolute] [left:4rem] [top:3.6rem] [display:flex] [align-items:baseline] [gap:1rem] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#8a83a8] [@media(max-width:_1099px)]:[left:2.4rem] [@media(max-width:_1099px)]:[top:2.4rem]" aria-hidden>
-        <span className="rb__count-n [position:relative] [display:inline-block] [height:4.4rem] [overflow:hidden] [&_b]:[display:block] [&_b]:[font-family:var(--f-sans)] [&_b]:[font-weight:500] [&_b]:[font-size:4.4rem] [&_b]:[line-height:1] [&_b]:[letter-spacing:-0.1rem] [&_b]:[color:var(--purple)]">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.b key={i} initial={{ y: '100%' }} animate={{ y: '0%' }} exit={{ y: '-100%' }} transition={{ duration: 0.6, ease: ease.out }}>0{i + 1}</motion.b>
-          </AnimatePresence>
-        </span>
-        <span>/ 0{DECK.length} rulebooks</span>
-      </div>
-      <div className="rb__stack [position:relative] [width:min(52rem,_100%)]">
-        <span className="rb__ghost rb__ghost--2 [position:absolute] [left:50%] [height:4rem] [border-radius:2.8rem_2.8rem_0_0] [border:1px_solid_rgba(255,_255,_255,_0.9)] [translate:-50%_0] [width:84%] [top:-3rem] [background:rgba(255,_255,_255,_0.35)]" aria-hidden />
-        <span className="rb__ghost rb__ghost--1 [position:absolute] [left:50%] [height:4rem] [border-radius:2.8rem_2.8rem_0_0] [background:rgba(255,_255,_255,_0.55)] [border:1px_solid_rgba(255,_255,_255,_0.9)] [translate:-50%_0] [width:92%] [top:-1.6rem]" aria-hidden />
-        <div className="rb__card [position:relative] [min-height:43rem] [padding:3.6rem] [border-radius:2.8rem] [background:rgba(255,_255,_255,_0.92)] [border:1px_solid_#fff] [box-shadow:0_3rem_8rem_rgba(57,_28,_160,_0.16),_0_0.4rem_1.2rem_rgba(57,_28,_160,_0.06)] [color:var(--ink-2)] [@media(max-width:_1099px)]:[min-height:46rem] [@media(max-width:_1099px)]:[padding:2.8rem_2.4rem]" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={s.slug} className="rb__in [display:flex] [flex-direction:column] [gap:2.4rem]"
-              initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.5, ease: ease.out } }} exit={{ opacity: 0, y: -6, transition: { duration: 0.18 } }}>
-              <RuleCard s={s} />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
-      <div className="rb__dots [position:absolute] [left:4rem] [right:4rem] [bottom:3.2rem] [display:grid] [grid-template-columns:repeat(7,_1fr)] [gap:0.8rem] [&_button]:[position:relative] [&_button]:[height:0.4rem] [&_button]:[border-radius:1rem] [&_button]:[background:rgba(106,_65,_249,_0.16)] [&_button]:[overflow:hidden] [&_button]:[padding:0] [&_button::after]:[content:''] [&_button::after]:[position:absolute] [&_button::after]:[inset:-1.2rem_0] [&_i]:[position:absolute] [&_i]:[inset:0] [&_i]:[transform-origin:left] [&_button:focus-visible]:[outline:2px_solid_var(--purple)] [&_button:focus-visible]:[outline-offset:4px]! [@media(max-width:_1099px)]:[left:2.4rem] [@media(max-width:_1099px)]:[right:2.4rem] [@media(max-width:_1099px)]:[bottom:2.4rem] [&_i]:[background:var(--grad-x)]" role="tablist" aria-label="Specialty examples">
-        {DECK.map((d, k) => (
-          <button key={d.slug} role="tab" aria-selected={k === i} aria-label={d.name} className={k === i ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''} onClick={() => setI(k)}>
-            {k === i && !paused && <motion.i key={i} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 3.2, ease: 'linear' }} />}
-            {k === i && paused && <i style={{ transform: 'scaleX(1)' }} />}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
+/* ================= 1. Hero: a wall of the specialties we bill ================= */
 function Hero({ v2 }: { v2: boolean }) {
   return (
     <section className={`xh ${v2 ? '[position:relative] [overflow:clip]' : ''} [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1.05fr)] [gap:6rem] [align-items:center] [padding:14rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[gap:4rem]`}>
@@ -102,7 +38,7 @@ function Hero({ v2 }: { v2: boolean }) {
         </motion.div>
       </div>
       <motion.div className={v2 ? "xh__stage [min-height:62rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[margin-inline:calc(var(--gutter)_*_-1)]" : "xh__stage [position:relative] [.csh_&]:[align-self:center]"} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
-        {v2 ? <SpecialtyWall /> : <RulebookV1 />}
+        <SpecialtyWall />
       </motion.div>
     </section>
   );
@@ -143,7 +79,7 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
   const body = (
     <>
       {photo && near && (
-        <span className="xt__photo [position:absolute] [inset:0] [z-index:-1] [border-radius:inherit] [overflow:hidden] [opacity:0] [transition:opacity_0.45s_ease] [.xt.is-pic_&]:[opacity:1] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[scale:1.06] [&_img]:[transition:scale_1.2s_cubic-bezier(.16,1,.3,1)] [.xt.is-pic_&_img]:[scale:1] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0] [&::after]:[background:linear-gradient(180deg,_rgba(20,_11,_48,_0.35)_0%,_rgba(20,_11,_48,_0.55)_45%,_rgba(20,_11,_48,_0.88)_100%)] [@media(prefers-reduced-motion:_reduce)]:[&_img]:[scale:1]!" aria-hidden>
+        <span className="xt__photo [position:absolute] [inset:0] [z-index:-1] [border-radius:inherit] [overflow:hidden] [opacity:0] [transition:opacity_0.4s_cubic-bezier(.4,0,.2,1)] [.xt.is-pic_&]:[opacity:1] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[scale:1.06] [&_img]:[transition:scale_1.2s_cubic-bezier(.16,1,.3,1)] [.xt.is-pic_&_img]:[scale:1] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0] [&::after]:[background:linear-gradient(180deg,_rgba(20,_11,_48,_0.35)_0%,_rgba(20,_11,_48,_0.55)_45%,_rgba(20,_11,_48,_0.88)_100%)] [@media(prefers-reduced-motion:_reduce)]:[&_img]:[scale:1]!" aria-hidden>
           <img src={photo} alt="" decoding="async" onLoad={() => setLoaded(true)} />
         </span>
       )}
@@ -154,15 +90,22 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
       <b className="xt__name [font-weight:500] [font-size:2.2rem] [line-height:1.15] [letter-spacing:-0.03rem] [@media(max-width:_1099px)]:[font-size:max(1.9rem,16px)] [@media(max-width:_767px)]:[font-size:max(1.6rem,15px)] [@media(max-width:_767px)]:[line-height:1.3]">{s.name}</b>
       {s.parent && <small className="xt__parent [transition:color_0.45s] [margin-top:-0.6rem] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#69657a]">Part of {getSpecialtyLite(s.parent)?.name ?? ''}</small>}
       <span className="xt__body [margin-top:auto] [min-height:6.2rem] [display:flex] [align-items:flex-end] [overflow:hidden] [@media(max-width:_767px)]:[display:none]">
+        {pics && !lens ? (
+          <span className="xt__xfade [display:grid] [width:100%] [&>*]:[grid-area:1/1] [&>*]:[align-self:end] [&>*]:[transition:opacity_0.4s_cubic-bezier(.4,0,.2,1)]">
+            <span className={`xt__codes [display:flex] [flex-wrap:wrap] [gap:0.6rem] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.3rem,13px)] [&_code]:[color:var(--purple)] [&_code]:[background:#fff] [&_code]:[border:1px_solid_var(--lav-border)] [&_code]:[border-radius:0.6rem] [&_code]:[padding:0.3rem_0.7rem] ${pic ? '[opacity:0]' : '[opacity:1]'}`}>{s.codes.map(([c, l]) => <code key={c} title={l}>{c}</code>)}</span>
+            <span className={`xt__watch [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] [overflow:hidden] [font-size:max(1.45rem,14px)] [line-height:1.4] [color:#fff] [@media(max-width:_1099px)]:[font-size:max(1.3rem,13px)] ${pic ? '[opacity:1]' : '[opacity:0]'}`} aria-hidden={!pic}>{s.watch}</span>
+          </span>
+        ) : (
         <AnimatePresence mode="wait" initial={false}>
-          <motion.span key={mode + (lens ?? '')} className={String.raw`xt__swap [transition:color_0.45s] [display:flex] [flex-wrap:wrap] [gap:0.6rem] [font-size:max(1.45rem,14px)] [line-height:1.4] [color:#5b5f72] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.3rem,13px)] [&_code]:[color:var(--purple)] [&_code]:[background:#fff] [&_code]:[border:1px_solid_var(--lav-border)] [&_code]:[border-radius:0.6rem] [&_code]:[padding:0.3rem_0.7rem] [.xt:hover_&_code]:[background:#f6f3ff] [.xt.is-hit_&]:[color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:max(1.3rem,13px)] xt__swap--${mode}`}
-            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28, ease: ease.out }}>
-            {mode === 'codes' && s.codes.map(([c, l]) => <code key={c} title={l}>{c}</code>)}
-            {mode === 'watch' && s.watch}
-            {mode === 'rule' && lens && s.rules[lens]}
-            {mode === 'miss' && 'Not a usual issue'}
-          </motion.span>
-        </AnimatePresence>
+            <motion.span key={mode + (lens ?? '')} className={String.raw`xt__swap [transition:color_0.45s] [display:flex] [flex-wrap:wrap] [gap:0.6rem] [font-size:max(1.45rem,14px)] [line-height:1.4] [color:#5b5f72] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.3rem,13px)] [&_code]:[color:var(--purple)] [&_code]:[background:#fff] [&_code]:[border:1px_solid_var(--lav-border)] [&_code]:[border-radius:0.6rem] [&_code]:[padding:0.3rem_0.7rem] [.xt:hover_&_code]:[background:#f6f3ff] [.xt.is-hit_&]:[color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:max(1.3rem,13px)] xt__swap--${mode}`}
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28, ease: ease.out }}>
+              {mode === 'codes' && s.codes.map(([c, l]) => <code key={c} title={l}>{c}</code>)}
+              {mode === 'watch' && s.watch}
+              {mode === 'rule' && lens && s.rules[lens]}
+              {mode === 'miss' && 'Not a usual issue'}
+            </motion.span>
+          </AnimatePresence>
+        )}
       </span>
     </>
   );
@@ -431,8 +374,8 @@ const FAQS = [
   ['How do you keep up with coding changes?', 'CPT codes update every January and ICD-10 every October, and payers change policies all year. We turn each change into a claim-scrubber rule before it costs you.'],
 ];
 
-/** v2: preview at /specialties-2/ (specialty photo wall in the hero, photo on card hover). */
-export function SpecialtiesHub({ v2 = false }: { v2?: boolean } = {}) {
+/** v2 (now the default): specialty photo wall in the hero, photo on card hover. */
+export function SpecialtiesHub({ v2 = true }: { v2?: boolean } = {}) {
   useEffect(() => {
     document.title = 'Medical Billing by Specialty · Affinity Core';
     let m = document.querySelector('meta[name="description"]');
@@ -444,7 +387,6 @@ export function SpecialtiesHub({ v2 = false }: { v2?: boolean } = {}) {
       <Hero v2={v2} />
       <Index v2={v2} />
       <Guide />
-      <Proof />
       <Assessment />
       <FAQ items={FAQS} eyebrow="/ Specialty FAQs" lines={['What practices ask', 'about specialty billing.']} />
       <CTA eyebrow="/ Your specialty, your numbers" lines={['See how your specialty', 'is really getting paid.']} />
