@@ -4,7 +4,6 @@
    its page. Reduced motion / Pause animations shows a still wall. Loops pause off screen via Shell's [data-off]. */
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../router';
-import { CountUp } from './ui';
 import { GROUPS, SPECIALTIES, type SpecialtyLite } from '../data/specialties';
 import { specialtyPhoto } from '../data/sp-photos';
 import { useMotionOff } from '../motionPref';
@@ -62,17 +61,6 @@ export function SpecialtyWall() {
         ))}
       </div>
 
-      {/* the claim: how wide the list is */}
-      <div className="spw__stat [position:absolute] [left:12%] [right:12%] [bottom:9%] [@media(max-width:_1099px)]:[left:4%] [@media(max-width:_1099px)]:[right:4%] [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [padding:2.2rem_2.8rem] [border-radius:2.4rem] [background:linear-gradient(135deg,_rgba(255,_255,_255,_0.72),_rgba(255,_255,_255,_0.46))] [backdrop-filter:blur(22px)_saturate(1.5)] [-webkit-backdrop-filter:blur(22px)_saturate(1.5)] [border:1px_solid_rgba(255,_255,_255,_0.75)] [box-shadow:inset_0_1px_0_rgba(255,_255,_255,_0.9),_0_2.4rem_6rem_-2.4rem_rgba(60,_30,_170,_0.45)] [@media(max-width:_640px)]:[left:1.2rem] [@media(max-width:_640px)]:[right:1.2rem] [@media(max-width:_640px)]:[bottom:1.2rem] [@media(max-width:_640px)]:[padding:1.6rem_1.8rem] [@media(max-width:_640px)]:[gap:1.2rem]">
-        <span className="[display:flex] [align-items:baseline] [gap:1.2rem]">
-          <CountUp className="[font-weight:600] [font-size:5.6rem] [line-height:1] [letter-spacing:-0.14rem] [color:var(--purple)] [font-variant-numeric:tabular-nums] [@media(max-width:_640px)]:[font-size:4rem]" value={SPECIALTIES.length} duration={1.6} />
-          <span className="[font-size:max(1.8rem,15px)] [line-height:1.3] [color:var(--ink-2)] [font-weight:500]">specialties,<br />one billing team</span>
-        </span>
-        <span className="[display:flex] [flex-direction:column] [align-items:flex-end] [gap:0.4rem] [text-align:right] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [letter-spacing:0.06em] [text-transform:uppercase] [color:#5b5f72] [@media(max-width:_640px)]:[display:none]">
-          <span><b className="[color:var(--ink-2)] [font-weight:500]">{GROUPS.length}</b> groups</span>
-          <span>US-based team</span>
-        </span>
-      </div>
     </div>
   );
 }
