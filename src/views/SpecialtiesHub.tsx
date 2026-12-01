@@ -37,7 +37,7 @@ function Hero({ v2 }: { v2: boolean }) {
           <Link to="#index" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">Find your specialty <ArrowRight size={18} /></Link>
         </motion.div>
       </div>
-      <motion.div className={v2 ? "xh__stage [min-height:75rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[margin-inline:calc(var(--gutter)_*_-1)]" : "xh__stage [position:relative] [.csh_&]:[align-self:center]"} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
+      <motion.div className={v2 ? "xh__stage [min-height:75rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[margin-inline:calc(var(--gutter)_*_-1)]" : "xh__stage [position:relative] [.csh_&]:[align-self:center]"} initial={v2 ? { opacity: 0 } : { opacity: 0, y: 40 }} animate={v2 ? { opacity: 1 } : { opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
         <SpecialtyWall />
       </motion.div>
     </section>
@@ -185,10 +185,11 @@ function Index({ v2 }: { v2: boolean }) {
       </div>
 
       <div className="xi__groups [margin-top:4.8rem] [display:flex] [flex-direction:column]">
+        {/* the grid is keyed by tab + search so its reveal replays; otherwise newly shown cards stay at opacity 0 */}
         {GROUPS.filter((g) => shown.some((s) => s.group === g)).map((g) => (
           <div key={g} className="xi__group [display:grid] [grid-template-columns:26rem_minmax(0,_1fr)] [gap:2.4rem] [padding:2.4rem_0] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:1.6rem] [@media(max-width:_767px)]:[padding:2rem_0] [@media(max-width:_767px)]:[gap:1.4rem]">
             <p className="xi__glabel [padding-top:1.6rem] [padding-right:2rem] [line-height:1.5] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:var(--ink-2)] [&_span]:[margin-left:0.6rem] [&_span]:[color:#69657a] [@media(max-width:_1099px)]:[padding-top:0.4rem]">{g} <span>{shown.filter((s) => s.group === g).length}</span></p>
-            <motion.ul className="xi__grid [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_767px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_767px)]:[gap:1rem]" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}
+            <motion.ul key={`${lens ?? 'all'}|${q}`} className="xi__grid [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_767px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_767px)]:[gap:1rem]" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}>
               {shown.filter((s) => s.group === g).map((s) => <Tile key={s.slug} s={s} lens={lens} focus={focus === s.slug} pics={v2} />)}
             </motion.ul>

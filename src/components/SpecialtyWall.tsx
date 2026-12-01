@@ -45,10 +45,11 @@ function Card({ s, copy }: { s: (typeof CARDS)[number]; copy: boolean }) {
   );
 }
 
+/* Note: no transformed ancestor between this and the hero section, or the absolute wall sizes to that ancestor while it animates. */
 export function SpecialtyWall() {
   const off = useMotionOff();
   return (
-    <div className="spw [position:absolute] [top:0] [bottom:0] [right:0] [left:52%] [overflow:hidden] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[inset:auto] [@media(max-width:_1099px)]:[height:63rem]">
+    <div className="spw [position:absolute] [top:0] [bottom:0] [right:0] [left:calc(52%_-_10rem)] [@media(max-width:_1099px)]:[overflow:hidden] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[inset:auto] [@media(max-width:_1099px)]:[height:63rem]">
       {/* the wall: tilted a touch so it reads as a field of practices, not a gallery grid */}
       <div className="spw__cols [position:absolute] [inset:-14%_-6%_-14%_2%] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[inset:-14%_-4%] [gap:1.6rem] [rotate:-6deg] [&:hover_.spw\_\_track]:[animation-play-state:paused] [&:focus-within_.spw\_\_track]:[animation-play-state:paused] [@media(max-width:_1099px)]:[gap:1rem]">
         {COLS.map((col, c) => (
