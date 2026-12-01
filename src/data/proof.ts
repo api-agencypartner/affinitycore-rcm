@@ -27,3 +27,11 @@ export const GAINS = {
     [Smile, 'Peace of mind', 'Handling the billing headaches so you can practice medicine'],
   ] as [LucideIcon, string, string][],
 };
+
+/** Shorter notes for the specialty results band, so each fits on one line (the homepage keeps the longer ones). */
+export const BAND_NOTES: Record<string, string> = {
+  'Net collection rate': 'Of what you’re owed, collected',
+  'Clean claim rate': 'Accepted on first submission',
+  'First-pass resolution': 'Paid without rework or appeal',
+  'Average days in A/R': 'From visit to payment',
+};

@@ -5,7 +5,7 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
 import { CountUp, Eyebrow, Reveal, SplitWords } from './ui';
 import { ease, vp } from '../motion';
-import { GAINS } from '../data/proof';
+import { GAINS, BAND_NOTES } from '../data/proof';
 import { ABOUT_STATS } from '../sections/About';
 import { Check } from 'lucide-react';
 
@@ -21,14 +21,12 @@ export function ResultsBand() {
       <motion.ul className="pf-band__grid [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:2.4rem] [list-style:none] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[gap:1.6rem] [@media(max-width:_640px)]:[gap:1rem]"
         initial="hidden" whileInView="show" viewport={vp} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}>
         {ABOUT_STATS.map((c) => (
-          <motion.li key={c.label} className="pf-band__card [display:grid] [grid-template-columns:auto_minmax(0,_1fr)] [align-items:start] [align-content:start] [gap:2rem] [padding:3.2rem] [border-radius:3.2rem] [background:var(--lav)] [@media(max-width:_1099px)]:[padding:2.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[padding:2.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[gap:1.4rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[border-radius:2rem] [@media(max-width:_640px)]:[padding:1.8rem] [@media(max-width:_640px)]:[gap:1.2rem]"
+          <motion.li key={c.label} className="pf-band__card [display:grid] [grid-template-columns:auto_minmax(0,_1fr)] [align-items:center] [align-content:start] [column-gap:1.6rem] [row-gap:0] [padding:3.2rem] [border-radius:3.2rem] [background:var(--lav)] [@media(max-width:_1099px)]:[padding:2.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[padding:2.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[column-gap:1.2rem] [@media(max-width:_640px)]:[border-radius:2rem] [@media(max-width:_640px)]:[padding:1.8rem] [@media(max-width:_640px)]:[column-gap:1rem]"
             variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: ease.out } } }} whileHover="hover">
-            <motion.span className="pf-band__icon [display:grid] [place-items:center] [width:5.6rem] [height:5.6rem] [color:var(--purple)] [&_svg]:[width:4rem] [&_svg]:[height:4rem] [&_svg]:[stroke-width:1.7] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[width:4.8rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[height:4.8rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[&_svg]:[width:3.6rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[&_svg]:[height:3.6rem] [@media(max-width:_640px)]:[width:3.6rem] [@media(max-width:_640px)]:[height:3.6rem] [@media(max-width:_640px)]:[justify-items:start] [@media(max-width:_640px)]:[&_svg]:[width:3.2rem] [@media(max-width:_640px)]:[&_svg]:[height:3.2rem]" variants={{ hover: c.hover }} aria-hidden>{c.icon}</motion.span>
-            <span className="[display:flex] [flex-direction:column] [min-width:0]">
-              <CountUp className="pf-band__num [font-weight:600] [font-size:4.8rem] [line-height:1.05] [letter-spacing:-0.096rem] [color:var(--ink)] [@media(max-width:_1099px)]:[font-size:4rem] [@media(max-width:_640px)]:[font-size:3.2rem]" value={c.value} prefix={c.prefix} suffix={c.suffix} duration={1.8} />
-              <b className="pf-band__label [margin-top:1.2rem] [font-weight:600] [font-size:max(2.2rem,17px)] [line-height:1.3] [color:var(--ink)] [text-wrap:balance] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:max(2rem,16px)] [@media(max-width:_640px)]:[margin-top:0.8rem] [@media(max-width:_640px)]:[font-size:16px]">{c.label}</b>
-              <small className="pf-band__note [margin-top:0.4rem] [font-size:max(1.6rem,15px)] [line-height:1.5] [color:#5b5f72] [text-wrap:pretty] [@media(max-width:_640px)]:[font-size:14px]">{c.note}</small>
-            </span>
+            <motion.span className="pf-band__icon [display:grid] [place-items:center] [color:var(--purple)] [&_svg]:[width:4rem] [&_svg]:[height:4rem] [&_svg]:[stroke-width:1.7] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[&_svg]:[width:3.6rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[&_svg]:[height:3.6rem] [@media(max-width:_640px)]:[&_svg]:[width:3.2rem] [@media(max-width:_640px)]:[&_svg]:[height:3.2rem]" variants={{ hover: c.hover }} aria-hidden>{c.icon}</motion.span>
+            <CountUp className="pf-band__num [font-weight:600] [font-size:4.8rem] [line-height:1.05] [letter-spacing:-0.096rem] [color:var(--ink)] [@media(max-width:_1099px)]:[font-size:4rem] [@media(max-width:_640px)]:[font-size:3.2rem]" value={c.value} prefix={c.prefix} suffix={c.suffix} duration={1.8} />
+              <b className="pf-band__label [grid-column:1/-1] [margin-top:2rem] [font-weight:600] [font-size:max(2.2rem,17px)] [line-height:1.3] [color:var(--ink)] [text-wrap:balance] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:max(2rem,16px)] [@media(max-width:_640px)]:[margin-top:1.2rem] [@media(max-width:_640px)]:[font-size:16px]">{c.label}</b>
+              <small className="pf-band__note [grid-column:1/-1] [margin-top:0.4rem] [font-size:max(1.6rem,15px)] [line-height:1.5] [color:#5b5f72] [@media(min-width:_641px)]:[white-space:nowrap] [@media(max-width:_640px)]:[font-size:14px]">{BAND_NOTES[c.label] ?? c.note}</small>
           </motion.li>
         ))}
       </motion.ul>
