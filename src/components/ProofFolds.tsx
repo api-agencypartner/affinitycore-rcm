@@ -105,9 +105,9 @@ export function GainsList({ name }: { name: string }) {
                   <li key={tag} className={`pf-gain__step [border-bottom:1px_solid_#f0ecff] last:[border-bottom:0]`}>
                     <button type="button" onClick={() => goTo(i)} aria-current={on ? 'step' : undefined} aria-expanded={on}
                       className="[width:100%] [display:grid] [grid-template-columns:4.4rem_2.4rem_minmax(0,_1fr)_2rem] [align-items:center] [column-gap:1.4rem] [padding-block:1.3rem] [text-align:left] [cursor:pointer] [border-radius:0.6rem] [@media(max-width:_1099px)]:[padding-block:0.9rem] [@media(max-width:_1099px)]:[grid-template-columns:3.6rem_2rem_minmax(0,_1fr)_1.8rem] [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:2px]">
-                      <span className={`${MONO} [font-variant-numeric:tabular-nums] [transition:color_0.4s] ${on || done ? '[color:var(--purple)]' : '[color:#b3b6c4]'}`}>{String(i + 1).padStart(2, '0')}</span>
+                      <span className={`${MONO} [font-variant-numeric:tabular-nums] [transition:color_0.4s] ${on || done ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{String(i + 1).padStart(2, '0')}</span>
                       <Icon aria-hidden className={`[width:2rem] [height:2rem] [stroke-width:1.5] [transition:color_0.4s] ${on || done ? '[color:var(--purple)]' : '[color:#b3b6c4]'}`} />
-                      <span className={`[font-size:max(1.9rem,16px)] [line-height:1.3] [transition:color_0.4s] ${on ? '[color:var(--ink-2)] [font-weight:600]' : done ? '[color:var(--ink-2)] [font-weight:500]' : '[color:#8b8fa0] [font-weight:500]'}`}>{tag}</span>
+                      <span className={`[font-size:max(1.9rem,16px)] [line-height:1.3] [transition:color_0.4s] ${on ? '[color:var(--ink-2)] [font-weight:600]' : done ? '[color:var(--ink-2)] [font-weight:500]' : '[color:#6b6f7c] [font-weight:400]'}`}>{tag}</span>
                       <Check aria-hidden className={`[width:1.6rem] [height:1.6rem] [stroke-width:2] [color:var(--purple)] [transition:opacity_0.4s] ${done ? '[opacity:1]' : '[opacity:0]'}`} />
                     </button>
                     {/* description opens under the active row */}
