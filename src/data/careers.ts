@@ -16,12 +16,12 @@ export const ROLES: Role[] = [
     do: ['Review charges and scrub claims before they go out', 'Work clearinghouse rejections the same day', 'Keep payer-specific rules current for your practices'],
     bring: ['2+ years of professional medical billing', 'Working knowledge of CPT, ICD-10 and modifiers', 'Experience with at least one major PM system'],
     plus: ['Specialty billing experience (cardiology, orthopedics, behavioral health)'] },
-  { slug: 'certified-medical-coder', title: 'Certified Medical Coder (CPC)', team: 'Coding', location: 'Remote · US', type: 'Full-time', level: 'CPC required',
+  { slug: 'certified-medical-coder', title: 'Certified Medical Coder (CPC)', team: 'Coding', location: 'Remote · U.S.', type: 'Full-time', level: 'CPC required',
     summary: 'Code office visits and procedures from the note, so every claim reflects the work the provider did.',
     do: ['Code E/M, procedures and add-ons from documentation', 'Query providers when the note doesn’t support the code', 'Hit accuracy targets on internal audits'],
     bring: ['Active CPC, CCS-P or equivalent', '2+ years of outpatient coding', 'Solid E/M leveling (MDM and time)'],
     plus: ['A second specialty credential', 'Risk adjustment (HCC) experience'] },
-  { slug: 'coding-auditor', title: 'Coding Auditor', team: 'Coding', location: 'Remote · US', type: 'Full-time', level: '5+ years',
+  { slug: 'coding-auditor', title: 'Coding Auditor', team: 'Coding', location: 'Remote · U.S.', type: 'Full-time', level: '5+ years',
     summary: 'Audit coding across our clients, find patterns before payers do, and teach the fix.',
     do: ['Run pre-bill and retrospective audits', 'Write clear findings with dollar impact', 'Coach coders and providers on documentation'],
     bring: ['CPC plus CPMA or CCS', '5+ years coding, 2+ auditing', 'Comfort presenting findings to physicians'],
@@ -31,7 +31,7 @@ export const ROLES: Role[] = [
     do: ['Work A/R by aging bucket and dollar value', 'Call payers and document every follow-up', 'Correct and resubmit claims within filing limits'],
     bring: ['1+ year in medical A/R or collections', 'Comfort on payer calls and portals', 'Organized, deadline-driven follow-up'],
     plus: ['Medicare Advantage and Medicaid managed care experience'] },
-  { slug: 'denial-management-analyst', title: 'Denial Management Analyst', team: 'A/R & Denials', location: 'Remote · US', type: 'Full-time', level: '3+ years',
+  { slug: 'denial-management-analyst', title: 'Denial Management Analyst', team: 'A/R & Denials', location: 'Remote · U.S.', type: 'Full-time', level: '3+ years',
     summary: 'Decode denials, win appeals, and trace each one back to the root cause so it doesn’t come back.',
     do: ['Work denials by reason code and priority', 'Write appeals and peer-to-peer packets', 'Report root causes to billing, coding and front desk'],
     bring: ['3+ years working denials and appeals', 'Fluent in CARC/RARC codes', 'Clear, persuasive writing'],
@@ -41,7 +41,7 @@ export const ROLES: Role[] = [
     do: ['Post payments and adjustments daily', 'Reconcile deposits to remits', 'Flag underpayments and zero-pays for follow-up'],
     bring: ['1+ year of payment posting', 'Accuracy with numbers and reconciliation', 'Understanding of contractual adjustments'],
     plus: ['Experience reading payer contracts'] },
-  { slug: 'prior-authorization-coordinator', title: 'Prior Authorization Coordinator', team: 'Billing', location: 'Remote · US', type: 'Full-time', level: '1+ years',
+  { slug: 'prior-authorization-coordinator', title: 'Prior Authorization Coordinator', team: 'Billing', location: 'Remote · U.S.', type: 'Full-time', level: '1+ years',
     summary: 'Get approvals on file before the patient is scheduled, and track every request against its deadline.',
     do: ['Submit and track prior auth requests', 'Work with payers and imaging benefit managers', 'Escalate requests that pass decision deadlines'],
     bring: ['1+ year of prior authorization work', 'Familiarity with payer portals', 'Calm, persistent follow-up'],
@@ -108,3 +108,15 @@ export const CAREER_FAQS: string[][] = [
   ['Do you hire people new to medical billing?', 'Occasionally, for entry-level billing and A/R roles. If you’re early in your career, apply to the closest role and tell us.'],
   ['What tools will I use?', 'Our clients’ practice management systems and EHRs, clearinghouses and payer portals. We train on the specific systems.'],
 ];
+
+/** Careers hero: the faces in the headline and the role beside each (real titles from ROLES). */
+export const CAREERS_HERO = {
+  people: [
+    { role: 'Billing specialist' },
+    { role: 'Certified coder' },
+    { role: 'A/R specialist' },
+    { role: 'Credentialing' },
+  ],
+  lead: 'We’re a 30+ person, U.S.-based revenue cycle team in Plano, Texas. Every claim we get right is a practice that gets paid for the care it gave.',
+  stats: [['30+', 'people on the team'], ['Plano, TX', 'plus remote across the U.S.']] as [string, string][],
+};

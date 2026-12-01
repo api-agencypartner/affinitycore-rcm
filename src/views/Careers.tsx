@@ -6,7 +6,7 @@ import { Eyebrow, Req, SplitWords, Reveal } from '../components/ui';
 import { FAQ } from '../sections/Closing';
 import { ROLES, TEAMS, LADDER, PERKS, HIRING, CAREER_FAQS, type Role } from '../data/careers';
 import { ease, vp } from '../motion';
-import { CareersTeam } from '../components/CareersTeam';
+import { CareersHero } from '../components/CareersHero';
 
 const setMeta = () => {
   document.title = 'Careers in Medical Billing & RCM · AffinityCore';
@@ -150,24 +150,7 @@ export function CareersPage() {
   useEffect(setMeta, []);
   return (
     <main className="page page--tail [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem] [padding-bottom:14rem] [@media(max-width:_1099px)]:[padding-bottom:8rem]">
-      <section className="ch container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:center] [padding-top:16.4rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[gap:4rem]">
-        <div className="ch__copy [display:flex] [flex-direction:column] [gap:2.4rem]">
-          <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ Careers</motion.p>
-          <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['Do the work that', 'gets doctors paid.']} bold={['paid.']} />
-          <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>
-            We’re a 30+ person, U.S.-based revenue cycle team in Plano, Texas. Every claim we get right is a practice that gets paid for the care it gave.
-          </motion.p>
-          <motion.div className="ch__stats [display:flex] [gap:4rem] [margin-top:0.8rem] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:4rem] [&_b]:[letter-spacing:-0.1rem] [&_b]:[color:var(--ink-2)] [&_small]:[font-size:max(1.4rem,14px)] [&_small]:[color:#6b6f7c]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 }}>
-            <div><b>30+</b><small>people on the team</small></div>
-            <div><b>U.S.</b><small>based, in Plano, TX</small></div>
-            <div><b>{ROLES.length}</b><small>open roles</small></div>
-          </motion.div>
-          <motion.a href="#roles" className="ct-submit ch__cta [display:inline-flex] [align-items:center] [justify-content:center] [gap:1rem] [height:5.6rem] [border-radius:6rem] [color:#fff] [font-weight:500] [font-size:max(1.9rem,16px)] [transition:background_0.3s] [&:hover]:[background:#5a32ec] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [background:var(--grad)] [width:auto] [align-self:flex-start] [padding-inline:3.2rem] [margin-top:0.8rem] [.jr2\_\_form_&]:[margin-top:0] [.jr2\_\_form_&]:[width:auto] [.jr2\_\_form_&]:[padding-inline:2.4rem] [.jr2\_\_form_&]:[height:5.2rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1 }}>See open roles <ArrowRight size={18} /></motion.a>
-        </div>
-        <motion.div className="ch__stage [position:relative] [@media(max-width:_1099px)]:[max-width:64rem] [@media(max-width:_1099px)]:[margin-inline:auto] [@media(max-width:_1099px)]:[width:100%]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.4 }}>
-          <CareersTeam />
-        </motion.div>
-      </section>
+      <CareersHero openRoles={ROLES.length} />
 
       <Roles />
       <Ladder />
