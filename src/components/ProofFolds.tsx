@@ -1,12 +1,13 @@
-/* Proof folds for specialty pages: a light results band, and the "what changes" cycle:
-   11 capabilities on a ring. The fold pins while you scroll; each step of scroll moves the active
-   circle on, its description shows in the centre, and the collections meter fills step by step. */
+/* Proof folds for specialty pages: a light results band, and the "what changes" steps:
+   11 capabilities as a quiet vertical list. The list pins while you scroll; each step of scroll
+   moves the active row on and opens its description, and the collections meter fills step by step. */
 import { useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
 import { CountUp, Eyebrow, Reveal, SplitWords } from './ui';
 import { ease, vp } from '../motion';
 import { GAINS } from '../data/proof';
 import { ABOUT_STATS } from '../sections/About';
+import { Check } from 'lucide-react';
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
@@ -35,10 +36,8 @@ export function ResultsBand() {
   );
 }
 
-/* ================= What changes: scroll-driven revenue-cycle ring ================= */
-const NODE = 18.5; // node diameter, % of the ring box
-const R = 50 - NODE / 2 - 1; // radius of node centres, %
-const STEP_VH = 38; // scroll distance per step
+/* ================= What changes: scroll-driven step list ================= */
+const STEP_VH = 32; // scroll distance per step
 
 function Meter({ n, total, pct, className = '' }: { n: number; total: number; pct: number; className?: string }) {
   return (
@@ -76,64 +75,51 @@ export function GainsList({ name }: { name: string }) {
     const L = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
     if (L) L.scrollTo(top, { duration: 0.9 }); else window.scrollTo({ top, behavior: 'smooth' });
   };
-  const pos = (i: number) => {
-    const a = (i / total) * Math.PI * 2 - Math.PI / 2;
-    return { left: `${50 + R * Math.cos(a)}%`, top: `${50 + R * Math.sin(a)}%`, width: `${NODE}%` };
-  };
-  const circ = 2 * Math.PI * R;
   return (
-    <section className={`pf-gain ${SEC} [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem] [display:grid] [grid-template-columns:minmax(0,_5fr)_minmax(0,_7fr)] [column-gap:6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]`}>
+    <section className={`pf-gain ${SEC} [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem] [display:grid] [grid-template-columns:minmax(0,_5fr)_minmax(0,_6fr)] [column-gap:10rem] [@media(max-width:_1599px)]:[column-gap:6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]`}>
       {/* left: heading + meter, pinned on desktop */}
       <div className="pf-gain__left">
         <div className="pf-gain__head [display:flex] [flex-direction:column] [gap:2rem] [justify-content:center] [@media(min-width:_1100px)]:[position:sticky] [@media(min-width:_1100px)]:[top:0] [@media(min-width:_1100px)]:[height:100vh] [@media(min-width:_1100px)]:[padding-top:6rem]">
           <Eyebrow>/ What changes when we bill</Eyebrow>
           <SplitWords as="h2" className={H2} lines={[`Up to ${GAINS.pct}% more collected.`, 'No one added to payroll.']} bold={[`${GAINS.pct}%`]} />
-          <Reveal as="p" className={`${LEAD} [max-width:52rem]`}>We can boost your {name.toLowerCase()} collections by up to {GAINS.pct}% without adding a single person to your payroll. Scroll through the cycle: every step is one more way we bring money in.</Reveal>
+          <Reveal as="p" className={`${LEAD} [max-width:52rem]`}>We can boost your {name.toLowerCase()} collections by up to {GAINS.pct}% without adding a single person to your payroll. Scroll through the steps: each one is another way we bring money in.</Reveal>
           <Meter n={n} total={total} pct={pct} className="[margin-top:1.2rem] [@media(max-width:_1099px)]:[display:none]!" />
         </div>
       </div>
 
-      {/* right: the rail is as tall as the steps need; the ring pins inside it */}
+      {/* right: the rail is as tall as the steps need; the list pins inside it */}
       <div ref={rail} className="pf-gain__rail [position:relative] [@media(max-width:_1099px)]:[margin-top:3.2rem]" style={{ height: `calc(100vh + ${total * STEP_VH}vh)` }}>
-        <div className="pf-gain__pin [position:sticky] [top:0] [height:100vh] [display:flex] [flex-direction:column] [align-items:center] [justify-content:center] [gap:2.4rem] [padding-top:6rem] [@media(max-width:_1099px)]:[top:7rem] [@media(max-width:_1099px)]:[height:calc(100svh_-_7rem)] [@media(max-width:_1099px)]:[padding-top:0]">
-          <Meter n={n} total={total} pct={pct} className="[width:100%] [max-width:56rem] [padding:1.8rem_2rem]! [gap:1.2rem]! [@media(min-width:_1100px)]:[display:none]!" />
-          <div className="pf-gain__ring [position:relative] [width:min(100%,_86rem,_calc(100vh_-_14rem))] [aspect-ratio:1] [container-type:inline-size] [@media(max-width:_1099px)]:[width:min(100%,_calc(100svh_-_26rem))]">
-            <svg className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible]" viewBox="0 0 100 100" aria-hidden>
-              <circle cx="50" cy="50" r={R} fill="none" stroke="#e2daff" strokeWidth="0.35" strokeDasharray="0.8 1.2" />
-              <circle cx="50" cy="50" r={R} fill="none" stroke="var(--purple)" strokeWidth="0.5" strokeLinecap="round" transform="rotate(-90 50 50)"
-                strokeDasharray={`${(circ * active) / total} ${circ}`} style={{ transition: 'stroke-dasharray 0.6s cubic-bezier(.16,1,.3,1)' }} />
-              {GAINS.lines.map((_, i) => {
-                const a = ((i + 0.5) / total) * 360 - 90;
-                return <path key={i} d="M -0.9 -1.1 L 0.6 0 L -0.9 1.1" fill="none" stroke={i < active ? 'var(--purple)' : '#c9bcff'} strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round"
-                  style={{ transition: 'stroke 0.4s' }} transform={`translate(${50 + R * Math.cos((a * Math.PI) / 180)} ${50 + R * Math.sin((a * Math.PI) / 180)}) rotate(${a + 90})`} />;
+        <div className="pf-gain__pin [position:sticky] [top:0] [height:100vh] [display:flex] [flex-direction:column] [justify-content:center] [gap:2rem] [padding-top:6rem] [@media(max-width:_1099px)]:[top:7rem] [@media(max-width:_1099px)]:[height:calc(100svh_-_7rem)] [@media(max-width:_1099px)]:[padding-top:0] [@media(max-width:_1099px)]:[justify-content:flex-start]">
+          <Meter n={n} total={total} pct={pct} className="[width:100%] [padding:1.6rem_2rem]! [gap:1rem]! [@media(min-width:_1100px)]:[display:none]!" />
+
+          <div className="pf-gain__steps [position:relative] [padding-left:2.8rem]">
+            {/* progress line: thin track, purple fill up to the active step */}
+            <span className="[position:absolute] [left:0] [top:0.4rem] [bottom:0.4rem] [width:2px] [border-radius:2px] [background:#ece6ff]" aria-hidden>
+              <span className="[display:block] [width:100%] [border-radius:2px] [background:var(--purple)] [transition:height_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ height: `${(n / total) * 100}%` }} />
+            </span>
+            <ol className="[display:flex] [flex-direction:column] [list-style:none] [margin:0] [padding:0]">
+              {GAINS.lines.map(([Icon, tag, text], i) => {
+                const on = i === active;
+                const done = i < active;
+                return (
+                  <li key={tag} className={`pf-gain__step [border-bottom:1px_solid_#f0ecff] last:[border-bottom:0]`}>
+                    <button type="button" onClick={() => goTo(i)} aria-current={on ? 'step' : undefined} aria-expanded={on}
+                      className="[width:100%] [display:grid] [grid-template-columns:4.4rem_2.4rem_minmax(0,_1fr)_2rem] [align-items:center] [column-gap:1.4rem] [padding-block:1.3rem] [text-align:left] [cursor:pointer] [border-radius:0.6rem] [@media(max-width:_1099px)]:[padding-block:0.9rem] [@media(max-width:_1099px)]:[grid-template-columns:3.6rem_2rem_minmax(0,_1fr)_1.8rem] [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:2px]">
+                      <span className={`${MONO} [font-variant-numeric:tabular-nums] [transition:color_0.4s] ${on || done ? '[color:var(--purple)]' : '[color:#b3b6c4]'}`}>{String(i + 1).padStart(2, '0')}</span>
+                      <Icon aria-hidden className={`[width:2rem] [height:2rem] [stroke-width:1.5] [transition:color_0.4s] ${on || done ? '[color:var(--purple)]' : '[color:#b3b6c4]'}`} />
+                      <span className={`[font-size:max(1.9rem,16px)] [line-height:1.3] [transition:color_0.4s] ${on ? '[color:var(--ink-2)] [font-weight:600]' : done ? '[color:var(--ink-2)] [font-weight:500]' : '[color:#8b8fa0] [font-weight:500]'}`}>{tag}</span>
+                      <Check aria-hidden className={`[width:1.6rem] [height:1.6rem] [stroke-width:2] [color:var(--purple)] [transition:opacity_0.4s] ${done ? '[opacity:1]' : '[opacity:0]'}`} />
+                    </button>
+                    {/* description opens under the active row */}
+                    <div className={`[display:grid] [transition:grid-template-rows_0.5s_cubic-bezier(.16,1,.3,1),_opacity_0.4s] ${on ? '[grid-template-rows:1fr] [opacity:1]' : '[grid-template-rows:0fr] [opacity:0]'}`}>
+                      <p className="[overflow:hidden] [padding-left:9.6rem] [@media(max-width:_1099px)]:[padding-left:8.4rem]">
+                        <span className="[display:block] [padding-bottom:1.6rem] [font-size:max(1.7rem,15px)] [line-height:1.55] [color:#4a4f63] [max-width:52rem]">{text}</span>
+                      </p>
+                    </div>
+                  </li>
+                );
               })}
-            </svg>
-
-            {/* centre: the active step's description (all eleven in the markup, one shown) */}
-            <div className="pf-gain__core [position:absolute] [left:50%] [top:50%] [width:54%] [aspect-ratio:1] [translate:-50%_-50%] [border-radius:50%] [background:#fff] [box-shadow:0_0_0_1.4cqw_#efeaff,_0_0_0_calc(1.4cqw_+_1px)_#e2daff,_0_3rem_8rem_-2rem_rgba(80,_40,_220,_0.25)] [display:grid] [place-items:center]">
-              <div className="[position:relative] [width:72%] [height:64%]">
-                {GAINS.lines.map(([Icon, tag, text], i) => (
-                  <div key={tag} id={`pf-gain-d${i}`} className={`pf-gain__desc [position:absolute] [inset:0] [display:flex] [flex-direction:column] [align-items:center] [justify-content:center] [gap:1.4cqw] [text-align:center] [transition:opacity_0.45s,_transform_0.55s_cubic-bezier(.16,1,.3,1)] ${i === active ? '[opacity:1] [transform:none]' : `[opacity:0] [pointer-events:none] ${i < active ? '[transform:translateY(-1.2rem)]' : '[transform:translateY(1.2rem)]'}`}`} aria-hidden={i !== active}>
-                    <span className="[display:grid] [place-items:center] [width:9cqw] [height:9cqw] [border-radius:2.4cqw] [background:var(--grad)] [color:#fff] [&_svg]:[width:4.6cqw] [&_svg]:[height:4.6cqw] [&_svg]:[stroke-width:1.6]"><Icon aria-hidden /></span>
-                    <small className={`${MONO} [color:var(--purple)] [font-size:clamp(11px,2.1cqw,1.4rem)]`}>{String(i + 1).padStart(2, '0')} / {total} · {tag}</small>
-                    <p className="[font-size:clamp(14px,3.3cqw,2.2rem)] [line-height:1.35] [color:var(--ink-2)] [font-weight:500] [text-wrap:balance]">{text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {GAINS.lines.map(([Icon, tag, text], i) => {
-              const on = i === active;
-              const done = i < active;
-              return (
-                <button key={tag} type="button" onClick={() => goTo(i)} aria-current={on ? 'step' : undefined} aria-controls={`pf-gain-d${i}`} aria-label={`Step ${i + 1}, ${tag}: ${text}`}
-                  className={`pf-gain__node [position:absolute] [aspect-ratio:1] [translate:-50%_-50%] [border-radius:50%] [display:flex] [flex-direction:column] [align-items:center] [justify-content:center] [gap:0.8cqw] [padding:1.4cqw] [cursor:pointer] [transition:scale_0.5s_cubic-bezier(.16,1,.3,1),_background_0.4s,_box-shadow_0.4s,_color_0.4s] [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px] ${on ? '[background:var(--grad)] [color:#fff] [scale:1.08] [box-shadow:0_0_0_0.9cqw_#d9ceff,_0_1.6rem_4rem_-1rem_rgba(80,_40,_220,_0.5)]' : done ? '[background:#fff] [color:var(--ink-2)] [box-shadow:inset_0_0_0_0.9cqw_var(--purple),_0_1rem_3rem_-1.6rem_rgba(80,_40,_220,_0.35)]' : '[background:#fff] [color:var(--ink-2)] [box-shadow:inset_0_0_0_0.9cqw_#d9ceff,_0_1rem_3rem_-1.6rem_rgba(80,_40,_220,_0.2)] [&:hover]:[scale:1.04]'}`}
-                  style={pos(i)}>
-                  <Icon aria-hidden className={`[width:4cqw] [height:4cqw] [stroke-width:1.7] [transition:color_0.4s] ${on ? '[color:#fff]' : '[color:var(--purple)]'}`} />
-                  <span className="[font-size:clamp(11px,2cqw,1.5rem)] [line-height:1.15] [font-weight:500] [text-align:center] [@container(max-width:_520px)]:[display:none]">{tag}</span>
-                </button>
-              );
-            })}
+            </ol>
           </div>
         </div>
       </div>
