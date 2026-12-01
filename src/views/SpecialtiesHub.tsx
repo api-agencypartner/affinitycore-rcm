@@ -89,7 +89,7 @@ function RulebookV1() {
 
 function Hero({ v2 }: { v2: boolean }) {
   return (
-    <section className="xh [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1.05fr)] [gap:6rem] [align-items:center] [padding:14rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[gap:4rem]">
+    <section className={`xh ${v2 ? '[position:relative] [overflow:clip]' : ''} [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1.05fr)] [gap:6rem] [align-items:center] [padding:14rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[gap:4rem]`}>
       <div className="xh__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
         <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ Specialty billing</motion.p>
         <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['Every specialty', 'bills by its own', 'rulebook.']} bold={['rulebook.']} />
@@ -101,7 +101,7 @@ function Hero({ v2 }: { v2: boolean }) {
           <Link to="#index" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">Find your specialty <ArrowRight size={18} /></Link>
         </motion.div>
       </div>
-      <motion.div className="xh__stage [position:relative] [.csh_&]:[align-self:center]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
+      <motion.div className={v2 ? "xh__stage [min-height:62rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[margin-inline:calc(var(--gutter)_*_-1)]" : "xh__stage [position:relative] [.csh_&]:[align-self:center]"} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
         {v2 ? <SpecialtyWall /> : <RulebookV1 />}
       </motion.div>
     </section>
