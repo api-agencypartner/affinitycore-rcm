@@ -4,7 +4,7 @@ import { Redirect } from '../../../components/Redirect';
 /* Old preview URL for the cardiology template. The template is now live at /specialties/cardiology/,
    so this page only forwards there (noindex, canonical to the live page). */
 export const metadata: Metadata = {
-  title: 'Cardiology Billing Services | Affinity Core',
+  title: 'Cardiology Billing Services | AffinityCore',
   alternates: { canonical: '/specialties/cardiology/' },
   robots: { index: false, follow: true },
 };

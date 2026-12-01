@@ -24,7 +24,7 @@ const PSYCH: NewSpecialty = {
   codesIntro: 'Psychology claims turn on time. A few minutes either side of a threshold changes the code, and testing hours only count when every part of the work is captured.',
   intro: {
     lead: 'Psychology billing services for psychologists, therapists and testing practices.',
-    body: 'Affinity Core provides psychology billing for private practices and group practices: psychotherapy coded from documented time, psychological and neuropsychological testing billed by evaluation hour and administration time, and family, group and crisis sessions on their own codes. Authorizations and telehealth rules are tracked per payer, so sessions aren’t denied after they’re delivered.',
+    body: 'AffinityCore provides psychology billing for private practices and group practices: psychotherapy coded from documented time, psychological and neuropsychological testing billed by evaluation hour and administration time, and family, group and crisis sessions on their own codes. Authorizations and telehealth rules are tracked per payer, so sessions aren’t denied after they’re delivered.',
     more: 'The codes we see most on psychology claims are 90837 (60-minute psychotherapy), 96130 (testing evaluation, first hour) and 96136 (test administration by the psychologist), each checked against the note before it goes out. The leaks we close most often: testing hours undercounted, sessions billed without a current authorization and telehealth claims with the wrong place of service. Certified coders who bill behavioral health every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -101,7 +101,7 @@ const SUD: NewSpecialty = {
   codesIntro: 'SUD billing uses different codes for every payer type, and every level of care has its own authorization. Most denials come from a mismatch between what was approved and what was billed.',
   intro: {
     lead: 'Substance abuse billing services for outpatient, IOP, OTP and residential programs.',
-    body: 'Affinity Core provides substance abuse billing for addiction treatment programs: outpatient counseling, intensive outpatient, opioid treatment programs, medication for opioid use disorder and residential care. Every claim is matched to the level of care the payer authorized, billed under the right H-codes, per diem rates or Medicare OTP bundles, and sent only with the patient’s Part 2 consent on file.',
+    body: 'AffinityCore provides substance abuse billing for addiction treatment programs: outpatient counseling, intensive outpatient, opioid treatment programs, medication for opioid use disorder and residential care. Every claim is matched to the level of care the payer authorized, billed under the right H-codes, per diem rates or Medicare OTP bundles, and sent only with the patient’s Part 2 consent on file.',
     more: 'The codes we see most on substance abuse claims are H0015 (intensive outpatient), H0005 (group counseling) and H0001 (assessment), each checked against the authorization before it goes out. The leaks we close most often: days billed past the authorized level, concurrent reviews missed and OTP services billed outside the bundle. Certified coders who bill behavioral health every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -171,7 +171,7 @@ const ABA: NewSpecialty = {
   codesIntro: 'ABA claims depend on three numbers lining up: the units delivered, the units authorized and who delivered them.',
   intro: {
     lead: 'ABA therapy billing services built around weekly authorizations and credentials.',
-    body: 'Affinity Core provides ABA therapy billing for autism and behavioral therapy providers, from single clinics to multi-state practices. Every unit is tracked against the authorization by code and week, each code is billed under the credential and modifier the payer expects, and overlapping RBT and BCBA time is checked against each payer’s concurrent billing rules before claims go out.',
+    body: 'AffinityCore provides ABA therapy billing for autism and behavioral therapy providers, from single clinics to multi-state practices. Every unit is tracked against the authorization by code and week, each code is billed under the credential and modifier the payer expects, and overlapping RBT and BCBA time is checked against each payer’s concurrent billing rules before claims go out.',
     more: 'The codes we see most on ABA claims are 97153 (technician treatment by protocol), 97155 (BCBA treatment with protocol modification) and 97151 (behavior identification assessment), each checked against the authorization before it goes out. The leaks we close most often: units past the authorization, concurrent billing denials and lapsed reauthorizations. Certified coders who bill ABA every day work each claim, with a monthly report on denial rate, days in A/R and authorization use.',
   },
   tpl: {
@@ -241,7 +241,7 @@ const IOP: NewSpecialty = {
   codesIntro: 'IOP and PHP claims are institutional claims with a clinical test behind them: the right condition and revenue codes, and enough hours each week to qualify.',
   intro: {
     lead: 'IOP and PHP billing services for mental health and substance use programs.',
-    body: 'Affinity Core provides IOP and PHP billing for hospital-based, freestanding and community mental health center programs treating mental health and substance use disorders. We track each patient’s weekly hours against the IOP and PHP minimums, keep physician certifications and recertifications current, and bill each program day with the condition, revenue and HCPCS codes each payer requires.',
+    body: 'AffinityCore provides IOP and PHP billing for hospital-based, freestanding and community mental health center programs treating mental health and substance use disorders. We track each patient’s weekly hours against the IOP and PHP minimums, keep physician certifications and recertifications current, and bill each program day with the condition, revenue and HCPCS codes each payer requires.',
     more: 'The codes we see most on IOP and PHP claims are condition code 92 (intensive outpatient), condition code 41 (partial hospitalization) and S9480 (intensive outpatient per diem), each checked against the program record before it goes out. The leaks we close most often: weeks below the hour minimum, certifications not renewed and authorized days running out mid-stay. Certified coders who bill behavioral health programs every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {

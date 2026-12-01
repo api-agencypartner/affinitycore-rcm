@@ -103,7 +103,7 @@ export const MORE_STATES: StatePage[] = ROWS.map(([name, abbr, macKey, mcd, mcdC
     seoTitle: `Medical Billing Services in ${name} | ${name} RCM Company`,
     seoDescription: `Medical billing and revenue cycle management for ${name} practices: ${mac.name.replace(/ \(.*\)/, '')} (${mac.j}) Medicare, ${mcd} and ${name} prompt-pay deadlines tracked on every claim.`,
     heroTitle: ['Medical billing for', `${name} practices.`], heroAccent: name,
-    heroSub: `A US-based billing team that works ${mac.name.replace(/ \(.*\)/, '')} Medicare, ${mcd} and ${name}’s commercial payers, on ${tzName}. Every claim goes out built around the rules the payer actually applies in ${name}.`,
+    heroSub: `A U.S.-based billing team that works ${mac.name.replace(/ \(.*\)/, '')} Medicare, ${mcd} and ${name}’s commercial payers, on ${tzName}. Every claim goes out built around the rules the payer actually applies in ${name}.`,
     chips: [['Medicare', shortMac(mac)], ['Medicaid', mcdChip], ['Prompt pay', 'State clock tracked']],
     facts: [
       { k: 'Medicare', title: macFull, body: `Every ${name} Medicare Part B claim goes to ${mac.name.replace(/ \(.*\)/, '')}. We work its edits, local coverage determinations and portal daily, so claims match what ${mac.j} actually pays for.`, src: MAC_SRC },
@@ -114,14 +114,14 @@ export const MORE_STATES: StatePage[] = ROWS.map(([name, abbr, macKey, mcd, mcdC
     cities,
     specialties: SPECIALTY_SETS[i % SPECIALTY_SETS.length],
     faqs: [
-      [`Do you work with ${name} practices?`, `Yes. We’re a US-based team that works inside your EHR and payer portals on ${tzName}, with a dedicated contact for your account.`],
+      [`Do you work with ${name} practices?`, `Yes. We’re a U.S.-based team that works inside your EHR and payer portals on ${tzName}, with a dedicated contact for your account.`],
       [`Which Medicare contractor handles ${name}?`, `${macFull}. We follow its local coverage determinations and use its portal for claim status, reopenings and appeals.`],
       [`Do you bill ${mcd}?`, `Yes. We confirm eligibility and the responsible plan before the visit, follow that plan’s authorization and timely-filing rules, and work every Medicaid denial.`],
       [`What happens when a ${name} payer pays late?`, `We track every claim against ${name}’s prompt-pay deadline for state-regulated plans and follow up the day it passes, requesting interest where the law allows it.`],
       [`Which ${name} cities do you serve?`, `Practices statewide, including ${list(cities)}. Everything runs remotely inside your systems, so location inside ${name} doesn’t change the service.`],
     ],
     tz, tzName,
-    local: `Your ${name} account is handled on ${tzName} by US-based billers and coders who work ${mac.j} Medicare and ${mcdChip} every day.`,
+    local: `Your ${name} account is handled on ${tzName} by U.S.-based billers and coders who work ${mac.j} Medicare and ${mcdChip} every day.`,
     closing: { eyebrow: `/ Free ${name} revenue review`, lines: [`${name} payers, ${name} rules.`, 'See what you’re leaving unpaid.'] },
   } satisfies StatePage;
 });

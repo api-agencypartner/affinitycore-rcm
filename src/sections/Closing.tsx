@@ -184,7 +184,7 @@ export function Footer() {
           <ul className="foot__social foot__social--mid [display:flex] [gap:1.2rem] [&_a]:[width:4.8rem] [&_a]:[height:4.8rem] [&_a]:[border-radius:50%] [&_a]:[display:grid] [&_a]:[place-items:center] [&_a]:[border:1px_solid_#3a3157] [&_a]:[color:#fff] [&_a]:[transition:background_0.3s,_border-color_0.3s] [&_a:hover]:[background:var(--purple)] [&_a:hover]:[border-color:var(--purple)] [&_svg]:[width:2rem] [&_svg]:[height:2rem] [&_svg]:[fill:currentColor] [margin-top:0]">
             {SOCIAL.map((s) => (
               <li key={s.label}>
-                <motion.a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Affinity Core on ${s.label}`} whileHover={{ y: -3 }} whileTap={{ scale: 0.92 }}>
+                <motion.a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`AffinityCore on ${s.label}`} whileHover={{ y: -3 }} whileTap={{ scale: 0.92 }}>
                   <svg viewBox="0 0 24 24" aria-hidden><path d={s.d} /></svg>
                 </motion.a>
               </li>

@@ -1,5 +1,5 @@
 /**
- * US map (Albers USA, 975 × 610). Every state has its own page: hover shows its name, click opens it.
+ * U.S. map (Albers USA, 975 × 610). Every state has its own page: hover shows its name, click opens it.
  * Hover or focus shows a label. Paths come from us-atlas, see data/usMap.ts.
  */
 import { useMemo, useState } from 'react';

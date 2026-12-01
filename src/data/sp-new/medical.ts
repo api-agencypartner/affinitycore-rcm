@@ -24,7 +24,7 @@ const HEPATOLOGY: NewSpecialty = {
   codesIntro: 'Hepatology claims are visits and a handful of procedures. The money depends on specificity: stage, cause and the test behind them.',
   intro: {
     lead: 'Hepatology billing services for liver clinics, hepatologists and GI groups.',
-    body: 'Affinity Core provides hepatology billing for practices that treat hepatitis, fatty liver disease, cirrhosis and transplant patients: elastography, paracentesis and liver biopsy coded from the record, visits leveled for complex care, diagnosis coding with cause and fibrosis stage, and prior authorization support for hepatitis C and MASH therapies. Transplant follow-up is billed to the right payer and program.',
+    body: 'AffinityCore provides hepatology billing for practices that treat hepatitis, fatty liver disease, cirrhosis and transplant patients: elastography, paracentesis and liver biopsy coded from the record, visits leveled for complex care, diagnosis coding with cause and fibrosis stage, and prior authorization support for hepatitis C and MASH therapies. Transplant follow-up is billed to the right payer and program.',
     more: 'The codes we see most on hepatology claims are 91200 (transient elastography), 49083 (paracentesis with imaging) and 47000 (liver biopsy), each checked against the note before the claim goes out. The leaks we close most often: unspecified liver diagnoses, guidance billed where it’s included and specialty-drug authorizations missing the fibrosis stage. Certified coders who bill GI and hepatology every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -94,7 +94,7 @@ const PULMONOLOGY: NewSpecialty = {
   codesIntro: 'Pulmonary claims are full of bundles and splits. Most denials are a test that was already included.',
   intro: {
     lead: 'Pulmonology billing services for pulmonary, critical care and sleep medicine practices.',
-    body: 'Affinity Core provides pulmonology billing for lung practices and hospital groups: PFT panels coded so bundled tests aren’t billed twice, bronchoscopy and EBUS from the procedure note, sleep studies with each payer’s testing path and authorization, pulmonary rehab sessions, inhaler and nebulizer training, and ICU critical care by time. Professional and technical components are split by site of service.',
+    body: 'AffinityCore provides pulmonology billing for lung practices and hospital groups: PFT panels coded so bundled tests aren’t billed twice, bronchoscopy and EBUS from the procedure note, sleep studies with each payer’s testing path and authorization, pulmonary rehab sessions, inhaler and nebulizer training, and ICU critical care by time. Professional and technical components are split by site of service.',
     more: 'The codes we see most on pulmonology claims are 94060 (spirometry with bronchodilator), 94729 (DLCO add-on) and 31624 (bronchoscopy with lavage), each checked against the report before the claim goes out. The leaks we close most often: spirometry billed with 94060, DLCO sent without its primary test and sleep studies done without authorization. Certified coders who bill pulmonology every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -164,7 +164,7 @@ const ENDO: NewSpecialty = {
   codesIntro: 'Endocrinology claims mix visits with device and test codes that each have a frequency rule.',
   intro: {
     lead: 'Endocrinology billing services for endocrinologists, diabetes centers and thyroid clinics.',
-    body: 'Affinity Core provides endocrinology billing for practices treating diabetes, thyroid, bone and hormone disorders: CGM start-up and interpretation billed on their data and frequency rules, insulin pump visits, thyroid ultrasound and fine needle aspiration, DXA bone density, diabetes self-management training and remote patient monitoring. Visits are leveled for complex chronic care with G2211 where it applies.',
+    body: 'AffinityCore provides endocrinology billing for practices treating diabetes, thyroid, bone and hormone disorders: CGM start-up and interpretation billed on their data and frequency rules, insulin pump visits, thyroid ultrasound and fine needle aspiration, DXA bone density, diabetes self-management training and remote patient monitoring. Visits are leveled for complex chronic care with G2211 where it applies.',
     more: 'The codes we see most on endocrinology claims are 95251 (CGM interpretation), 95249 (personal CGM start-up) and 10005 (ultrasound-guided FNA), each checked against the record before the claim goes out. The leaks we close most often: CGM interpretation billed too often, guidance billed with FNA and DXA scans billed before the frequency limit. Certified coders who bill endocrinology every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -234,7 +234,7 @@ const RHEUM: NewSpecialty = {
   codesIntro: 'Rheumatology revenue sits in drugs and infusions. A unit or modifier wrong on a biologic costs more than a whole visit.',
   intro: {
     lead: 'Rheumatology billing services for rheumatologists and in-office infusion centers.',
-    body: 'Affinity Core provides rheumatology billing for practices treating rheumatoid arthritis, lupus, gout and other autoimmune and joint conditions: biologic infusions and injections billed with administration hierarchies, drug units calculated from dose and vial with JW or JZ, biosimilars on their own codes, buy-and-bill drugs tracked from purchase to payment, joint injections with laterality and prior authorizations with step-therapy history.',
+    body: 'AffinityCore provides rheumatology billing for practices treating rheumatoid arthritis, lupus, gout and other autoimmune and joint conditions: biologic infusions and injections billed with administration hierarchies, drug units calculated from dose and vial with JW or JZ, biosimilars on their own codes, buy-and-bill drugs tracked from purchase to payment, joint injections with laterality and prior authorizations with step-therapy history.',
     more: 'The codes we see most on rheumatology claims are J1745 (infliximab per 10 mg), 96365 (IV infusion, first hour) and 20610 (major joint injection), each checked against the infusion record before the claim goes out. The leaks we close most often: drug units billed per vial, JW or JZ missing on Medicare claims and infusions given before the authorization was in place. Certified coders who bill infusion therapy every day work each claim, with a monthly report on drug margin, denial rate and collections.',
   },
   tpl: {
@@ -304,7 +304,7 @@ const ID: NewSpecialty = {
   codesIntro: 'ID billing turns on the payer’s consult rules and on capturing every day the physician rounds.',
   intro: {
     lead: 'Infectious disease billing services for ID physicians and groups.',
-    body: 'Affinity Core provides infectious disease billing for practices that consult in hospitals and see patients in clinic: inpatient consults coded by each payer’s policy, daily follow-up visits captured, outpatient antibiotic infusion (OPAT), HIV care and PrEP under Medicare Part B, travel medicine and vaccines, and antimicrobial stewardship visits. Prolonged services (G0316 for Medicare inpatient time) are added when time goes past the code’s threshold.',
+    body: 'AffinityCore provides infectious disease billing for practices that consult in hospitals and see patients in clinic: inpatient consults coded by each payer’s policy, daily follow-up visits captured, outpatient antibiotic infusion (OPAT), HIV care and PrEP under Medicare Part B, travel medicine and vaccines, and antimicrobial stewardship visits. Prolonged services (G0316 for Medicare inpatient time) are added when time goes past the code’s threshold.',
     more: 'The codes we see most on infectious disease claims are 99223 (initial hospital care), 99232 (subsequent hospital care) and 96365 (IV infusion), each checked against the note before the claim goes out. The leaks we close most often: consult codes sent to Medicare, rounding days never billed and office infusions coded low. Certified coders who bill hospital medicine every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -374,7 +374,7 @@ const HEME: NewSpecialty = {
   codesIntro: 'Hematology claims are drug-heavy and procedure-specific. Units and combined codes decide what’s paid.',
   intro: {
     lead: 'Hematology billing services for hematologists and benign hematology clinics.',
-    body: 'Affinity Core provides hematology billing for practices treating anemia, bleeding and clotting disorders, sickle cell disease and other blood conditions: IV iron and other drugs billed by unit with JW or JZ, infusion and transfusion administration by time, bone marrow biopsy and aspiration, therapeutic phlebotomy, anticoagulation management and prior authorizations for iron and specialty drugs. Hematology-oncology practices are billed with our oncology team.',
+    body: 'AffinityCore provides hematology billing for practices treating anemia, bleeding and clotting disorders, sickle cell disease and other blood conditions: IV iron and other drugs billed by unit with JW or JZ, infusion and transfusion administration by time, bone marrow biopsy and aspiration, therapeutic phlebotomy, anticoagulation management and prior authorizations for iron and specialty drugs. Hematology-oncology practices are billed with our oncology team.',
     more: 'The codes we see most on hematology claims are J1439 (ferric carboxymaltose per mg), 38222 (bone marrow biopsy and aspiration) and 36430 (transfusion), each checked against the record before the claim goes out. The leaks we close most often: drug units billed per vial, marrow procedures split into two codes and iron infused before the authorization. Certified coders who bill infusion therapy every day work each claim, with a monthly report on drug margin, denial rate and collections.',
   },
   tpl: {

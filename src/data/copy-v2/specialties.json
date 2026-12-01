@@ -2,7 +2,7 @@
  "allergy-and-immunology": {
   "intro": {
    "lead": "Allergy billing services from certified coders who count every test, dose and vial on every claim.",
-   "body": "Affinity Core provides allergy billing services for testing, antigen preparation, immunotherapy injections and biologics. Allergy claims are paid in units: tests per prick, doses per vial, milligrams per injection. We count each one from your mixing and shot records, so the claim matches what was given.",
+   "body": "AffinityCore provides allergy billing services for testing, antigen preparation, immunotherapy injections and biologics. Allergy claims are paid in units: tests per prick, doses per vial, milligrams per injection. We count each one from your mixing and shot records, so the claim matches what was given.",
    "more": "Our coders see 95004 (percutaneous tests), 95024 (intradermal tests) and 95165 (antigen preparation) on most allergy claims, and each one is checked against the record before it goes out. Biologics like omalizumab (J2357) are approved before the first dose, and each request is tracked against the CMS clock of 72 hours for urgent and 7 days for standard decisions. Leaks we close most often: tests billed as one, extract doses miscounted and the wrong injection code (95115 vs 95117). Each claim is coded by certified coders who work allergy and immunology daily, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -29,7 +29,7 @@
    ]
   ],
   "n": {},
-  "title": "Allergy Billing Services & Immunology Coding | Affinity Core",
+  "title": "Allergy Billing Services & Immunology Coding | AffinityCore",
   "description": "Allergy billing services for skin and intradermal testing, antigen prep, immunotherapy shots and biologics, with every test, dose and unit counted right.",
   "handleLines": [
    "Allergy and immunology billing,",
@@ -41,7 +41,7 @@
  "ambulatory-surgery-centers": {
   "intro": {
    "lead": "ASC billing services that match each facility claim to the surgeon’s and the op report.",
-   "body": "Affinity Core provides ASC billing services for ambulatory surgery centers that run orthopedic, GI, eye and pain cases. Your facility claim has to agree with the surgeon’s claim, the approval and the op note. We check all three before each case is billed, so nothing is ever denied for a mismatch between the three.",
+   "body": "AffinityCore provides ASC billing services for ambulatory surgery centers that run orthopedic, GI, eye and pain cases. Your facility claim has to agree with the surgeon’s claim, the approval and the op note. We check all three before each case is billed, so nothing is ever denied for a mismatch between the three.",
    "more": "The codes we see most on surgery center claims are 29881 (knee arthroscopy), 66984 (cataract removal with lens implant) and 64483 (transforaminal epidural), and each case is checked against the op note before it goes out. Approvals are requested before the case is scheduled and tracked against the CMS clock of 72 hours for urgent and 7 days standard. Leaks we close most often: implants left off the claim, cases done without approval and bundled pairs billed. Every claim is coded by certified coders who bill ASC facility claims daily, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -59,8 +59,8 @@
     "Most surgery centers pay a set percentage of monthly collections, so we’re only paid when you are. Your rate depends on claim volume, payer mix and which services you hand over. The free assessment is the first step: it shows leaks like implants left off the claim, then we send a written quote."
    ],
    [
-    "How long does it take to switch ambulatory surgery centers billing to Affinity Core?",
-    "How long does it take to shift a surgery center’s ASC billing over to Affinity Core?"
+    "How long does it take to switch ambulatory surgery centers billing to AffinityCore?",
+    "How long does it take to shift a surgery center’s ASC billing over to AffinityCore?"
    ],
    [
     "Usually 30 to 45 days. We sign a BAA, get access to your systems, review your open A/R and ambulatory surgery centers payer rules, then take over new claims while your team finishes what’s already in flight, so cash flow doesn’t pause.",
@@ -88,7 +88,7 @@
  "anesthesia": {
   "intro": {
    "lead": "Anesthesia billing services coded from the record to the minute, case by case.",
-   "body": "Affinity Core is an anesthesia billing company for physician, CRNA and care-team groups. Anesthesia is paid in base units plus time, and the time must come straight from the record. We code every case from documented start and stop times, apply medical direction modifiers, and bill post-op blocks only when they’re truly separate.",
+   "body": "AffinityCore is an anesthesia billing company for physician, CRNA and care-team groups. Anesthesia is paid in base units plus time, and the time must come straight from the record. We code every case from documented start and stop times, apply medical direction modifiers, and bill post-op blocks only when they’re truly separate.",
    "more": "Most of our anesthesia claims carry codes like 01402 (total knee arthroplasty), 00790 (upper abdominal laparoscopy) and 00811 (lower GI endoscopy), each reviewed against the anesthesia record and the op note before it is submitted. The leaks we close most often: time rounded or borrowed, the wrong surgical crosswalk and post-op nerve blocks billed wrong. Certified coders who bill anesthesia every day code every case, and you get a monthly report on denial rate, days in A/R and collections to review with us."
   },
   "guide": {
@@ -127,7 +127,7 @@
  "cardiology": {
   "intro": {
    "lead": "Cardiology billing services by coders who work echo, nuclear and cath studies.",
-   "body": "Affinity Core provides cardiology billing services for echo, nuclear, stress testing, device checks and the cath lab. Most cardiology denials come from a handful of codes billed a little wrong: the wrong component, a missing modifier or a study that outran its authorization. We catch them before the claim is sent.",
+   "body": "AffinityCore provides cardiology billing services for echo, nuclear, stress testing, device checks and the cath lab. Most cardiology denials come from a handful of codes billed a little wrong: the wrong component, a missing modifier or a study that outran its authorization. We catch them before the claim is sent.",
    "more": "The codes we see most on cardiology claims are 93000 (ECG), 93306 (complete TTE echo) and 78452 (SPECT perfusion), and each one is checked against the report before it is sent. Prior authorizations are requested before the patient is scheduled and tracked against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: studies with no auth on file, the wrong component billed and visits coded low. Certified coders who bill cardiology daily code each claim, and you get a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -166,7 +166,7 @@
  "dermatology": {
   "intro": {
    "lead": "Dermatology billing services: each lesion counted, each excision sized properly.",
-   "body": "Affinity Core offers dermatology billing services for biopsies, destructions, excisions, repairs and Mohs surgery. Dermatology claims are counts and measurements: the note has to say how many lesions, where, and how big, including the margins. We code from those details, not from habit, on every claim.",
+   "body": "AffinityCore offers dermatology billing services for biopsies, destructions, excisions, repairs and Mohs surgery. Dermatology claims are counts and measurements: the note has to say how many lesions, where, and how big, including the margins. We code from those details, not from habit, on every claim.",
    "more": "The codes we see most on dermatology claims are 11102 (tangential biopsy, first lesion), 17000 (first premalignant lesion destroyed) and 17004 (15 or more lesions), and each is reviewed against the note before it is submitted. The leaks we close most often: every biopsy billed as a first lesion, repairs left off after excisions and excisions sized without their margins. Certified coders who bill dermatology every day code every claim, with a monthly report on denial rate, days in A/R and collections that we review with you."
   },
   "guide": {
@@ -205,7 +205,7 @@
  "gastroenterology": {
   "intro": {
    "lead": "Gastroenterology billing services that keep screenings billed as screenings.",
-   "body": "Affinity Core provides gastroenterology billing services for screening and diagnostic colonoscopy, EGD, capsule endoscopy and office visits. A screening that finds a polyp changes the claim and usually the patient’s bill, so we apply the screening modifiers each payer expects and code every technique on each lesion we see.",
+   "body": "AffinityCore provides gastroenterology billing services for screening and diagnostic colonoscopy, EGD, capsule endoscopy and office visits. A screening that finds a polyp changes the claim and usually the patient’s bill, so we apply the screening modifiers each payer expects and code every technique on each lesion we see.",
    "more": "The codes we see most on GI claims are G0121 (Medicare screening colonoscopy), 45378 (diagnostic colonoscopy) and 45385 (colonoscopy with snare polypectomy), and each is checked against the procedure report before it is sent. Approvals are requested before the procedure is scheduled and tracked against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: screenings turned diagnostic, biopsy and snare on the same lesion and capsule studies without approval. Certified coders who bill GI daily code each claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -244,7 +244,7 @@
  "internal-medicine": {
   "intro": {
    "lead": "Internal medicine billing services that code every visit to what the note actually supports.",
-   "body": "Affinity Core provides internal medicine billing services for E/M visits, G2211, annual wellness visits, chronic care management and in-office labs. Primary care is paid in small amounts, many times a day, so we code each visit to what the note supports and add each add-on it qualifies for, from G2211 to advance care planning.",
+   "body": "AffinityCore provides internal medicine billing services for E/M visits, G2211, annual wellness visits, chronic care management and in-office labs. Primary care is paid in small amounts, many times a day, so we code each visit to what the note supports and add each add-on it qualifies for, from G2211 to advance care planning.",
    "more": "The codes we see most on internal medicine claims are 99214 (established office visit), G2211 (visit complexity add-on) and G0439 (annual wellness visit), and each one is checked against the note before it goes out. The leaks we close most often: visits coded low, G2211 missed and chronic care management left unbilled. A wellness visit and a sick visit on the same day are both billed, so neither is bundled away. Certified coders who bill internal medicine every day code each claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -283,7 +283,7 @@
  "mental-health": {
   "intro": {
    "lead": "Mental health billing services coded to the minutes in every therapy note you write.",
-   "body": "Affinity Core is a behavioral health billing company for therapists and group practices. Therapy is paid by the minute, and a few minutes either way changes the code. We code every session from the times in the note, bill telehealth with the place of service each payer wants, and keep credentialing current so sessions aren’t denied out of network.",
+   "body": "AffinityCore is a behavioral health billing company for therapists and group practices. Therapy is paid by the minute, and a few minutes either way changes the code. We code every session from the times in the note, bill telehealth with the place of service each payer wants, and keep credentialing current so sessions aren’t denied out of network.",
    "more": "The codes we see most on mental health claims are 90791 (psychiatric diagnostic evaluation), 90834 (45-minute psychotherapy) and 90837 (60-minute psychotherapy), and each one is checked against the session times before it goes out. Session authorizations and visit limits are tracked per patient, and requests are followed against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: sessions coded short, visit limits missed and interactive complexity (90785) skipped. Certified coders who bill mental health daily code every claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -322,7 +322,7 @@
  "nephrology": {
   "intro": {
    "lead": "Nephrology billing services that count every ESRD visit, every month you bill.",
-   "body": "Affinity Core offers nephrology billing services for monthly ESRD care, home dialysis, CKD visits and dialysis access procedures. ESRD care is paid monthly, by how often you saw each patient, so we count the visits, switch to daily codes when the month is cut short, and bill access procedures with their imaging as the codes bundle them.",
+   "body": "AffinityCore offers nephrology billing services for monthly ESRD care, home dialysis, CKD visits and dialysis access procedures. ESRD care is paid monthly, by how often you saw each patient, so we count the visits, switch to daily codes when the month is cut short, and bill access procedures with their imaging as the codes bundle them.",
    "more": "The codes we see most on nephrology claims are 90960 (monthly ESRD care, 4+ visits), 90961 (2–3 visits) and 90966 (home dialysis), and each one is checked against the visit log and the dialysis unit’s records before it goes out. The leaks we close most often: monthly tiers dropped, home and in-center care mixed up, and partial months billed as full months. Certified coders who bill nephrology every day code every claim, with a monthly report on denial rate, days in A/R and collections that we review with you."
   },
   "guide": {
@@ -361,7 +361,7 @@
  "neurology": {
   "intro": {
    "lead": "Neurology billing services that count every nerve, each unit and each study.",
-   "body": "Affinity Core offers neurology billing services for EEG, EMG and nerve conduction studies, botulinum toxin (Botox) injections and office visits. We code each study to the component you performed, count each nerve and each unit, and report the drug you discarded, so neurology claims get paid the first time without rework.",
+   "body": "AffinityCore offers neurology billing services for EEG, EMG and nerve conduction studies, botulinum toxin (Botox) injections and office visits. We code each study to the component you performed, count each nerve and each unit, and report the drug you discarded, so neurology claims get paid the first time without rework.",
    "more": "The codes we see most on neurology claims are 95816 (routine EEG), 95910 (nerve conduction, 7–8 studies) and 95886 (needle EMG with NCS), and each one is checked against the report before it is sent. Botox and infusion approvals are requested before the visit is scheduled and tracked against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: Botox given without approval, nerve studies miscounted and drug waste left unbilled. Certified coders who bill neurology daily code each claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -400,7 +400,7 @@
  "obstetrics-and-gynecology": {
   "intro": {
    "lead": "OB/GYN billing services that track each prenatal visit until the global package closes.",
-   "body": "Affinity Core provides OB/GYN billing services for global obstetric care, transfers of care, ultrasounds, IUDs and gynecologic procedures. Pregnancy care is paid as one package that can take up to nine months to close, so we track every prenatal visit and split the package when care transfers to another provider.",
+   "body": "AffinityCore provides OB/GYN billing services for global obstetric care, transfers of care, ultrasounds, IUDs and gynecologic procedures. Pregnancy care is paid as one package that can take up to nine months to close, so we track every prenatal visit and split the package when care transfers to another provider.",
    "more": "The codes we see most on OB/GYN claims are 59400 (global OB care, vaginal delivery), 59510 (global OB care, cesarean) and 59426 (antepartum care only, 7+ visits), and each one is checked against the chart before it is submitted. The leaks we close most often: the global billed after a transfer of care, the wrong delivery package billed and the ultrasound components billed wrong. Certified coders who bill OB/GYN every day code each claim, with a monthly report on denial rate, days in A/R and collections that we review with you."
   },
   "guide": {
@@ -439,7 +439,7 @@
  "oncology": {
   "intro": {
    "lead": "Oncology billing services that match every milligram billed to the record.",
-   "body": "Affinity Core provides oncology billing services for chemotherapy and immunotherapy infusions, drug units, NDCs and waste. Drugs are most of an oncology claim, and every milligram has to match, so we approve every regimen before the chair is booked and code infusion hours in the right order on every claim.",
+   "body": "AffinityCore provides oncology billing services for chemotherapy and immunotherapy infusions, drug units, NDCs and waste. Drugs are most of an oncology claim, and every milligram has to match, so we approve every regimen before the chair is booked and code infusion hours in the right order on every claim.",
    "more": "The codes we see most on oncology claims are 96413 (chemo infusion, first hour), 96415 (each additional hour) and 96367 (sequential infusion), and each one is checked against the infusion log before it is sent. Regimens are approved before the chair is booked, and requests are tracked against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: drug units that don’t match, regimens given without approval and infusions coded in the wrong order. Certified coders who bill oncology daily code each claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -478,7 +478,7 @@
  "ophthalmology": {
   "intro": {
    "lead": "Ophthalmology billing services that put the right eye onto each claim line you bill.",
-   "body": "Affinity Core offers ophthalmology billing services for cataract surgery, intravitreal injections, retinal imaging and eye exams. Almost every eye claim depends on which eye, so we put RT and LT on each line, bill anti-VEGF drugs by the milligram with their waste, and track the 90-day global after cataract surgery.",
+   "body": "AffinityCore offers ophthalmology billing services for cataract surgery, intravitreal injections, retinal imaging and eye exams. Almost every eye claim depends on which eye, so we put RT and LT on each line, bill anti-VEGF drugs by the milligram with their waste, and track the 90-day global after cataract surgery.",
    "more": "The codes we see most on ophthalmology claims are 66984 (cataract surgery with lens implant), 67028 (intravitreal injection) and J0178 (aflibercept), and each one is checked against the note before it is sent. Anti-VEGF approvals and step therapy are done before the injection is scheduled and tracked against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: drug units billed per vial, lines with no eye modifier and post-op visits billed inside the global. Certified coders who bill ophthalmology daily code each claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -517,7 +517,7 @@
  "orthopedics": {
   "intro": {
    "lead": "Orthopedic billing that codes the side, the drug and global period on each line.",
-   "body": "Affinity Core provides orthopedic billing services for visits, injections, joint replacements, arthroscopy, imaging and DME. We code the side, the drug and the global period on every line, get MRI and surgery approvals before they’re scheduled, and stop follow-ups from being billed inside a 90-day global.",
+   "body": "AffinityCore provides orthopedic billing services for visits, injections, joint replacements, arthroscopy, imaging and DME. We code the side, the drug and the global period on every line, get MRI and surgery approvals before they’re scheduled, and stop follow-ups from being billed inside a 90-day global.",
    "more": "The codes we see most on orthopedic claims are 20610 (large joint injection), 20611 (large joint injection with ultrasound) and J7325 (hyaluronan such as Synvisc, per mg), and each one is checked against the note before it goes out. MRI and surgery approvals are requested before the patient is scheduled and tracked against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: imaging done before approval, injection visits bundled and hyaluronan units billed wrong. Certified coders who bill orthopedics daily code every claim, with a monthly report on denial rate, days in A/R and collections that we review with you."
   },
   "guide": {
@@ -556,7 +556,7 @@
  "pain-management": {
   "intro": {
    "lead": "Pain management billing services that count every level and side and get approval first.",
-   "body": "Affinity Core provides pain management billing services for epidurals, facet blocks, radiofrequency ablation and neurostimulators. Interventional pain is paid level by level and side by side, and most of it requires approval first, so we document the prior conservative care, count every level and follow Medicare’s LCD frequency limits.",
+   "body": "AffinityCore provides pain management billing services for epidurals, facet blocks, radiofrequency ablation and neurostimulators. Interventional pain is paid level by level and side by side, and most of it requires approval first, so we document the prior conservative care, count every level and follow Medicare’s LCD frequency limits.",
    "more": "The codes we see most on pain management claims are 64483 (transforaminal epidural, lumbar), 64484 (each additional level) and 64493 (lumbar facet joint block), and each one is reviewed against the procedure note before it goes out. Approvals are requested before the patient is scheduled and tracked against the CMS clock of 72 hours urgent and 7 days standard. The leaks we close most often: ablations billed without two qualifying blocks, repeats past frequency limits and levels miscounted. Certified coders who bill pain management daily code every claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -595,7 +595,7 @@
  "pathology": {
   "intro": {
    "lead": "Pathology billing services: each specimen, stain and component billed right.",
-   "body": "Affinity Core provides pathology billing services for surgical pathology, IHC, special stains and cytology. Pathology is billed per specimen, per stain and per component, so we code straight from the report and requisition together, count specimens the way CPT defines them, and split the read from the lab work.",
+   "body": "AffinityCore provides pathology billing services for surgical pathology, IHC, special stains and cytology. Pathology is billed per specimen, per stain and per component, so we code straight from the report and requisition together, count specimens the way CPT defines them, and split the read from the lab work.",
    "more": "The codes we see most on pathology claims are 88305 (surgical pathology, level IV), 88307 (level V) and 88342 (immunohistochemistry, first antibody), and each one is reviewed against the report before it goes out. The leaks we close most often: separate specimens billed as one, IHC billed per slide instead of per antibody, and levels picked from the history instead of the specimen. Certified coders who bill pathology daily code every claim, with a monthly report on denial rate, days in A/R and collections that we review with you."
   },
   "guide": {
@@ -634,7 +634,7 @@
  "pediatrics": {
   "intro": {
    "lead": "Pediatric billing services that get each vaccine dose and screen billed right.",
-   "body": "Affinity Core offers pediatric billing services for well-child visits, vaccines, developmental screenings and sick visits. A toddler’s checkup carries a dozen lines, so we code every one, bill VFC doses the way your state wants, and keep sick care from vanishing into the well visit.",
+   "body": "AffinityCore offers pediatric billing services for well-child visits, vaccines, developmental screenings and sick visits. A toddler’s checkup carries a dozen lines, so we code every one, bill VFC doses the way your state wants, and keep sick care from vanishing into the well visit.",
    "more": "The codes we see most on pediatric claims are 99392 (preventive visit, age 1–4), 90460 (vaccine admin with counseling, first component) and 90461 (each additional component), and each one is checked against the note and the vaccine records before it is submitted. The leaks we close most often: vaccine components left unpaid, developmental and behavioral screens left unbilled, and sick care lost inside well visits. Certified coders who bill pediatrics every day code every claim, with a monthly report on denial rate, days in A/R and collections that we review with you."
   },
   "guide": {
@@ -673,7 +673,7 @@
  "podiatry": {
   "intro": {
    "lead": "Podiatry billing services that prove routine foot care isn’t routine here.",
-   "body": "Affinity Core provides podiatry billing services for routine foot care, nail and callus procedures, wound care and surgery. Routine foot care is only covered when the chart proves it isn’t routine for this patient, so we document class findings, add the Q and toe modifiers, and we track the 60-day frequency.",
+   "body": "AffinityCore provides podiatry billing services for routine foot care, nail and callus procedures, wound care and surgery. Routine foot care is only covered when the chart proves it isn’t routine for this patient, so we document class findings, add the Q and toe modifiers, and we track the 60-day frequency.",
    "more": "The codes we see most on podiatry claims are 11721 (nail debridement, 6 or more), 11720 (nail debridement, 1–5) and 11055 (paring of a single corn or callus), and each one is checked against the note before it goes out. The leaks we close most often: missing Q and toe modifiers, visits inside the 60-day frequency limit and codes stacked on one claim that should be billed alone. Certified coders who bill podiatry daily code every claim, with a monthly report on denial rate, days in A/R and collections that we review with you."
   },
   "guide": {
@@ -712,7 +712,7 @@
  "psychiatry": {
   "intro": {
    "lead": "Psychiatry billing services that capture the med visit and the therapy add-on.",
-   "body": "Affinity Core offers psychiatry billing services for evaluations, medication management with psychotherapy add-ons, long-acting injectables, TMS and Spravato. A medication visit with therapy is two services on a single claim, so we code both, bill injectables by their units, and get TMS approved first.",
+   "body": "AffinityCore offers psychiatry billing services for evaluations, medication management with psychotherapy add-ons, long-acting injectables, TMS and Spravato. A medication visit with therapy is two services on a single claim, so we code both, bill injectables by their units, and get TMS approved first.",
    "more": "The codes we see most on psychiatry claims are 90792 (psychiatric evaluation with medical services), 90833 (30-minute psychotherapy add-on) and 90836 (45-minute add-on), and each one is reviewed against the note before it goes out. TMS and Spravato approvals are requested before the first session and tracked against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: injectable units billed wrong, therapy add-ons left off and the injection itself not billed. Certified coders who bill psychiatry daily code every claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -751,7 +751,7 @@
  "radiology": {
   "intro": {
    "lead": "Radiology billing services that match every approval to the study performed.",
-   "body": "Affinity Core offers radiology billing services for MRI, CT, PET, mammography and ultrasound. Advanced imaging almost always needs approval, and the approval has to match the study done, so we check before each scan, fix the authorization when the protocol changes, and bill the read and the equipment to their owners.",
+   "body": "AffinityCore offers radiology billing services for MRI, CT, PET, mammography and ultrasound. Advanced imaging almost always needs approval, and the approval has to match the study done, so we check before each scan, fix the authorization when the protocol changes, and bill the read and the equipment to their owners.",
    "more": "The codes we see most on radiology claims are 70553 (MRI brain), 74177 (CT abdomen and pelvis) and 77067 (screening mammography), and each one is checked against the report before it is sent. Approvals are requested before the patient is scheduled and tracked against the CMS clock of 72 hours urgent and 7 days standard. The leaks we close most often: studies that outran their approval, components billed to the wrong owner and contrast or add-on codes missed. Certified coders who bill radiology daily code each claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -790,7 +790,7 @@
  "urgent-care": {
   "intro": {
    "lead": "Urgent care billing services that bill each payer the way its contract requires.",
-   "body": "Affinity Core is an urgent care billing company for single clinics and multi-location groups. High volume and many payers mean many rules, so we bill global S9083 claims where the contract says so, itemize everywhere else, and make sure every stitch, splint and swab gets onto every claim.",
+   "body": "AffinityCore is an urgent care billing company for single clinics and multi-location groups. High volume and many payers mean many rules, so we bill global S9083 claims where the contract says so, itemize everywhere else, and make sure every stitch, splint and swab gets onto every claim.",
    "more": "The codes we see most on urgent care claims are S9083 (urgent care global fee), 99204 (new patient visit) and 12002 (simple repair, 2.6–7.5 cm), and each one is reviewed against the record before it goes out. The leaks we close most often: global fees billed where the contract wants itemized claims, returning patients billed as new, and lacerations split that should be summed. Certified coders who bill urgent care every day code every claim, with a monthly report on denial rate, days in A/R and collections that we review with you."
   },
   "guide": {
@@ -829,7 +829,7 @@
  "urology": {
   "intro": {
    "lead": "Urology billing services that get the drug units and components correct.",
-   "body": "Affinity Core offers urology billing services for cystoscopy, urodynamics, prostate biopsy and hormone injections. We code every office procedure to what the note supports, bill urodynamics by component, get approvals for imaging and devices, and stop drug lines from being underpaid.",
+   "body": "AffinityCore offers urology billing services for cystoscopy, urodynamics, prostate biopsy and hormone injections. We code every office procedure to what the note supports, bill urodynamics by component, get approvals for imaging and devices, and stop drug lines from being underpaid.",
    "more": "The codes we see most on urology claims are 52000 (cystoscopy), 51798 (post-void residual) and 51728 (voiding pressure study), and each one is checked against the note before it goes out. Device and imaging approvals are requested before the patient is scheduled and tracked against the CMS clock of 72 hours for urgent and 7 days for standard. The leaks we close most often: drug units billed wrong, urodynamics components missed and same-day visits bundled away. Certified coders who bill urology daily code every claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {
@@ -868,7 +868,7 @@
  "wound-care": {
   "intro": {
    "lead": "Wound care billing services coded by depth, surface area and every centimeter.",
-   "body": "Affinity Core offers wound care billing services for debridement, skin substitutes and hyperbaric oxygen. Wound care is paid by depth and surface area, and skin substitutes by the square centimeter, so we code from the note’s measurements, report all graft used and wasted, and get the approval before the product is opened.",
+   "body": "AffinityCore offers wound care billing services for debridement, skin substitutes and hyperbaric oxygen. Wound care is paid by depth and surface area, and skin substitutes by the square centimeter, so we code from the note’s measurements, report all graft used and wasted, and get the approval before the product is opened.",
    "more": "Our most common wound care codes are 97597 (selective debridement), 11042 (subcutaneous debridement) and 11045 (each additional 20 cm²), and each is reviewed against the measurements before it goes out. Skin substitute approvals are requested before the product is applied and tracked against the CMS clock of 72 hours urgent and 7 days standard. Leaks we close most often: graft waste left off, wounds billed separately instead of summed, and the wrong depth coded. Certified coders who bill wound care daily code every claim, with a monthly report on denial rate, days in A/R and collections."
   },
   "guide": {

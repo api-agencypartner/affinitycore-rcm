@@ -19,7 +19,7 @@ import { SceneCover } from '../components/BlogCover';
 import { BlogArt } from '../components/BlogArt';
 
 const setMeta = (title: string, desc: string) => {
-  document.title = `${title} · Affinity Core`;
+  document.title = `${title} · AffinityCore`;
   let m = document.querySelector('meta[name="description"]');
   if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
   m.setAttribute('content', desc);

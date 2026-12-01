@@ -418,7 +418,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
   const intro = { ...serviceIntro(s), ...c.intro };
   const source = c.source ?? `service:${s.slug}`;
   useEffect(() => {
-    document.title = c.title ?? `${s.seoTitle} · Affinity Core`;
+    document.title = c.title ?? `${s.seoTitle} · AffinityCore`;
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', s.seoDescription);

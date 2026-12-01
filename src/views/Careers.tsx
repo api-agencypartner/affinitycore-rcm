@@ -6,44 +6,16 @@ import { Eyebrow, Req, SplitWords, Reveal } from '../components/ui';
 import { FAQ } from '../sections/Closing';
 import { ROLES, TEAMS, LADDER, PERKS, HIRING, CAREER_FAQS, type Role } from '../data/careers';
 import { ease, vp } from '../motion';
-import { useMotionOff } from '../motionPref';
+import { CareersTeam } from '../components/CareersTeam';
 
 const setMeta = () => {
-  document.title = 'Careers in Medical Billing & RCM · Affinity Core';
+  document.title = 'Careers in Medical Billing & RCM · AffinityCore';
   let m = document.querySelector('meta[name="description"]');
   if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-  m.setAttribute('content', 'Open roles in medical billing, coding, A/R, denials and credentialing at Affinity Core, a US-based revenue cycle team in Plano, Texas.');
+  m.setAttribute('content', 'Open roles in medical billing, coding, A/R, denials and credentialing at AffinityCore, a U.S.-based revenue cycle team in Plano, Texas.');
 };
 
 /* ---------- Hero: a day of wins on the team ---------- */
-const WINS: [string, string, string][] = [
-  ['Denials', 'CO-97 appeal won', '+$1,240'],
-  ['Credentialing', 'Dr. Patel enrolled with Aetna', 'Effective 10/01'],
-  ['Coding', '146 visits coded, audit passed', '99.2%'],
-  ['A/R', '90+ day bucket worked down', '−12%'],
-  ['Prior auth', 'MRI approved inside 72 hours', 'Approved'],
-  ['Posting', 'Underpayment caught on ERA', '+$55.20'],
-];
-function Wins() {
-  const [k, setK] = useState(0);
-  const motionOff = useMotionOff();
-  useEffect(() => { if (motionOff) return; const id = setInterval(() => setK((v) => (v + 1) % WINS.length), 2200); return () => clearInterval(id); }, [motionOff]);
-  const rows = [0, 1, 2, 3].map((o) => WINS[(k + o) % WINS.length]);
-  return (
-    <div className="cw w-card [border-radius:2.6rem] [backdrop-filter:blur(1.6rem)] [color:var(--navy)] [padding:2.4rem] [background:#fff] [border:1px_solid_#ece8fa] [box-shadow:0_3rem_8rem_-3rem_rgba(57,_28,_160,_0.25)] [@media(max-width:_640px)]:[padding:1.8rem]">
-      <div className="cw__head [display:flex] [justify-content:space-between] [align-items:baseline] [font-size:max(1.5rem,14px)] [color:#575568] [margin-bottom:1.2rem] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.8rem] [&_i]:[width:0.7rem] [&_i]:[height:0.7rem] [&_i]:[border-radius:50%] [&_i]:[background:var(--purple)] [&_i]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.16)] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.1rem,11px)] [&_small]:[color:#686573] [&_small]:[text-transform:uppercase]"><span><i />Today on the team</span><small>Sample day</small></div>
-      <ul className="cw__list [mask-image:linear-gradient(180deg,#000_62%,transparent_100%)] [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6] [display:flex] [flex-direction:column] [gap:0.8rem] [height:27.6rem] [overflow:hidden] [&_li]:[display:grid] [&_li]:[grid-template-columns:11rem_1fr_auto] [&_li]:[align-items:center] [&_li]:[gap:1.2rem] [&_li]:[padding:1.6rem_1.8rem] [&_li]:[border-radius:1.4rem] [&_li]:[background:#f8f6ff] [&_li]:[border:1px_solid_#efebfb] [&_li]:[font-size:max(1.5rem,14px)] [&_b]:[font-weight:500] [&_b]:[color:var(--ink-2)] [&_em]:[font-style:normal] [&_em]:[font-family:var(--f-mono)] [&_em]:[font-size:max(1.3rem,13px)] [&_em]:[color:var(--purple)] [&_em]:[font-weight:600] [@media(max-width:_640px)]:[height:auto] [@media(max-width:_640px)]:[max-height:34rem] [@media(max-width:_640px)]:[&_li]:[grid-template-columns:minmax(0,_1fr)_auto] [@media(max-width:_640px)]:[&_li]:[gap:0.4rem_1rem] [@media(max-width:_640px)]:[&_li]:[padding:1.2rem_1.4rem] [@media(max-width:_640px)]:[&_b]:[font-size:max(1.5rem,14px)] [@media(max-width:_640px)]:[&_b]:[line-height:1.35]">
-        <AnimatePresence initial={false} mode="popLayout">
-          {rows.map(([t, w, v], i) => (
-            <motion.li key={w} layout initial={{ opacity: 0, y: -24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} transition={{ duration: 0.6, ease: ease.out }} className={i === 0 ? String.raw`is-new [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6] [.cw\_\_list_li&]:[background:#fff] [.cw\_\_list_li&]:[border-color:var(--purple)] [.cw\_\_list_li&]:[box-shadow:0_1rem_2.4rem_rgba(106,_65,_249,_0.12)]` : ''}>
-              <span className="cw__tag [font-family:var(--f-mono)] [font-size:max(1.1rem,11px)] [text-transform:uppercase] [color:var(--purple)] [@media(max-width:_640px)]:[grid-column:1_/_-1]">{t}</span><b>{w}</b><em>{v}</em>
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </ul>
-    </div>
-  );
-}
 
 /* ---------- Open roles ---------- */
 function RoleRow({ r, open, onToggle }: { r: Role; open: boolean; onToggle: () => void }) {
@@ -183,17 +155,17 @@ export function CareersPage() {
           <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ Careers</motion.p>
           <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['Do the work that', 'gets doctors paid.']} bold={['paid.']} />
           <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>
-            We’re a 30+ person, US-based revenue cycle team in Plano, Texas. Every claim we get right is a practice that gets paid for the care it gave.
+            We’re a 30+ person, U.S.-based revenue cycle team in Plano, Texas. Every claim we get right is a practice that gets paid for the care it gave.
           </motion.p>
           <motion.div className="ch__stats [display:flex] [gap:4rem] [margin-top:0.8rem] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:4rem] [&_b]:[letter-spacing:-0.1rem] [&_b]:[color:var(--ink-2)] [&_small]:[font-size:max(1.4rem,14px)] [&_small]:[color:#6b6f7c]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 }}>
             <div><b>30+</b><small>people on the team</small></div>
-            <div><b>US</b><small>based, in Plano, TX</small></div>
+            <div><b>U.S.</b><small>based, in Plano, TX</small></div>
             <div><b>{ROLES.length}</b><small>open roles</small></div>
           </motion.div>
           <motion.a href="#roles" className="ct-submit ch__cta [display:inline-flex] [align-items:center] [justify-content:center] [gap:1rem] [height:5.6rem] [border-radius:6rem] [color:#fff] [font-weight:500] [font-size:max(1.9rem,16px)] [transition:background_0.3s] [&:hover]:[background:#5a32ec] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [background:var(--grad)] [width:auto] [align-self:flex-start] [padding-inline:3.2rem] [margin-top:0.8rem] [.jr2\_\_form_&]:[margin-top:0] [.jr2\_\_form_&]:[width:auto] [.jr2\_\_form_&]:[padding-inline:2.4rem] [.jr2\_\_form_&]:[height:5.2rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1 }}>See open roles <ArrowRight size={18} /></motion.a>
         </div>
-        <motion.div className="ch__stage [position:relative] [padding:4rem] [border-radius:3.2rem] [background:radial-gradient(120%_90%_at_85%_10%,_#ede6ff_0%,_#f6f3ff_45%,_#fbfaff_100%)] [border:1px_solid_var(--lav-border)]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.4 }}>
-          <Wins />
+        <motion.div className="ch__stage [position:relative] [@media(max-width:_1099px)]:[max-width:64rem] [@media(max-width:_1099px)]:[margin-inline:auto] [@media(max-width:_1099px)]:[width:100%]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.4 }}>
+          <CareersTeam />
         </motion.div>
       </section>
 

@@ -66,11 +66,11 @@
    "whenClose": "The benefits of outsourced medical coding show in fewer denials and cleaner audits. Hand over coding, keep billing in-house; start here."
   },
   "intro": {
-   "lead": "Medical coding services for US practices, by certified medical coders.",
+   "lead": "Medical coding services for U.S. practices, by certified medical coders.",
    "body": "Hand us the charts and our certified medical coders return claims coded to the note: CPT, ICD-10 and HCPCS, E/M levels to MDM rules, modifiers checked, a query when a note is unclear.",
    "more": "Medical coding happens right after the visit, so a code that doesn’t match the note returns later as a denial, a downcode, or an audit finding. Our medical coding services cover CPT, ICD-10-CM and HCPCS coding, E/M leveling to current MDM guidelines, NCCI edit and modifier checks, and provider queries when notes are unclear. A certified coder (CPC or CCS) owns your account and reports accuracy, denials by code and provider feedback each month. Outsource medical coding alone or with billing; it starts with a free review of 20 of your charts."
   },
-  "title": "Medical Coding Services | Certified Coders | Affinity Core",
+  "title": "Medical Coding Services | Certified Coders | AffinityCore",
   "description": "Outsource medical coding to certified CPC and CCS coders. CPT, ICD-10 and HCPCS codes the documentation supports, so claims pay on the first pass.",
   "heroTitle": [
    "Medical coding that",
@@ -139,11 +139,11 @@
    "whenClose": "The benefits of end-to-end revenue cycle management show in one report. Hand off all or part of the cycle; start with a free assessment."
   },
   "intro": {
-   "lead": "Revenue cycle management services for US practices, run by one accountable team.",
+   "lead": "Revenue cycle management services for U.S. practices, run by one accountable team.",
    "body": "Hand us the revenue cycle and one team runs it inside your systems: eligibility, credentialing, charge capture, coding, billing, posting, denials and A/R, with one monthly report.",
    "more": "Revenue cycle management covers everything from eligibility to the last dollar collected, so a miss at any stage shows up later as a denial or a late payment. Our RCM services include eligibility checks, credentialing, charge entry, certified coding, claim submissions, payment posting, denials and A/R. An account manager and specialist team own your account and report your KPIs against target every month. It starts with a free revenue assessment of one month of your data."
   },
-  "title": "Revenue Cycle Management Services | Affinity Core",
+  "title": "Revenue Cycle Management Services | AffinityCore",
   "description": "End-to-end revenue cycle management services: credentialing, coding, billing, posting, denials and A/R run by one team in your systems, one monthly report.",
   "turnaround": "Daily queues, monthly KPI review",
   "platformsLines": [
@@ -212,11 +212,11 @@
    "whenClose": "The benefits of outsourced charge entry show in same-day claims. Hand over charge entry alone, keep billing in-house; start with a week."
   },
   "intro": {
-   "lead": "Charge entry services for US practices, logged and reconciled daily.",
+   "lead": "Charge entry services for U.S. practices, logged and reconciled daily.",
    "body": "Hand us superbills and encounters and we turn every one into full claim lines the same day: CPT and units, modifiers, NDCs, and a daily check that every scheduled visit has a charge.",
    "more": "Charge entry in medical billing happens right after the visit, so a missed service or a wrong unit never reaches the payer and is never paid for. Our charge entry services cover daily entry from superbills and EHR, encounter-to-charge reconciliation, unit, modifier and NDC checks, and charge lag tracked by provider. A dedicated charge entry specialist owns your account and reports missed charges and charge lag each month. Outsource charge entry alone or with coding and billing; it starts with a free review of one week of your superbills."
   },
-  "title": "Charge Entry Services for Medical Practices | Affinity Core",
+  "title": "Charge Entry Services for Medical Practices | AffinityCore",
   "description": "Charge entry services in medical billing: same-day entry from superbills and EHR, encounter reconciliation and unit checks, so every service gets billed.",
   "workTitle": "Charge capture, line by line.",
   "turnaround": "Same day as the visit",
@@ -286,11 +286,11 @@
    "whenClose": "The benefits of outsourced denial management show in your recovered dollars. Hand over denials alone, keep billing in-house; start here."
   },
   "intro": {
-   "lead": "Denial management services for US practices, from our denial specialists.",
+   "lead": "Denial management services for U.S. practices, from our denial specialists.",
    "body": "Hand us the denial queue and we work every claim to a result: decode the payer reason, correct and resubmit, appeal with clinical support, then fix the root cause. Appeals and follow-up are never billed extra.",
    "more": "Denial management in medical billing starts the day a denial posts, because every payer sets a deadline to correct or appeal. Our denial management services cover the denial queue worked daily, corrected claims and resubmissions, written appeals with clinical support, and payer follow-up to resolution. A dedicated denial specialist owns your account and reports your denial rate, top reasons and dollars recovered every month. Outsource denied claims alone or the whole cycle; it starts with a free review of 90 days of denials."
   },
-  "title": "Denial Management Services for Practices | Affinity Core",
+  "title": "Denial Management Services for Practices | AffinityCore",
   "description": "Denial management services that work every denied claim back to paid, appeal when it’s worth it, and fix the root cause. Free review of 90 days of denials.",
   "workTitle": "Denial management, every day.",
   "turnaround": "Worked the day it posts",
@@ -364,11 +364,11 @@
    "whatTitle": "What is a medical billing audit?"
   },
   "intro": {
-   "lead": "Medical billing audit services for US clinics, led by senior certified coders.",
+   "lead": "Medical billing audit services for U.S. clinics, led by senior certified coders.",
    "body": "We sample claims across providers and payers, re-code each one from the note, compare payments with contracts, and price every finding in dollars with a fix your team can act on.",
    "more": "A medical billing audit looks at the whole revenue cycle, from the note to the last dollar collected. Our medical billing audit services cover a claim sample across providers and payers, a coding and documentation review, a denial and underpayment review, and compliance risk flags. A senior certified coder leads each audit and delivers a written report, findings in dollars and a readout call. It stands on its own, whether or not you outsource anything to us."
   },
-  "title": "Medical Billing & Coding Audit Services | Affinity Core",
+  "title": "Medical Billing & Coding Audit Services | AffinityCore",
   "description": "Medical billing audit services: an independent review of coding, documentation, claims and payments, with every finding priced in dollars and a fix list.",
   "workTitle": "The full audit, line by line.",
   "turnaround": "Report date set at kickoff",
@@ -427,11 +427,11 @@
    "whenClose": "The benefits of outsourced credentialing show in on-time starts. Hand off enrollments alone, keep billing in-house; start with a review."
   },
   "intro": {
-   "lead": "Medical credentialing services for US practices, from application to revalidation.",
+   "lead": "Medical credentialing services for U.S. practices, from application to revalidation.",
    "body": "Hand us your providers, and we build one clean CAQH profile, file with every payer that same week, follow up on a fixed schedule, and confirm every effective date before the first claim.",
    "more": "Credentialing and payer enrollment happen before the first visit, so a provider who isn’t enrolled can see patients and still never get paid. Our medical credentialing services cover a CAQH profile built and maintained, Medicare, Medicaid and commercial enrollment, application follow-up until approval, effective dates loaded in your billing system, and a revalidation and expiry calendar. A dedicated credentialing specialist owns your account and reports status by provider and payer every two weeks. It starts with a free review of where each of your providers stands."
   },
-  "title": "Medical Credentialing & Payer Enrollment | Affinity Core",
+  "title": "Medical Credentialing & Payer Enrollment | AffinityCore",
   "description": "Medical credentialing and payer enrollment services: CAQH kept current and every application tracked to a confirmed effective date with each payer.",
   "turnaround": "Applications filed in week one",
   "platformsLines": [
@@ -499,11 +499,11 @@
    "whenClose": "The benefits of outsourced payment posting show in caught short pays. Hand off posting alone, keep billing in-house; start with a month."
   },
   "intro": {
-   "lead": "Payment posting services for US practices, synced to the deposit daily.",
+   "lead": "Payment posting services for U.S. practices, synced to the deposit daily.",
    "body": "Hand us ERAs, EOBs and lockbox files and we post every payment line by line, balance it to the bank deposits, compare every allowed amount with your contracts, and route hidden denials straight to follow-up.",
    "more": "Payment posting in medical billing happens when the payer responds, so a short pay or hidden denial missed here is often written off. Our payment posting services cover ERA auto-posting with exception handling, manual EOB and lockbox posting, daily deposit reconciliation, and contract checks on every allowed amount. A dedicated payment poster owns your account and reports underpayments, unapplied cash and denials found in remits every month. Outsource posting alone or the entire cycle; it starts with a free review of one month of remits."
   },
-  "title": "Payment Posting Services for Practices | Affinity Core",
+  "title": "Payment Posting Services for Practices | AffinityCore",
   "description": "Payment posting services: ERAs and EOBs posted line by line, balanced to the deposit and checked against your contracts, so short pays surface that day.",
   "turnaround": "Posted the day the remit lands",
   "platformsLines": [
@@ -549,7 +549,7 @@
     "Most practices pay a percentage of what we collect, so we’re paid when you are. The rate depends on your A/R balance, its age and the payer mix. Backlogs can be quoted separately after a review."
    ],
    "1": [
-    "How long does it take to switch A/R recovery to Affinity Core?",
+    "How long does it take to switch A/R recovery to AffinityCore?",
     "Usually 30 to 45 days. We sign a BAA, get access to your PM system and portals, review your aging report and filing limits, then work oldest and largest claims first while your staff keeps billing new claims."
    ],
    "6": [
@@ -573,11 +573,11 @@
    "whenClose": "The benefits of outsourced A/R recovery show in cash from aged claims. Hand off A/R alone, keep billing in-house; start with your aging."
   },
   "intro": {
-   "lead": "A/R recovery services for US practices, worked oldest-largest first.",
+   "lead": "A/R recovery services for U.S. practices, worked oldest-largest first.",
    "body": "Hand us your aging report and we work every open claim, oldest and largest first: payer calls and portals, corrected claims and appeals, inside each filing limit, until it pays or closes.",
    "more": "A/R recovery in medical billing happens during follow-up, when a claim has gone unpaid long enough to need a person on it. Our A/R recovery services cover backlog review and prioritization, payer calls, portals and resubmissions, appeals inside filing limits, coordination-of-benefits fixes, and write-off recommendations with reasons. A dedicated A/R specialist owns your account and reports aging buckets, collected and closed claims every week. It starts with a free, claim-by-claim review of your aging report."
   },
-  "title": "A/R Recovery Services for Medical Practices | Affinity Core",
+  "title": "A/R Recovery Services for Medical Practices | AffinityCore",
   "description": "A/R recovery services that work aged and denied claims, oldest and largest first, inside each payer’s filing limits, until they pay or close with a reason.",
   "turnaround": "Oldest, largest claims first",
   "platformsLines": [
@@ -629,11 +629,11 @@
    "whenClose": "The benefits of peer-to-peer support show up in overturned denials. Hand us the prep and the appeals, keep the call with your physician."
   },
   "intro": {
-   "lead": "Peer-to-peer review services for US practices, prepped by auth specialists.",
+   "lead": "Peer-to-peer review services for U.S. practices, prepped by auth specialists.",
    "body": "Hand us medical-necessity and prior authorization denials and we request the peer-to-peer review the same day, build the case from the chart and guidelines, brief your physician in one page, and appeal if the plan upholds it.",
    "more": "A peer-to-peer review happens during follow-up, after a payer denies or pends care as not medically necessary, and the window to ask can be short. Our peer-to-peer review services cover denial and pend letters logged the same day, the call booked inside the payer’s window, a case packet with summary, chart evidence and guidelines, a one-page physician brief, and a written or expedited appeal if the denial is upheld. A prior auth and appeals specialist owns your account and reports requests, approvals, upheld and appealed cases every month. It starts with a free review."
   },
-  "title": "Peer-to-Peer Review Services for Practices | Affinity Core",
+  "title": "Peer-to-Peer Review Services for Practices | AffinityCore",
   "description": "Peer-to-peer review support: we book the call inside the payer’s window, build the clinical case, brief your physician and file the appeal if it’s upheld.",
   "platformsLines": [
    "Peer-to-peer prep",

@@ -1,7 +1,7 @@
 /**
  * State pages (Strapi later: collection "States"). Built for local SEO and PPC landing traffic:
  * every page names the state's own Medicare contractor, Medicaid program and prompt-pay law.
- * Regulatory facts are sourced (links below); anything about Affinity Core's own coverage is marked.
+ * Regulatory facts are sourced (links below); anything about AffinityCore's own coverage is marked.
  */
 export type StateFact = { k: string; title: string; body: string; src?: { label: string; href: string } };
 export type StatePage = {
@@ -56,7 +56,7 @@ const HAND: StatePage[] = [
     seoTitle: 'Medical Billing Services in Florida | Florida RCM Company',
     seoDescription: 'Medical billing for Florida practices: First Coast (JN) Medicare, Statewide Medicaid Managed Care plans and Florida’s 20-day prompt-pay rule tracked on every claim.',
     heroTitle: ['Medical billing for', 'Florida practices.'], heroAccent: 'Florida',
-    heroSub: 'Medicare Advantage-heavy payer mix, Statewide Medicaid Managed Care plans and a 20-day prompt-pay rule. We bill Florida practices with all three built into the workflow, US-based and on Eastern Time.',
+    heroSub: 'Medicare Advantage-heavy payer mix, Statewide Medicaid Managed Care plans and a 20-day prompt-pay rule. We bill Florida practices with all three built into the workflow, U.S.-based and on Eastern Time.',
     chips: [['Medicare', 'First Coast · JN'], ['Medicaid', 'SMMC plans'], ['Prompt pay', '20 days electronic']],
     facts: [
       { k: 'Medicare', title: 'First Coast Service Options, Jurisdiction N', body: 'Florida Medicare Part B claims go to First Coast. We follow its edits and local coverage determinations, and work denials through its portal.', src: { label: 'CMS, MACs by state', href: 'https://www.cms.gov/files/document/macs-state-pdf' } },
@@ -67,14 +67,14 @@ const HAND: StatePage[] = [
     cities: ['Miami', 'Tampa', 'Orlando', 'Jacksonville', 'Fort Lauderdale', 'Naples'],
     specialties: ['cardiology', 'dermatology', 'ophthalmology', 'orthopedics', 'internal-medicine', 'oncology', 'podiatry', 'urology'],
     faqs: [
-      ['Do you work with Florida practices remotely?', 'Yes. We’re a US-based team that works inside your EHR and payer portals, on Eastern Time for Florida clients, with a dedicated contact. ' + CONFIRM],
+      ['Do you work with Florida practices remotely?', 'Yes. We’re a U.S.-based team that works inside your EHR and payer portals, on Eastern Time for Florida clients, with a dedicated contact. ' + CONFIRM],
       ['Do you bill Florida Medicaid managed care plans?', 'Yes. We verify which SMMC plan each patient is in before the visit and follow that plan’s authorization and timely-filing rules.'],
       ['How fast do Florida payers have to pay?', 'State-regulated insurers have 20 days for electronic claims and 40 days for paper to pay, deny or contest, and must pay or deny within 90 or 120 days. Late claims accrue 12% simple interest a year.'],
       ['Which Medicare contractor handles Florida?', 'First Coast Service Options, Jurisdiction N. We follow its local coverage determinations and work denials through its portal.'],
       ['Can you help with Medicare Advantage denials?', 'Yes. Medical-necessity denials get a prepared peer-to-peer review and, if upheld, a written appeal with the clinical case attached.'],
     ],
     tz: 'America/New_York', tzName: 'Eastern Time',
-    local: 'Your Florida account is covered on Eastern Time by a named US-based specialist who works inside your EHR and payer portals. ' + CONFIRM,
+    local: 'Your Florida account is covered on Eastern Time by a named U.S.-based specialist who works inside your EHR and payer portals. ' + CONFIRM,
     closing: { eyebrow: '/ Free Florida revenue review', lines: ['Florida payers, Florida rules.', 'See what you’re leaving unpaid.'] },
   },
   {
@@ -82,7 +82,7 @@ const HAND: StatePage[] = [
     seoTitle: 'Medical Billing Services in California | California RCM Company',
     seoDescription: 'Medical billing for California practices: Noridian (JE) Medicare, Medi-Cal managed care and the 2026 30-calendar-day claim payment rule tracked on every claim.',
     heroTitle: ['Medical billing for', 'California practices.'], heroAccent: 'California',
-    heroSub: 'Noridian Medicare, Medi-Cal managed care and a claim-payment clock that tightened in 2026. We bill California practices with each payer’s rules built in, US-based and available on Pacific Time.',
+    heroSub: 'Noridian Medicare, Medi-Cal managed care and a claim-payment clock that tightened in 2026. We bill California practices with each payer’s rules built in, U.S.-based and available on Pacific Time.',
     chips: [['Medicare', 'Noridian · JE'], ['Medicaid', 'Medi-Cal plans'], ['Prompt pay', '30 calendar days']],
     facts: [
       { k: 'Medicare', title: 'Noridian Healthcare Solutions, Jurisdiction E', body: 'California Medicare Part B claims go to Noridian. We follow its edits and local coverage determinations and use its portal for status and appeals.', src: { label: 'CMS, MACs by state', href: 'https://www.cms.gov/files/document/macs-state-pdf' } },
@@ -93,14 +93,14 @@ const HAND: StatePage[] = [
     cities: ['Los Angeles', 'San Diego', 'San Francisco Bay Area', 'Sacramento', 'Orange County', 'Fresno'],
     specialties: ['internal-medicine', 'mental-health', 'dermatology', 'pediatrics', 'cardiology', 'ophthalmology', 'psychiatry', 'urgent-care'],
     faqs: [
-      ['Do you work with California practices?', 'Yes. We’re a US-based team that works inside your EHR and payer portals, with a contact available on Pacific Time. ' + CONFIRM],
+      ['Do you work with California practices?', 'Yes. We’re a U.S.-based team that works inside your EHR and payer portals, with a contact available on Pacific Time. ' + CONFIRM],
       ['Do you bill Medi-Cal managed care?', 'Yes. We confirm which Medi-Cal plan, and which IPA or medical group if delegated, is responsible before the visit, then bill and follow up with that entity.'],
       ['What changed in California claim payment in 2026?', 'AB 3275 set one 30-calendar-day deadline for health plans and insurers to pay, contest or deny claims, replacing the older 30- and 45-working-day timelines.'],
       ['Which Medicare contractor handles California?', 'Noridian Healthcare Solutions, Jurisdiction E.'],
       ['Can you bill IPAs and medical groups?', 'Yes. Delegated HMO claims go to the IPA or medical group responsible, and we track their payment timelines the same way we track the plans’.'],
     ],
     tz: 'America/Los_Angeles', tzName: 'Pacific Time',
-    local: 'Your California account is covered on Pacific Time by a named US-based specialist who works inside your EHR, payer and IPA portals. ' + CONFIRM,
+    local: 'Your California account is covered on Pacific Time by a named U.S.-based specialist who works inside your EHR, payer and IPA portals. ' + CONFIRM,
     closing: { eyebrow: '/ Free California revenue review', lines: ['California payers, California rules.', 'See what you’re leaving unpaid.'] },
   },
 ];

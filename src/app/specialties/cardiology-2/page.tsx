@@ -4,7 +4,7 @@ import { Redirect } from '../../../components/Redirect';
 /* Pilot URL for the proof folds. The folds are now on every specialty page,
    so this page only forwards to the live cardiology page (noindex, canonical there). */
 export const metadata: Metadata = {
-  title: 'Cardiology Billing Services | Affinity Core',
+  title: 'Cardiology Billing Services | AffinityCore',
   alternates: { canonical: '/specialties/cardiology/' },
   robots: { index: false, follow: true },
 };

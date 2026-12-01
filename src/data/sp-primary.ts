@@ -169,7 +169,7 @@ const URGENT: SpecialtyFull = {
   faqs: [
     ['Can you handle payers that want S9083?', 'Yes. We set up each payer’s billing format from its contract, so global-fee payers get S9083 and everyone else gets itemized claims.'],
     ['Do you work with multi-location groups?', `Yes. We bill by location and check new-patient status across all of them under the same tax ID. ${CONFIRM}`],
-    ['How fast do you get claims out?', 'Fast. Our team is US-based and works in your time zone, so claims go out soon after each visit, within the turnaround set in your service agreement.'],
+    ['How fast do you get claims out?', 'Fast. Our team is U.S.-based and works in your time zone, so claims go out soon after each visit, within the turnaround set in your service agreement.'],
     ACCESS_FAQ,
   ],
   closing: { eyebrow: '/ Free urgent care claim review', lines: ['Send us a month', 'of urgent care claims.'] },

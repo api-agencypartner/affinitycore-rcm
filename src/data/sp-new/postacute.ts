@@ -24,7 +24,7 @@ const HOME: NewSpecialty = {
   codesIntro: 'Home health claims are built on paperwork that happens outside the visit. Most lost money is a deadline or a signature, not a coding question.',
   intro: {
     lead: 'Home health billing services for Medicare-certified home health agencies.',
-    body: 'Affinity Core provides home health billing for agencies of every size: notices of admission filed on time, OASIS and diagnosis coding reviewed so periods group under PDGM, visits tracked against LUPA thresholds, face-to-face encounters and plans of care chased for signature, and final claims sent for every 30-day period. Medicare Advantage authorizations and Medicaid home care are handled to each plan’s rules.',
+    body: 'AffinityCore provides home health billing for agencies of every size: notices of admission filed on time, OASIS and diagnosis coding reviewed so periods group under PDGM, visits tracked against LUPA thresholds, face-to-face encounters and plans of care chased for signature, and final claims sent for every 30-day period. Medicare Advantage authorizations and Medicaid home care are handled to each plan’s rules.',
     more: 'The items we watch most on home health claims are the HIPPS code (the PDGM group), the notice of admission and the LUPA threshold, each checked before the period’s final claim goes out. The leaks we close most often: late NOAs, periods that fall one visit short of the LUPA line and final claims held for unsigned orders. Certified coders who bill home health every day work each claim, with a monthly report on unbilled periods, denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -94,7 +94,7 @@ const NURSING: NewSpecialty = {
   codesIntro: 'Nursing home billing is a monthly census turned into claims. The money is lost in the census: days, payers and liabilities that don’t match the state’s records.',
   intro: {
     lead: 'Nursing home billing services for long-term care and skilled nursing facilities.',
-    body: 'Affinity Core provides nursing home billing for long-term care facilities: monthly Medicaid room and board with patient liability, Medicaid pending applications tracked to approval, bed holds and leave days to each state’s limits, Medicare Part B therapy and supplies for long-stay residents, Medicare Advantage and private pay. Census is reconciled every month before claims go out, so every day is billed to the right payer.',
+    body: 'AffinityCore provides nursing home billing for long-term care facilities: monthly Medicaid room and board with patient liability, Medicaid pending applications tracked to approval, bed holds and leave days to each state’s limits, Medicare Part B therapy and supplies for long-stay residents, Medicare Advantage and private pay. Census is reconciled every month before claims go out, so every day is billed to the right payer.',
     more: 'The items we see most on nursing home claims are revenue code 0120 (semi-private room and board), value code 31 (patient liability) and 22X claims for Part B services, each checked against the census and the state’s records before billing. The leaks we close most often: Medicaid pending accounts left unbilled, patient liability out of date and Part B therapy never billed for long-stay residents. Certified billers who work long-term care every day handle each claim, with a monthly report on pending applications, aged A/R and collections by payer.',
   },
   tpl: {
@@ -171,7 +171,7 @@ const SNF: NewSpecialty = {
   codesIntro: 'SNF claims are monthly and sequential. Every one depends on the assessment, the qualifying stay and what was billed the month before.',
   intro: {
     lead: 'Skilled nursing facility billing for Medicare Part A and Medicare Advantage stays.',
-    body: 'Affinity Core provides SNF billing for skilled stays: PDPM claims built from the 5-day MDS and its HIPPS code, qualifying stays and skilled need documented at admission, coinsurance billed from day 21, consolidated billing kept in order with outside vendors, and interrupted stays and benefit periods tracked. Medicare Advantage authorizations and continued-stay reviews are handled plan by plan.',
+    body: 'AffinityCore provides SNF billing for skilled stays: PDPM claims built from the 5-day MDS and its HIPPS code, qualifying stays and skilled need documented at admission, coinsurance billed from day 21, consolidated billing kept in order with outside vendors, and interrupted stays and benefit periods tracked. Medicare Advantage authorizations and continued-stay reviews are handled plan by plan.',
     more: 'The items we watch most on SNF claims are the HIPPS code from the MDS, the 21X claim sequence and the qualifying stay dates, each checked before the month’s claim goes out. The leaks we close most often: HIPPS codes that don’t match the assessment, outside vendor bills paid by the SNF without review and coinsurance never sent to the secondary payer. Certified billers who work post-acute care every day handle each claim, with a monthly report on Part A days, denial rate and collections.',
   },
   tpl: {
@@ -241,7 +241,7 @@ const HOSPICE: NewSpecialty = {
   codesIntro: 'Hospice claims are monthly, per day and per level of care. Most problems are a date: an election, a certification or a benefit period.',
   intro: {
     lead: 'Hospice billing services for Medicare-certified hospice agencies.',
-    body: 'Affinity Core provides hospice billing for hospices of every size: notices of election filed within five days, routine home care billed at the right rate before and after day 60, continuous home care, respite and general inpatient days, service intensity add-on visits in the last week of life, room and board passed through for nursing home residents, and the Medicare cap tracked through the year. Certifications and face-to-face encounters are tracked by benefit period.',
+    body: 'AffinityCore provides hospice billing for hospices of every size: notices of election filed within five days, routine home care billed at the right rate before and after day 60, continuous home care, respite and general inpatient days, service intensity add-on visits in the last week of life, room and board passed through for nursing home residents, and the Medicare cap tracked through the year. Certifications and face-to-face encounters are tracked by benefit period.',
     more: 'The codes we see most on hospice claims are revenue codes 0651 (routine home care), 0656 (general inpatient care) and G0299 for service intensity visits, each checked against the record before the monthly claim goes out. The leaks we close most often: late NOEs, missed face-to-face encounters at the third benefit period and last-week visits without times. Certified billers who work hospice every day handle each claim, with a monthly report on census, cap position, denial rate and collections.',
   },
   tpl: {
@@ -318,7 +318,7 @@ const PALLIATIVE: NewSpecialty = {
   codesIntro: 'Palliative claims are mostly time and setting. The extra rules come from hospice: who the patient’s hospice is and how the visit relates to it.',
   intro: {
     lead: 'Palliative care billing services for physician and nurse practitioner practices.',
-    body: 'Affinity Core provides palliative care billing for community and hospital-based palliative teams: home, assisted living, nursing facility and hospital visits coded by setting and time, advance care planning, prolonged services, principal and chronic care management, and visits to patients on hospice billed with GV or GW. Hospice status is checked before visits, so claims go to the right payer the first time.',
+    body: 'AffinityCore provides palliative care billing for community and hospital-based palliative teams: home, assisted living, nursing facility and hospital visits coded by setting and time, advance care planning, prolonged services, principal and chronic care management, and visits to patients on hospice billed with GV or GW. Hospice status is checked before visits, so claims go to the right payer the first time.',
     more: 'The codes we see most on palliative care claims are 99497 (advance care planning), 99350 (high-level home visit) and G2212 (prolonged service for Medicare), each checked against the note before it goes out. The leaks we close most often: ACP time never billed, home visits on office codes and hospice patients’ visits denied for a missing modifier. Certified coders who bill palliative care every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {

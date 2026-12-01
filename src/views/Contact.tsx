@@ -72,7 +72,7 @@ function Form() {
           <motion.div key="ok" className="ct-ok [display:flex] [flex-direction:column] [align-items:flex-start] [gap:1.6rem] [min-height:50rem] [justify-content:center] [&_h3]:[font-weight:500] [&_h3]:[font-size:4rem] [&_h3]:[letter-spacing:-0.08rem] [&_h3]:[color:var(--ink-2)] [&_p]:[font-size:max(1.8rem,16px)] [&_p]:[line-height:1.55] [&_p]:[color:#4a4f63] [&_p]:[max-width:48rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: ease.out }}>
             <motion.span className="ct-ok__tick [width:7.2rem] [height:7.2rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [background:var(--grad)] [border-color:transparent]" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 16, delay: 0.1 }}><Check size={32} strokeWidth={2.5} /></motion.span>
             <h3>Thanks{name ? `, ${name.split(' ').slice(-1)[0]}` : ''}. We’ve got it.</h3>
-            <p>A US-based billing specialist will reach out in your time zone to set up your call.</p>
+            <p>A U.S.-based billing specialist will reach out in your time zone to set up your call.</p>
             <button className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]" onClick={() => setSent(false)}>Send another request</button>
           </motion.div>
         )}
@@ -82,7 +82,7 @@ function Form() {
 }
 
 
-/** US time zones with a live clock; the viewer's zone (or our Plano office, CT) is highlighted. */
+/** U.S. time zones with a live clock; the viewer's zone (or our Plano office, CT) is highlighted. */
 const ZONES = [
   { k: 'PT', name: 'Pacific', tz: 'America/Los_Angeles' },
   { k: 'MT', name: 'Mountain', tz: 'America/Denver' },
@@ -103,16 +103,16 @@ function WhoAnswers() {
   return (
     <section className="wa container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:8rem] [align-items:center] [padding-top:16rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem] [@media(max-width:_1099px)]:[padding-top:10rem]">
       <motion.div className="wa__photo [position:relative] [aspect-ratio:5_/_4] [border-radius:2.4rem] [overflow:hidden] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[object-position:62%_40%]" initial={{ clipPath: 'inset(12% 12% 12% 12% round 2.4rem)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 2.4rem)' }} viewport={vp} transition={{ duration: 1.3, ease: ease.curtain }}>
-        <img src={teamPhoto} alt="Affinity Core billing specialist on a call with a practice" loading="lazy" />
+        <img src={teamPhoto} alt="AffinityCore billing specialist on a call with a practice" loading="lazy" />
         <motion.span className="hero-chip wa__chip [display:flex] [align-items:center] [gap:1.2rem] [padding:2.4rem] [border-radius:1.4rem] [background:rgba(248,_246,_255,_0.8)] [backdrop-filter:blur(1.2rem)] [color:var(--navy)] [white-space:nowrap] [z-index:4] [&_strong]:[display:block] [&_strong]:[font-weight:500] [&_strong]:[font-size:2.4rem] [&_strong]:[line-height:2.2rem] [&_strong]:[margin-bottom:0.8rem] [&_small]:[display:block] [&_small]:[font-size:max(1.4rem,14px)] [&_small]:[line-height:1.8rem] [position:absolute] [left:2.4rem] [bottom:2.4rem]" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: 0.6 }}>
-          <span><strong>30+ people</strong><small>US-based billing team</small></span>
+          <span><strong>30+ people</strong><small>U.S.-based billing team</small></span>
         </motion.span>
       </motion.div>
       <div className="wa__copy [display:flex] [flex-direction:column] [gap:1.6rem]">
         <Eyebrow>/ Who picks up</Eyebrow>
         <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['A real person,', 'in your time zone.']} bold={['time', 'zone.']} stagger={0.04} />
-        <Reveal as="p" className="wa__p [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#5b5f72] [max-width:48rem]">Our team is based in the US, so the specialist who answers works your hours, knows your payers and can get on a call the same day.</Reveal>
-        <ul className="wa__zones [list-style:none] [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:1.2rem] [margin-top:2.4rem] [&_li]:[position:relative] [&_li]:[display:flex] [&_li]:[flex-direction:column] [&_li]:[gap:0.4rem] [&_li]:[padding:1.8rem_1.6rem] [&_li]:[border-radius:1.6rem] [&_li]:[background:#fff] [&_li]:[border:1px_solid_rgba(106,_65,_249,_0.14)] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.2rem,12px)] [&_small]:[letter-spacing:0.08em] [&_small]:[color:#636675] [&_b]:[font-weight:500] [&_b]:[font-size:2.4rem] [&_b]:[color:var(--ink-2)] [&_b]:[font-variant-numeric:tabular-nums] [&_em]:[font-style:normal] [&_em]:[font-size:max(1.3rem,13px)] [&_em]:[color:#636675] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]" aria-label="Current time across US time zones">
+        <Reveal as="p" className="wa__p [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#5b5f72] [max-width:48rem]">Our team is based in the U.S., so the specialist who answers works your hours, knows your payers and can get on a call the same day.</Reveal>
+        <ul className="wa__zones [list-style:none] [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:1.2rem] [margin-top:2.4rem] [&_li]:[position:relative] [&_li]:[display:flex] [&_li]:[flex-direction:column] [&_li]:[gap:0.4rem] [&_li]:[padding:1.8rem_1.6rem] [&_li]:[border-radius:1.6rem] [&_li]:[background:#fff] [&_li]:[border:1px_solid_rgba(106,_65,_249,_0.14)] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.2rem,12px)] [&_small]:[letter-spacing:0.08em] [&_small]:[color:#636675] [&_b]:[font-weight:500] [&_b]:[font-size:2.4rem] [&_b]:[color:var(--ink-2)] [&_b]:[font-variant-numeric:tabular-nums] [&_em]:[font-style:normal] [&_em]:[font-size:max(1.3rem,13px)] [&_em]:[color:#636675] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]" aria-label="Current time across U.S. time zones">
           {ZONES.map((z, i) => {
             const t = new Intl.DateTimeFormat('en-US', { timeZone: z.tz, hour: 'numeric', minute: '2-digit' }).format(now);
             const on = z.k === hi;
@@ -130,7 +130,7 @@ function WhoAnswers() {
 }
 
 const STEPS = [
-  ['We reply', 'A US-based billing specialist (not a sales bot) gets back to you, in your time zone.'],
+  ['We reply', 'A U.S.-based billing specialist (not a sales bot) gets back to you, in your time zone.'],
   ['15-minute call', 'We ask about your payers, volume and what’s hurting most. No pitch deck.'],
   ['Free assessment', 'We look at your real denial and A/R reports and show where the money is going.'],
   ['Your call', 'You get findings in dollars and a plan. Hire us or don’t; the findings are yours.'],
@@ -139,16 +139,16 @@ const STEPS = [
 export const CONTACT_FAQS = [
   ['Is the assessment really free?', 'Yes. No contract and no obligation. You get the findings either way.'],
   ['What should we have ready for the call?', 'Nothing is required. If you have recent denial and A/R aging reports handy, they make the first call more specific.'],
-  ['Do you work outside Texas?', 'Yes. We’re US-based and work with practices across the country, in your time zone, inside the systems you already use.'],
+  ['Do you work outside Texas?', 'Yes. We’re U.S.-based and work with practices across the country, in your time zone, inside the systems you already use.'],
   ['How quickly could you start?', 'After the call and system access, handover happens in phases so your team keeps working while we ramp up.'],
 ];
 
 export function ContactPage() {
   useEffect(() => {
-    document.title = 'Contact Affinity Core · Medical Billing in Plano, TX';
+    document.title = 'Contact AffinityCore · Medical Billing in Plano, TX';
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', 'Talk to a medical billing specialist at Affinity Core. Call 214-851-2698, email info@affinitycorebillers.com, or request a call back.');
+    m.setAttribute('content', 'Talk to a medical billing specialist at AffinityCore. Call 214-851-2698, email info@affinitycorebillers.com, or request a call back.');
   }, []);
   return (
     <main className="page page--tail [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem] [padding-bottom:14rem] [@media(max-width:_1099px)]:[padding-bottom:8rem]">

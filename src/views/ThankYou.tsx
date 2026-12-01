@@ -15,7 +15,7 @@ export const rememberName = (full: string) => {
 };
 
 const STEPS = [
-  { ico: Phone, t: 'We reach out', d: 'A US-based billing specialist calls in your time zone to set up your call.' },
+  { ico: Phone, t: 'We reach out', d: 'A U.S.-based billing specialist calls in your time zone to set up your call.' },
   { ico: FileSignature, t: 'BAA, then one month of claims', d: 'We sign a BAA before we touch a record, then review your claims.' },
   { ico: BarChart3, t: 'Your report and a 30-minute call', d: 'Where revenue is leaking, priced in dollars, and what we’d fix first.' },
 ];
@@ -68,7 +68,7 @@ export function ThankYouPage() {
               <motion.path d="M38 62l15 15 30-34" fill="none" stroke="url(#tyg)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, ease: ease.out, delay: 1.2 }} />
             </svg>
             <motion.div className="ty-stamp" initial={{ scale: 2.6, opacity: 0, rotate: -24 }} animate={stamped ? { scale: 1, opacity: 1, rotate: -12 } : {}} transition={{ type: 'spring', stiffness: 520, damping: 22 }}>
-              <span>Received</span><small>Affinity Core · Plano, TX</small>
+              <span>Received</span><small>AffinityCore · Plano, TX</small>
             </motion.div>
           </motion.div>
         </div>

@@ -21,7 +21,7 @@ export function searchFaqs(o: { name: string; kind: 'specialty' | 'service'; faq
   const out: QA[] = [];
   if (!has(o.faqs, /cost|price|pricing|fee/i)) out.push([`How much does outsourced ${what.toLowerCase()} cost?`,
     `Most practices pay a percentage of monthly collections, so we’re paid when you are. The rate depends on your volume, payer mix and which services you hand over${o.detail ? `, and the free assessment shows where you stand today, including leaks like “${o.detail}”` : ''}. You get a written quote after it. ${CONFIRM}`]);
-  if (!has(o.faqs, /switch|transition|onboard|how long/i)) out.push([`How long does it take to switch ${what.toLowerCase()} to Affinity Core?`,
+  if (!has(o.faqs, /switch|transition|onboard|how long/i)) out.push([`How long does it take to switch ${what.toLowerCase()} to AffinityCore?`,
     `Usually 30 to 45 days. We sign a BAA, get access to your systems, review your open A/R and ${lower}payer rules, then take over new claims while your team finishes what’s already in flight, so cash flow doesn’t pause. ${CONFIRM}`]);
   out.push([`Can we keep our in-house ${o.kind === 'specialty' ? 'billing staff' : 'team'}?`,
     `Yes. Many ${lower}practices keep their front desk or a biller and hand us the work that slips: coding review, denials and aged A/R. We work from the same queues and report to both every month.`]);
@@ -32,7 +32,7 @@ export function searchFaqs(o: { name: string; kind: 'specialty' | 'service'; faq
 }
 
 /* ---------------- JSON-LD ---------------- */
-const ORG = { '@type': 'Organization', name: 'Affinity Core', url: 'https://rcm.affinitycore.co', telephone: '+1-214-851-2698',
+const ORG = { '@type': 'Organization', name: 'AffinityCore', url: 'https://rcm.affinitycore.co', telephone: '+1-214-851-2698',
   address: { '@type': 'PostalAddress', streetAddress: '5830 Granite Pkwy, STE 100-219', addressLocality: 'Plano', addressRegion: 'TX', postalCode: '75024', addressCountry: 'US' } };
 
 export function pageJsonLd(o: { name: string; description: string; path: string; crumb: [string, string]; faqs: string[][] }) {
@@ -46,7 +46,7 @@ export function pageJsonLd(o: { name: string; description: string; path: string;
         { '@type': 'ListItem', position: 2, name: o.crumb[0], item: base + o.crumb[1] },
         { '@type': 'ListItem', position: 3, name: o.name, item: base + o.path },
       ] },
-      { '@type': 'FAQPage', mainEntity: o.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/\s*\[Confirm with Affinity Core\]/g, '') } })) },
+      { '@type': 'FAQPage', mainEntity: o.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/\s*\[Confirm with AffinityCore\]/g, '') } })) },
     ],
   };
 }

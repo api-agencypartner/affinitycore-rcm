@@ -24,7 +24,7 @@ const DME: NewSpecialty = {
   codesIntro: 'DME billing is paperwork first and claims second. Get the file right before delivery and every month that follows pays.',
   intro: {
     lead: 'DME billing services for durable medical equipment and DMEPOS suppliers.',
-    body: 'Affinity Core provides DME billing for suppliers of mobility, respiratory, sleep and home medical equipment: standard written orders and medical records collected before delivery, prior authorizations for listed items, capped rentals billed month by month with KH, KI and KJ, oxygen and CPAP compliance tracked, and claims sent to the right DME MAC, Medicaid or commercial plan. Records are kept ready for audits and ADRs.',
+    body: 'AffinityCore provides DME billing for suppliers of mobility, respiratory, sleep and home medical equipment: standard written orders and medical records collected before delivery, prior authorizations for listed items, capped rentals billed month by month with KH, KI and KJ, oxygen and CPAP compliance tracked, and claims sent to the right DME MAC, Medicaid or commercial plan. Records are kept ready for audits and ADRs.',
     more: 'The codes we see most on DME claims are E0601 (CPAP), E1390 (oxygen concentrator) and K0001 (standard wheelchair), each checked against the order and notes before the claim goes out. The leaks we close most often: CPAP rentals continued without compliance, rental months skipped or billed with the wrong modifier and KX added without the records behind it. Certified billers who work DMEPOS every day handle each claim, with a monthly report on active rentals, denials and collections.',
   },
   tpl: {
@@ -101,7 +101,7 @@ const PROSTHESES: NewSpecialty = {
   codesIntro: 'Prosthetic claims are long lists of L-codes. Each one has to match the functional level and the delivery record.',
   intro: {
     lead: 'Prosthetics billing services for prosthetists and orthotics and prosthetics practices.',
-    body: 'Affinity Core provides prosthetics billing for O&P practices: lower- and upper-limb prostheses billed as base codes and additions, K-level documentation aligned between physician and prosthetist, prior authorization for microprocessor knees and other listed components, sockets, liners and replacements with reasons documented, and claims sent to the DME MAC, Medicaid or commercial plan with the records each expects.',
+    body: 'AffinityCore provides prosthetics billing for O&P practices: lower- and upper-limb prostheses billed as base codes and additions, K-level documentation aligned between physician and prosthetist, prior authorization for microprocessor knees and other listed components, sockets, liners and replacements with reasons documented, and claims sent to the DME MAC, Medicaid or commercial plan with the records each expects.',
     more: 'The codes we see most on prosthetics claims are L5301 (below-knee prosthesis base), L5856 (microprocessor knee) and L5981 (dynamic foot), each checked against the K-level and delivery record before the claim goes out. The leaks we close most often: additions left off, components billed above the documented K-level and replacements without a reason. Certified billers who work O&P every day handle each claim, with a monthly report on denials and collections.',
   },
   tpl: {
@@ -171,7 +171,7 @@ const ORTHOTICS: NewSpecialty = {
   codesIntro: 'Orthotics codes are split by how the device was provided. The documentation has to match the code.',
   intro: {
     lead: 'Orthotics billing services for orthotists, O&P practices and clinics that dispense braces.',
-    body: 'Affinity Core provides orthotics billing for O&P practices, physician offices and clinics that dispense bracing: orthoses coded as off-the-shelf, custom-fitted or custom-fabricated from what was actually done, fitting and medical-need documentation kept to each payer’s rules, diabetic shoes and inserts with certifying statements, and KX added only when policy criteria are met. Claims go to the DME MAC, Medicaid or commercial plan as each requires.',
+    body: 'AffinityCore provides orthotics billing for O&P practices, physician offices and clinics that dispense bracing: orthoses coded as off-the-shelf, custom-fitted or custom-fabricated from what was actually done, fitting and medical-need documentation kept to each payer’s rules, diabetic shoes and inserts with certifying statements, and KX added only when policy criteria are met. Claims go to the DME MAC, Medicaid or commercial plan as each requires.',
     more: 'The codes we see most on orthotics claims are L1833 (off-the-shelf knee orthosis), L0650 (custom-fitted LSO) and L1970 (custom-fabricated AFO), each checked against the fitting record before the claim goes out. The leaks we close most often: custom-fitted codes without fitting notes, custom fabrication without a cast or scan and diabetic shoes without the certifying statement. Certified billers who work O&P every day handle each claim, with a monthly report on denials and collections.',
   },
   tpl: {
@@ -241,7 +241,7 @@ const HEARING: NewSpecialty = {
   codesIntro: 'Hearing care claims depend on which benefit you’re billing: medical for tests, hearing benefits or self-pay for devices.',
   intro: {
     lead: 'Hearing care billing services for audiologists and hearing aid practices.',
-    body: 'Affinity Core provides hearing care billing for audiology clinics and hearing aid practices: diagnostic audiometry, tympanometry and vestibular testing billed to medical plans, Medicare direct access with modifier AB where it applies, hearing aids and fittings billed to Medicare Advantage benefits and hearing benefits administrators, and self-pay pricing and estimates. Each patient’s hearing benefit is verified before the appointment.',
+    body: 'AffinityCore provides hearing care billing for audiology clinics and hearing aid practices: diagnostic audiometry, tympanometry and vestibular testing billed to medical plans, Medicare direct access with modifier AB where it applies, hearing aids and fittings billed to Medicare Advantage benefits and hearing benefits administrators, and self-pay pricing and estimates. Each patient’s hearing benefit is verified before the appointment.',
     more: 'The codes we see most on hearing care claims are 92557 (comprehensive audiometry), 92567 (tympanometry) and V5261 (binaural digital hearing aids), each checked against the payer before the claim goes out. The leaks we close most often: component tests billed with comprehensive codes, hearing aids sent to Original Medicare and Medicare Advantage hearing benefits left unused. Certified billers who work audiology every day handle each claim, with a monthly report on denials and collections.',
   },
   tpl: {
@@ -311,7 +311,7 @@ const DENTAL: NewSpecialty = {
   codesIntro: 'Dental insurance pays on limits and proof. Most denials are a frequency, a missing X-ray or a downgrade nobody explained.',
   intro: {
     lead: 'Dental billing services for general dentists, specialists and group practices.',
-    body: 'Affinity Core provides dental billing for general and specialty practices: CDT coding from the chart, eligibility and frequency checks before appointments, periodontal treatment by quadrant with charts attached, crowns, bridges and implants with X-rays and narratives, pre-determinations for major work and medical cross-coding for oral surgery, trauma and sleep appliances. Patient estimates reflect each plan’s maximums, downgrades and waiting periods.',
+    body: 'AffinityCore provides dental billing for general and specialty practices: CDT coding from the chart, eligibility and frequency checks before appointments, periodontal treatment by quadrant with charts attached, crowns, bridges and implants with X-rays and narratives, pre-determinations for major work and medical cross-coding for oral surgery, trauma and sleep appliances. Patient estimates reflect each plan’s maximums, downgrades and waiting periods.',
     more: 'The codes we see most on dental claims are D4341 (scaling and root planing), D1110 (adult prophylaxis) and D2740 (ceramic crown), each checked against the plan’s limits and attachments before the claim goes out. The leaks we close most often: perio claims without charts, cleanings past the frequency limit and crowns sent without X-rays. Certified billers who work dental insurance every day handle each claim, with a monthly report on denials, collections and outstanding estimates.',
   },
   tpl: {
@@ -381,7 +381,7 @@ const EMS: NewSpecialty = {
   codesIntro: 'Ambulance claims have few lines, and each one comes straight from the run report.',
   intro: {
     lead: 'EMS billing services for ambulance providers, fire departments and municipal EMS.',
-    body: 'Affinity Core provides EMS billing for private ambulance services and public agencies: levels of service coded from the patient care report, loaded mileage to the tenth, origin and destination modifiers, medical necessity documented for each trip, physician certification statements for non-emergency transports, and claims followed through Medicare, Medicaid, commercial plans, auto and patient balances. Billing respects each municipality’s collection policies.',
+    body: 'AffinityCore provides EMS billing for private ambulance services and public agencies: levels of service coded from the patient care report, loaded mileage to the tenth, origin and destination modifiers, medical necessity documented for each trip, physician certification statements for non-emergency transports, and claims followed through Medicare, Medicaid, commercial plans, auto and patient balances. Billing respects each municipality’s collection policies.',
     more: 'The codes we see most on EMS claims are A0427 (ALS1 emergency), A0429 (BLS emergency) and A0425 (mileage), each checked against the run report before the claim goes out. The leaks we close most often: levels coded below what the crew provided, missing PCS on scheduled trips and run reports never billed. Certified billers who work ambulance claims every day handle each run, with a monthly report on runs billed, denials and collections per transport.',
   },
   tpl: {
@@ -451,7 +451,7 @@ const CHIRO: NewSpecialty = {
   codesIntro: 'Chiropractic claims are short, so every modifier and region matters.',
   intro: {
     lead: 'Chiropractic billing services for chiropractors and multi-provider practices.',
-    body: 'Affinity Core provides chiropractic billing for practices treating Medicare, commercial, auto and workers’ comp patients: spinal manipulation coded by documented regions, AT for active treatment, ABNs and GA for maintenance care, GY for services Medicare doesn’t cover, therapies and exams billed to commercial plans, and personal injury cases tracked with attorneys and auto carriers. Notes are checked for PART findings before each claim.',
+    body: 'AffinityCore provides chiropractic billing for practices treating Medicare, commercial, auto and workers’ comp patients: spinal manipulation coded by documented regions, AT for active treatment, ABNs and GA for maintenance care, GY for services Medicare doesn’t cover, therapies and exams billed to commercial plans, and personal injury cases tracked with attorneys and auto carriers. Notes are checked for PART findings before each claim.',
     more: 'The codes we see most on chiropractic claims are 98941 (CMT, 3–4 regions), 98940 (CMT, 1–2 regions) and 97140 (manual therapy), each checked against the note before the claim goes out. The leaks we close most often: regions billed without findings, maintenance care without an ABN and personal injury balances left open. Certified billers who work chiropractic every day handle each claim, with a monthly report on denials and collections by payer type.',
   },
   tpl: {
@@ -521,7 +521,7 @@ const ACU: NewSpecialty = {
   codesIntro: 'Acupuncture codes are simple; the rules around them aren’t. Units, reinsertion and visit limits decide what’s paid.',
   intro: {
     lead: 'Acupuncture billing services for acupuncturists and integrative clinics.',
-    body: 'Affinity Core provides acupuncture billing for licensed acupuncturists and integrative and pain clinics: sessions coded in 15-minute units with reinsertion documented, electroacupuncture on its own codes, visit limits tracked per plan, Medicare’s chronic low back pain benefit billed under its supervision and visit rules, and auto, workers’ comp and self-pay handled for patients whose plans don’t cover acupuncture.',
+    body: 'AffinityCore provides acupuncture billing for licensed acupuncturists and integrative and pain clinics: sessions coded in 15-minute units with reinsertion documented, electroacupuncture on its own codes, visit limits tracked per plan, Medicare’s chronic low back pain benefit billed under its supervision and visit rules, and auto, workers’ comp and self-pay handled for patients whose plans don’t cover acupuncture.',
     more: 'The codes we see most on acupuncture claims are 97810 (first 15 minutes), 97811 (each additional 15 minutes with reinsertion) and 97813 (with e-stim), each checked against the note before the claim goes out. The leaks we close most often: added units without reinsertion, visits past plan limits and Medicare claims for conditions it doesn’t cover. Certified billers who work integrative care every day handle each claim, with a monthly report on denials and collections.',
   },
   tpl: {

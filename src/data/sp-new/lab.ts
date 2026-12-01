@@ -26,7 +26,7 @@ const LAB: NewSpecialty = {
   codesIntro: 'Lab revenue is thousands of small claims. A missing modifier, diagnosis or identifier costs a little each time, and every test type fails in its own way.',
   intro: {
     lead: 'Laboratory billing services for clinical, molecular, toxicology and genetic labs.',
-    body: 'Affinity Core provides laboratory billing for independent, reference and physician office labs: clinical chemistry and hematology, molecular diagnostics, toxicology and genetic testing. We check each requisition for the ordering NPI, diagnosis, CLIA number and ABN before the claim goes out, add Z-Codes and payer identifiers where they’re required, and work every denial by reason code.',
+    body: 'AffinityCore provides laboratory billing for independent, reference and physician office labs: clinical chemistry and hematology, molecular diagnostics, toxicology and genetic testing. We check each requisition for the ordering NPI, diagnosis, CLIA number and ABN before the claim goes out, add Z-Codes and payer identifiers where they’re required, and work every denial by reason code.',
     more: 'The codes we see most on laboratory claims are 80053 (comprehensive metabolic panel), 87633 (respiratory pathogen panel) and 81479 (unlisted molecular test), each checked against the order before it goes out. The leaks we close most often: incomplete requisitions, missing Z-Codes and ABNs that weren’t collected. Certified coders who bill lab claims every day work each one, with a monthly report on denial rate, days in A/R and collections by payer and test.',
   },
   tpl: {
@@ -104,7 +104,7 @@ const CLINICAL: NewSpecialty = {
   codesIntro: 'Clinical lab claims are small and constant. The losses come from rules that repeat on every claim: panel completeness, waived-test modifiers and how often a test can be paid.',
   intro: {
     lead: 'Clinical lab billing services for high-volume chemistry, hematology and microbiology.',
-    body: 'Affinity Core provides clinical lab billing for independent labs, hospital outreach labs and physician office labs. Panels are billed only when complete, waived tests carry QW, the right CLIA number goes on every claim, and frequency limits are checked before the test is run so an ABN can be signed while the patient is still there.',
+    body: 'AffinityCore provides clinical lab billing for independent labs, hospital outreach labs and physician office labs. Panels are billed only when complete, waived tests carry QW, the right CLIA number goes on every claim, and frequency limits are checked before the test is run so an ABN can be signed while the patient is still there.',
     more: 'The codes we see most on clinical lab claims are 80053 (comprehensive metabolic panel), 85025 (CBC with differential) and 83036 (hemoglobin A1c), each checked against the order and results before it goes out. The leaks we close most often: incomplete panels billed as panels, frequency denials without an ABN and reflex tests never charged. Certified coders who bill lab claims every day work each one, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -174,7 +174,7 @@ const MOLECULAR: NewSpecialty = {
   codesIntro: 'Molecular claims fail on identifiers and coverage more than on codes: a Z-Code missing, a panel too large for the payer, a PLA test billed on a generic code.',
   intro: {
     lead: 'Molecular lab billing services built around Z-Codes, coverage and panel limits.',
-    body: 'Affinity Core provides molecular lab billing for labs running PCR, syndromic panels, pharmacogenomics and next-generation sequencing. We register tests in DEX, map each Z-Code to its CPT or PLA code, attach it on every line that needs one, and match panel sizes and indications to each payer’s coverage policy before the claim goes out.',
+    body: 'AffinityCore provides molecular lab billing for labs running PCR, syndromic panels, pharmacogenomics and next-generation sequencing. We register tests in DEX, map each Z-Code to its CPT or PLA code, attach it on every line that needs one, and match panel sizes and indications to each payer’s coverage policy before the claim goes out.',
     more: 'The codes we see most on molecular claims are 87633 (respiratory pathogen panel), 81225 (CYP2C19 gene analysis) and 81479 (unlisted molecular test), each checked against the order and the payer’s policy before it goes out. The leaks we close most often: missing Z-Codes, panels larger than the payer covers and prior authorizations not on file. Certified coders who bill molecular claims every day work each one, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -244,7 +244,7 @@ const TOX: NewSpecialty = {
   codesIntro: 'Toxicology coding comes down to two counts: how many tests a day, and how many drug classes. Get either one wrong and the claim is denied or recouped later.',
   intro: {
     lead: 'Toxicology lab billing services for presumptive screens and definitive drug testing.',
-    body: 'Affinity Core provides toxicology lab billing for labs serving pain management, addiction treatment and behavioral health. Presumptive screens are billed once per day by method, definitive testing is coded by the number of drug classes ordered and confirmed, and specimen validity testing is never billed separately. Each claim is built on an order that shows why each class was tested.',
+    body: 'AffinityCore provides toxicology lab billing for labs serving pain management, addiction treatment and behavioral health. Presumptive screens are billed once per day by method, definitive testing is coded by the number of drug classes ordered and confirmed, and specimen validity testing is never billed separately. Each claim is built on an order that shows why each class was tested.',
     more: 'The codes we see most on toxicology claims are 80307 (presumptive testing by analyzer), G0480 (definitive testing, 1–7 classes) and G0481 (definitive testing, 8–14 classes), each checked against the order before it goes out. The leaks we close most often: codes billed above what the order supports, multiple units on one day and payer frequency limits for drug testing. Certified coders who bill toxicology every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -314,7 +314,7 @@ const GENETIC: NewSpecialty = {
   codesIntro: 'Genetic claims are won or lost before the specimen is run: criteria, authorization and code choice decide whether a high-dollar test gets paid.',
   intro: {
     lead: 'Genetic and genomic testing billing services built around criteria and authorization.',
-    body: 'Affinity Core provides genetic and genomic testing billing for labs running hereditary cancer panels, exome and genome sequencing, carrier screening and tumor profiling. Each order is checked against the payer’s coverage criteria, the authorization is requested from the plan or its lab benefit manager, and every claim carries the exact code and units that were approved.',
+    body: 'AffinityCore provides genetic and genomic testing billing for labs running hereditary cancer panels, exome and genome sequencing, carrier screening and tumor profiling. Each order is checked against the payer’s coverage criteria, the authorization is requested from the plan or its lab benefit manager, and every claim carries the exact code and units that were approved.',
     more: 'The codes we see most on genetic testing claims are 81162 (BRCA1 and BRCA2 analysis), 81455 (targeted tumor sequencing, 51 or more genes) and 81415 (exome sequencing), each checked against the authorization before it goes out. The leaks we close most often: tests run before approval, criteria not documented and codes that don’t match what was authorized. Certified coders who bill genetic testing every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {

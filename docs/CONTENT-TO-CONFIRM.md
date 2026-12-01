@@ -16,3 +16,7 @@ These lines were marked “[Confirm with Affinity Core]” on the live site. The
 
 - “Up to 30% more collected, no one added to payroll” and the 11 step lines come from Affinity Core’s own copy (screenshot Ali shared, Dec 1). Now live on all specialty pages. Confirm the 30% figure. Source: `src/data/proof.ts` → `GAINS`.
 - Results band reuses the homepage figures (`ABOUT_STATS` in `src/sections/About.tsx`): 96% net collection rate, 98% clean claim rate, 97% first-pass resolution, under 30 days in A/R. Confirm these are Affinity Core’s real averages.
+
+## About page: mission and vision (Dec 2026)
+
+- Draft statements in `src/views/About.tsx` → `MISSION_VISION`, written from the site’s positioning. Mission: “Get every practice paid in full for the care it gives.” Vision: “No practice should lose revenue to paperwork.” Replace with Affinity Core’s own wording if they have one.

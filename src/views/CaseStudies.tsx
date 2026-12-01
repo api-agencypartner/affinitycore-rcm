@@ -15,7 +15,7 @@ import fluted from '../assets/fluted-frost.jpg';
 const svc = (slug: string) => SERVICES.find((s) => s.slug === slug);
 const fmtM = (k: MetricKey, v: number) => `${Math.round(v)}${METRICS.find((m) => m.key === k)!.unit}`;
 const setMeta = (title: string, desc: string) => {
-  document.title = `${title} · Affinity Core`;
+  document.title = `${title} · AffinityCore`;
   let m = document.querySelector('meta[name="description"]');
   if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
   m.setAttribute('content', desc);
@@ -112,7 +112,7 @@ export function CaseCard({ c, k = 0, still }: { c: Case; k?: number; still?: boo
       role="link" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') go(to); }}>
       <div className="cc__photo [position:relative] [aspect-ratio:4_/_3] [overflow:hidden] [background:#ece6ff] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [.cc:hover_&_img]:[transform:scale(1.04)] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0.8rem] [&::after]:[z-index:2] [&::after]:[border-radius:1.6rem] [&::after]:[border:1px_solid_rgba(255,_255,_255,_0.35)] [&::after]:[pointer-events:none]">
         <img src={c.photo} alt={c.alt} loading="lazy" style={c.pos ? { objectPosition: c.pos } : undefined} />
-        {/* Affinity Core layer: purple grade, fluted-glass band (the brand texture) and the logo's gradient mark */}
+        {/* AffinityCore layer: purple grade, fluted-glass band (the brand texture) and the logo's gradient mark */}
         <span className="cc__grade [position:absolute] [inset:0] [z-index:1] [pointer-events:none] [background:linear-gradient(180deg,_rgba(106,_65,_249,_0)_45%,_rgba(40,_18,_120,_0.45)_100%),_#6a41f9] [mix-blend-mode:soft-light] [opacity:0.9]" aria-hidden />
         <span className="cc__flute [position:absolute] [z-index:1] [top:0] [bottom:0] [right:0] [width:34%] [pointer-events:none] [background:repeating-linear-gradient(90deg,_rgba(255,_255,_255,_0.22)_0_0.6rem,_rgba(255,_255,_255,_0.04)_0.6rem_1.6rem),_linear-gradient(90deg,_rgba(138,_107,_255,_0.0),_rgba(138,_107,_255,_0.35))] [-webkit-backdrop-filter:blur(0.6rem)_saturate(1.2)] [backdrop-filter:blur(0.6rem)_saturate(1.2)] [-webkit-mask-image:linear-gradient(90deg,_transparent,_#000_40%)] [mask-image:linear-gradient(90deg,_transparent,_#000_40%)]" aria-hidden />
         <span className="cc__mark [position:absolute] [z-index:3] [left:1.6rem] [top:1.6rem] [display:inline-flex] [align-items:center] [gap:0.8rem] [background:rgba(20,_11,_48,_0.55)] [-webkit-backdrop-filter:blur(0.8rem)] [backdrop-filter:blur(0.8rem)] [color:#fff] [font-family:var(--f-mono)] [font-size:max(1.1rem,11px)] [letter-spacing:0.06em] [text-transform:uppercase] [padding:0.9rem_1.4rem] [border-radius:1.2rem]" aria-hidden><Logo light /></span>
@@ -141,7 +141,7 @@ export function CaseStudiesHub() {
   const [f, setF] = useState('All');
   const specs = ['All', ...CASES.map((c) => c.specialty)];
   const list = CASES.filter((c) => f === 'All' || c.specialty === f);
-  useEffect(() => setMeta('Medical Billing Case Studies', 'Before-and-after results from practices that handed their billing to Affinity Core: denial rate, days in A/R, clean claims and net collections.'), []);
+  useEffect(() => setMeta('Medical Billing Case Studies', 'Before-and-after results from practices that handed their billing to AffinityCore: denial rate, days in A/R, clean claims and net collections.'), []);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <section className="xh csh [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1.05fr)] [gap:6rem] [align-items:center] [padding:14rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[gap:4rem]">

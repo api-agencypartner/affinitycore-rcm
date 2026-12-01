@@ -24,7 +24,7 @@ const GENERAL: NewSpecialty = {
   codesIntro: 'Surgical claims pay well when the op note is read closely and the global period is tracked. Most denials are a modifier, not a code.',
   intro: {
     lead: 'General surgery billing services for surgeons, surgical groups and hospital-employed practices.',
-    body: 'Affinity Core provides general surgery billing for practices that operate in hospitals and ambulatory surgery centers: procedures coded from the operative note, global periods tracked for every case, decision, unrelated and staged services billed with the right modifiers, multiple procedures ranked, and assistants and co-surgeons billed to each payer’s rules. Prior authorizations are checked before the case is booked.',
+    body: 'AffinityCore provides general surgery billing for practices that operate in hospitals and ambulatory surgery centers: procedures coded from the operative note, global periods tracked for every case, decision, unrelated and staged services billed with the right modifiers, multiple procedures ranked, and assistants and co-surgeons billed to each payer’s rules. Prior authorizations are checked before the case is booked.',
     more: 'The codes we see most on general surgery claims are 47562 (laparoscopic cholecystectomy), 49595 (abdominal hernia repair) and modifier 57 (decision for surgery), each checked against the op note and the global before the claim goes out. The leaks we close most often: decision visits bundled into the global, return trips to the OR billed with the wrong modifier and add-on codes left off. Certified surgical coders work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -102,7 +102,7 @@ const THORACIC: NewSpecialty = {
   codesIntro: 'Thoracic claims are dense. The value is in the add-ons and the order of the lines.',
   intro: {
     lead: 'Thoracic surgery billing services for thoracic and cardiothoracic surgeons.',
-    body: 'Affinity Core provides thoracic surgery billing for surgeons and groups: VATS, robotic and open lung resections, bronchoscopy and EBUS, chest wall and mediastinal procedures, CABG and valve surgery, and the add-on codes that go with them. Procedures are ranked by value, co-surgery and assistants are billed to each payer’s indicators and 90-day globals are tracked for every case.',
+    body: 'AffinityCore provides thoracic surgery billing for surgeons and groups: VATS, robotic and open lung resections, bronchoscopy and EBUS, chest wall and mediastinal procedures, CABG and valve surgery, and the add-on codes that go with them. Procedures are ranked by value, co-surgery and assistants are billed to each payer’s indicators and 90-day globals are tracked for every case.',
     more: 'The codes we see most on thoracic claims are 32663 (VATS lobectomy), 32674 (mediastinal lymph node dissection) and 31652 (EBUS bronchoscopy), each checked against the op note before the claim goes out. The leaks we close most often: add-ons billed with a reduction, EBUS station counts coded low and co-surgery billed where it isn’t allowed. Certified surgical coders work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -172,7 +172,7 @@ const PLASTIC: NewSpecialty = {
   codesIntro: 'Most plastic surgery money is won or lost in the authorization: the line between reconstructive and cosmetic.',
   intro: {
     lead: 'Plastic surgery billing services for plastic and reconstructive surgeons.',
-    body: 'Affinity Core provides plastic surgery billing for practices that do reconstructive and cosmetic work: authorization packages built with photos, measurements and conservative-care history, breast reconstruction billed under the Women’s Health and Cancer Rights Act, reductions, blepharoplasty and panniculectomy coded to each payer’s criteria, flaps and grafts coded from the op note and cosmetic services kept on self-pay estimates and off insurance claims.',
+    body: 'AffinityCore provides plastic surgery billing for practices that do reconstructive and cosmetic work: authorization packages built with photos, measurements and conservative-care history, breast reconstruction billed under the Women’s Health and Cancer Rights Act, reductions, blepharoplasty and panniculectomy coded to each payer’s criteria, flaps and grafts coded from the op note and cosmetic services kept on self-pay estimates and off insurance claims.',
     more: 'The codes we see most on plastic surgery claims are 19318 (breast reduction), 15823 (functional blepharoplasty) and 19357 (breast reconstruction with expander), each checked against the authorization before the claim goes out. The leaks we close most often: auth packages missing a criterion, cosmetic parts sent to insurance and flap or graft sizes coded low. Certified surgical coders work each claim, with a monthly report on approval rate, denial rate and collections.',
   },
   tpl: {
@@ -242,7 +242,7 @@ const NEURO: NewSpecialty = {
   codesIntro: 'Neurosurgery claims carry high value per line, so level counts, add-ons and co-surgery rules are worth checking every time.',
   intro: {
     lead: 'Neurosurgery billing services for neurosurgeons and spine and brain surgery groups.',
-    body: 'Affinity Core provides neurosurgery billing for cranial and spine surgeons: craniotomies, shunts and stimulators, decompressions and fusions coded by level, navigation and other add-ons, co-surgery with orthopedics and ENT billed with matched notes, and prior authorizations requested to each payer’s spine and cranial policies. Globals are tracked for every case.',
+    body: 'AffinityCore provides neurosurgery billing for cranial and spine surgeons: craniotomies, shunts and stimulators, decompressions and fusions coded by level, navigation and other add-ons, co-surgery with orthopedics and ENT billed with matched notes, and prior authorizations requested to each payer’s spine and cranial policies. Globals are tracked for every case.',
     more: 'The codes we see most on neurosurgery claims are 61510 (craniotomy for tumor), 63047 (lumbar laminectomy) and 61783 (spinal navigation add-on), each checked against the op note before the claim goes out. The leaks we close most often: added levels left off, co-surgery claims that don’t match and authorizations that don’t cover the levels done. Certified surgical coders work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -312,7 +312,7 @@ const VASCULAR: NewSpecialty = {
   codesIntro: 'Vascular coding follows anatomy and evidence: which vessel, which territory, and what the duplex proved.',
   intro: {
     lead: 'Vascular surgery billing services for vascular surgeons, vein clinics and office-based labs.',
-    body: 'Affinity Core provides vascular surgery billing for practices treating veins, arteries and dialysis access: vein ablation and sclerotherapy billed when duplex and compression criteria are met, lower-extremity revascularization coded by territory and vessel, carotid, aortic and bypass surgery, dialysis access creation and maintenance, and vascular lab studies. Office-based lab procedures are billed at non-facility rates with supplies captured.',
+    body: 'AffinityCore provides vascular surgery billing for practices treating veins, arteries and dialysis access: vein ablation and sclerotherapy billed when duplex and compression criteria are met, lower-extremity revascularization coded by territory and vessel, carotid, aortic and bypass surgery, dialysis access creation and maintenance, and vascular lab studies. Office-based lab procedures are billed at non-facility rates with supplies captured.',
     more: 'The codes we see most on vascular claims are 36475 (radiofrequency vein ablation), 37228 (tibial angioplasty) and 93970 (venous duplex), each checked against the report and payer criteria before the claim goes out. The leaks we close most often: ablations denied for missing reflux values, endovascular hierarchies coded wrong and duplex studies billed as complete when limited. Certified coders who bill vascular surgery every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -382,7 +382,7 @@ const SPORTS: NewSpecialty = {
   codesIntro: 'Sports medicine claims mix visits, procedures, drugs and supplies. Each part has its own unit, modifier and rule.',
   intro: {
     lead: 'Sports medicine billing services for primary care and orthopedic sports medicine practices.',
-    body: 'Affinity Core provides sports medicine billing for practices that treat athletes and active patients: office visits with modifier 25 where they earn it, joint and soft-tissue injections with or without ultrasound, drugs billed by HCPCS units with NDCs, viscosupplementation with prior auth, arthroscopy and fracture care with their globals, and bracing billed under DME rules. Workers’ comp and school and team coverage are billed to their own rules.',
+    body: 'AffinityCore provides sports medicine billing for practices that treat athletes and active patients: office visits with modifier 25 where they earn it, joint and soft-tissue injections with or without ultrasound, drugs billed by HCPCS units with NDCs, viscosupplementation with prior auth, arthroscopy and fracture care with their globals, and bracing billed under DME rules. Workers’ comp and school and team coverage are billed to their own rules.',
     more: 'The codes we see most on sports medicine claims are 20611 (joint injection with ultrasound), J3301 (triamcinolone per 10 mg) and 29881 (knee arthroscopy with meniscectomy), each checked against the note before the claim goes out. The leaks we close most often: drug units billed as one, ultrasound guidance without a saved image and braces on the wrong L-code. Certified coders who bill sports medicine every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -459,7 +459,7 @@ const TRAUMA: NewSpecialty = {
   codesIntro: 'Trauma claims depend on two things: the fracture care code and the payer order. Both are set at the start.',
   intro: {
     lead: 'Traumatology billing services for orthopedic trauma surgeons and injury practices.',
-    body: 'Affinity Core provides traumatology billing for surgeons who treat fractures and injuries in the ED, the OR and the clinic: closed and open fracture care coded with its global, ORIF and fixation from the op note, decision-for-surgery visits with 57, and claims sent to the right payer first, whether auto PIP or MedPay, workers’ compensation, a liability carrier or the health plan. Liens and subrogation are tracked to settlement.',
+    body: 'AffinityCore provides traumatology billing for surgeons who treat fractures and injuries in the ED, the OR and the clinic: closed and open fracture care coded with its global, ORIF and fixation from the op note, decision-for-surgery visits with 57, and claims sent to the right payer first, whether auto PIP or MedPay, workers’ compensation, a liability carrier or the health plan. Liens and subrogation are tracked to settlement.',
     more: 'The codes we see most on trauma claims are 27236 (femoral neck fracture with replacement), 27245 (intertrochanteric fracture with nail) and 25600 (closed distal radius treatment), each checked against the record and the payer order before the claim goes out. The leaks we close most often: health plans billed before auto or comp, fracture care billed on top of included casting and ED decision visits bundled. Certified coders work each claim, with a monthly report on denial rate, days in A/R and collections by payer type.',
   },
   tpl: {
@@ -529,7 +529,7 @@ const SPINE: NewSpecialty = {
   codesIntro: 'Spine claims are built from levels and devices. The value is in counting both right.',
   intro: {
     lead: 'Spine surgery billing services for orthopedic and neurosurgical spine surgeons.',
-    body: 'Affinity Core provides spine surgery billing for surgeons and groups: cervical and lumbar decompressions and fusions coded by level, interbody devices per interspace, instrumentation by segments spanned, grafts and navigation to each payer’s policy, and kyphoplasty and stimulator procedures. Prior authorizations are requested with the imaging and conservative-care history the policy asks for, and co-surgery is billed with matched notes.',
+    body: 'AffinityCore provides spine surgery billing for surgeons and groups: cervical and lumbar decompressions and fusions coded by level, interbody devices per interspace, instrumentation by segments spanned, grafts and navigation to each payer’s policy, and kyphoplasty and stimulator procedures. Prior authorizations are requested with the imaging and conservative-care history the policy asks for, and co-surgery is billed with matched notes.',
     more: 'The codes we see most on spine claims are 22551 (ACDF, first interspace), 22853 (interbody device) and 22633 (lumbar combined fusion), each checked against the op note and the authorized levels before the claim goes out. The leaks we close most often: devices billed once for a multi-level case, instrumentation segments miscounted and authorizations short of the levels fused. Certified surgical coders work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {

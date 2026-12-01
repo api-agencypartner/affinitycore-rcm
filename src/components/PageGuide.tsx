@@ -21,7 +21,7 @@ type Guide = { key: string; tocTitle: string; title: string; answer: string; sec
 
 /** lowercase a phrase's first word unless it's an acronym (ECG, MRI, CT) */
 const soft = (t: string) => (/^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
-const strip = (t: string) => t.replace(/\s*\[Confirm with Affinity Core\]/g, '');
+const strip = (t: string) => t.replace(/\s*\[Confirm with AffinityCore\]/g, '');
 const words = (g: Guide) => g.answer.split(' ').length + g.secs.length * 140;
 
 export function PageGuide({ g }: { g: Guide }) {

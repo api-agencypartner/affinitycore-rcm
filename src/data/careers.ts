@@ -1,6 +1,6 @@
 /**
  * Careers content (Strapi: collection "Job openings"). Roles are representative RCM positions for the
- * prototype; titles, locations and requirements to be confirmed by Affinity Core before launch.
+ * prototype; titles, locations and requirements to be confirmed by AffinityCore before launch.
  */
 export type Team = 'Billing' | 'Coding' | 'A/R & Denials' | 'Credentialing' | 'Client Success';
 export const TEAMS: ('All' | Team)[] = ['All', 'Billing', 'Coding', 'A/R & Denials', 'Credentialing', 'Client Success'];
@@ -89,7 +89,7 @@ export const LADDER: { track: string; steps: Rung[] }[] = [
 export const PERKS: [string, string][] = [
   ['Certification support', 'Study time and exam support for CPC, CCS and specialty credentials.'],
   ['Real growth paths', 'Clear steps from specialist to lead to manager, reviewed with you twice a year.'],
-  ['Hybrid and remote roles', 'Plano office plus US-remote positions, depending on the role.'],
+  ['Hybrid and remote roles', 'Plano office plus U.S.-remote positions, depending on the role.'],
   ['Small team, real ownership', 'A 30+ person team where your work shows up in a practice’s monthly results.'],
   ['Training from day one', 'Payer rules, specialty playbooks and shadowing before you own your first practice.'],
   ['Health and time off', 'Benefits and paid time off for full-time roles.'],
@@ -103,7 +103,7 @@ export const HIRING: [string, string][] = [
 ];
 
 export const CAREER_FAQS: string[][] = [
-  ['Are your roles remote?', 'Some are. Each posting says whether it’s in our Plano office, hybrid or remote within the US.'],
+  ['Are your roles remote?', 'Some are. Each posting says whether it’s in our Plano office, hybrid or remote within the U.S.'],
   ['Do I need a coding certification?', 'For coding and auditing roles, yes (CPC, CCS or equivalent). For billing, A/R and credentialing, relevant experience matters more.'],
   ['Do you hire people new to medical billing?', 'Occasionally, for entry-level billing and A/R roles. If you’re early in your career, apply to the closest role and tell us.'],
   ['What tools will I use?', 'Our clients’ practice management systems and EHRs, clearinghouses and payer portals. We train on the specific systems.'],

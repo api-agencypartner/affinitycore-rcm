@@ -6,7 +6,7 @@
  * Specialties with a full page (`page`) also carry the template content.
  *
  * Codes and rules are public CPT / HCPCS / CMS conventions. Anything that describes
- * Affinity Core's own scope or team is marked.
+ * AffinityCore's own scope or team is marked.
  */
 import type { LucideIcon } from 'lucide-react';
 import {

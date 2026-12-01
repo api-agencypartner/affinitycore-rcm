@@ -144,7 +144,7 @@ function StatesMenu() {
 
 function InsightsMenu() {
   const cards = [
-    { href: u('/case-studies'), icon: <BarChart3 />, kicker: 'Proof', title: 'Case Studies', body: 'Before-and-after numbers from practices that switched to Affinity Core.' },
+    { href: u('/case-studies'), icon: <BarChart3 />, kicker: 'Proof', title: 'Case Studies', body: 'Before-and-after numbers from practices that switched to AffinityCore.' },
     { href: u('/blog'), icon: <BookOpen />, kicker: 'Learn', title: 'Blog', body: 'Plain-English guides on denials, coding updates and getting paid faster.' },
     { href: u('/about'), icon: <Users />, kicker: 'Company', title: 'About us', body: 'Who we are, how we work, and the team that will run your billing.' },
   ];
@@ -190,7 +190,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.25 } }} transition={{ duration: 0.3 }}>
       <motion.div ref={panel} role="dialog" aria-modal="true" aria-label="Site menu" className="mm__panel [min-height:100%] [background:#fff] [display:flex] [flex-direction:column] [padding:2rem_2.4rem_3.2rem]" initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: 0.45, ease: ease.out }}>
         <div className="mm__head [display:flex] [justify-content:space-between] [align-items:center] [padding-bottom:1.6rem] [border-bottom:1px_solid_#f0edf9]">
-          <a href={u("/")} className="nav__logo [display:inline-flex] [align-items:center] [gap:1.4rem]" onClick={onClose} aria-label="Affinity Core Billers, home"><Logo /></a>
+          <a href={u("/")} className="nav__logo [display:inline-flex] [align-items:center] [gap:1.4rem]" onClick={onClose} aria-label="AffinityCore Billers, home"><Logo /></a>
           <button type="button" className="mm__close [width:4.8rem] [height:4.8rem] [border-radius:50%] [border:1px_solid_#e6dfff] [background:#f8f6ff] [color:var(--ink-2)] [display:grid] [place-items:center] [cursor:pointer] [&_svg]:[width:2.2rem] [&_svg]:[height:2.2rem]" onClick={onClose} aria-label="Close menu"><X /></button>
         </div>
         <nav className="mm__body [flex:1] [padding-top:0.8rem]">
@@ -279,7 +279,7 @@ export function Nav({ show }: { show: boolean }) {
         transition={{ duration: 1, ease: ease.curtain }}
         initial="hidden" animate={show ? 'show' : 'hidden'}
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.55 } } }}>
-        <motion.a href={u("/")} variants={item} className="nav__logo [display:inline-flex] [align-items:center] [gap:1.4rem]" aria-label="Affinity Core Billers, home" onMouseEnter={() => scheduleClose()}><Logo /></motion.a>
+        <motion.a href={u("/")} variants={item} className="nav__logo [display:inline-flex] [align-items:center] [gap:1.4rem]" aria-label="AffinityCore Billers, home" onMouseEnter={() => scheduleClose()}><Logo /></motion.a>
         <ul className="nav__links [margin-left:6.4rem] [margin-right:auto] [display:flex] [gap:3.2rem] [font-size:max(2rem,16px)] [letter-spacing:-0.01rem] [&_svg]:[width:2.4rem] [&_svg]:[height:2.4rem] [@media(max-width:_1440px)]:[margin-left:4rem] [@media(max-width:_1440px)]:[gap:2.4rem] [@media(max-width:_1099px)]:[display:none]">
           {(SHOW_STATES ? (['services', 'specialties', 'states', 'insights'] as const) : (['services', 'specialties', 'insights'] as const)).map((m) => (
             <motion.li key={m} variants={item}>

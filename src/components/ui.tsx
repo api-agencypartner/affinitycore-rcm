@@ -167,19 +167,19 @@ export function CountUp({ value, decimals = 0, prefix = '', suffix = '', duratio
   return <motion.span ref={ref} className={className}>{txt}</motion.span>;
 }
 
-/* ---------- Logo (official Affinity Core wordmark SVG; letters use currentColor so it works on dark) ---------- */
+/* ---------- Logo (official AffinityCore wordmark SVG; letters use currentColor so it works on dark) ---------- */
 export function Logo({ light, className = '' }: { light?: boolean; className?: string }) {
   // unique gradient ids per instance (nav + footer both inline the SVG)
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
-    <span className={String.raw`logo [display:inline-block] [width:17rem] [aspect-ratio:233_/_60] [color:#000] [line-height:0] [&_svg]:[display:block] [&_svg]:[width:100%] [&_svg]:[height:100%] [&.logo--xl]:[width:25.6rem] [@media(max-width:_1099px)]:[width:14rem] [@media(max-width:_1099px)]:[&.logo--xl]:[width:14rem] [@media(max-width:_480px)]:[width:12rem] [@media(max-width:_480px)]:[&.logo--xl]:[width:12rem] [.cc\_\_mark_&]:[display:block] [.cc\_\_mark_&]:[width:11rem] ${light ? String.raw`logo--light [color:#fff]!` : ''} ${className}`} role="img" aria-label="Affinity Core"
+    <span className={String.raw`logo [display:inline-block] [width:17rem] [aspect-ratio:233_/_60] [color:#000] [line-height:0] [&_svg]:[display:block] [&_svg]:[width:100%] [&_svg]:[height:100%] [&.logo--xl]:[width:25.6rem] [@media(max-width:_1099px)]:[width:14rem] [@media(max-width:_1099px)]:[&.logo--xl]:[width:14rem] [@media(max-width:_480px)]:[width:12rem] [@media(max-width:_480px)]:[&.logo--xl]:[width:12rem] [.cc\_\_mark_&]:[display:block] [.cc\_\_mark_&]:[width:11rem] ${light ? String.raw`logo--light [color:#fff]!` : ''} ${className}`} role="img" aria-label="AffinityCore"
       dangerouslySetInnerHTML={{ __html: logoSvg.replace(/_LOGOID/g, '_' + id) }} />
   );
 }
 
 export { fadeUp };
 
-/** US flag (public-domain design), drawn inline so it stays sharp at any size. */
+/** U.S. flag (public-domain design), drawn inline so it stays sharp at any size. */
 export function UsFlag({ className = '', title }: { className?: string; title?: string }) {
   return (
     <svg className={String.raw`us-flag [display:block] [height:auto] [flex:none] ${className}`} viewBox="0 0 7410 3900" role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title}>

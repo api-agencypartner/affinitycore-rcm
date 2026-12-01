@@ -371,7 +371,7 @@ const FAQS = [
 /** v2 (now the default): specialty photo wall in the hero, photo on card hover. */
 export function SpecialtiesHub({ v2 = true }: { v2?: boolean } = {}) {
   useEffect(() => {
-    document.title = 'Medical Billing by Specialty · Affinity Core';
+    document.title = 'Medical Billing by Specialty · AffinityCore';
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', `Specialty-specific medical billing and coding for ${SPECIALTIES.length} specialties, from cardiology and anesthesia to mental health and wound care.`);

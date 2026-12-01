@@ -87,7 +87,7 @@ export function HeroCarousel({ play }: { play: boolean }) {
 
   return (
     <div className="carousel [position:relative] [width:100%] [height:100%] [border-radius:2.4rem] [overflow:hidden] [background:#ddd] [isolation:isolate]" ref={ref} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-      aria-roledescription="carousel" aria-label="Affinity Core highlights">
+      aria-roledescription="carousel" aria-label="AffinityCore highlights">
       {/* Images: incoming slide wipes in from the right over the outgoing one */}
       <AnimatePresence initial={false}>
         <motion.div key={index} className="carousel__img [position:absolute] [inset:0] [overflow:hidden] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover]"

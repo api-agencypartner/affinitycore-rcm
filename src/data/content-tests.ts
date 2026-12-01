@@ -23,11 +23,11 @@ const STEP_BODY: Record<number, string> = {
 
 const s: ServiceFull = {
   ...live,
-  seoTitle: 'Medical Billing Services for US Practices', // full <title> is set in copy.title (item 1)
-  seoDescription: 'Outsourced medical billing services for US practices: claims scrubbed against payer rules and filed same day. Get a free review of one month of claims.', // 2
+  seoTitle: 'Medical Billing Services for U.S. Practices', // full <title> is set in copy.title (item 1)
+  seoDescription: 'Outsourced medical billing services for U.S. practices: claims scrubbed against payer rules and filed same day. Get a free review of one month of claims.', // 2
   heroTitle: ['Medical billing', 'that gets paid.'], // 4
   heroAccent: 'paid.',
-  heroSub: 'Outsource medical billing to US-based billers and coders who scrub every claim against payer rules, file it same day and track it to payment, so fewer are denied and cash comes in.', // 5
+  heroSub: 'Outsource medical billing to U.S.-based billers and coders who scrub every claim against payer rules, file it same day and track it to payment, so fewer are denied and cash comes in.', // 5
   chip: ['Claim scrubbing, up front.', live.chip[1]], // 14
   how: { ...live.how, lines: ['How our medical billing', 'process runs'] }, // 38
   steps: live.steps.map((st, i) => (STEP_BODY[i] ? { ...st, body: STEP_BODY[i] } : st)),
@@ -55,9 +55,9 @@ const FAQ_SWAP: Record<number, [string | null, string | null]> = {
 const faqs = liveFaqs.map(([q, a], i) => [FAQ_SWAP[i]?.[0] ?? q, FAQ_SWAP[i]?.[1] ?? a]);
 
 const copy: ServicePageCopy = {
-  title: 'Medical Billing Services for US Practices | Affinity Core', // 1
+  title: 'Medical Billing Services for U.S. Practices | AffinityCore', // 1
   intro: {
-    lead: 'Medical billing services for US practices, run by one accountable team', // 17
+    lead: 'Medical billing services for U.S. practices, run by one accountable team', // 17
     body: 'Hand us claim submission and we own it end to end: eligibility re-checks, payer-specific scrubbing, same-day filing and follow-up, all reported monthly in plain terms.', // 18
     more: 'Medical billing is the point in the revenue cycle where a claim is built and sent, so every miss here comes back later as a denial or a late payment. Our medical billing services cover insurance eligibility verification, payer-specific claim scrubbing, same-day electronic submission and clearinghouse rejection fixes. A dedicated billing specialist owns your account and reports your clean claim rate, first-pass yield and rejections each month. Outsource one stage or the whole cycle; it starts with a free review of one month of your claims.', // 19
   },

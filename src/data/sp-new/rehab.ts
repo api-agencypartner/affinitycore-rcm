@@ -23,7 +23,7 @@ const REHAB: NewSpecialty = {
   codesIntro: 'Rehab claims don’t fail on one big code. They fail on units, modifiers and dates: a unit counted wrong, a GP where a GO belongs, a plan of care that lapsed last week.',
   intro: {
     lead: 'Rehab billing services for outpatient PT, OT and speech, from one team.',
-    body: 'Affinity Core provides rehab billing for outpatient physical therapy, occupational therapy and speech-language pathology clinics. Every timed code is unitized from the total timed minutes, every line carries the right therapy modifier, and each patient’s Medicare spend is tracked against the yearly KX threshold.',
+    body: 'AffinityCore provides rehab billing for outpatient physical therapy, occupational therapy and speech-language pathology clinics. Every timed code is unitized from the total timed minutes, every line carries the right therapy modifier, and each patient’s Medicare spend is tracked against the yearly KX threshold.',
     more: 'The codes we see most on rehab claims are 97110 (therapeutic exercise), 97530 (therapeutic activities) and 92507 (speech treatment), each checked against the note before it goes out. The leaks we close most often: units miscounted, the KX modifier missed past the threshold and visits billed after the plan of care expired. Certified coders who bill therapy every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -100,7 +100,7 @@ const PT: NewSpecialty = {
   codesIntro: 'Physical therapy claims rarely fail for big reasons. They lose a unit on the 8-minute math, a line to an NCCI edit, or a whole visit to a lapsed plan of care.',
   intro: {
     lead: 'Physical therapy billing services that turn every documented minute into the right units.',
-    body: 'Affinity Core provides physical therapy billing for outpatient PT practices: evaluations by complexity, timed treatment codes unitized from total minutes, CQ on assistant-led care and KX for Medicare patients past the yearly threshold. Your therapists document the visit; we make sure the units, modifiers and dates on the claim match it.',
+    body: 'AffinityCore provides physical therapy billing for outpatient PT practices: evaluations by complexity, timed treatment codes unitized from total minutes, CQ on assistant-led care and KX for Medicare patients past the yearly threshold. Your therapists document the visit; we make sure the units, modifiers and dates on the claim match it.',
     more: 'The codes we see most on physical therapy claims are 97110 (therapeutic exercise), 97140 (manual therapy) and 97161 (low-complexity evaluation), and each one is checked against the note before it goes out. The leaks we close most often: units miscounted, CQ applied wrong and visits billed past the plan of care. Certified coders who bill PT every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -170,7 +170,7 @@ const OT: NewSpecialty = {
   codesIntro: 'OT claims mix evaluation levels, timed training, cognitive codes and devices. Each has its own trap, and the GO modifier has to be on all of them.',
   intro: {
     lead: 'Occupational therapy billing services for evaluations, ADL training, hand therapy and orthotics.',
-    body: 'Affinity Core provides occupational therapy billing for outpatient OT and hand therapy practices: evaluations set by complexity, timed self-care, therapeutic activity and cognitive codes unitized from total minutes, and orthotic fitting billed with the device. Every line carries GO, with CO only where an occupational therapy assistant led the care.',
+    body: 'AffinityCore provides occupational therapy billing for outpatient OT and hand therapy practices: evaluations set by complexity, timed self-care, therapeutic activity and cognitive codes unitized from total minutes, and orthotic fitting billed with the device. Every line carries GO, with CO only where an occupational therapy assistant led the care.',
     more: 'The codes we see most on occupational therapy claims are 97166 (moderate-complexity evaluation), 97535 (self-care and home management training) and 97530 (therapeutic activities), each checked against the note before it goes out. The leaks we close most often: evaluations billed at one level, GO or CO missing and splints never charged. Certified coders who bill OT every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -240,7 +240,7 @@ const SPEECH: NewSpecialty = {
   codesIntro: 'Speech claims trip on a handful of rules: untimed codes billed like timed ones, evaluation codes that don’t match what was tested, and same-day speech and swallowing treatment without separate notes.',
   intro: {
     lead: 'Speech therapy billing services built around untimed codes and the right evaluation.',
-    body: 'Affinity Core provides speech therapy billing for SLP practices and pediatric therapy clinics: evaluations coded to what was assessed, treatment billed once per session, dysphagia care and swallow studies on their own codes, and AAC device evaluations by the time documented. Every line carries GN, and Medicare patients’ shared PT and speech threshold is tracked visit by visit.',
+    body: 'AffinityCore provides speech therapy billing for SLP practices and pediatric therapy clinics: evaluations coded to what was assessed, treatment billed once per session, dysphagia care and swallow studies on their own codes, and AAC device evaluations by the time documented. Every line carries GN, and Medicare patients’ shared PT and speech threshold is tracked visit by visit.',
     more: 'The codes we see most on speech therapy claims are 92523 (speech sound and language evaluation), 92507 (treatment) and 92526 (swallowing treatment), each checked against the note before it goes out. The leaks we close most often: 92507 billed in units, the wrong evaluation code and same-day speech and swallowing services denied. Certified coders who bill speech therapy every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {

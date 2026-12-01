@@ -24,7 +24,7 @@ const PRIMARY: NewSpecialty = {
   codesIntro: 'Primary care claims are high in volume and low in dollars per line, so a habit that costs a few dollars a visit adds up to real money by the end of the year.',
   intro: {
     lead: 'Primary care billing services for physician practices and medical groups.',
-    body: 'Affinity Core provides primary care billing for independent practices and groups: office visits coded by medical decision making or total time, preventive and problem visits billed together, Medicare annual wellness visits, transitional and chronic care management, and the quality codes your value-based contracts count. Eligibility is checked before the visit, so copays and deductibles are collected at the desk.',
+    body: 'AffinityCore provides primary care billing for independent practices and groups: office visits coded by medical decision making or total time, preventive and problem visits billed together, Medicare annual wellness visits, transitional and chronic care management, and the quality codes your value-based contracts count. Eligibility is checked before the visit, so copays and deductibles are collected at the desk.',
     more: 'The codes we see most on primary care claims are 99214 (established visit, moderate complexity), G2211 (visit complexity add-on) and 99396 (preventive visit, 40–64), each checked against the note before it goes out. The leaks we close most often: visits coded a level low, G2211 never added, and problem work done at a physical but never billed. Certified coders who bill primary care every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -102,7 +102,7 @@ const FAMILY: NewSpecialty = {
   codesIntro: 'Family practice codes change with the patient’s birthday. Age bands, vaccine rules and payer type decide every preventive claim.',
   intro: {
     lead: 'Family practice medical billing for family physicians and multi-generation practices.',
-    body: 'Affinity Core provides family practice billing for practices that see children, adults and seniors: well-child visits and preventive care coded by age band, vaccines billed with the right administration codes and Vaccines for Children rules, sick visits added to physicals with modifier 25, and Medicare wellness visits for older patients. Eligibility is checked before every visit, including Medicaid and CHIP for children.',
+    body: 'AffinityCore provides family practice billing for practices that see children, adults and seniors: well-child visits and preventive care coded by age band, vaccines billed with the right administration codes and Vaccines for Children rules, sick visits added to physicals with modifier 25, and Medicare wellness visits for older patients. Eligibility is checked before every visit, including Medicaid and CHIP for children.',
     more: 'The codes we see most on family practice claims are 99392 (well-child visit, age 1–4), 90460 (vaccine administration with counseling) and 99395 (adult preventive visit), each checked against the patient’s age and plan before it goes out. The leaks we close most often: vaccine administration on the wrong code set, developmental screenings never billed and sick visits folded into physicals. Certified coders who bill primary care every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -172,7 +172,7 @@ const GERI: NewSpecialty = {
   codesIntro: 'Geriatric billing runs on Medicare programs with strict timing and frequency rules. Most denials are a date that didn’t line up.',
   intro: {
     lead: 'Geriatrics medical billing services for geriatricians and senior-focused practices.',
-    body: 'Affinity Core provides geriatric billing for practices that care for older adults in the office, at home and in nursing facilities: annual wellness visits, transitional care after a hospital stay, cognitive assessment and care planning, advance care planning, chronic care management and facility visits. We track every program’s timing and frequency rules so claims meet Medicare’s conditions the first time, and bill the supplement or Medicaid after Medicare pays.',
+    body: 'AffinityCore provides geriatric billing for practices that care for older adults in the office, at home and in nursing facilities: annual wellness visits, transitional care after a hospital stay, cognitive assessment and care planning, advance care planning, chronic care management and facility visits. We track every program’s timing and frequency rules so claims meet Medicare’s conditions the first time, and bill the supplement or Medicaid after Medicare pays.',
     more: 'The codes we see most on geriatric claims are 99496 (transitional care, seen within 7 days), G0439 (annual wellness visit) and 99483 (cognitive assessment and care plan), each checked against dates and documentation before it goes out. The leaks we close most often: TCM billed without a timely contact, AWVs billed too early and ACP time never captured. Certified coders who bill Medicare every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -242,7 +242,7 @@ const CCM: NewSpecialty = {
   codesIntro: 'Care management claims are monthly and time-based. Every one depends on consent, a care plan and a minute log that adds up.',
   intro: {
     lead: 'CCM billing services for practices running chronic and principal care management.',
-    body: 'Affinity Core provides chronic care management billing for primary care and specialty practices: CCM by clinical staff and physician time, complex CCM, principal care management for a single condition and advanced primary care management. We total time per patient every month, bill each threshold reached, check consent, care plans and initiating visits, and choose the right program per patient so nothing is billed twice.',
+    body: 'AffinityCore provides chronic care management billing for primary care and specialty practices: CCM by clinical staff and physician time, complex CCM, principal care management for a single condition and advanced primary care management. We total time per patient every month, bill each threshold reached, check consent, care plans and initiating visits, and choose the right program per patient so nothing is billed twice.',
     more: 'The codes we see most on care management claims are 99490 (first 20 minutes of staff time), 99439 (each additional 20 minutes) and 99491 (physician time), each checked against the month’s minute log before it goes out. The leaks we close most often: months where time crossed a threshold but the add-on wasn’t billed, consent missing on file and programs billed on top of each other. Certified coders who bill Medicare every day work each claim, with a monthly report on enrolled patients, billed months and collections.',
   },
   tpl: {
@@ -312,7 +312,7 @@ const TELE: NewSpecialty = {
   codesIntro: 'Telehealth isn’t a code. It’s a place of service, a modifier and a payer policy, and all three have to line up.',
   intro: {
     lead: 'Telehealth billing services for practices that see patients by video and phone.',
-    body: 'Affinity Core provides telehealth billing for primary care, specialty and behavioral health practices: video visits coded with the right place of service and modifier for each payer, audio-only visits flagged, virtual check-ins and e-visits billed when they qualify, and Medicare’s telehealth rules tracked as they change. Medicare’s home-visit flexibilities currently run through December 31, 2027, and we keep your claims in line with them.',
+    body: 'AffinityCore provides telehealth billing for primary care, specialty and behavioral health practices: video visits coded with the right place of service and modifier for each payer, audio-only visits flagged, virtual check-ins and e-visits billed when they qualify, and Medicare’s telehealth rules tracked as they change. Medicare’s home-visit flexibilities currently run through December 31, 2027, and we keep your claims in line with them.',
     more: 'The codes we see most on telehealth claims are 99214 (office visit by video for Medicare), 98006 (audio-video visit for payers that use the new codes) and modifier 93 (audio-only), each set from the payer and the note before the claim goes out. The leaks we close most often: wrong place of service, new telehealth codes sent to payers that don’t take them and audio-only visits billed as video. Certified coders who bill telehealth every day work each claim, with a monthly report on denial rate, days in A/R and collections.',
   },
   tpl: {
@@ -382,7 +382,7 @@ const FQHC: NewSpecialty = {
   codesIntro: 'Health center billing runs on encounters. Every claim has to show what happened in the visit and which payment rule applies.',
   intro: {
     lead: 'FQHC billing services for community health centers, look-alikes and rural health clinics.',
-    body: 'Affinity Core provides FQHC billing for federally qualified health centers and look-alikes: Medicare PPS encounters on 77X claims with payment and qualifying visit codes, Medicaid encounters and wraparound payments, sliding fee scale discounts, dental and behavioral health visits, care management and telehealth. The 2026 Medicare PPS base rate is $207.72 per encounter, adjusted for your location, and we make sure every eligible encounter is billed at it.',
+    body: 'AffinityCore provides FQHC billing for federally qualified health centers and look-alikes: Medicare PPS encounters on 77X claims with payment and qualifying visit codes, Medicaid encounters and wraparound payments, sliding fee scale discounts, dental and behavioral health visits, care management and telehealth. The 2026 Medicare PPS base rate is $207.72 per encounter, adjusted for your location, and we make sure every eligible encounter is billed at it.',
     more: 'The codes we see most on FQHC claims are G0467 (established patient encounter), G0466 (new patient) and G0468 (wellness visit), each paired with its qualifying visit before the claim goes out. The leaks we close most often: encounters missing a qualifying visit line, same-day mental health visits not billed separately and Medicaid wraparound never reconciled. Certified coders who bill health centers every day work each claim, with a monthly report on encounters, denial rate and collections by program.',
   },
   tpl: {

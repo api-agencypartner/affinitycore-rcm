@@ -9,7 +9,7 @@ import { SPECIALTIES } from '../data/specialties';
  *  5. By the numbers
  *  6. Where we work: Plano office on a Texas outline, plus the sister-company note
  *  7. Careers band, FAQ, CTA
- * Anything about the company that needs Affinity Core's sign-off is marked.
+ * Anything about the company that needs AffinityCore's sign-off is marked.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence, type MotionValue } from 'motion/react';
@@ -23,6 +23,7 @@ import { ease, vp } from '../motion';
 import { US_STATES } from '../data/usMap';
 import { setJsonLd, pageJsonLd } from '../data/seo';
 import { isMotionOff, useMotionOff } from '../motionPref';
+import flutedPurple from '../assets/fluted-purple.jpg';
 
 const CONFIRM = '';
 
@@ -71,10 +72,10 @@ function Hero() {
   return (
     <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_0.95fr)] [gap:6.4rem] [align-items:center] [padding-top:18rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
       <div className="ab-hero__copy [display:flex] [flex-direction:column] [gap:2rem] [min-width:0]">
-        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ About Affinity Core</motion.p>
+        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ About AffinityCore</motion.p>
         <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['The people who make', 'sure care gets paid.']} bold={['care', 'gets', 'paid.']} />
         <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>
-          Affinity Core is a US-based revenue cycle team in Plano, Texas. Certified coders, billers and denial specialists who work inside your systems, answer in your time zone, and treat every claim like it’s our own money on the line.
+          AffinityCore is a U.S.-based revenue cycle team in Plano, Texas. Certified coders, billers and denial specialists who work inside your systems, answer in your time zone, and treat every claim like it’s our own money on the line.
         </motion.p>
         <motion.div className="ab-hero__cta [display:flex] [flex-wrap:wrap] [align-items:center] [gap:2.4rem] [margin-top:1.2rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 }}>
           <Button to="/contact">Meet your billing team</Button>
@@ -108,6 +109,49 @@ function Manifesto() {
       <div ref={ref} className="ab-man__p [margin-top:2.4rem] [font-family:var(--f-jak)] [font-weight:500] [font-size:5.2rem] [line-height:1.22] [letter-spacing:-0.16rem] [color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:4rem] [@media(max-width:_767px)]:[font-size:2.8rem] [@media(max-width:_767px)]:[letter-spacing:-0.08rem]">
         <span className="sr-only">{MANIFESTO}</span>
         <span aria-hidden>{words.map((w, i) => <Word key={i} w={w} i={i} total={words.length} p={scrollYProgress} />)}</span>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 2b. Mission and vision: today → where we're headed                  */
+/* ------------------------------------------------------------------ */
+/* Draft statements written from the site's own positioning [Confirm with Affinity Core] (see docs/CONTENT-TO-CONFIRM.md). */
+const MISSION_VISION = [
+  { k: 'Mission', tag: 'Today', t: 'Get every practice paid in full for the care it gives.', b: 'We code, bill and follow up on every claim as if it were our own practice’s, get it right the first time, and explain the numbers in plain English.' },
+  { k: 'Vision', tag: 'Where we’re headed', t: 'No practice should lose revenue to paperwork.', b: 'We want billing to be the part of running a practice nobody has to worry about, so doctors spend their time on patients, not payers.' },
+];
+
+function MissionVision() {
+  const off = useMotionOff();
+  return (
+    <section className="ab-mv container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem] [@media(max-width:_767px)]:[padding-top:8rem]" aria-labelledby="ab-mv-h">
+      <h2 id="ab-mv-h" className="sr-only">Our mission and vision</h2>
+      <div className="ab-mv__panel [position:relative] [isolation:isolate] [overflow:hidden] [border-radius:3.2rem] [background:var(--navy)] [color:#fff] [padding:7.2rem_6.4rem] [@media(max-width:_1099px)]:[padding:4.8rem_3.2rem] [@media(max-width:_767px)]:[padding:4rem_2.4rem] [@media(max-width:_767px)]:[border-radius:2.4rem]">
+        <img src={flutedPurple} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-2] [width:100%] [height:100%] [object-fit:cover] [opacity:0.55]" />
+        <span aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(120deg,_rgba(17,_22,_69,_0.92)_0%,_rgba(17,_22,_69,_0.7)_55%,_rgba(106,_65,_249,_0.45)_100%)]" />
+
+        {/* the line from today to where we're headed */}
+        <div className="ab-mv__track [position:relative] [display:flex] [align-items:center] [gap:2rem] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [letter-spacing:0.06em] [text-transform:uppercase] [color:rgba(255,_255,_255,_0.72)] [padding-bottom:2.4rem] [@media(max-width:_767px)]:[display:none]" aria-hidden>
+          <span className="[flex:none] [display:flex] [align-items:center] [gap:1rem]"><i className="[width:1rem] [height:1rem] [border-radius:50%] [background:#fff] [box-shadow:0_0_0_0.5rem_rgba(255,_255,_255,_0.14)]" />{MISSION_VISION[0].tag}</span>
+          <span className="[position:relative] [flex:1] [height:1px] [background:rgba(255,_255,_255,_0.18)]">
+            <motion.span className="[position:absolute] [inset:0] [transform-origin:left] [background:linear-gradient(90deg,_#fff,_#b9a5ff)]" initial={off ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={vp} transition={{ duration: 1.8, ease: ease.inOut, delay: 0.3 }} />
+            <motion.i className="[position:absolute] [top:-0.4rem] [margin-left:-0.45rem] [width:0.9rem] [height:0.9rem] [border-radius:50%] [background:#b9a5ff] [box-shadow:0_0_1.6rem_#b9a5ff]" initial={off ? false : { left: '0%' }} whileInView={{ left: '100%' }} viewport={vp} transition={{ duration: 1.8, ease: ease.inOut, delay: 0.3 }} style={off ? { left: '100%' } : undefined} />
+          </span>
+          <span className="[flex:none] [display:flex] [align-items:center] [gap:1rem]">{MISSION_VISION[1].tag}<i className="[width:1rem] [height:1rem] [border-radius:50%] [border:1px_solid_#b9a5ff]" /></span>
+        </div>
+
+        <div className="ab-mv__grid [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:8rem] [margin-top:2.4rem] [@media(max-width:_1099px)]:[gap:4rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[margin-top:0]">
+          {MISSION_VISION.map((m, i) => (
+            <motion.article key={m.k} className="ab-mv__item [display:flex] [flex-direction:column] [gap:2rem] [@media(max-width:_767px)]:[gap:1.4rem]"
+              initial={off ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.9, ease: ease.out, delay: 0.2 + i * 0.9 }}>
+              <p className="[font-family:var(--f-mono)] [font-size:max(1.4rem,13px)] [letter-spacing:0.06em] [text-transform:uppercase] [color:#c9bbff]">/ Our {m.k.toLowerCase()}</p>
+              <h3 className="[font-weight:500] [font-size:4.4rem] [line-height:1.1] [letter-spacing:-0.1rem] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.2rem] [@media(max-width:_640px)]:[font-size:2.8rem]">{m.t}</h3>
+              <p className="[font-size:max(1.8rem,16px)] [line-height:1.6] [color:rgba(255,_255,_255,_0.8)] [max-width:52rem]">{m.b}</p>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -270,8 +314,8 @@ function Where() {
       </div>
       <div className="ab-where__copy [display:flex] [flex-direction:column] [gap:1.6rem] [min-width:0]">
         <Eyebrow>/ Where we work</Eyebrow>
-        <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Based in Texas.', 'Billing across the US.']} stagger={0.04} />
-        <Reveal as="p" className="ab-where__p [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]">Our team works from Plano and across the US, inside each client’s own EHR, practice management system and payer portals. No offshore handoffs, and someone who answers in your time zone.</Reveal>
+        <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Based in Texas.', 'Billing across the U.S.']} stagger={0.04} />
+        <Reveal as="p" className="ab-where__p [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]">Our team works from Plano and across the U.S., inside each client’s own EHR, practice management system and payer portals. No offshore handoffs, and someone who answers in your time zone.</Reveal>
         <ul className="ab-where__facts [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6] [list-style:none] [padding:0] [margin:1.2rem_0_0] [display:flex] [flex-direction:column] [&_li]:[display:flex] [&_li]:[gap:1.4rem] [&_li]:[align-items:flex-start] [&_li]:[padding:1.6rem_0] [&_li]:[border-bottom:1px_solid_#f0edf9] [&_li]:[font-size:max(1.6rem,15px)] [&_li]:[line-height:1.5] [&_li]:[color:#4a4f63] [&_svg]:[flex:none] [&_svg]:[margin-top:0.2rem] [&_svg]:[color:var(--purple)] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[color:var(--ink-2)] [&_a]:[color:var(--purple)] [&_a]:[font-weight:500]">
           <li><Building2 size={18} /><span><b>Office</b>5830 Granite Pkwy, STE 100-219, Plano, TX 75024</span></li>
           <li><Phone size={18} /><span><b>Call</b><a href="tel:+12148512698">214-851-2698</a></span></li>
@@ -301,26 +345,27 @@ function Careers() {
 }
 
 const FAQS = [
-  ['Where is Affinity Core based?', 'Our office is in Plano, Texas, at 5830 Granite Pkwy. Our billing team is US-based and works with practices across the country.'],
-  ['Is your team in-house or outsourced?', `Your account is worked by our own US-based team of billers, coders and A/R specialists, not passed to a third party. ${CONFIRM}`],
+  ['Where is AffinityCore based?', 'Our office is in Plano, Texas, at 5830 Granite Pkwy. Our billing team is U.S.-based and works with practices across the country.'],
+  ['Is your team in-house or outsourced?', `Your account is worked by our own U.S.-based team of billers, coders and A/R specialists, not passed to a third party. ${CONFIRM}`],
   ['Who will I actually talk to?', 'A named account lead who knows your practice, runs your monthly review and can pull in the coder or specialist working your claims.'],
-  ['How is Affinity Core related to Partner Interactive?', `We’re sister companies. Partner Interactive is a design and technology agency; Affinity Core focuses on revenue cycle management for medical practices. ${CONFIRM}`],
+  ['How is AffinityCore related to Partner Interactive?', `We’re sister companies. Partner Interactive is a design and technology agency; AffinityCore focuses on revenue cycle management for medical practices. ${CONFIRM}`],
 ];
 
 export function AboutPage() {
   useEffect(() => {
-    document.title = 'About Us · Affinity Core';
-    const desc = 'Affinity Core is a US-based medical billing and revenue cycle team in Plano, Texas: certified coders, billers and denial specialists working inside your systems.';
+    document.title = 'About Us · AffinityCore';
+    const desc = 'AffinityCore is a U.S.-based medical billing and revenue cycle team in Plano, Texas: certified coders, billers and denial specialists working inside your systems.';
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', desc);
-    setJsonLd(pageJsonLd({ name: 'About Affinity Core', description: desc, path: '/about', crumb: ['About', '/about'], faqs: FAQS }));
+    setJsonLd(pageJsonLd({ name: 'About AffinityCore', description: desc, path: '/about', crumb: ['About', '/about'], faqs: FAQS }));
     return () => setJsonLd(null);
   }, []);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <Hero />
       <Manifesto />
+      <MissionVision />
       <Beliefs />
       <Team />
       <Numbers />
