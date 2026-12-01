@@ -1,6 +1,6 @@
-/* Careers hero: the headline is the hero. Portraits of the team sit inside it as purple pills, each person
-   rising out of their pill with a real role from the open roles beside them (after Webflow's and Intercom's
-   careers pages). Words rise in on load, pills grow, people lift in, tags follow. With reduced motion /
+/* Careers hero: the headline is the hero. Cut-out portraits of the team sit inside it, fading out at
+   the shoulders, each with a real role from the open roles beside them (after Webflow's and Intercom's
+   careers pages). Words rise in on load, people lift in, tags follow. With reduced motion /
    Pause animations everything renders in its end state. Portraits: Envato, licensed by Ali. */
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
@@ -29,17 +29,14 @@ function Pill({ i, at, off }: { i: number; at: number; off: boolean }) {
   const tagLeft = SIDE[i] === 'left';
   return (
     <span className="chf__pill [position:relative] [display:inline-block] [vertical-align:-0.06em] [width:1.42em] [height:0.8em] [margin-inline:0.06em] [@media(max-width:_640px)]:[width:1.3em] [@media(max-width:_640px)]:[height:0.74em]">
-      {/* purple pill */}
-      <motion.span aria-hidden className="[position:absolute] [inset:0] [border-radius:999px] [background:radial-gradient(120%_120%_at_50%_0%,_#b9a5ff_0%,_#8a6bff_45%,_#6a41f9_100%)] [box-shadow:inset_0_-0.08em_0.2em_rgba(40,_15,_140,_0.35)]"
-        initial={off ? false : { scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.8, ease: ease.out, delay: at }} />
-      {/* the person rises out of the pill: clipped at the bottom and sides only, so the head can break the top edge */}
-      <span aria-hidden className="[position:absolute] [inset:0] [clip-path:inset(-22%_0_0_0_round_0_0_0.4em_0.4em)]">
-        <motion.img src={FACES[i]} alt="" decoding="async" className="[position:absolute] [left:50%] [bottom:0] [width:78%] [height:auto] [max-width:none] [translate:-50%_0]"
-          initial={off ? false : { y: '60%', opacity: 0 }} animate={{ y: '0%', opacity: 1 }} transition={{ duration: 1, ease: ease.out, delay: at + 0.25 }} />
+      {/* the person, set into the line, fading out at the shoulders */}
+      <span aria-hidden className="[position:absolute] [inset:-0.6em_0_0] [mask-image:linear-gradient(to_bottom,_#000_72%,_transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,_#000_72%,_transparent_100%)]">
+        <motion.img src={FACES[i]} alt="" decoding="async" className="[position:absolute] [left:50%] [bottom:0] [width:84%] [height:auto] [max-width:none] [translate:-50%_0]"
+          initial={off ? false : { y: '30%', opacity: 0 }} animate={{ y: '0%', opacity: 1 }} transition={{ duration: 1, ease: ease.out, delay: at }} />
       </span>
       {/* role tag */}
       <motion.span className={`chf__tag [position:absolute] [z-index:2] [top:50%] [translate:0_-50%] ${tagLeft ? '[right:calc(100%_+_0.3em)]' : '[left:calc(100%_+_0.3em)]'} [display:inline-flex] [align-items:center] [gap:0.7rem] [padding:0.6rem_1.2rem] [border-radius:999px] [background:#fff] [border:1px_solid_var(--lav-border)] [box-shadow:0_1rem_2.4rem_-1rem_rgba(60,_30,_170,_0.35)] [font-family:var(--f-mono)] [font-size:max(1.2rem,11px)] [font-weight:400] [line-height:1] [letter-spacing:0.05em] [text-transform:uppercase] [color:var(--ink-2)] [white-space:nowrap] [@media(max-width:_1099px)]:[display:none]`}
-        initial={off ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: ease.out, delay: at + 0.8 }}>
+        initial={off ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: ease.out, delay: at + 0.6 }}>
         <i className="[width:0.6rem] [height:0.6rem] [border-radius:50%] [background:var(--purple)]" />{p.role}
       </motion.span>
     </span>
@@ -80,12 +77,11 @@ export function CareersHero({ openRoles }: { openRoles: number }) {
       <motion.p className="[margin-top:4rem] [max-width:64rem] [font-size:max(2rem,16px)] [line-height:1.55] [color:#4a4f63]"
         initial={off ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: t + 0.3 }}>{CAREERS_HERO.lead}</motion.p>
 
-      <motion.div className="[margin-top:3.6rem] [display:flex] [align-items:center] [gap:3.2rem] [flex-wrap:wrap] [justify-content:center]"
+      <motion.div className="[margin-top:3.6rem] [display:flex] [align-items:center] [gap:4rem] [@media(max-width:_640px)]:[gap:2.4rem_2rem] [flex-wrap:wrap] [justify-content:center]"
         initial={off ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: t + 0.45 }}>
-        <a href="#roles" className="chf__cta [display:inline-flex] [align-items:center] [gap:1rem] [height:5.6rem] [padding-inline:3.2rem] [border-radius:999px] [background:var(--grad-x)] [color:#fff] [font-weight:500] [font-size:max(1.8rem,16px)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1),_box-shadow_0.4s] [&:hover]:[transform:translateY(-0.2rem)] [&:hover]:[box-shadow:0_1.6rem_3.2rem_-1.2rem_rgba(106,_65,_249,_0.6)] [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]">See {openRoles} open roles <ArrowRight size={18} aria-hidden /></a>
-        <ul className="[display:flex] [gap:3.2rem] [list-style:none] [margin:0] [padding:0] [text-align:left] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(2.4rem,18px)] [&_b]:[color:var(--ink-2)] [&_small]:[font-size:max(1.4rem,13px)] [&_small]:[color:#5b5f72] [@media(max-width:_640px)]:[gap:2.4rem]">
-          {CAREERS_HERO.stats.map(([b, s]) => <li key={s}><b>{b}</b><small>{s}</small></li>)}
-        </ul>
+        <p className="[text-align:right] [@media(max-width:_640px)]:[text-align:center] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(2.4rem,18px)] [&_b]:[color:var(--ink-2)] [&_small]:[display:block] [&_small]:[font-size:max(1.4rem,13px)] [&_small]:[color:#5b5f72]"><b>{CAREERS_HERO.stats[0][0]}</b><small>{CAREERS_HERO.stats[0][1]}</small></p>
+        <a href="#roles" className="chf__cta [@media(max-width:_640px)]:[order:-1] [@media(max-width:_640px)]:[margin-inline:calc(50%_-_14rem)] [display:inline-flex] [align-items:center] [gap:1rem] [height:5.6rem] [padding-inline:3.2rem] [border-radius:999px] [background:var(--grad-x)] [color:#fff] [font-weight:500] [font-size:max(1.8rem,16px)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1),_box-shadow_0.4s] [&:hover]:[transform:translateY(-0.2rem)] [&:hover]:[box-shadow:0_1.6rem_3.2rem_-1.2rem_rgba(106,_65,_249,_0.6)] [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]">See {openRoles} open roles <ArrowRight size={18} aria-hidden /></a>
+        <p className="[text-align:left] [@media(max-width:_640px)]:[text-align:center] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(2.4rem,18px)] [&_b]:[color:var(--ink-2)] [&_small]:[display:block] [&_small]:[font-size:max(1.4rem,13px)] [&_small]:[color:#5b5f72]"><b>{CAREERS_HERO.stats[1][0]}</b><small>{CAREERS_HERO.stats[1][1]}</small></p>
       </motion.div>
     </section>
   );
