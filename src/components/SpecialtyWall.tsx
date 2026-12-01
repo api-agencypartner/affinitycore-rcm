@@ -10,6 +10,8 @@ import { specialtyPhoto } from '../data/sp-photos';
 import { useMotionOff } from '../motionPref';
 
 const PER_COL = 7;
+/** soft edges on all four sides so the wall melts into the hero */
+const FADE = 'linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%)';
 
 /** Round-robin across groups so each column mixes primary care, surgery, labs, behavioral… */
 function pickCards(): (SpecialtyLite & { photo: string })[] {
@@ -49,9 +51,9 @@ function Card({ s, copy }: { s: (typeof CARDS)[number]; copy: boolean }) {
 export function SpecialtyWall() {
   const off = useMotionOff();
   return (
-    <div className="spw [position:relative] [height:min(68rem,_calc(100svh_-_20rem))] [min-height:58rem] [border-radius:4rem] [overflow:hidden] [background:var(--panel)] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [@media(max-width:_1099px)]:[height:52rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[border-radius:2.8rem]">
+    <div className="spw [position:relative] [height:min(76rem,_calc(100svh_-_12rem))] [min-height:60rem] [@media(max-width:_1099px)]:[height:52rem] [@media(max-width:_1099px)]:[min-height:0]">
       {/* the wall: tilted a touch so it reads as a field of practices, not a gallery grid */}
-      <div className="spw__cols [position:absolute] [inset:-12%_-3%] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[inset:-14%_-4%] [gap:1.6rem] [rotate:-6deg] [&:hover_.spw\_\_track]:[animation-play-state:paused] [&:focus-within_.spw\_\_track]:[animation-play-state:paused] [@media(max-width:_1099px)]:[gap:1rem]">
+      <div style={{ WebkitMaskImage: FADE, maskImage: FADE, WebkitMaskComposite: 'source-in', maskComposite: 'intersect' }} className="spw__cols [position:absolute] [inset:-12%_-3%] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[inset:-14%_-4%] [gap:1.6rem] [rotate:-6deg] [&:hover_.spw\_\_track]:[animation-play-state:paused] [&:focus-within_.spw\_\_track]:[animation-play-state:paused] [@media(max-width:_1099px)]:[gap:1rem]">
         {COLS.map((col, c) => (
           <div key={c} className="spw__col [overflow:hidden] [min-width:0] [@media(max-width:_640px)]:[&:nth-child(3)]:[display:none]" style={{ marginTop: c === 1 ? '-14%' : 0 }}>
             <div className={`spw__track [display:flex] [flex-direction:column] [gap:1.6rem] [@media(max-width:_1099px)]:[gap:1rem] ${off ? '' : c === 1 ? '[animation:spw-down_64s_linear_infinite]' : '[animation:spw-up_56s_linear_infinite]'}`}
@@ -62,11 +64,8 @@ export function SpecialtyWall() {
         ))}
       </div>
 
-      {/* soft fade top and bottom so cards enter and leave quietly */}
-      <span className="[position:absolute] [inset:0] [pointer-events:none] [background:linear-gradient(180deg,_var(--panel)_0%,_rgba(249,_248,_255,_0)_16%,_rgba(249,_248,_255,_0)_70%,_rgba(249,_248,_255,_0.96)_100%)]" aria-hidden />
-
       {/* the claim: how wide the list is */}
-      <div className="spw__stat [position:absolute] [left:2.4rem] [right:2.4rem] [bottom:2.4rem] [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [padding:2.2rem_2.8rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_var(--lav-border)] [box-shadow:0_2rem_5rem_-2.4rem_rgba(80,_40,_220,_0.35)] [@media(max-width:_640px)]:[left:1.2rem] [@media(max-width:_640px)]:[right:1.2rem] [@media(max-width:_640px)]:[bottom:1.2rem] [@media(max-width:_640px)]:[padding:1.6rem_1.8rem] [@media(max-width:_640px)]:[gap:1.2rem]">
+      <div className="spw__stat [position:absolute] [left:12%] [right:12%] [bottom:9%] [@media(max-width:_1099px)]:[left:4%] [@media(max-width:_1099px)]:[right:4%] [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [padding:2.2rem_2.8rem] [border-radius:2.4rem] [background:linear-gradient(135deg,_rgba(255,_255,_255,_0.72),_rgba(255,_255,_255,_0.46))] [backdrop-filter:blur(22px)_saturate(1.5)] [-webkit-backdrop-filter:blur(22px)_saturate(1.5)] [border:1px_solid_rgba(255,_255,_255,_0.75)] [box-shadow:inset_0_1px_0_rgba(255,_255,_255,_0.9),_0_2.4rem_6rem_-2.4rem_rgba(60,_30,_170,_0.45)] [@media(max-width:_640px)]:[left:1.2rem] [@media(max-width:_640px)]:[right:1.2rem] [@media(max-width:_640px)]:[bottom:1.2rem] [@media(max-width:_640px)]:[padding:1.6rem_1.8rem] [@media(max-width:_640px)]:[gap:1.2rem]">
         <span className="[display:flex] [align-items:baseline] [gap:1.2rem]">
           <CountUp className="[font-weight:600] [font-size:5.6rem] [line-height:1] [letter-spacing:-0.14rem] [color:var(--purple)] [font-variant-numeric:tabular-nums] [@media(max-width:_640px)]:[font-size:4rem]" value={SPECIALTIES.length} duration={1.6} />
           <span className="[font-size:max(1.8rem,15px)] [line-height:1.3] [color:var(--ink-2)] [font-weight:500]">specialties,<br />one billing team</span>

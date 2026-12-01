@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
+import { motion, AnimatePresence, LayoutGroup, useInView } from 'motion/react';
 import { ArrowRight, BookOpen, Check, CheckCircle2, X, Search } from 'lucide-react';
 import { Button, Eyebrow, Reveal, SplitWords, CountUp } from '../components/ui';
 import { ScrollArrows } from '../components/ScrollArrows';
@@ -133,15 +133,18 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
   const hit = lens ? !!s.rules[lens] : true;
   const [hover, setHover] = useState(false);
   const mode = lens ? (hit ? 'rule' : 'miss') : hover ? 'watch' : 'codes';
-  /* the specialty photo fades in behind the card on hover/focus; the <img> mounts on first hover so 69 photos don't load up front */
+  /* the specialty photo fades in behind the card on hover/focus */
   const photo = pics ? specialtyPhoto(s.slug) : undefined;
-  const [seen, setSeen] = useState(false);
-  const pic = !!photo && hover && !lens;
+  /* load the photo once the card is near the viewport, and only fade it in once it has loaded (no pop on first hover) */
+  const li = useRef<HTMLLIElement>(null);
+  const near = useInView(li, { once: true, margin: '300px 0px' });
+  const [loaded, setLoaded] = useState(false);
+  const pic = !!photo && loaded && hover && !lens;
   const body = (
     <>
-      {photo && seen && (
+      {photo && near && (
         <span className="xt__photo [position:absolute] [inset:0] [z-index:-1] [border-radius:inherit] [overflow:hidden] [opacity:0] [transition:opacity_0.45s_ease] [.xt.is-pic_&]:[opacity:1] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[scale:1.06] [&_img]:[transition:scale_1.2s_cubic-bezier(.16,1,.3,1)] [.xt.is-pic_&_img]:[scale:1] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0] [&::after]:[background:linear-gradient(180deg,_rgba(20,_11,_48,_0.35)_0%,_rgba(20,_11,_48,_0.55)_45%,_rgba(20,_11,_48,_0.88)_100%)] [@media(prefers-reduced-motion:_reduce)]:[&_img]:[scale:1]!" aria-hidden>
-          <img src={photo} alt="" loading="lazy" decoding="async" />
+          <img src={photo} alt="" decoding="async" onLoad={() => setLoaded(true)} />
         </span>
       )}
       <span className="xt__top [display:flex] [justify-content:space-between] [align-items:flex-start]">
@@ -149,10 +152,10 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
         {s.page && <span className="xt__go [width:3.6rem] [height:3.6rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [.xt:hover_&]:[transform:rotate(-45deg)] [.xt_&]:[display:none] [@media(max-width:_1099px)]:[.xt_&]:[display:grid] [@media(max-width:_1099px)]:[.xt_&]:[width:auto] [@media(max-width:_1099px)]:[.xt_&]:[height:auto] [@media(max-width:_1099px)]:[.xt_&]:[border-radius:0] [@media(max-width:_1099px)]:[.xt_&]:[background:none] [@media(max-width:_1099px)]:[.xt_&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.xt_&]:[transform:none] [@media(max-width:_1099px)]:[.xt_&_svg]:[width:2rem] [@media(max-width:_1099px)]:[.xt_&_svg]:[height:2rem] [@media(max-width:_767px)]:[width:2.8rem] [@media(max-width:_767px)]:[height:2.8rem] [background:var(--grad)] [border-color:transparent]"><ArrowRight size={16} /></span>}
       </span>
       <b className="xt__name [font-weight:500] [font-size:2.2rem] [line-height:1.15] [letter-spacing:-0.03rem] [@media(max-width:_1099px)]:[font-size:max(1.9rem,16px)] [@media(max-width:_767px)]:[font-size:max(1.6rem,15px)] [@media(max-width:_767px)]:[line-height:1.3]">{s.name}</b>
-      {s.parent && <small className="xt__parent [margin-top:-0.6rem] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#69657a]">Part of {getSpecialtyLite(s.parent)?.name ?? ''}</small>}
+      {s.parent && <small className="xt__parent [transition:color_0.45s] [margin-top:-0.6rem] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#69657a]">Part of {getSpecialtyLite(s.parent)?.name ?? ''}</small>}
       <span className="xt__body [margin-top:auto] [min-height:6.2rem] [display:flex] [align-items:flex-end] [overflow:hidden] [@media(max-width:_767px)]:[display:none]">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.span key={mode + (lens ?? '')} className={String.raw`xt__swap [display:flex] [flex-wrap:wrap] [gap:0.6rem] [font-size:max(1.45rem,14px)] [line-height:1.4] [color:#5b5f72] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.3rem,13px)] [&_code]:[color:var(--purple)] [&_code]:[background:#fff] [&_code]:[border:1px_solid_var(--lav-border)] [&_code]:[border-radius:0.6rem] [&_code]:[padding:0.3rem_0.7rem] [.xt:hover_&_code]:[background:#f6f3ff] [.xt.is-hit_&]:[color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:max(1.3rem,13px)] xt__swap--${mode}`}
+          <motion.span key={mode + (lens ?? '')} className={String.raw`xt__swap [transition:color_0.45s] [display:flex] [flex-wrap:wrap] [gap:0.6rem] [font-size:max(1.45rem,14px)] [line-height:1.4] [color:#5b5f72] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.3rem,13px)] [&_code]:[color:var(--purple)] [&_code]:[background:#fff] [&_code]:[border:1px_solid_var(--lav-border)] [&_code]:[border-radius:0.6rem] [&_code]:[padding:0.3rem_0.7rem] [.xt:hover_&_code]:[background:#f6f3ff] [.xt.is-hit_&]:[color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:max(1.3rem,13px)] xt__swap--${mode}`}
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28, ease: ease.out }}>
             {mode === 'codes' && s.codes.map(([c, l]) => <code key={c} title={l}>{c}</code>)}
             {mode === 'watch' && s.watch}
@@ -163,10 +166,10 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
       </span>
     </>
   );
-  const cls = String.raw`xt [position:relative] [isolation:isolate] [flex:1] [min-width:0] [min-height:19rem] [display:flex] [flex-direction:column] [gap:1.2rem] [padding:2.4rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#efebfb] [color:var(--ink-2)] [outline:none] [transition:background_0.4s,_border-color_0.4s,_opacity_0.4s,_box-shadow_0.5s,_transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[background:#fff] [&:hover]:[border-color:#d9d1fb] [&:hover]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[background:#fff] [&:focus-visible]:[border-color:#d9d1fb] [&:focus-visible]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [&.has-page:hover]:[transform:translateY(-0.4rem)] [&.is-hit]:[background:#fff] [&.is-hit]:[border-color:var(--purple)] [&.is-hit]:[box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.12)] [&.is-miss]:[opacity:0.42] [&.is-miss:hover]:[opacity:0.8] [&.is-focus]:[border-color:var(--purple)] [&.is-focus]:[animation:xt-pulse_1.4s_ease-out_2_0.9s] [@media(max-width:_1099px)]:[min-height:20rem] [@media(max-width:_1099px)]:[padding:1.8rem] [@media(max-width:_1099px)]:[border-radius:2rem] [@media(prefers-reduced-motion:_reduce)]:[&.is-focus]:[animation:none] [@media(max-width:_767px)]:[min-height:0] [@media(max-width:_767px)]:[padding:1.6rem] [@media(max-width:_767px)]:[gap:1rem] [@media(max-width:_767px)]:[border-radius:1.8rem] ${lens ? (hit ? 'is-hit' : 'is-miss') : ''} ${focus ? 'is-focus' : ''} ${s.page ? 'has-page' : ''} ${pic ? String.raw`is-pic [&.is-pic]:[color:#fff] [&.is-pic]:[border-color:transparent] [&.is-pic_.xt\_\_icon]:[background:rgba(255,_255,_255,_0.16)] [&.is-pic_.xt\_\_icon]:[color:#fff] [&.is-pic_.xt\_\_parent]:[color:rgba(255,_255,_255,_0.8)] [&.is-pic_.xt\_\_swap]:[color:#fff]` : ''}`;
-  const props = { onMouseEnter: () => { setSeen(true); setHover(true); }, onMouseLeave: () => setHover(false), onFocus: () => { setSeen(true); setHover(true); }, onBlur: () => setHover(false) };
+  const cls = String.raw`xt [position:relative] [isolation:isolate] [flex:1] [min-width:0] [min-height:19rem] [display:flex] [flex-direction:column] [gap:1.2rem] [padding:2.4rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#efebfb] [color:var(--ink-2)] [outline:none] [transition:background_0.4s,_border-color_0.4s,_color_0.4s,_opacity_0.4s,_box-shadow_0.5s,_transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[background:#fff] [&:hover]:[border-color:#d9d1fb] [&:hover]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[background:#fff] [&:focus-visible]:[border-color:#d9d1fb] [&:focus-visible]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [&.has-page:hover]:[transform:translateY(-0.4rem)] [&.is-hit]:[background:#fff] [&.is-hit]:[border-color:var(--purple)] [&.is-hit]:[box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.12)] [&.is-miss]:[opacity:0.42] [&.is-miss:hover]:[opacity:0.8] [&.is-focus]:[border-color:var(--purple)] [&.is-focus]:[animation:xt-pulse_1.4s_ease-out_2_0.9s] [@media(max-width:_1099px)]:[min-height:20rem] [@media(max-width:_1099px)]:[padding:1.8rem] [@media(max-width:_1099px)]:[border-radius:2rem] [@media(prefers-reduced-motion:_reduce)]:[&.is-focus]:[animation:none] [@media(max-width:_767px)]:[min-height:0] [@media(max-width:_767px)]:[padding:1.6rem] [@media(max-width:_767px)]:[gap:1rem] [@media(max-width:_767px)]:[border-radius:1.8rem] ${lens ? (hit ? 'is-hit' : 'is-miss') : ''} ${focus ? 'is-focus' : ''} ${s.page ? 'has-page' : ''} ${pic ? String.raw`is-pic [&.is-pic]:[color:#fff] [&.is-pic]:[border-color:transparent] [&.is-pic_.xt\_\_icon]:[background:rgba(255,_255,_255,_0.16)] [&.is-pic_.xt\_\_icon]:[color:#fff] [&.is-pic_.xt\_\_parent]:[color:rgba(255,_255,_255,_0.8)] [&.is-pic_.xt\_\_swap]:[color:#fff]` : ''}`;
+  const props = { onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false), onFocus: () => setHover(true), onBlur: () => setHover(false) };
   return (
-    <motion.li layout="position" id={`sp-${s.slug}`} className="xt__li [min-width:0] [display:flex]"
+    <motion.li ref={li} layout="position" id={`sp-${s.slug}`} className="xt__li [min-width:0] [display:flex]"
       variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: ease.out } } }}>
       {s.page
         ? <Link to={`/specialties/${s.slug}`} className={cls} {...props}>{body}</Link>
