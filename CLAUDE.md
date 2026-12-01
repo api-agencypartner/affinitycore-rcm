@@ -29,9 +29,9 @@ npm run build      # static export to out/ (must pass before every push)
 | Path | What |
 |---|---|
 | `src/app/**/page.tsx` | Routes. Server files: metadata (title, description, canonical) + `generateStaticParams`. They render a view. |
-| `src/views/` | One component per page type: `Home`, `ServicesHub`, `ServicePage`, `SpecialtiesHub`, `SpecialtyPage`, `StatesHub`, `StatePage`, `CaseStudies`, `Blog`, `About`, `Careers`, `Contact`, `Legal`, `ThankYou`, `NotFound`, `CopyV2` (copy-v2 wrappers), `ContentTests`. |
-| `src/sections/` | Homepage folds, also reused elsewhere: `Hero`, `HeroCarousel`, `Loader`, `Nav`, `About`, `Specialities`, `Process`, `Services`, `Platforms`, `Testimonials`, `StatesFold`, `Assessment`, `PeerReview`, `Closing` (FAQ, CTA, Footer). |
-| `src/components/` | Shared UI and child-page folds: `ui.tsx` (Button, Eyebrow, Reveal, SplitWords, CountUp, Logo, SkinRange, Req, UsFlag), `ChildFolds` (TrustRow, MidCta, Switching, SpecialtyChips), `CardiologyV2` (the specialty template folds), `SpecialtyFolds` (LeakFall, TwoClaims), `SpecialtyWidgets`, `SpecialtyArt`, `ClaimXray`, `ClaimFocus`, `IntroBlock`, `PageGuide`, `Search`, `A11y`, `USMap`, `BlogCover`, `GhlForm` (unused), … |
+| `src/views/` | One component per page type: `Home`, `ServicesHub`, `ServicePage`, `SpecialtiesHub`, `SpecialtyPage`, `StatesHub`, `StatePage`, `CaseStudies`, `Blog`, `About`, `Careers`, `Contact`, `Legal`, `ThankYou`, `NotFound`, `CopyV2` (copy-v2 wrappers; `HomeV2` is the live homepage). |
+| `src/sections/` | Homepage folds, also reused elsewhere: `Hero`, `HeroCarousel`, `Loader`, `Nav`, `About`, `Specialities`, `Process`, `Services`, `Platforms`, `Testimonials`, `StatesFold`, `Assessment`, `Closing` (FAQ, CTA, Footer). |
+| `src/components/` | Shared UI and child-page folds: `ui.tsx` (Button, Eyebrow, Reveal, SplitWords, CountUp, Logo, SkinRange, Req, UsFlag), `ChildFolds` (TrustRow, MidCta, Switching, SpecialtyChips), `CardiologyV2` (the specialty template folds), `SpecialtyFolds` (LeakFall, TwoClaims), `SpecialtyWidgets`, `SpecialtyArt`, `ClaimXray`, `ClaimFocus`, `IntroBlock`, `PageGuide`, `Search`, `A11y`, `USMap`, `BlogCover`, `SpecialtyWall`, `ProofFolds`, … |
 | `src/data/` | **All content.** Strapi-ready shapes. See section 6. |
 | `src/Shell.tsx` | Client shell: loader, nav, Lenis smooth scroll, home page curtain, footer, search, back-to-top, off-screen animation pausing, link interception. |
 | `src/router.tsx` | `Link`, `u()` (base-path aware href), `go()`, `goAnchor()` (cross-page `#anchor`), `slugify`. Old `#/path` links redirect. |
@@ -54,7 +54,7 @@ Every page ends **FAQ → CTA → Footer**. Section `id`s matter: `#assessment` 
 - **Specialty `/specialties/[slug]`** (23 original + the Dec 2026 expansion, all on the cardiology template; plan and status in `docs/SPECIALTIES-EXPANSION.md`): Hero (signature widget per slug) → ResultsBand → IntroBlock → SpecializedServices (CTA right of heading) → OurSolution (6 steps) → LeakList → GainsList (“What changes when we bill”, scroll-driven steps + meter) → EhrWall → StatesFold `pills dark wide` (3-line heading from `statesHeading()`) → Assessment → FAQ → RelatedSpecialties → CTA. Proof folds live in `src/components/ProofFolds.tsx`, data in `src/data/proof.ts`; pass `proof={false}` to hide them. `/specialties/cardiology-2/` (the pilot) redirects to cardiology. The pre-template fold set (Handle, EhrStrip, Proof, MidCta, PageGuide, AlsoBilled) is still in the code as the fallback when a slug has no template entry.
 - **Hubs**: `/services` (X-ray of a claim hero, "Follow the claim" pinned board, leak Sankey, need picker, engagement table), `/specialties` (drifting photo wall of specialties in the hero `SpecialtyWall`, grouped index with search and a photo crossfade on card hover; no case studies fold), `/states` (map hero, MAC contractor cards, finder), `/case-studies`, `/blog` (6 per page, `?page=N`).
 - **Other**: `/states/[slug]` (50), `/case-studies/[slug]`, `/blog/[slug]`, `/about`, `/careers`, `/contact`, `/privacy-policy`, `/terms`, `/accessibility`, `/thank-you`, 404.
-- **Unlisted, noindex**: `/preview/copy-v2/**`, `/preview/medical-billing-copy` (delete when the test is done), `/specialties/cardiology-billing-services` (redirects to `/specialties/cardiology/`).
+- **Redirect-only, noindex**: `/specialties/cardiology-billing-services/` and `/specialties/cardiology-2/` (→ `/specialties/cardiology/`), `/specialties-2/` (→ `/specialties/`). Old preview URLs, kept so shared links don't 404; delete when no longer needed. The copy-v2 and medical-billing-copy preview pages were removed in Dec 2026.
 - **Loader**: plays only when the site is entered on `/` (`LOADER_WORDS` in Shell). Child pages open straight to content. The purple curtain runs on the home page only.
 
 ## 4. Design system
@@ -114,7 +114,7 @@ All copy lives in `src/data/`. Views only lay it out. Change words in data, not 
 | `copy-v2/*.ts` / `.json` | Marketing copy rewrites that are **live** on home, all services and all specialties (`serviceV2()`, `specialtyV2()`, `HOME_V2`, `CARDIOLOGY_B_META`). Check here first when editing page copy, the base data may be overridden. |
 | `states.ts`, `states-all.ts`, `usMap.ts`, `macLogos.ts` | 50 state pages, featured states, map paths, Medicare contractors. `SHOW_STATES` toggles states site-wide. |
 | `insights.ts` | Case studies and blog articles. **Case figures are illustrative until the client approves.** |
-| `careers.ts`, `legal.ts`, `seo.ts` (EHR list, `searchFaqs`, JSON-LD), `estimate.ts`, `lead.ts`, `content-tests.ts` | |
+| `careers.ts`, `legal.ts`, `seo.ts` (EHR list, `searchFaqs`, JSON-LD), `estimate.ts`, `lead.ts`, `content-tests.ts` (live copy of the medical-billing service page) | |
 
 **Copy voice.** Plain US English, specific and numeric, written to a practice owner: "We make sure you get paid", "Send us a month of claims. We'll show you every line we'd change." Short sentences, no hype words, curly quotes and apostrophes (’ “ ”), en dash for ranges. Unverified claims get `[Confirm with Affinity Core]` in data (hidden on the site) and a line in `docs/CONTENT-TO-CONFIRM.md`.
 
@@ -122,7 +122,13 @@ All copy lives in `src/data/`. Views only lay it out. Change words in data, not 
 
 **SEO.** Each route sets title/description/canonical in its `page.tsx` (`generateMetadata`). Views also write JSON-LD (Service + BreadcrumbList + FAQPage) via `pageJsonLd()`. Copy must be in the server HTML: render text in markup, not only after interaction. Preview pages stay `noindex`. Not done yet: sitemap.xml, robots.txt, Organization JSON-LD, OG images for non-article pages.
 
-**Forms.** Contact + Assessment are our own designed forms. They do not post anywhere yet: `saveStep1` fires `ac:lead-step1`, submit routes to `/thank-you`. Hidden `source` (`service:<slug>`, `specialty:<slug>`) and `estimate` fields exist for CRM mapping. `GhlForm.tsx` holds a ready GoHighLevel embed (form `kqH0bBYXUvdSDkNhyt0a`) for when Ali says to swap.
+**Forms.** The developer's build has the CRM integration; this repo is the design reference, so every form here must work end to end as UI (validation, states, routing) and expose clean hooks:
+- Hero capture → carries the email/phone into the Assessment form (`prefillLead`) and scrolls to `#assessment`.
+- Assessment (2 steps): step 1 fires `ac:lead-step1` with { name, phone, email, source } (`saveStep1`), step 2 submits to `/thank-you`. Hidden `source` (`service:<slug>`, `specialty:<slug>`) and `estimate` fields exist for CRM mapping.
+- Contact → `/thank-you` (the first name carries over).
+- Footer and blog newsletter → `subscribe()` fires `ac:newsletter` with { email, source } and confirms in place.
+- Careers application → confirms in place.
+`qa-tools/forms.js` (outside the repo) fills and submits all six and checks the events; re-run it after touching a form.
 
 ## 7. Motion rules
 
@@ -150,6 +156,6 @@ Skip links, visible focus ring (3px purple, white on dark), fields get a purple 
 ## 10. Open items (Nov 2026)
 
 - Client confirmations: `docs/CONTENT-TO-CONFIRM.md`, real case studies and photos, specialties count ("23" vs "25+"), pricing and switching-time answers.
-- Wire forms to GoHighLevel/CRM; sitemap.xml + robots.txt + Organization JSON-LD; move to rcm.affinitycore.co (`NEXT_PUBLIC_BASE=''`), then Strapi (data shapes are ready) and AWS deploy by their DevOps.
-- Hi-res footer badges (Clutch, CPC, HIPAA). Remove `/preview/medical-billing-copy` when its test ends.
+- Sitemap.xml + robots.txt + Organization JSON-LD; move to rcm.affinitycore.co (`NEXT_PUBLIC_BASE=''`), then Strapi (data shapes are ready) and AWS deploy by their DevOps.
+- Hi-res footer badges (Clutch, CPC, HIPAA).
 - Next brand project: the parent site affinitycore.co (data operations) is a separate build; RCM links there open this site.

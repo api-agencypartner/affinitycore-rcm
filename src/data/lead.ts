@@ -26,3 +26,8 @@ export const saveStep1 = (data: Lead & { source?: string }) => {
   lead = { ...lead, ...data }; emit();
   try { window.dispatchEvent(new CustomEvent('ac:lead-step1', { detail: data })); } catch { /* noop */ }
 };
+
+/** Newsletter sign-ups (footer, blog). Fires `ac:newsletter` with { email, source } for the CRM integration to pick up. */
+export const subscribe = (email: string, source: string) => {
+  try { window.dispatchEvent(new CustomEvent('ac:newsletter', { detail: { email, source } })); } catch { /* noop */ }
+};

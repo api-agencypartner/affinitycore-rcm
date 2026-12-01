@@ -1,7 +1,8 @@
 import { u } from '../router';
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView } from 'motion/react';
-import { Plus, Phone, Mail, MapPin } from 'lucide-react';
+import { Plus, Phone, Mail, MapPin, Check } from 'lucide-react';
+import { subscribe } from '../data/lead';
 import { Arrow, Button, Eyebrow, Logo, Reveal, SplitWords } from '../components/ui';
 import { ease, vp } from '../motion';
 import hipaaBadge from '../assets/hipaa-badge.png';
@@ -176,10 +177,7 @@ export function Footer() {
       <div className="foot__mid [display:grid] [grid-template-columns:66rem_1fr_48rem] [border-bottom:1px_solid_#372f4f] [&>div]:[padding:4rem_5.6rem] [@media(max-width:_1099px)]:[&>div]:[padding:4rem_2rem]! [@media(max-width:_1099px)]:[order:2] [@media(max-width:_1099px)]:[grid-template-columns:1fr_1fr] [@media(max-width:_767px)]:[grid-template-columns:1fr]">
         <Reveal className="foot__news [padding-left:var(--gutter)]! [border-right:1px_solid_#372f4f] [&>p]:[font-size:max(1.8rem,16px)] [&>p]:[margin-bottom:1.2rem] [@media(max-width:_1099px)]:[border-right:0]! [@media(max-width:_1099px)]:[grid-column:1_/_-1] [@media(max-width:_1099px)]:[border-bottom:1px_solid_#372f4f]">
           <p>Subscribe to our Newsletter</p>
-          <form className="foot__input [display:flex] [align-items:center] [&_input]:[flex:1] [&_input]:[height:5.6rem] [&_input]:[padding-inline:3.2rem] [&_input]:[border-radius:6rem] [&_input]:[border:0] [&_input]:[background:#372f4f] [&_input]:[color:#fff] [&_input]:[font-family:inherit] [&_input]:[font-weight:inherit] [&_input]:[font-style:inherit] [&_input]:[line-height:inherit] [&_input]:[font-size:max(2rem,16px)] [&_input]:[outline:none] [&_input::placeholder]:[color:#8a84a0] [&_button]:[width:5.6rem] [&_button]:[height:5.6rem] [&_button]:[border-radius:50%] [&_button]:[background:var(--purple)] [&_button]:[display:grid] [&_button]:[place-items:center] [&_svg]:[width:2rem] [&_svg]:[height:2rem] [@media(max-width:_640px)]:[width:100%] [@media(max-width:_640px)]:[max-width:100%] [@media(max-width:_640px)]:[gap:0.8rem] [@media(max-width:_640px)]:[&_input]:[min-width:0] [@media(max-width:_640px)]:[&_input]:[width:100%] [@media(max-width:_640px)]:[&_input]:[height:5.2rem] [@media(max-width:_640px)]:[&_input]:[padding-inline:2rem] [@media(max-width:_640px)]:[&_input]:[font-size:max(1.6rem,15px)] [@media(max-width:_640px)]:[&_button]:[flex:none] [@media(max-width:_640px)]:[&_button]:[width:5.2rem] [@media(max-width:_640px)]:[&_button]:[height:5.2rem]" onSubmit={(e) => e.preventDefault()}>
-            <input type="email" name="email" required autoComplete="email" placeholder="Enter your email address" aria-label="Email address" />
-            <motion.button type="submit" aria-label="Subscribe" whileHover={{ scale: 1.08, rotate: -45 }} whileTap={{ scale: 0.92 }}><Arrow /></motion.button>
-          </form>
+          <FootNewsletter className="foot__input [display:flex] [align-items:center] [&_input]:[flex:1] [&_input]:[height:5.6rem] [&_input]:[padding-inline:3.2rem] [&_input]:[border-radius:6rem] [&_input]:[border:0] [&_input]:[background:#372f4f] [&_input]:[color:#fff] [&_input]:[font-family:inherit] [&_input]:[font-weight:inherit] [&_input]:[font-style:inherit] [&_input]:[line-height:inherit] [&_input]:[font-size:max(2rem,16px)] [&_input]:[outline:none] [&_input::placeholder]:[color:#8a84a0] [&_button]:[width:5.6rem] [&_button]:[height:5.6rem] [&_button]:[border-radius:50%] [&_button]:[background:var(--purple)] [&_button]:[display:grid] [&_button]:[place-items:center] [&_svg]:[width:2rem] [&_svg]:[height:2rem] [@media(max-width:_640px)]:[width:100%] [@media(max-width:_640px)]:[max-width:100%] [@media(max-width:_640px)]:[gap:0.8rem] [@media(max-width:_640px)]:[&_input]:[min-width:0] [@media(max-width:_640px)]:[&_input]:[width:100%] [@media(max-width:_640px)]:[&_input]:[height:5.2rem] [@media(max-width:_640px)]:[&_input]:[padding-inline:2rem] [@media(max-width:_640px)]:[&_input]:[font-size:max(1.6rem,15px)] [@media(max-width:_640px)]:[&_button]:[flex:none] [@media(max-width:_640px)]:[&_button]:[width:5.2rem] [@media(max-width:_640px)]:[&_button]:[height:5.2rem]" />
         </Reveal>
         <Reveal className="foot__contact [padding-left:8.8rem]! [border-right:1px_solid_#372f4f] [@media(max-width:_1099px)]:[border-right:0]! [@media(max-width:_767px)]:[border-bottom:1px_solid_#372f4f]" delay={0.1}>
           <p className="foot__h [font-size:max(1.8rem,16px)] [color:#9d97b3] [margin-bottom:1.2rem] [@media(max-width:_767px)]:[.foot\_\_col--services_&]:[column-span:all] [@media(max-width:_767px)]:[.foot\_\_col--company_&]:[column-span:all]">Follow us</p>
@@ -208,5 +206,17 @@ export function Footer() {
       </div>
       </motion.div>
     </footer>
+  );
+}
+
+/** Footer newsletter: validates the email, fires `ac:newsletter` (see data/lead.ts) and confirms in place. */
+function FootNewsletter({ className }: { className: string }) {
+  const [sent, setSent] = useState(false);
+  if (sent) return <p className="foot__thanks [display:flex] [align-items:center] [gap:0.8rem] [min-height:5.6rem] [font-size:max(1.6rem,15px)] [color:#fff]" role="status"><Check size={18} aria-hidden className="[color:#b9a5ff]" /> Thanks, you’re on the list.</p>;
+  return (
+    <form className={className} onSubmit={(e) => { e.preventDefault(); const v = (new FormData(e.currentTarget).get('email') as string || '').trim(); subscribe(v, 'footer'); setSent(true); }}>
+      <input type="email" name="email" required autoComplete="email" placeholder="Enter your email address" aria-label="Email address" />
+      <motion.button type="submit" aria-label="Subscribe" whileHover={{ scale: 1.08, rotate: -45 }} whileTap={{ scale: 0.92 }}><Arrow /></motion.button>
+    </form>
   );
 }
