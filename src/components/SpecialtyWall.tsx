@@ -48,7 +48,7 @@ function Card({ s, copy }: { s: (typeof CARDS)[number]; copy: boolean }) {
 export function SpecialtyWall() {
   const off = useMotionOff();
   return (
-    <div className="spw [position:absolute] [top:0] [bottom:0] [right:0] [left:52%] [overflow:hidden] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[inset:auto] [@media(max-width:_1099px)]:[height:52rem]">
+    <div className="spw [position:absolute] [top:0] [bottom:0] [right:0] [left:52%] [overflow:hidden] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[inset:auto] [@media(max-width:_1099px)]:[height:63rem]">
       {/* the wall: tilted a touch so it reads as a field of practices, not a gallery grid */}
       <div className="spw__cols [position:absolute] [inset:-14%_-6%_-14%_2%] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[inset:-14%_-4%] [gap:1.6rem] [rotate:-6deg] [&:hover_.spw\_\_track]:[animation-play-state:paused] [&:focus-within_.spw\_\_track]:[animation-play-state:paused] [@media(max-width:_1099px)]:[gap:1rem]">
         {COLS.map((col, c) => (
@@ -60,6 +60,9 @@ export function SpecialtyWall() {
           </div>
         ))}
       </div>
+      {/* linear fades top and bottom (no blur) so the columns melt into the page */}
+      <span className="spw__fade [position:absolute] [inset:0_0_auto_0] [height:22%] [pointer-events:none] [background:linear-gradient(180deg,_#fff_0%,_rgba(255,_255,_255,_0.85)_30%,_rgba(255,_255,_255,_0)_100%)]" aria-hidden />
+      <span className="spw__fade [position:absolute] [inset:auto_0_0_0] [height:28%] [pointer-events:none] [background:linear-gradient(0deg,_#fff_0%,_rgba(255,_255,_255,_0.85)_30%,_rgba(255,_255,_255,_0)_100%)]" aria-hidden />
 
     </div>
   );

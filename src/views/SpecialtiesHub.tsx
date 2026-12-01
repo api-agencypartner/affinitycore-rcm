@@ -37,7 +37,7 @@ function Hero({ v2 }: { v2: boolean }) {
           <Link to="#index" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">Find your specialty <ArrowRight size={18} /></Link>
         </motion.div>
       </div>
-      <motion.div className={v2 ? "xh__stage [min-height:62rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[margin-inline:calc(var(--gutter)_*_-1)]" : "xh__stage [position:relative] [.csh_&]:[align-self:center]"} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
+      <motion.div className={v2 ? "xh__stage [min-height:75rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[margin-inline:calc(var(--gutter)_*_-1)]" : "xh__stage [position:relative] [.csh_&]:[align-self:center]"} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
         <SpecialtyWall />
       </motion.div>
     </section>
@@ -127,7 +127,8 @@ function Index({ v2 }: { v2: boolean }) {
   const chipsRef = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [q, setQ] = useState('');
-  const shown = SPECIALTIES.filter((s) => matches(s, q));
+  /* a rule tab shows only the specialties it hits; the rest are hidden, not greyed out */
+  const shown = SPECIALTIES.filter((s) => matches(s, q) && (!lens || !!s.rules[lens]));
   const hits = lens ? shown.filter((s) => s.rules[lens]).length : shown.length;
   const rule = RULES.find((r) => r.id === lens);
 
