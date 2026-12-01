@@ -4,7 +4,7 @@ import { CountUp, Eyebrow, SplitWords } from '../components/ui';
 import { ease, vp } from '../motion';
 
 /* Icons match the metric they sit on (same lucide line style); each has its own small hover motion. */
-const CARDS = [
+export const ABOUT_STATS = [
   { icon: <HandCoins />, value: 96, prefix: '', suffix: '%', label: 'Net collection rate', note: 'Of what you’re owed, collected',
     hover: { y: [0, -6, 0, -3, 0], transition: { duration: 0.7 } } },
   { icon: <FileCheck2 />, value: 98, prefix: '', suffix: '%', label: 'Clean claim rate', note: 'Claims accepted on first submission',
@@ -22,7 +22,7 @@ export function About() {
       <SplitWords className="h-40 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [.about_&]:[margin-top:1.2rem] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Results you can see', 'on your monthly report.']} stagger={0.035} />
       <motion.div className="about__grid [display:grid] [grid-template-columns:repeat(4,_1fr)] [gap:2.4rem] [margin-top:4.8rem] [@media(max-width:_1099px)]:[grid-template-columns:1fr_1fr] [@media(min-width:_768px)_and_(max-width:_1099px)]:[grid-template-columns:repeat(4,_minmax(0,_1fr))] [@media(min-width:_768px)_and_(max-width:_1099px)]:[gap:1.6rem] [@media(max-width:_640px)]:[gap:1.2rem]" initial="hidden" whileInView="show" viewport={vp}
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}>
-        {CARDS.map((c) => (
+        {ABOUT_STATS.map((c) => (
           <motion.article key={c.label} className="about-card [min-height:34rem] [padding:4.8rem] [border-radius:3.2rem] [background:var(--lav)] [display:flex] [flex-direction:column] [justify-content:space-between] [&>div:first-child]:[display:flex] [&>div:first-child]:[flex-direction:column] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[padding:3rem] [@media(max-width:_1099px)]:[gap:3rem] [@media(min-width:_768px)_and_(max-width:_1099px)]:[padding:2.8rem_2.4rem] [@media(max-width:_640px)]:[padding:2.4rem_2rem] [@media(max-width:_640px)]:[gap:1.6rem] [@media(max-width:_640px)]:[min-height:0] [@media(max-width:_640px)]:[border-radius:2.4rem]"
             variants={{ hidden: { opacity: 0, y: 60 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: ease.out } } }}
             whileHover={{ y: -8, backgroundColor: 'rgba(220,210,255,0.42)' }} transition={{ duration: 0.35, ease: ease.out }}>

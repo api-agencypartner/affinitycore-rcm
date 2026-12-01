@@ -5,26 +5,32 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
 import { CountUp, Eyebrow, Reveal, SplitWords } from './ui';
 import { ease, vp } from '../motion';
-import { RESULTS, GAINS } from '../data/proof';
+import { GAINS } from '../data/proof';
+import { ABOUT_STATS } from '../sections/About';
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
 const LEAD = '[font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]';
 const MONO = '[font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [letter-spacing:0.06em] [text-transform:uppercase]';
 
-/* ================= Results band ================= */
+/* ================= Results band: the homepage metrics, as compact cards with the icon on the left ================= */
 export function ResultsBand() {
   return (
-    <section className={`pf-band ${SEC} [padding-top:4rem]`} aria-label="Affinity Core in numbers">
-      <motion.div className="pf-band__panel [position:relative] [overflow:hidden] [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [align-items:start] [gap:3.2rem] [padding:4.8rem_5.6rem] [border-radius:3.2rem] [background:var(--panel)] [box-shadow:inset_0_0_0_1px_var(--lav-border)] [color:var(--ink-2)] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[padding:3.2rem_2.8rem] [@media(max-width:_1099px)]:[gap:3.2rem_2.4rem]"
-        initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.9, ease: ease.out }}>
-        {RESULTS.map((r) => (
-          <div key={r.label} className="pf-band__stat [position:relative] [display:flex] [flex-direction:column] [gap:1rem] [padding-left:2.4rem] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding-left:1.6rem]">
-            <CountUp value={r.value} prefix={r.prefix} suffix={r.suffix} className="pf-band__num [font-weight:500] [font-size:5.6rem] [line-height:1] [letter-spacing:-0.14rem] [font-variant-numeric:tabular-nums] [@media(max-width:_1099px)]:[font-size:4rem] [@media(max-width:_640px)]:[font-size:3.4rem]" />
-            <span className="pf-band__label [font-size:max(1.6rem,15px)] [line-height:1.45] [color:#4a4f63]">{r.label}</span>
-          </div>
+    <section className={`pf-band ${SEC} [padding-top:4rem]`} aria-label="Results for practices we bill for">
+      <motion.ul className="pf-band__grid [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:2.4rem] [list-style:none] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[gap:1.6rem] [@media(max-width:_640px)]:[gap:1rem]"
+        initial="hidden" whileInView="show" viewport={vp} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}>
+        {ABOUT_STATS.map((c) => (
+          <motion.li key={c.label} className="pf-band__card [display:grid] [grid-template-columns:auto_minmax(0,_1fr)] [align-items:start] [align-content:start] [gap:2rem] [padding:3.2rem] [border-radius:3.2rem] [background:var(--lav)] [@media(max-width:_1099px)]:[padding:2.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[padding:2.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[gap:1.4rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[border-radius:2rem] [@media(max-width:_640px)]:[padding:1.8rem] [@media(max-width:_640px)]:[gap:1.2rem]"
+            variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: ease.out } } }} whileHover="hover">
+            <motion.span className="pf-band__icon [display:grid] [place-items:center] [width:5.6rem] [height:5.6rem] [border-radius:1.6rem] [background:#fff] [color:var(--purple)] [&_svg]:[width:3rem] [&_svg]:[height:3rem] [&_svg]:[stroke-width:1.8] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[width:4.8rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[height:4.8rem] [@media(max-width:_640px)]:[width:4.4rem] [@media(max-width:_640px)]:[height:4.4rem] [@media(max-width:_640px)]:[border-radius:1.2rem] [@media(max-width:_640px)]:[&_svg]:[width:2.4rem] [@media(max-width:_640px)]:[&_svg]:[height:2.4rem]" variants={{ hover: c.hover }} aria-hidden>{c.icon}</motion.span>
+            <span className="[display:flex] [flex-direction:column] [min-width:0]">
+              <CountUp className="pf-band__num [font-weight:600] [font-size:4.8rem] [line-height:1.05] [letter-spacing:-0.096rem] [color:var(--ink)] [@media(max-width:_1099px)]:[font-size:4rem] [@media(max-width:_640px)]:[font-size:3.2rem]" value={c.value} prefix={c.prefix} suffix={c.suffix} duration={1.8} />
+              <b className="pf-band__label [margin-top:1.2rem] [font-weight:600] [font-size:max(2.2rem,17px)] [line-height:1.3] [color:var(--ink)] [text-wrap:balance] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:max(2rem,16px)] [@media(max-width:_640px)]:[margin-top:0.8rem] [@media(max-width:_640px)]:[font-size:16px]">{c.label}</b>
+              <small className="pf-band__note [margin-top:0.4rem] [font-size:max(1.6rem,15px)] [line-height:1.5] [color:#5b5f72] [text-wrap:pretty] [@media(max-width:_640px)]:[font-size:14px]">{c.note}</small>
+            </span>
+          </motion.li>
         ))}
-      </motion.div>
+      </motion.ul>
     </section>
   );
 }

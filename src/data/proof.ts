@@ -4,13 +4,7 @@ import { BarChart3, FileCheck2, Handshake, HeartHandshake, PhoneCall, RefreshCw,
 /** Specialty slugs that show the proof folds. Empty while the pilot lives at /specialties/cardiology-2/; add slugs here to roll out. */
 export const PROOF_PILOT = new Set<string>([]);
 
-/** Results band: fixed facts from the working guide (CLAUDE.md, "Fixed facts"). */
-export const RESULTS: { value: number; prefix?: string; suffix?: string; label: string }[] = [
-  { value: 20, prefix: '$', suffix: 'B+', label: 'in collections managed for practices' },
-  { value: 40, suffix: '+', label: 'years of revenue cycle experience' },
-  { value: 30, suffix: '+', label: 'US-based billers, coders and A/R specialists' },
-  { value: 50, label: 'states, under every Medicare contractor' },
-];
+/** Results band reuses the homepage metrics (ABOUT_STATS in sections/About.tsx). */
 
 /** "What changes" fold. Headline figure from the client's own copy [Confirm with Affinity Core]. */
 export const GAINS = {
