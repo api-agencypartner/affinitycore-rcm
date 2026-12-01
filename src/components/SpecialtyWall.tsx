@@ -10,8 +10,6 @@ import { specialtyPhoto } from '../data/sp-photos';
 import { useMotionOff } from '../motionPref';
 
 const PER_COL = 7;
-/** soft edges on all four sides so the wall melts into the hero */
-const FADE = 'linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%)';
 
 /** Round-robin across groups so each column mixes primary care, surgery, labs, behavioral… */
 function pickCards(): (SpecialtyLite & { photo: string })[] {
@@ -51,9 +49,9 @@ function Card({ s, copy }: { s: (typeof CARDS)[number]; copy: boolean }) {
 export function SpecialtyWall() {
   const off = useMotionOff();
   return (
-    <div className="spw [position:relative] [height:min(76rem,_calc(100svh_-_12rem))] [min-height:60rem] [@media(max-width:_1099px)]:[height:52rem] [@media(max-width:_1099px)]:[min-height:0]">
+    <div className="spw [position:relative] [overflow:hidden] [border-radius:3.2rem] [@media(max-width:_1099px)]:[border-radius:2.4rem] [height:min(76rem,_calc(100svh_-_12rem))] [min-height:60rem] [@media(max-width:_1099px)]:[height:52rem] [@media(max-width:_1099px)]:[min-height:0]">
       {/* the wall: tilted a touch so it reads as a field of practices, not a gallery grid */}
-      <div style={{ WebkitMaskImage: FADE, maskImage: FADE, WebkitMaskComposite: 'source-in', maskComposite: 'intersect' }} className="spw__cols [position:absolute] [inset:-12%_-3%] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[inset:-14%_-4%] [gap:1.6rem] [rotate:-6deg] [&:hover_.spw\_\_track]:[animation-play-state:paused] [&:focus-within_.spw\_\_track]:[animation-play-state:paused] [@media(max-width:_1099px)]:[gap:1rem]">
+      <div className="spw__cols [position:absolute] [inset:-12%_-3%] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[inset:-14%_-4%] [gap:1.6rem] [rotate:-6deg] [&:hover_.spw\_\_track]:[animation-play-state:paused] [&:focus-within_.spw\_\_track]:[animation-play-state:paused] [@media(max-width:_1099px)]:[gap:1rem]">
         {COLS.map((col, c) => (
           <div key={c} className="spw__col [overflow:hidden] [min-width:0] [@media(max-width:_640px)]:[&:nth-child(3)]:[display:none]" style={{ marginTop: c === 1 ? '-14%' : 0 }}>
             <div className={`spw__track [display:flex] [flex-direction:column] [gap:1.6rem] [@media(max-width:_1099px)]:[gap:1rem] ${off ? '' : c === 1 ? '[animation:spw-down_64s_linear_infinite]' : '[animation:spw-up_56s_linear_infinite]'}`}
