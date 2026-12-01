@@ -76,13 +76,26 @@ function ServicesMenu() {
 }
 
 
+const SPEC_COLS = [
+  ['Primary & urgent', 'Rehab & therapy', 'Behavioral health'],
+  ['Medical specialties'],
+  ['Surgical & procedural'],
+  ['Laboratory & diagnostic', 'Post-acute & long-term care', 'Suppliers, dental & transport'],
+] as const;
+
 function SpecialtiesMenu() {
   /* Grouped by specialty group; sub-specialties live on their parent's page, so parents show how many they cover. */
   const groups = SP_GROUPS.map((g) => ({ g, items: SP_ALL.filter((x) => x.group === g && !x.parent) })).filter((x) => x.items.length);
+  /* Fixed columns so short groups share a column; any group not listed here falls into the last one. */
+  const placed = SPEC_COLS.flat() as string[];
+  const cols = SPEC_COLS.map((c, i) => groups.filter(({ g }) => (c as readonly string[]).includes(g) || (i === SPEC_COLS.length - 1 && !placed.includes(g)))
+    .sort((a, b) => (c as readonly string[]).indexOf(a.g) - (c as readonly string[]).indexOf(b.g)));
   return (
     <div className="dd__specs [width:120rem] [max-width:calc(100vw_-_4rem)] [padding:2.4rem] [max-height:calc(100svh_-_12rem)] [overflow-y:auto] [overscroll-behavior:contain]">
-      <motion.div className="dd__spec-cols [columns:4] [column-gap:2.4rem]" variants={list} initial="hidden" animate="show">
-        {groups.map(({ g, items }) => (
+      <motion.div className="dd__spec-cols [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [column-gap:2.4rem] [align-items:start]" variants={list} initial="hidden" animate="show">
+        {cols.map((col, ci) => (
+        <div key={ci} className="dd__spec-col">
+        {col.map(({ g, items }) => (
           <motion.section key={g} variants={itemV} className="dd__spec-group [break-inside:avoid] [padding-bottom:2rem]" aria-label={g}>
             <p className="[padding:0_1rem_0.6rem] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#69657a]">{g}</p>
             <ul>
@@ -101,6 +114,8 @@ function SpecialtiesMenu() {
               })}
             </ul>
           </motion.section>
+        ))}
+        </div>
         ))}
       </motion.div>
       <a href={u("/specialties")} className="dd__foot [display:flex] [justify-content:space-between] [align-items:center] [margin-top:1.6rem] [padding:1.6rem_2rem] [border-radius:1.4rem] [background:#f7f5ff] [font-size:max(1.7rem,15px)] [color:#4a4f63] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.6rem] [&_span]:[color:var(--purple)] [&_span]:[font-weight:600] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [.dd\_\_states_&]:[margin-top:1.2rem]" onClick={() => closeAll()}>Don’t see your specialty? We likely bill for it. <span>View all {SP_ALL.length} specialties <ArrowRight /></span></a>
