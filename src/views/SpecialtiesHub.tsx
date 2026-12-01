@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
+import { motion, AnimatePresence, LayoutGroup, animate, useInView, useMotionValue, type AnimationPlaybackControls } from 'motion/react';
 import { ArrowRight, BookOpen, Check, CheckCircle2, X, Search } from 'lucide-react';
 import { Button, Eyebrow, Reveal, SplitWords, CountUp } from '../components/ui';
 import { ScrollArrows } from '../components/ScrollArrows';
@@ -14,6 +14,7 @@ import { ease } from '../motion';
 import fluted from '../assets/fluted-frost.jpg';
 import { useTouch } from '../components/useNarrow';
 import { useMotionOff } from '../motionPref';
+import { specialtyPhoto } from '../data/sp-photos';
 
 const CONFIRM = '';
 const ruleShort = (id: RuleId) => RULES.find((r) => r.id === id)!.short;
@@ -40,18 +41,33 @@ function RuleCard({ s }: { s: SpecialtyLite }) {
   );
 }
 
+const RB_SLIDE = 4.5; // seconds per rulebook card
+
 function Rulebook() {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.35 });
   const motionOff = useMotionOff();
+  /* timer works like the homepage carousel: one linear tween per card drives the bar, completing it advances */
+  const progress = useMotionValue(0);
+  const ctrl = useRef<AnimationPlaybackControls | null>(null);
   useEffect(() => {
-    if (paused || motionOff) return;
-    const id = setInterval(() => setI((v) => (v + 1) % DECK.length), 3200);
-    return () => clearInterval(id);
-  }, [paused, motionOff]);
+    const on = () => setTabHidden(document.hidden);
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+  useEffect(() => {
+    progress.set(0);
+    ctrl.current = animate(progress, 1, { duration: RB_SLIDE, ease: 'linear', onComplete: () => setI((v) => (v + 1) % DECK.length) });
+    return () => ctrl.current?.stop();
+  }, [i, progress]);
+  const paused = hover || !inView || tabHidden || motionOff;
+  useEffect(() => { if (paused) ctrl.current?.pause(); else ctrl.current?.play(); }, [paused, i]);
   const s = DECK[i];
   return (
-    <div className="rb [position:relative] [height:min(68rem,_calc(100svh_-_20rem))] [min-height:58rem] [border-radius:4rem] [overflow:hidden] [isolation:isolate] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [display:flex] [flex-direction:column] [justify-content:center] [align-items:center] [padding:6rem_4rem_4rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background:rgba(255,_255,_255,_0.62)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[padding:9rem_2rem_6rem] [@media(max-width:_1099px)]:[border-radius:2.8rem]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div ref={ref} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocusCapture={() => setHover(true)} onBlurCapture={() => setHover(false)} className="rb [position:relative] [height:min(68rem,_calc(100svh_-_20rem))] [min-height:58rem] [border-radius:4rem] [overflow:hidden] [isolation:isolate] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [display:flex] [flex-direction:column] [justify-content:center] [align-items:center] [padding:6rem_4rem_4rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background:rgba(255,_255,_255,_0.62)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[padding:9rem_2rem_6rem] [@media(max-width:_1099px)]:[border-radius:2.8rem]">
       <div className="rb__bg [position:absolute] [inset:0] [z-index:-2] [overflow:hidden] [&_img]:[position:absolute] [&_img]:[inset:-4%] [&_img]:[width:108%] [&_img]:[height:108%] [&_img]:[max-width:none] [&_img]:[object-fit:cover] [&_img]:[object-position:30%_50%] [&_img]:[animation:jy-drift_26s_ease-in-out_infinite_alternate] [@media(prefers-reduced-motion:_reduce)]:[&_img]:[animation:none]" aria-hidden><img src={fluted} alt="" /></div>
       <div className="rb__count [position:absolute] [left:4rem] [top:3.6rem] [display:flex] [align-items:baseline] [gap:1rem] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#8a83a8] [@media(max-width:_1099px)]:[left:2.4rem] [@media(max-width:_1099px)]:[top:2.4rem]" aria-hidden>
         <span className="rb__count-n [position:relative] [display:inline-block] [height:4.4rem] [overflow:hidden] [&_b]:[display:block] [&_b]:[font-family:var(--f-sans)] [&_b]:[font-weight:500] [&_b]:[font-size:4.4rem] [&_b]:[line-height:1] [&_b]:[letter-spacing:-0.1rem] [&_b]:[color:var(--purple)]">
@@ -76,8 +92,9 @@ function Rulebook() {
       <div className="rb__dots [position:absolute] [left:4rem] [right:4rem] [bottom:3.2rem] [display:grid] [grid-template-columns:repeat(7,_1fr)] [gap:0.8rem] [&_button]:[position:relative] [&_button]:[height:0.4rem] [&_button]:[border-radius:1rem] [&_button]:[background:rgba(106,_65,_249,_0.16)] [&_button]:[overflow:hidden] [&_button]:[padding:0] [&_button::after]:[content:''] [&_button::after]:[position:absolute] [&_button::after]:[inset:-1.2rem_0] [&_i]:[position:absolute] [&_i]:[inset:0] [&_i]:[transform-origin:left] [&_button:focus-visible]:[outline:2px_solid_var(--purple)] [&_button:focus-visible]:[outline-offset:4px]! [@media(max-width:_1099px)]:[left:2.4rem] [@media(max-width:_1099px)]:[right:2.4rem] [@media(max-width:_1099px)]:[bottom:2.4rem] [&_i]:[background:var(--grad-x)]" role="tablist" aria-label="Specialty examples">
         {DECK.map((d, k) => (
           <button key={d.slug} role="tab" aria-selected={k === i} aria-label={d.name} className={k === i ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''} onClick={() => setI(k)}>
-            {k === i && !paused && <motion.i key={i} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 3.2, ease: 'linear' }} />}
-            {k === i && paused && <i style={{ transform: 'scaleX(1)' }} />}
+            {k === i
+              ? <motion.i style={{ scaleX: motionOff ? 1 : progress }} />
+              : <motion.i initial={false} animate={{ scaleX: k < i ? 1 : 0 }} transition={{ duration: 0.4, ease: ease.out }} />}
           </button>
         ))}
       </div>
@@ -131,8 +148,17 @@ function Tile({ s, lens, focus }: { s: SpecialtyLite; lens: RuleId | null; focus
   const hit = lens ? !!s.rules[lens] : true;
   const [hover, setHover] = useState(false);
   const mode = lens ? (hit ? 'rule' : 'miss') : hover ? 'watch' : 'codes';
+  /* the specialty photo fades in behind the card on hover/focus; the <img> mounts on first hover so 69 photos don't load up front */
+  const photo = specialtyPhoto(s.slug);
+  const [seen, setSeen] = useState(false);
+  const pic = !!photo && hover && !lens;
   const body = (
     <>
+      {photo && seen && (
+        <span className="xt__photo [position:absolute] [inset:0] [z-index:-1] [border-radius:inherit] [overflow:hidden] [opacity:0] [transition:opacity_0.45s_ease] [.xt.is-pic_&]:[opacity:1] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[scale:1.06] [&_img]:[transition:scale_1.2s_cubic-bezier(.16,1,.3,1)] [.xt.is-pic_&_img]:[scale:1] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0] [&::after]:[background:linear-gradient(180deg,_rgba(20,_11,_48,_0.35)_0%,_rgba(20,_11,_48,_0.55)_45%,_rgba(20,_11,_48,_0.88)_100%)] [@media(prefers-reduced-motion:_reduce)]:[&_img]:[scale:1]!" aria-hidden>
+          <img src={photo} alt="" loading="lazy" decoding="async" />
+        </span>
+      )}
       <span className="xt__top [display:flex] [justify-content:space-between] [align-items:flex-start]">
         <span className="xt__icon [flex:0_0_5.2rem] [display:grid] [place-items:center] [background:#f1edff] [color:var(--purple)] [&_svg]:[stroke-width:1.6] [width:4.4rem] [height:4.4rem] [flex-basis:4.4rem]! [border-radius:1.2rem] [transition:background_0.4s,_color_0.4s] [&_svg]:[width:2.2rem] [&_svg]:[height:2.2rem] [.xt.is-hit_&]:[color:#fff] [@media(max-width:_767px)]:[width:3.6rem] [@media(max-width:_767px)]:[height:3.6rem] [@media(max-width:_767px)]:[flex-basis:3.6rem]! [.xt.is-hit_&]:[background:var(--grad)] [.xt.is-hit_&]:[border-color:transparent]"><Icon /></span>
         {s.page && <span className="xt__go [width:3.6rem] [height:3.6rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [.xt:hover_&]:[transform:rotate(-45deg)] [.xt_&]:[display:none] [@media(max-width:_1099px)]:[.xt_&]:[display:grid] [@media(max-width:_1099px)]:[.xt_&]:[width:auto] [@media(max-width:_1099px)]:[.xt_&]:[height:auto] [@media(max-width:_1099px)]:[.xt_&]:[border-radius:0] [@media(max-width:_1099px)]:[.xt_&]:[background:none] [@media(max-width:_1099px)]:[.xt_&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.xt_&]:[transform:none] [@media(max-width:_1099px)]:[.xt_&_svg]:[width:2rem] [@media(max-width:_1099px)]:[.xt_&_svg]:[height:2rem] [@media(max-width:_767px)]:[width:2.8rem] [@media(max-width:_767px)]:[height:2.8rem] [background:var(--grad)] [border-color:transparent]"><ArrowRight size={16} /></span>}
@@ -152,8 +178,8 @@ function Tile({ s, lens, focus }: { s: SpecialtyLite; lens: RuleId | null; focus
       </span>
     </>
   );
-  const cls = String.raw`xt [position:relative] [flex:1] [min-width:0] [min-height:19rem] [display:flex] [flex-direction:column] [gap:1.2rem] [padding:2.4rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#efebfb] [color:var(--ink-2)] [outline:none] [transition:background_0.4s,_border-color_0.4s,_opacity_0.4s,_box-shadow_0.5s,_transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[background:#fff] [&:hover]:[border-color:#d9d1fb] [&:hover]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[background:#fff] [&:focus-visible]:[border-color:#d9d1fb] [&:focus-visible]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [&.has-page:hover]:[transform:translateY(-0.4rem)] [&.is-hit]:[background:#fff] [&.is-hit]:[border-color:var(--purple)] [&.is-hit]:[box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.12)] [&.is-miss]:[opacity:0.42] [&.is-miss:hover]:[opacity:0.8] [&.is-focus]:[border-color:var(--purple)] [&.is-focus]:[animation:xt-pulse_1.4s_ease-out_2_0.9s] [@media(max-width:_1099px)]:[min-height:20rem] [@media(max-width:_1099px)]:[padding:1.8rem] [@media(max-width:_1099px)]:[border-radius:2rem] [@media(prefers-reduced-motion:_reduce)]:[&.is-focus]:[animation:none] [@media(max-width:_767px)]:[min-height:0] [@media(max-width:_767px)]:[padding:1.6rem] [@media(max-width:_767px)]:[gap:1rem] [@media(max-width:_767px)]:[border-radius:1.8rem] ${lens ? (hit ? 'is-hit' : 'is-miss') : ''} ${focus ? 'is-focus' : ''} ${s.page ? 'has-page' : ''}`;
-  const props = { onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false), onFocus: () => setHover(true), onBlur: () => setHover(false) };
+  const cls = String.raw`xt [position:relative] [isolation:isolate] [flex:1] [min-width:0] [min-height:19rem] [display:flex] [flex-direction:column] [gap:1.2rem] [padding:2.4rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#efebfb] [color:var(--ink-2)] [outline:none] [transition:background_0.4s,_border-color_0.4s,_opacity_0.4s,_box-shadow_0.5s,_transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[background:#fff] [&:hover]:[border-color:#d9d1fb] [&:hover]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[background:#fff] [&:focus-visible]:[border-color:#d9d1fb] [&:focus-visible]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [&.has-page:hover]:[transform:translateY(-0.4rem)] [&.is-hit]:[background:#fff] [&.is-hit]:[border-color:var(--purple)] [&.is-hit]:[box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.12)] [&.is-miss]:[opacity:0.42] [&.is-miss:hover]:[opacity:0.8] [&.is-focus]:[border-color:var(--purple)] [&.is-focus]:[animation:xt-pulse_1.4s_ease-out_2_0.9s] [@media(max-width:_1099px)]:[min-height:20rem] [@media(max-width:_1099px)]:[padding:1.8rem] [@media(max-width:_1099px)]:[border-radius:2rem] [@media(prefers-reduced-motion:_reduce)]:[&.is-focus]:[animation:none] [@media(max-width:_767px)]:[min-height:0] [@media(max-width:_767px)]:[padding:1.6rem] [@media(max-width:_767px)]:[gap:1rem] [@media(max-width:_767px)]:[border-radius:1.8rem] ${lens ? (hit ? 'is-hit' : 'is-miss') : ''} ${focus ? 'is-focus' : ''} ${s.page ? 'has-page' : ''} ${pic ? String.raw`is-pic [&.is-pic]:[color:#fff] [&.is-pic]:[border-color:transparent] [&.is-pic_.xt\_\_icon]:[background:rgba(255,_255,_255,_0.16)] [&.is-pic_.xt\_\_icon]:[color:#fff] [&.is-pic_.xt\_\_parent]:[color:rgba(255,_255,_255,_0.8)] [&.is-pic_.xt\_\_swap]:[color:#fff]` : ''}`;
+  const props = { onMouseEnter: () => { setSeen(true); setHover(true); }, onMouseLeave: () => setHover(false), onFocus: () => { setSeen(true); setHover(true); }, onBlur: () => setHover(false) };
   return (
     <motion.li layout="position" id={`sp-${s.slug}`} className="xt__li [min-width:0] [display:flex]"
       variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: ease.out } } }}>
