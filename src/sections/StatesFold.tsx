@@ -15,13 +15,14 @@ import { useTouch } from '../components/useNarrow';
 import { StateFlag } from '../components/StateFlag';
 
 /** pills: the ten most populous states as flag + name pills (used by the cardiology variation) instead of three detail rows. */
-export function StatesFold({ pills = false, dark = false }: { pills?: boolean; dark?: boolean } = {}) {
+/** wide: text column takes ~60% so a 3-line heading and two rows of pills fit (cardiology-2 pilot). */
+export function StatesFold({ pills = false, dark = false, wide = false }: { pills?: boolean; dark?: boolean; wide?: boolean } = {}) {
   const hc = useHomeCopy();
   const touch = useTouch();
   const [active, setActive] = useState<string | null>(null);
   const body = (
     <section className="stf container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem]" id="states">
-      <div className="stf__panel [display:grid] [grid-template-columns:minmax(0,_0.9fr)_minmax(0,_1.1fr)] [gap:5.6rem] [align-items:center] [padding:6.4rem] [border-radius:4rem] [background:linear-gradient(160deg,_#f6f2ff_0%,_#fbfaff_60%,_#f1ecff_100%)] [border:1px_solid_#eee9ff] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem] [@media(max-width:_1099px)]:[padding:4.8rem_3.2rem] [@media(max-width:_1099px)]:[border-radius:3.2rem] [@media(max-width:_640px)]:[padding:3.2rem_1.8rem]">
+      <div className={`stf__panel [display:grid] ${wide ? '[grid-template-columns:minmax(0,_1.25fr)_minmax(0,_0.75fr)] [gap:4.8rem]! [@media(min-width:_1100px)_and_(max-width:_1599px)]:[grid-template-columns:minmax(0,_1.45fr)_minmax(0,_0.55fr)]' : '[grid-template-columns:minmax(0,_0.9fr)_minmax(0,_1.1fr)]'} [gap:5.6rem] [align-items:center] [padding:6.4rem] [border-radius:4rem] [background:linear-gradient(160deg,_#f6f2ff_0%,_#fbfaff_60%,_#f1ecff_100%)] [border:1px_solid_#eee9ff] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem] [@media(max-width:_1099px)]:[padding:4.8rem_3.2rem] [@media(max-width:_1099px)]:[border-radius:3.2rem] [@media(max-width:_640px)]:[padding:3.2rem_1.8rem]`}>
         <div className="stf__copy [display:flex] [flex-direction:column] [gap:1.6rem] [min-width:0]">
           <Eyebrow>/ States we serve</Eyebrow>
           <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={hc.statesLines ?? ['Billing in all 50 states,', 'by people who know each one.']} stagger={0.04} />
@@ -29,7 +30,7 @@ export function StatesFold({ pills = false, dark = false }: { pills?: boolean; d
             Every state has its own Medicare contractor, Medicaid plans and prompt-pay deadline. We bill practices across the US from our Plano, Texas office, in your time zone, with each state’s rules built into the work.
           </Reveal>
           {pills ? (
-            <ul className="stf__pills [display:flex] [flex-wrap:wrap] [gap:1rem] [@media(max-width:_640px)]:[gap:8px] [margin-top:1.2rem]" aria-label="Featured states">
+            <ul className={`stf__pills [display:flex] [flex-wrap:wrap] ${wide ? '[gap:0.8rem]' : '[gap:1rem]'} [@media(max-width:_640px)]:[gap:8px] [margin-top:1.2rem]`} aria-label="Featured states">
               {[...FEATURED, 'ohio', 'michigan'].map((slug) => STATES.find((x) => x.slug === slug)).filter((x) => !!x).map((s, i) => (
                 <motion.li key={s.slug} className={i >= 8 ? '[@media(max-width:_640px)]:[display:none]' : ''} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.5, ease: ease.out, delay: 0.1 + i * 0.04 }}>
                   <Link to={`/states/${s.slug}`} onMouseEnter={() => setActive(s.id)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(s.id)} onBlur={() => setActive(null)}

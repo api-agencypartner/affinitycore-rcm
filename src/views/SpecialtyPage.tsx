@@ -398,7 +398,7 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
         {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
         {proof && <GainsList name={label} />}
         <EhrWall t={tpl} />
-        <HomeCopyCtx.Provider value={{ statesLines: [`${label} billing in all 50 states,`, 'under every Medicare contractor.'] }}><StatesFold pills dark /></HomeCopyCtx.Provider>
+        <HomeCopyCtx.Provider value={{ statesLines: proof ? [`${label} billing`, 'in all 50 states, under', 'every Medicare contractor.'] : [`${label} billing in all 50 states,`, 'under every Medicare contractor.'] }}><StatesFold pills dark wide={proof} /></HomeCopyCtx.Provider>
         <Assessment monthly={monthly} specialty={s.name} source={c.source ?? `specialty:${s.slug}`} />
       </>) : (<>
       <Handle s={s} lines={c.handleLines} />
