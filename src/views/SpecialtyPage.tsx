@@ -393,7 +393,7 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
       {proof && <ResultsBand />}
       <IntroBlock d={{ ...specialtyIntro(s), ...c.intro }} aside={<SpecialtyCodes s={s} />} />
       {tpl ? (<>
-        <SpecializedServices name={label} t={tpl} />
+        <SpecializedServices name={label} t={tpl} ctaRight={proof} />
         <OurSolution name={label} t={tpl} />
         {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
         {proof && <GainsList name={label} />}

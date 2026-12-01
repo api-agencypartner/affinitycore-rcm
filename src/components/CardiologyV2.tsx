@@ -63,21 +63,27 @@ function StudyItem({ x, i }: { x: { icon: string; t: string; d: string }; i: num
   );
 }
 
-export function StudySelector({ name, t }: Props) {
+export function StudySelector({ name, t, ctaRight }: Props & { ctaRight?: boolean }) {
+  const cta = (
+    <div className={`cvs__cta [display:flex] [align-items:center] [gap:2rem] [flex-wrap:wrap] ${ctaRight ? '[@media(min-width:_1100px)]:[flex-direction:column] [@media(min-width:_1100px)]:[align-items:flex-end] [@media(min-width:_1100px)]:[gap:1.2rem] [@media(min-width:_1100px)]:[flex:none] [@media(min-width:_1100px)]:[padding-bottom:0.6rem]' : '[margin-top:4rem]'}`}>
+      <Button>Get a free claim review</Button>
+      <span className="[font-size:max(1.5rem,14px)] [color:#646776]">Free review of one month of claims.</span>
+    </div>
+  );
   return (
     <section className={`cvs ${SEC}`} id="services">
-      <div className="cvs__head [display:flex] [flex-direction:column] [gap:1.6rem] [max-width:72rem]">
-        <Eyebrow>{`/ Specialized ${lower(name)} billing services`}</Eyebrow>
-        <SplitWords className={H2} lines={t.lines} stagger={0.04} />
-        <p className={`${LEAD} [max-width:60rem]`}>{t.intro}</p>
+      <div className={ctaRight ? 'cvs__top [display:flex] [justify-content:space-between] [align-items:flex-end] [gap:4rem] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start] [@media(max-width:_1099px)]:[gap:2.4rem]' : 'cvs__top'}>
+        <div className="cvs__head [display:flex] [flex-direction:column] [gap:1.6rem] [max-width:72rem]">
+          <Eyebrow>{`/ Specialized ${lower(name)} billing services`}</Eyebrow>
+          <SplitWords className={H2} lines={t.lines} stagger={0.04} />
+          <p className={`${LEAD} [max-width:60rem]`}>{t.intro}</p>
+        </div>
+        {ctaRight && cta}
       </div>
       <ul className="cvs__grid [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.6rem] [margin-top:4.8rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
         {t.services.map(([icon, title, d], i) => <StudyItem key={title} x={{ icon, t: title, d }} i={i} />)}
       </ul>
-      <div className="[display:flex] [align-items:center] [gap:2rem] [flex-wrap:wrap] [margin-top:4rem]">
-        <Button>Get a free claim review</Button>
-        <span className="[font-size:max(1.5rem,14px)] [color:#646776]">Free review of one month of claims.</span>
-      </div>
+      {!ctaRight && cta}
     </section>
   );
 }
