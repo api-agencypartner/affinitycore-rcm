@@ -28,6 +28,15 @@ export const RULES: { id: RuleId; label: string; chip: string; short: string; wh
   { id: 'drugs', label: 'Drug and supply units', chip: 'Drug units', short: 'Drug units', why: 'Drugs are billed in HCPCS units with NDCs and waste modifiers. Units that don’t match the vial are underpaid or denied.' },
 ];
 
+/** Shorter labels for the specialties hub cards, so every name fits on one line (the full name stays as the accessible name). */
+export const CARD_NAMES: Record<string, string> = {
+  'ambulatory-surgery-centers': 'Surgery Centers',
+  'skilled-nursing-facility-billing': 'Skilled Nursing',
+  'genetic-genomic-testing-billing': 'Genetic Testing',
+  'ccm-billing': 'Chronic Care (CCM)',
+  'obstetrics-and-gynecology': 'OB/GYN',
+};
+
 export const GROUPS = [
   'Primary & urgent', 'Medical specialties', 'Surgical & procedural', 'Rehab & therapy', 'Behavioral health',
   'Laboratory & diagnostic', 'Post-acute & long-term care', 'Suppliers, dental & transport',
