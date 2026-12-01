@@ -42,6 +42,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     const l = new Lenis({ lerp: SMOOTH.lerp, wheelMultiplier: SMOOTH.wheelMultiplier });
     setScroller((el) => l.scrollTo(el as HTMLElement, { offset: -120, duration: 1.4 }));
     lenis.current = l;
+    (window as unknown as { __lenis?: Lenis }).__lenis = l; // lets folds scroll to a position smoothly (e.g. ProofFolds step clicks)
     // Perf: drive Lenis from Motion's frame loop, so the new scroll position is set before Motion's
     // read/render phases in the same frame (one pass per frame, no 1-frame lag for scroll-linked effects).
     const tick = ({ timestamp }: { timestamp: number }) => l.raf(timestamp);
