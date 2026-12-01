@@ -1,14 +1,11 @@
 import type { Metadata } from 'next';
-import { SpecialtyPage } from '../../../views/SpecialtyPage';
-import { CARDIOLOGY_B_META } from '../../../data/copy-v2/cardiology-b';
+import { Redirect } from '../../../components/Redirect';
 
-/* Pilot of the proof folds (results band with HIPAA seal + "What changes") on the cardiology page.
-   Unlisted, noindex, canonical to the live cardiology page. Delete when the folds roll out to every specialty. */
+/* Pilot URL for the proof folds. The folds are now on every specialty page,
+   so this page only forwards to the live cardiology page (noindex, canonical there). */
 export const metadata: Metadata = {
-  title: { absolute: CARDIOLOGY_B_META.title },
-  description: CARDIOLOGY_B_META.description,
+  title: 'Cardiology Billing Services | Affinity Core',
   alternates: { canonical: '/specialties/cardiology/' },
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+  robots: { index: false, follow: true },
 };
-
-export default function Page() { return <SpecialtyPage slug="cardiology" proof />; }
+export default function Page() { return <Redirect to="/specialties/cardiology/" />; }

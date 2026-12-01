@@ -12,7 +12,7 @@ These lines were marked “[Confirm with Affinity Core]” on the live site. The
 - **data/careers.ts**: Meet the lead you’d work with, then a decision within a week.
 - **data/legal.ts (Accessibility statement)**: "We aim to reply within five business days" to accessibility feedback.
 
-## Proof folds (pilot at /specialties/cardiology-2/, unlisted and noindex, Dec 2026)
+## Proof folds (on every specialty page since Dec 2026)
 
-- “Up to 30% more collected, no one added to payroll” and the 11 lines under it come from Affinity Core’s own copy (screenshot Ali shared, Dec 1). Confirm the 30% figure before rolling out to every specialty. Source: `src/data/proof.ts` → `GAINS`.
-- Results band uses the fixed facts only: $20B+ collections managed, 40+ years RCM, 30+ US-based team, 50 states, HIPAA with a BAA for every client. Add clean-claim rate, net collection rate or days in A/R here once the client confirms real figures.
+- “Up to 30% more collected, no one added to payroll” and the 11 step lines come from Affinity Core’s own copy (screenshot Ali shared, Dec 1). Now live on all specialty pages. Confirm the 30% figure. Source: `src/data/proof.ts` → `GAINS`.
+- Results band reuses the homepage figures (`ABOUT_STATS` in `src/sections/About.tsx`): 96% net collection rate, 98% clean claim rate, 97% first-pass resolution, under 30 days in A/R. Confirm these are Affinity Core’s real averages.

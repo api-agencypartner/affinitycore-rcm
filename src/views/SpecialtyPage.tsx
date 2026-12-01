@@ -22,7 +22,7 @@ import { CARDIOLOGY_B_META } from '../data/copy-v2/cardiology-b';
 import { getTemplate } from '../data/sp-template';
 import { StatesFold } from '../sections/StatesFold';
 import { ResultsBand, GainsList } from '../components/ProofFolds';
-import { PROOF_PILOT } from '../data/proof';
+import { statesHeading } from '../data/proof';
 import { HomeCopyCtx } from '../copyContext';
 import { searchFaqs, pageJsonLd, setJsonLd } from '../data/seo';
 import { Link } from '../router';
@@ -348,7 +348,7 @@ export type SpecialtyPageCopy = {
   /** Layout variation: 'cardiology-b' swaps the middle folds (see components/CardiologyV2). */ variant?: 'cardiology-b';
   /** Replaces the whole FAQ list (and its FAQPage JSON-LD). */ faqs?: string[][];
   /** Path used in JSON-LD, when the page lives somewhere other than /specialties/[slug]. */ path?: string;
-  /** Show the proof folds (results band + What changes), e.g. on the /specialties/cardiology-2/ pilot. */ proof?: boolean;
+  /** Proof folds (results band + What changes). On by default; pass false to hide. */ proof?: boolean;
 };
 
 export function SpecialtyPage({ slug, proof }: { slug: string; proof?: boolean }) {
@@ -363,12 +363,15 @@ export function SpecialtyPage({ slug, proof }: { slug: string; proof?: boolean }
   return <SpecialtyPageView s={s} copy={{ ...copy, source: undefined, jsonLd: undefined }} />;
 }
 
+/** Lowercase a specialty name for running text, keeping acronyms: “DME”, “FQHC”, “IOP & PHP”, “ABA therapy”. */
+const lowerName = (n: string) => n.split(' ').map((w) => (/[A-Z]{2,}/.test(w) ? w : w.toLowerCase())).join(' ');
+
 export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?: SpecialtyPageCopy }) {
   const plain = s.short && /^[A-Z/]+$/.test(s.short) ? s.short : s.name.toLowerCase();
   const tpl = getTemplate(s.slug);
   /** short label for template headings: acronyms (ASC, GI, OB/GYN) where the full name would wrap to extra lines */
   const label = s.short && /^[A-Z/]+$/.test(s.short) ? s.short : s.name;
-  const proof = c.proof || PROOF_PILOT.has(s.slug);
+  const proof = c.proof !== false; // proof folds are on every specialty page (rolled out Dec 2026 from the cardiology-2 pilot)
   const monthly = s.leak ? Math.min(2000000, Math.max(50000, Math.round((s.leak.perProvider * s.leak.sizes[1]) / 10000) * 10000)) : undefined;
   const faqs = useMemo(() => {
     const base = searchFaqs({ name: s.name, kind: 'specialty', faqs: s.faqs, detail: s.leak?.leaks[0].label.toLowerCase() });
@@ -396,9 +399,9 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
         <SpecializedServices name={label} t={tpl} ctaRight={proof} />
         <OurSolution name={label} t={tpl} />
         {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
-        {proof && <GainsList name={label} />}
+        {proof && <GainsList name={lowerName(s.name)} />}
         <EhrWall t={tpl} />
-        <HomeCopyCtx.Provider value={{ statesLines: proof ? [`${label} billing`, 'in all 50 states, under', 'every Medicare contractor.'] : [`${label} billing in all 50 states,`, 'under every Medicare contractor.'] }}><StatesFold pills dark wide={proof} /></HomeCopyCtx.Provider>
+        <HomeCopyCtx.Provider value={{ statesLines: proof ? statesHeading(label) : [`${label} billing in all 50 states,`, 'under every Medicare contractor.'] }}><StatesFold pills dark wide={proof} /></HomeCopyCtx.Provider>
         <Assessment monthly={monthly} specialty={s.name} source={c.source ?? `specialty:${s.slug}`} />
       </>) : (<>
       <Handle s={s} lines={c.handleLines} />

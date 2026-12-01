@@ -82,7 +82,7 @@ export function GainsList({ name }: { name: string }) {
         <div className="pf-gain__head [display:flex] [flex-direction:column] [gap:2rem] [justify-content:center] [@media(min-width:_1100px)]:[position:sticky] [@media(min-width:_1100px)]:[top:0] [@media(min-width:_1100px)]:[height:100vh] [@media(min-width:_1100px)]:[padding-top:6rem]">
           <Eyebrow>/ What changes when we bill</Eyebrow>
           <SplitWords as="h2" className={H2} lines={[`Up to ${GAINS.pct}% more collected.`, 'No one added to payroll.']} bold={[`${GAINS.pct}%`]} />
-          <Reveal as="p" className={`${LEAD} [max-width:52rem]`}>We can boost your {name.toLowerCase()} collections by up to {GAINS.pct}% without adding a single person to your payroll. Scroll through the steps: each one is another way we bring money in.</Reveal>
+          <Reveal as="p" className={`${LEAD} [max-width:52rem]`}>We can boost your {name} collections by up to {GAINS.pct}% without adding a single person to your payroll. Scroll through the steps: each one is another way we bring money in.</Reveal>
           <Meter n={n} total={total} pct={pct} className="[margin-top:1.2rem] [@media(max-width:_1099px)]:[display:none]!" />
         </div>
       </div>

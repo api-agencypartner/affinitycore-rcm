@@ -2,7 +2,11 @@
 import { BarChart3, FileCheck2, Handshake, HeartHandshake, PhoneCall, RefreshCw, Scale, ShieldCheck, Smile, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
 
 /** Specialty slugs that show the proof folds. Empty while the pilot lives at /specialties/cardiology-2/; add slugs here to roll out. */
-export const PROOF_PILOT = new Set<string>([]);
+/** States fold heading in three lines. Long names (over ~18 characters) take line 1 alone. */
+export const statesHeading = (label: string): string[] =>
+  label.length > 18
+    ? [label, 'billing in all 50 states,', 'under every Medicare contractor.']
+    : [`${label} billing`, 'in all 50 states, under', 'every Medicare contractor.'];
 
 /** Results band reuses the homepage metrics (ABOUT_STATS in sections/About.tsx). */
 
