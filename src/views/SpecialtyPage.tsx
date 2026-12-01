@@ -348,16 +348,17 @@ export type SpecialtyPageCopy = {
   /** Layout variation: 'cardiology-b' swaps the middle folds (see components/CardiologyV2). */ variant?: 'cardiology-b';
   /** Replaces the whole FAQ list (and its FAQPage JSON-LD). */ faqs?: string[][];
   /** Path used in JSON-LD, when the page lives somewhere other than /specialties/[slug]. */ path?: string;
+  /** Show the proof folds (results band + What changes), e.g. on the /specialties/cardiology-2/ pilot. */ proof?: boolean;
 };
 
-export function SpecialtyPage({ slug }: { slug: string }) {
+export function SpecialtyPage({ slug, proof }: { slug: string; proof?: boolean }) {
   const n = NEW_BY_SLUG[slug];
   if (n) return <SpecialtyPageView s={getSpecialty(slug)!} copy={{ title: n.title, intro: n.intro }} />;
   if (!COPY_V2_SPECIALTIES.includes(slug)) return <SpecialtyPageView s={getSpecialty(slug)!} />;
   const { s, copy } = specialtyV2(slug);
   if (slug === 'cardiology') {
     const sc = { ...s, seoDescription: CARDIOLOGY_B_META.description, heroTitle: ['Cardiology billing services,', 'coded beat by beat.'] as [string, string], heroAccent: 'beat.' };
-    return <SpecialtyPageView s={sc} copy={{ ...copy, title: CARDIOLOGY_B_META.title, source: undefined, jsonLd: undefined, faqs: CARDIOLOGY_V2_FAQS }} />;
+    return <SpecialtyPageView s={sc} copy={{ ...copy, title: CARDIOLOGY_B_META.title, source: undefined, jsonLd: undefined, faqs: CARDIOLOGY_V2_FAQS, proof }} />;
   }
   return <SpecialtyPageView s={s} copy={{ ...copy, source: undefined, jsonLd: undefined }} />;
 }
@@ -367,6 +368,7 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
   const tpl = getTemplate(s.slug);
   /** short label for template headings: acronyms (ASC, GI, OB/GYN) where the full name would wrap to extra lines */
   const label = s.short && /^[A-Z/]+$/.test(s.short) ? s.short : s.name;
+  const proof = c.proof || PROOF_PILOT.has(s.slug);
   const monthly = s.leak ? Math.min(2000000, Math.max(50000, Math.round((s.leak.perProvider * s.leak.sizes[1]) / 10000) * 10000)) : undefined;
   const faqs = useMemo(() => {
     const base = searchFaqs({ name: s.name, kind: 'specialty', faqs: s.faqs, detail: s.leak?.leaks[0].label.toLowerCase() });
@@ -388,13 +390,13 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <Hero s={s} />
-      {PROOF_PILOT.has(s.slug) && <ResultsBand />}
+      {proof && <ResultsBand />}
       <IntroBlock d={{ ...specialtyIntro(s), ...c.intro }} aside={<SpecialtyCodes s={s} />} />
       {tpl ? (<>
         <SpecializedServices name={label} t={tpl} />
         <OurSolution name={label} t={tpl} />
         {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
-        {PROOF_PILOT.has(s.slug) && <GainsList name={label} />}
+        {proof && <GainsList name={label} />}
         <EhrWall t={tpl} />
         <HomeCopyCtx.Provider value={{ statesLines: [`${label} billing in all 50 states,`, 'under every Medicare contractor.'] }}><StatesFold pills dark /></HomeCopyCtx.Provider>
         <Assessment monthly={monthly} specialty={s.name} source={c.source ?? `specialty:${s.slug}`} />

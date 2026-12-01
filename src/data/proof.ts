@@ -1,8 +1,8 @@
 /** Proof folds (results band + "what changes" list). Piloted on a few specialty pages before rolling out. */
 import { BarChart3, FileCheck2, Handshake, HeartHandshake, PhoneCall, RefreshCw, Scale, ShieldCheck, Smile, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
 
-/** Specialty slugs that show the proof folds. Add slugs here to roll out. */
-export const PROOF_PILOT = new Set(['cardiology']);
+/** Specialty slugs that show the proof folds. Empty while the pilot lives at /specialties/cardiology-2/; add slugs here to roll out. */
+export const PROOF_PILOT = new Set<string>([]);
 
 /** Results band: fixed facts from the working guide (CLAUDE.md, "Fixed facts"). */
 export const RESULTS: { value: number; prefix?: string; suffix?: string; label: string }[] = [
