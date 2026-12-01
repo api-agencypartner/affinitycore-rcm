@@ -21,6 +21,8 @@ import { SpecializedServices, OurSolution, EhrWall, RelatedServices, CARDIOLOGY_
 import { CARDIOLOGY_B_META } from '../data/copy-v2/cardiology-b';
 import { getTemplate } from '../data/sp-template';
 import { StatesFold } from '../sections/StatesFold';
+import { ResultsBand, GainsList } from '../components/ProofFolds';
+import { PROOF_PILOT } from '../data/proof';
 import { HomeCopyCtx } from '../copyContext';
 import { searchFaqs, pageJsonLd, setJsonLd } from '../data/seo';
 import { Link } from '../router';
@@ -386,11 +388,13 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <Hero s={s} />
+      {PROOF_PILOT.has(s.slug) && <ResultsBand />}
       <IntroBlock d={{ ...specialtyIntro(s), ...c.intro }} aside={<SpecialtyCodes s={s} />} />
       {tpl ? (<>
         <SpecializedServices name={label} t={tpl} />
         <OurSolution name={label} t={tpl} />
         {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
+        {PROOF_PILOT.has(s.slug) && <GainsList name={label} />}
         <EhrWall t={tpl} />
         <HomeCopyCtx.Provider value={{ statesLines: [`${label} billing in all 50 states,`, 'under every Medicare contractor.'] }}><StatesFold pills dark /></HomeCopyCtx.Provider>
         <Assessment monthly={monthly} specialty={s.name} source={c.source ?? `specialty:${s.slug}`} />
