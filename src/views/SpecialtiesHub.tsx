@@ -4,6 +4,8 @@ import { motion, AnimatePresence, LayoutGroup, useInView } from 'motion/react';
 import { SHOW_STATES } from '../data/states';
 import { About } from '../sections/About';
 import { StatesFold } from '../sections/StatesFold';
+import { HomeCopyCtx } from '../copyContext';
+import { HOME_V2 } from '../data/copy-v2/home';
 import { ArrowRight, BookOpen, Check, CheckCircle2, X, Search } from 'lucide-react';
 import { Button, Eyebrow, Reveal, SplitWords, CountUp } from '../components/ui';
 import { ScrollArrows } from '../components/ScrollArrows';
@@ -312,8 +314,11 @@ export function SpecialtiesHub({ v2 = true }: { v2?: boolean } = {}) {
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <Hero v2={v2} />
       <Index v2={v2} />
-      <About />
-      {SHOW_STATES && <StatesFold pills dark wide />}
+      {/* the homepage’s “Why practices switch” and States folds, in the live homepage copy */}
+      <HomeCopyCtx.Provider value={HOME_V2}>
+        <About />
+        {SHOW_STATES && <StatesFold pills dark wide />}
+      </HomeCopyCtx.Provider>
       <Assessment />
       <FAQ items={FAQS} eyebrow="/ Specialty FAQs" lines={['What practices ask', 'about specialty billing.']} />
       <CTA eyebrow="/ Your specialty, your numbers" lines={['See how your specialty', 'is really getting paid.']} />
