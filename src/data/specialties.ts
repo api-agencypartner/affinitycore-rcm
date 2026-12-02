@@ -417,3 +417,8 @@ Object.entries(FOLDS).forEach(([k, v]) => { const p = SPECIALTY_PAGES[k]; if (p)
 // every specialty with written content gets its own page
 SPECIALTIES.forEach((s) => { s.page = !!SPECIALTY_PAGES[s.slug]; });
 export const getSpecialty = (slug: string) => SPECIALTY_PAGES[slug];
+
+/** The core specialties shown first on /specialties (the “Top specialties” tab) and in the nav menu. */
+export const TOP_SPECIALTIES = ['ambulatory-surgery-centers', 'allergy-and-immunology', 'anesthesia', 'cardiology', 'dermatology', 'gastroenterology', 'internal-medicine', 'mental-health',
+  'nephrology', 'neurology', 'obstetrics-and-gynecology', 'oncology', 'ophthalmology', 'orthopedics', 'pain-management', 'pathology',
+  'pediatrics', 'podiatry', 'psychiatry', 'radiology', 'urgent-care', 'urology', 'wound-care'];

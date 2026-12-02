@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, LayoutGroup, useInView } from 'motion/react';
 import { SHOW_STATES } from '../data/states';
-import { About } from '../sections/About';
+import { WhySpecialty } from '../components/WhySpecialty';
 import { StatesFold } from '../sections/StatesFold';
 import { HomeCopyCtx } from '../copyContext';
 import { HOME_V2 } from '../data/copy-v2/home';
@@ -12,7 +12,7 @@ import { ScrollArrows } from '../components/ScrollArrows';
 import { CTA, FAQ } from '../sections/Closing';
 import { Assessment } from '../sections/Assessment';
 import { Link } from '../router';
-import { SPECIALTIES, GROUPS, CARD_NAMES, RULES, SPOT, ERROR_TYPES, getSpecialtyLite, matches, type RuleId, type SpecialtyLite } from '../data/specialties';
+import { SPECIALTIES, TOP_SPECIALTIES, GROUPS, CARD_NAMES, RULES, SPOT, ERROR_TYPES, getSpecialtyLite, matches, type RuleId, type SpecialtyLite } from '../data/specialties';
 import { ease } from '../motion';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
@@ -93,20 +93,9 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
         <b className="xt__name [flex:1_1_auto] [min-width:0] [font-weight:500] [font-size:1.9rem] [line-height:1.2] [letter-spacing:-0.02rem] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis] [@media(max-width:_1099px)]:[white-space:normal] [@media(max-width:_1099px)]:[text-wrap:balance] [@media(max-width:_1099px)]:[font-size:max(1.8rem,15px)] [@media(max-width:_767px)]:[font-size:14px] [@media(max-width:_767px)]:[hyphens:auto] [@media(max-width:_380px)]:[font-size:13px]! [@media(max-width:_767px)]:[line-height:1.3]" title={CARD_NAMES[s.slug] ? s.name : undefined}>{CARD_NAMES[s.slug] ? <><span aria-hidden>{CARD_NAMES[s.slug]}</span><span className="sr-only">{s.name}</span></> : s.name}</b>
         {s.page && <span className="xt__go [width:3.6rem] [height:3.6rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [.xt:hover_&]:[transform:rotate(-45deg)] [.xt_&]:[display:none] [@media(max-width:_1099px)]:[.xt_&]:[display:grid] [@media(max-width:_1099px)]:[.xt_&]:[width:auto] [@media(max-width:_1099px)]:[.xt_&]:[height:auto] [@media(max-width:_1099px)]:[.xt_&]:[border-radius:0] [@media(max-width:_1099px)]:[.xt_&]:[background:none] [@media(max-width:_1099px)]:[.xt_&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.xt_&]:[transform:none] [@media(max-width:_1099px)]:[.xt_&_svg]:[width:2rem] [@media(max-width:_1099px)]:[.xt_&_svg]:[height:2rem] [@media(max-width:_767px)]:[.xt_&]:[display:none] [background:var(--grad)] [border-color:transparent]"><ArrowRight size={16} /></span>}
       </span>
-      {lens && <span className="xt__body [margin-top:0.4rem] [display:flex] [align-items:flex-end] [overflow:hidden] [@media(max-width:_767px)]:[display:none]">
-        <AnimatePresence mode="wait" initial={false}>
-            <motion.span key={mode + (lens ?? '')} className={String.raw`xt__swap [transition:color_0.45s] [display:flex] [flex-wrap:wrap] [gap:0.6rem] [font-size:max(1.45rem,14px)] [line-height:1.4] [color:#5b5f72] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.3rem,13px)] [&_code]:[color:var(--purple)] [&_code]:[background:#fff] [&_code]:[border:1px_solid_var(--lav-border)] [&_code]:[border-radius:0.6rem] [&_code]:[padding:0.3rem_0.7rem] [.xt:hover_&_code]:[background:#f6f3ff] [.xt.is-hit_&]:[color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:max(1.3rem,13px)] xt__swap--${mode}`}
-              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28, ease: ease.out }}>
-              {mode === 'codes' && s.codes.map(([c, l]) => <code key={c} title={l}>{c}</code>)}
-              {mode === 'watch' && s.watch}
-              {mode === 'rule' && lens && s.rules[lens]}
-              {mode === 'miss' && 'Not a usual issue'}
-            </motion.span>
-          </AnimatePresence>
-      </span>}
     </>
   );
-  const cls = String.raw`xt [position:relative] [isolation:isolate] [flex:1] [min-width:0] [display:flex] [flex-direction:column] [gap:0.8rem] [padding:1.8rem_2rem] [border-radius:1.6rem] [background:var(--panel)] [border:1px_solid_#efebfb] [color:var(--ink-2)] [outline:none] [transition:background_0.4s,_border-color_0.4s,_color_0.4s,_opacity_0.4s,_box-shadow_0.5s,_transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[background:#fff] [&:hover]:[border-color:#d9d1fb] [&:hover]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[background:#fff] [&:focus-visible]:[border-color:#d9d1fb] [&:focus-visible]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [&.has-page:hover]:[transform:translateY(-0.4rem)] [&.is-hit]:[background:#fff] [&.is-miss]:[opacity:0.42] [&.is-miss:hover]:[opacity:0.8] [&.is-focus]:[border-color:var(--purple)] [&.is-focus]:[animation:xt-pulse_1.4s_ease-out_2_0.9s] [@media(max-width:_1099px)]:[padding:1.6rem_1.6rem] [@media(max-width:_1099px)]:[border-radius:1.4rem] [@media(prefers-reduced-motion:_reduce)]:[&.is-focus]:[animation:none] [@media(max-width:_767px)]:[min-height:0] [@media(max-width:_767px)]:[padding:1.4rem_1.2rem] [@media(min-width:_1100px)_and_(max-width:_1279px)]:[padding-inline:1.4rem] [@media(max-width:_767px)]:[gap:1rem] [@media(max-width:_767px)]:[border-radius:1.2rem] ${lens ? (hit ? 'is-hit' : 'is-miss') : ''} ${focus ? 'is-focus' : ''} ${s.page ? 'has-page' : ''} ${pic ? String.raw`is-pic [&.is-pic]:[color:#fff] [&.is-pic]:[border-color:transparent] [&.is-pic_.xt\_\_icon]:[color:#fff] [&.is-pic_.xt\_\_parent]:[color:rgba(255,_255,_255,_0.8)] [&.is-pic_.xt\_\_swap]:[color:#fff]` : ''}`;
+  const cls = String.raw`xt [position:relative] [isolation:isolate] [flex:1] [min-width:0] [display:flex] [flex-direction:column] [gap:0.8rem] [padding:1.8rem_2rem] [border-radius:1.6rem] [background:var(--panel)] [border:1px_solid_#efebfb] [color:var(--ink-2)] [outline:none] [transition:background_0.4s,_border-color_0.4s,_color_0.4s,_opacity_0.4s,_box-shadow_0.5s,_transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[background:#fff] [&:hover]:[border-color:#d9d1fb] [&:hover]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[background:#fff] [&:focus-visible]:[border-color:#d9d1fb] [&:focus-visible]:[box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [&.has-page:hover]:[transform:translateY(-0.4rem)] [&.is-miss]:[opacity:0.42] [&.is-miss:hover]:[opacity:0.8] [&.is-focus]:[border-color:var(--purple)] [&.is-focus]:[animation:xt-pulse_1.4s_ease-out_2_0.9s] [@media(max-width:_1099px)]:[padding:1.6rem_1.6rem] [@media(max-width:_1099px)]:[border-radius:1.4rem] [@media(prefers-reduced-motion:_reduce)]:[&.is-focus]:[animation:none] [@media(max-width:_767px)]:[min-height:0] [@media(max-width:_767px)]:[padding:1.4rem_1.2rem] [@media(min-width:_1100px)_and_(max-width:_1279px)]:[padding-inline:1.4rem] [@media(max-width:_767px)]:[gap:1rem] [@media(max-width:_767px)]:[border-radius:1.2rem] ${lens ? (hit ? 'is-hit' : 'is-miss') : ''} ${focus ? 'is-focus' : ''} ${s.page ? 'has-page' : ''} ${pic ? String.raw`is-pic [&.is-pic]:[color:#fff] [&.is-pic]:[border-color:transparent] [&.is-pic_.xt\_\_icon]:[color:#fff] [&.is-pic_.xt\_\_parent]:[color:rgba(255,_255,_255,_0.8)] [&.is-pic_.xt\_\_swap]:[color:#fff]` : ''}`;
   const props = { onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false), onFocus: () => setHover(true), onBlur: () => setHover(false) };
   return (
     <motion.li ref={li} layout="position" id={`sp-${s.slug}`} className="xt__li [min-width:0] [display:flex]"
@@ -120,18 +109,21 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
 
 function Index({ v2 }: { v2: boolean }) {
   const touch = useTouch();
-  const [lens, setLens] = useState<RuleId | null>(null);
+  /* tabs: Top specialties (default) → All specialties → one tab per rule */
+  const [tab, setTab] = useState<'top' | 'all' | RuleId>('top');
+  const lens: RuleId | null = tab === 'top' || tab === 'all' ? null : tab;
   const chipsRef = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [q, setQ] = useState('');
   /* a rule tab shows only the specialties it hits; the rest are hidden, not greyed out */
-  const shown = SPECIALTIES.filter((s) => matches(s, q) && (!lens || !!s.rules[lens]));
+  /* a search always looks through every specialty, whichever tab is on */
+  const shown = SPECIALTIES.filter((s) => matches(s, q) && (!lens || !!s.rules[lens]) && (tab !== 'top' || !!q || TOP_SPECIALTIES.includes(s.slug)));
   const hits = lens ? shown.filter((s) => s.rules[lens]).length : shown.length;
   const rule = RULES.find((r) => r.id === lens);
 
   // Focus a specialty from "?focus=" links (on load and when the hash changes on this page)
   useEffect(() => {
-    const on = () => setFocus(readFocus());
+    const on = () => { const f = readFocus(); setFocus(f); if (f && !TOP_SPECIALTIES.includes(f)) setTab('all'); };
     on();
     window.addEventListener('popstate', on);
     return () => window.removeEventListener('popstate', on);
@@ -152,19 +144,19 @@ function Index({ v2 }: { v2: boolean }) {
         </div>
         <div className="xi__count [display:flex] [flex-direction:column] [align-items:flex-end] [gap:0.6rem] [max-width:40rem] [text-align:right] [&_b]:[font-weight:500] [&_b]:[font-size:8.8rem] [&_b]:[line-height:1] [&_b]:[letter-spacing:-0.3rem] [&_b]:[color:var(--purple)] [&_b]:[font-variant-numeric:tabular-nums] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.3rem,13px)] [&_small]:[text-transform:uppercase] [&_small]:[letter-spacing:0.06em] [&_small]:[color:#636673] [@media(max-width:_1099px)]:[align-items:flex-start] [@media(max-width:_1099px)]:[text-align:left] [@media(max-width:_1099px)]:[&_b]:[font-size:6.4rem]" aria-live="polite">
           <b><CountUp value={hits} duration={0.6} /></b>
-          <small>{q ? (shown.length === 1 ? 'specialty matches' : 'specialties match') : lens ? `of ${SPECIALTIES.length} specialties hit by this rule` : 'specialties we bill for'}</small>
+          <small>{q ? (shown.length === 1 ? 'specialty matches' : 'specialties match') : lens ? `of ${SPECIALTIES.length} specialties hit by this rule` : tab === 'top' ? `top specialties, of ${SPECIALTIES.length} we bill for` : 'specialties we bill for'}</small>
         </div>
       </div>
 
       <div className="xi__bar [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [margin-top:4.8rem] [@media(max-width:_1099px)]:[flex-direction:column-reverse] [@media(max-width:_1099px)]:[align-items:stretch] [@media(max-width:_1099px)]:[gap:1.6rem] [@media(max-width:_1099px)]:[margin-top:3.2rem]">
       <LayoutGroup>
         <div ref={chipsRef} className="need__chips xi__chips [display:flex] [flex-wrap:wrap] [gap:1.2rem] [margin-top:4.8rem] [@media(max-width:_1099px)]:[flex-wrap:nowrap] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[margin-inline:calc(var(--gutter)_*_-1)] [@media(max-width:_1099px)]:[padding:0.4rem_var(--gutter)] [@media(max-width:_1099px)]:[scrollbar-width:none] [.xi\_\_bar_&]:[margin-top:0] [.xi\_\_bar_&]:[min-width:0] [@media(min-width:_1100px)]:[.xi\_\_bar_&]:[flex:none] [@media(min-width:_1100px)]:[.xi\_\_bar_&]:[flex-wrap:nowrap]" role="tablist" aria-label="Billing rule lens">
-          {[null, ...RULES.map((r) => r.id)].map((id) => {
-            const on = lens === id;
+          {(['top', 'all', ...RULES.map((r) => r.id)] as const).map((id) => {
+            const on = tab === id;
             return (
-              <button key={id ?? 'all'} role="tab" aria-selected={on} className={String.raw`need__chip [position:relative] [padding:1.4rem_2.4rem] [border-radius:6rem] [border:1px_solid_#e3def5] [font-size:max(1.8rem,16px)] [color:var(--ink-2)] [isolation:isolate] [transition:color_0.35s_0.08s,_border-color_0.35s] [&>span:not(.need\_\_pill)]:[position:relative] [&>span:not(.need\_\_pill)]:[z-index:1] [&.is-on]:[color:#fff] [&.is-on]:[border-color:var(--purple)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[flex:0_0_auto] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[white-space:nowrap] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[font-size:max(1.6rem,15px)] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[padding:1.2rem_2rem] ${on ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''}`} onClick={() => setLens(id)}>
+              <button key={id} role="tab" aria-selected={on} className={String.raw`need__chip [position:relative] [padding:1.4rem_2.4rem] [border-radius:6rem] [border:1px_solid_#e3def5] [font-size:max(1.8rem,16px)] [color:var(--ink-2)] [isolation:isolate] [transition:color_0.35s_0.08s,_border-color_0.35s] [&>span:not(.need\_\_pill)]:[position:relative] [&>span:not(.need\_\_pill)]:[z-index:1] [&.is-on]:[color:#fff] [&.is-on]:[border-color:var(--purple)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[flex:0_0_auto] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[white-space:nowrap] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[font-size:max(1.6rem,15px)] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[padding:1.2rem_2rem] ${on ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''}`} onClick={() => setTab(id)}>
                 {on && <motion.span layoutId="xi-pill" className="need__pill [position:absolute] [inset:-1px] [border-radius:6rem] [z-index:0] [background:var(--grad)]" transition={{ type: 'spring', stiffness: 260, damping: 32, mass: 0.9 }} />}
-                <span>{id ? RULES.find((r) => r.id === id)!.chip : 'All specialties'}</span>
+                <span>{id === 'top' ? 'Top specialties' : id === 'all' ? 'All specialties' : RULES.find((r) => r.id === id)!.chip}</span>
               </button>
             );
           })}
@@ -176,7 +168,7 @@ function Index({ v2 }: { v2: boolean }) {
       <div className="xi__why [min-height:3.4rem] [margin-top:2.8rem] [font-size:2.2rem] [line-height:1.4] [color:var(--ink-2)] [max-width:90rem] [&_b]:[font-weight:500] [&_b]:[color:var(--purple)] [@media(max-width:_1099px)]:[font-size:max(1.8rem,16px)] [@media(max-width:_1099px)]:[min-height:7.6rem]">
         <AnimatePresence mode="wait" initial={false}>
           <motion.p key={lens ?? 'all'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
-            {rule ? <><b>{rule.label}.</b> {rule.why}</> : (touch ? 'Tap' : 'Hover') + ' a specialty for the one thing that trips its claims most often. Pick a rule above to see who it hits.'}
+            {rule ? <><b>{rule.label}.</b> {rule.why}</> : (tab === 'top' ? 'The specialties we bill most. ' : '') + 'Pick a rule above to see which specialties it hits.'}
           </motion.p>
         </AnimatePresence>
       </div>
@@ -186,9 +178,9 @@ function Index({ v2 }: { v2: boolean }) {
         {GROUPS.filter((g) => shown.some((s) => s.group === g)).map((g) => (
           <div key={g} className="xi__group [display:grid] [grid-template-columns:minmax(0,_1fr)] [gap:2rem] [padding:2.4rem_0] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[gap:1.6rem] [@media(max-width:_767px)]:[padding:2rem_0] [@media(max-width:_767px)]:[gap:1.4rem]">
             <p className="xi__glabel [padding-top:0] [padding-right:0] [line-height:1.5] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:var(--ink-2)] [&_span]:[margin-left:0.6rem] [&_span]:[color:#69657a] [@media(max-width:_1099px)]:[padding-top:0.4rem]">{g} <span>{shown.filter((s) => s.group === g).length}</span></p>
-            <motion.ul key={`${lens ?? 'all'}|${q}`} className="xi__grid [display:grid] [grid-template-columns:repeat(6,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_767px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_767px)]:[gap:1rem]" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}
+            <motion.ul key={`${tab}|${q}`} className="xi__grid [display:grid] [grid-template-columns:repeat(6,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_767px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_767px)]:[gap:1rem]" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}>
-              {shown.filter((s) => s.group === g).map((s) => <Tile key={s.slug} s={s} lens={lens} focus={focus === s.slug} pics={v2} />)}
+              {shown.filter((s) => s.group === g).map((s) => <Tile key={s.slug} s={s} lens={lens} focus={focus === s.slug} pics={false} />)}
             </motion.ul>
           </div>
         ))}
@@ -314,10 +306,10 @@ export function SpecialtiesHub({ v2 = true }: { v2?: boolean } = {}) {
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <Hero v2={v2} />
       <Index v2={v2} />
-      {/* the homepage’s “Why practices switch” and States folds, in the live homepage copy */}
+      <WhySpecialty />
+      {/* the homepage’s States fold, in the live homepage copy */}
       <HomeCopyCtx.Provider value={HOME_V2}>
-        <About />
-        {SHOW_STATES && <StatesFold pills dark wide />}
+        {SHOW_STATES && <StatesFold />}
       </HomeCopyCtx.Provider>
       <Assessment />
       <FAQ items={FAQS} eyebrow="/ Specialty FAQs" lines={['What practices ask', 'about specialty billing.']} />
