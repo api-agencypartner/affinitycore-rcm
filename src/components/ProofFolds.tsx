@@ -48,10 +48,6 @@ function Meter({ n, total, pct, className = '' }: { n: number; total: number; pc
           ))}
         </span>
       </div>
-      <div className="[display:flex] [flex-direction:column] [gap:1rem]">
-        <span className={`${MONO} [display:flex] [justify-content:space-between] [color:#fff]`}><span>Your payroll</span><b className="[font-weight:500]">+0 people</b></span>
-        <span className="[height:1.2rem] [border-radius:0.6rem] [background:rgba(255,_255,_255,_0.22)]" />
-      </div>
       <small className="[font-size:max(1.3rem,13px)] [color:#fff] [font-variant-numeric:tabular-nums]">Step {n} of {total} working for you</small>
     </div>
   );
@@ -102,15 +98,14 @@ export function GainsList({ name }: { name: string }) {
                 return (
                   <li key={tag} className={`pf-gain__step [border-bottom:1px_solid_#f0ecff] last:[border-bottom:0]`}>
                     <button type="button" onClick={() => goTo(i)} aria-current={on ? 'step' : undefined} aria-expanded={on}
-                      className="[width:100%] [display:grid] [grid-template-columns:4.4rem_2.4rem_minmax(0,_1fr)_2rem] [align-items:center] [column-gap:1.4rem] [padding-block:1.3rem] [text-align:left] [cursor:pointer] [border-radius:0.6rem] [@media(max-width:_1099px)]:[padding-block:0.9rem] [@media(max-width:_1099px)]:[grid-template-columns:3.6rem_2rem_minmax(0,_1fr)_1.8rem] [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:2px]">
-                      <span className={`${MONO} [font-variant-numeric:tabular-nums] [transition:color_0.4s] ${on || done ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{String(i + 1).padStart(2, '0')}</span>
+                      className="[width:100%] [display:grid] [grid-template-columns:2.4rem_minmax(0,_1fr)_2rem] [align-items:center] [column-gap:1.4rem] [padding-block:1.3rem] [text-align:left] [cursor:pointer] [border-radius:0.6rem] [@media(max-width:_1099px)]:[padding-block:0.9rem] [@media(max-width:_1099px)]:[grid-template-columns:2rem_minmax(0,_1fr)_1.8rem] [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:2px]">
                       <Icon aria-hidden className={`[width:2rem] [height:2rem] [stroke-width:1.5] [transition:color_0.4s] ${on || done ? '[color:var(--purple)]' : '[color:#b3b6c4]'}`} />
                       <span className={`[font-size:max(1.9rem,16px)] [line-height:1.3] [transition:color_0.4s] ${on ? '[color:var(--ink-2)] [font-weight:600]' : done ? '[color:var(--ink-2)] [font-weight:500]' : '[color:#6b6f7c] [font-weight:400]'}`}>{tag}</span>
                       <Check aria-hidden className={`[width:1.6rem] [height:1.6rem] [stroke-width:2] [color:var(--purple)] [transition:opacity_0.4s] ${done ? '[opacity:1]' : '[opacity:0]'}`} />
                     </button>
                     {/* description opens under the active row */}
                     <div className={`[display:grid] [transition:grid-template-rows_0.5s_cubic-bezier(.16,1,.3,1),_opacity_0.4s] ${on ? '[grid-template-rows:1fr] [opacity:1]' : '[grid-template-rows:0fr] [opacity:0]'}`}>
-                      <p className="[overflow:hidden] [padding-left:9.6rem] [@media(max-width:_1099px)]:[padding-left:8.4rem]">
+                      <p className="[overflow:hidden] [padding-left:3.8rem] [@media(max-width:_1099px)]:[padding-left:3.4rem]">
                         <span className="[display:block] [padding-bottom:1.6rem] [font-size:max(1.7rem,15px)] [line-height:1.55] [color:#4a4f63] [max-width:52rem]">{text}</span>
                       </p>
                     </div>
