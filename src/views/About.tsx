@@ -24,6 +24,11 @@ import { US_STATES } from '../data/usMap';
 import { setJsonLd, pageJsonLd } from '../data/seo';
 import { isMotionOff, useMotionOff } from '../motionPref';
 import flutedPurple from '../assets/fluted-purple.jpg';
+import hipaa from '../assets/hipaa-badge.png';
+import f0 from '../assets/careers/face-0.webp';
+import f1 from '../assets/careers/face-1.webp';
+import f2 from '../assets/careers/face-2.webp';
+import f3 from '../assets/careers/face-3.webp';
 
 const CONFIRM = '';
 
@@ -68,6 +73,37 @@ function DayOnYourAccount() {
   );
 }
 
+/* Credentials under the hero buttons: the team (faces), HIPAA + BAA, and track record. Same badge frame as the home hero. */
+const FACES = [f0, f1, f2, f3];
+const CRED = '[display:flex] [align-items:center] [gap:1.4rem] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(1.6rem,15px)] [&_b]:[color:var(--ink-2)] [&_small]:[display:block] [&_small]:[margin-top:0.2rem] [&_small]:[font-size:max(1.3rem,13px)] [&_small]:[color:#6b6f7c]';
+const BADGE = '[flex:none] [display:grid] [place-items:center] [height:6.4rem] [padding:0.8rem_1.4rem] [border:1px_solid_#ebe7f7] [border-radius:1.44rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)]';
+
+function HeroCreds() {
+  return (
+    <motion.ul className="ab-cred [display:flex] [flex-wrap:wrap] [gap:2.4rem_4rem] [margin-top:3.2rem] [padding-top:3.2rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_640px)]:[flex-direction:column] [@media(max-width:_640px)]:[gap:2rem]" aria-label="Credentials"
+      initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.05 }}>
+      <li className={`ab-cred__team ${CRED}`}>
+        <span className="[flex:none] [display:flex] [padding-left:1.2rem]" aria-hidden>
+          {FACES.map((f, i) => (
+            <span key={i} className="[width:5.6rem] [height:5.6rem] [margin-left:-1.2rem] [border-radius:50%] [overflow:hidden] [border:3px_solid_#fff] [background:radial-gradient(circle_at_30%_25%,_#9b82ff,_#6a41f9_70%)] [box-shadow:0_0.6rem_1.6rem_rgba(80,_40,_220,_0.18)]">
+              <img src={f} alt="" className="[width:100%] [height:100%] [object-fit:cover] [object-position:50%_18%] [scale:1.15] [translate:0_8%]" />
+            </span>
+          ))}
+        </span>
+        <span><b>30+ people, one team</b><small>Coders, billers and denial specialists in Plano, TX</small></span>
+      </li>
+      <li className={`ab-cred__hipaa ${CRED}`}>
+        <span className={BADGE}><img src={hipaa} alt="" className="[height:4.6rem] [width:auto]" /></span>
+        <span><b>HIPAA compliant</b><small>BAA signed with every client</small></span>
+      </li>
+      <li className={`ab-cred__years ${CRED}`}>
+        <span className={`${BADGE} [width:6.4rem] [padding:0] [color:var(--purple)]`} aria-hidden><BadgeCheck size={26} strokeWidth={1.7} /></span>
+        <span><b>40+ years in RCM</b><small>$20B+ in collections managed</small></span>
+      </li>
+    </motion.ul>
+  );
+}
+
 function Hero() {
   return (
     <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_0.95fr)] [gap:6.4rem] [align-items:center] [padding-top:18rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
@@ -81,6 +117,7 @@ function Hero() {
           <Button to="/contact">Meet your billing team</Button>
           <Link to="/case-studies" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">See our results <ArrowRight size={18} /></Link>
         </motion.div>
+        <HeroCreds />
       </div>
       <DayOnYourAccount />
     </section>
