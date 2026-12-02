@@ -25,6 +25,7 @@ import { setJsonLd, pageJsonLd } from '../data/seo';
 import { isMotionOff, useMotionOff } from '../motionPref';
 import flutedPurple from '../assets/fluted-purple.jpg';
 import hipaa from '../assets/hipaa-badge.png';
+import teamPhoto from '../assets/case-billing-desk.jpg';
 import f0 from '../assets/careers/face-0.webp';
 import f1 from '../assets/careers/face-1.webp';
 import f2 from '../assets/careers/face-2.webp';
@@ -66,21 +67,49 @@ function HeroCreds() {
   );
 }
 
+/* Hero: headline, intro and two actions on the left; on the right a photo of the billing team set into AffinityCore's
+   purple stripes, a run of rising bars (the brand's stripe motif, and collections going up) that grow in on load.
+   With motion off the bars are drawn at full height. */
+const STRIPES = [0.46, 0.62, 0.78, 0.92, 1, 0.86, 0.7]; // bar heights, left to right
+
 function Hero() {
+  const off = useMotionOff();
   return (
-    <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1.25fr)_minmax(0,_0.75fr)] [column-gap:8rem] [align-items:end] [padding-top:18rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[column-gap:5rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
-      <div className="ab-hero__copy [display:flex] [flex-direction:column] [gap:2rem] [min-width:0]">
-        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ About AffinityCore</motion.p>
-        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['The people who make', 'sure care gets paid.']} bold={['care', 'gets', 'paid.']} />
-        <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>
-          AffinityCore is a U.S.-based revenue cycle team in Plano, Texas. Certified coders, billers and denial specialists who work inside your systems, answer in your time zone, and treat every claim like it’s our own money on the line.
+    <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [column-gap:8rem] [align-items:center] [padding-top:16rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[column-gap:5rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:5.6rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
+      <div className="ab-hero__copy [display:flex] [flex-direction:column] [gap:2.4rem] [min-width:0]">
+        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em]" initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ About AffinityCore</motion.p>
+        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.8rem] [line-height:1.04] [letter-spacing:-0.2rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.8rem] [@media(max-width:_640px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['Trusted medical billing', 'company to boost RCM.']} bold={['boost', 'RCM.']} />
+        <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:60rem]" initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>
+          Your practice deserves more than billing support. It needs a partner focused on growth. At AffinityCore, we combine precision-driven workflows with advanced technology to optimize every step of your revenue cycle, from accurate coding to faster reimbursements.
         </motion.p>
-        <motion.div className="ab-hero__cta [display:flex] [flex-wrap:wrap] [align-items:center] [gap:2.4rem] [margin-top:1.2rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 }}>
-          <Button to="/contact">Meet your billing team</Button>
-          <Link to="/case-studies" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">See our results <ArrowRight size={18} /></Link>
+        <motion.div className="ab-hero__cta [display:flex] [flex-wrap:wrap] [align-items:center] [gap:1.6rem_2.4rem] [margin-top:0.8rem]" initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 }}>
+          <Button to="/contact">Request a free revenue analysis</Button>
+          <a href="tel:+12148512698" className="ab-hero__call [display:inline-flex] [align-items:center] [gap:1rem] [height:5.6rem] [padding-inline:2.4rem] [border-radius:999px] [border:1px_solid_#d9cffd] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [transition:background_0.3s,_border-color_0.3s] [&:hover]:[background:#f4f0ff] [&:hover]:[border-color:var(--purple)] [@media(max-width:_1099px)]:[height:48px]"><Phone size={18} aria-hidden />214-851-2698</a>
         </motion.div>
       </div>
-      <HeroCreds />
+
+      <div className="ab-hero__art [position:relative] [aspect-ratio:1_/_0.92] [min-width:0] [@media(max-width:_640px)]:[aspect-ratio:1_/_1.05]">
+        {/* the stripes: rising purple bars behind and beside the photo */}
+        <div className="ab-hero__stripes [position:absolute] [inset:0] [display:flex] [align-items:flex-end] [justify-content:flex-end] [gap:2.2%]" aria-hidden>
+          {STRIPES.map((h, i) => (
+            <motion.span key={i} className="[display:block] [width:11.5%] [border-radius:999px_999px_2.4rem_2.4rem] [transform-origin:bottom] [background:linear-gradient(180deg,_#8a6bff,_#6a41f9_70%)]"
+              style={{ height: `${h * 100}%`, opacity: 0.35 + i * 0.1 }}
+              initial={off ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.5 + i * 0.07 }} />
+          ))}
+        </div>
+        {/* the team, set into the stripes */}
+        <motion.figure className="ab-hero__photo [position:absolute] [left:0] [bottom:0] [width:78%] [height:76%] [margin:0] [overflow:hidden] [border-radius:3.2rem] [box-shadow:0_3rem_6rem_-2rem_rgba(60,_30,_170,_0.35)] [@media(max-width:_640px)]:[border-radius:2rem] [@media(max-width:_640px)]:[width:84%]"
+          initial={off ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.8 }}>
+          <img src={teamPhoto} alt="The AffinityCore billing team at work" className="[width:100%] [height:100%] [object-fit:cover] [object-position:55%_45%]" />
+          <span className="[position:absolute] [inset:0] [background:linear-gradient(180deg,_transparent_60%,_rgba(60,_30,_170,_0.22))]" aria-hidden />
+        </motion.figure>
+        {/* one fact riding on the stripes */}
+        <motion.div className="ab-hero__tag [position:absolute] [right:3%] [top:6%] [display:flex] [align-items:center] [gap:1.2rem] [padding:1.2rem_1.8rem_1.2rem_1.2rem] [border-radius:1.6rem] [background:#fff] [box-shadow:0_1.6rem_4rem_-1.2rem_rgba(40,_20,_120,_0.25)] [@media(max-width:_640px)]:[top:2%]"
+          initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.4 }}>
+          <img src={hipaa} alt="" className="[height:4.4rem] [width:auto]" />
+          <span className="[display:flex] [flex-direction:column] [&_b]:[font-weight:500] [&_b]:[font-size:max(1.6rem,14px)] [&_b]:[color:var(--ink-2)] [&_small]:[font-size:max(1.3rem,12px)] [&_small]:[color:#6b6f7c]"><b>HIPAA compliant</b><small>BAA with every client</small></span>
+        </motion.div>
+      </div>
     </section>
   );
 }
