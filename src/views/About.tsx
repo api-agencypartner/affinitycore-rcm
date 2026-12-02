@@ -2,7 +2,7 @@
 import { SPECIALTIES } from '../data/specialties';
 /**
  * About page (/about). The story is told from the practice's side: what happens on your account while you see patients.
- *  1. Hero: big headline and copy, then an arcs panel beside the team photo (after Ease)
+ *  1. Hero: centred headline, the team rising from a purple arch, billing paperwork pinned around them
  *  2. Manifesto: a paragraph that inks in word by word as you scroll
  *  3. What we believe: four principles
  *  4. Your account team: an orbit of the six roles around your practice (tap a role to see what they do)
@@ -14,73 +14,93 @@ import { SPECIALTIES } from '../data/specialties';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence, type MotionValue } from 'motion/react';
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, Building2, ClipboardCheck, FileSearch, Headset, KeyRound, MapPin, Phone, ShieldCheck, Undo2, Users,
+  ArrowRight, ArrowUpRight, BadgeCheck, Check, Building2, ClipboardCheck, FileSearch, Headset, KeyRound, MapPin, Phone, ShieldCheck, Undo2, Users,
 } from 'lucide-react';
 import { Button, CountUp, Eyebrow, Reveal, SplitWords } from '../components/ui';
 import { CTA, FAQ } from '../sections/Closing';
 import { Link } from '../router';
-import { ease, vp } from '../motion';
+import { ease, spring, vp } from '../motion';
 import { US_STATES } from '../data/usMap';
 import { setJsonLd, pageJsonLd } from '../data/seo';
 import { isMotionOff, useMotionOff } from '../motionPref';
 import flutedPurple from '../assets/fluted-purple.jpg';
 import teamPhoto from '../assets/about-team.webp';
+import hipaa from '../assets/hipaa-badge.png';
 
 const CONFIRM = '';
 
 /* ------------------------------------------------------------------ */
 /* 1. Hero                                                             */
 /* ------------------------------------------------------------------ */
-/* Hero after Ease: a big two-line headline over the copy, then two panels side by side.
-   Left: a purple panel of concentric arcs that draw in. Right: the team on a soft lavender stage.
-   Thin lines hang from the photo into the page. */
-const ARCS = [60, 110, 160, 210, 260, 310, 360, 410, 460];
+/* Hero as a billing-desk collage: centred headline on a faint grid, the team rising from a purple arch,
+   and the paperwork of the job pinned around them (a CMS-1500 line, a remittance, HIPAA, years in RCM). */
+const CLAIM_ROWS = [['99214', '25', '$168.00'], ['93000', '—', '$42.00'], ['36415', '—', '$12.00']];
+const CARD = '[position:absolute] [z-index:3] [animation:ab-float_7s_ease-in-out_infinite]';
 
 function Hero() {
   const off = useMotionOff();
   const rise = (d: number) => ({ initial: off ? false : { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: ease.out, delay: d } });
+  const pin = (d: number, r: number) => ({ initial: off ? false : { opacity: 0, y: 40, rotate: 0, scale: 0.92 }, animate: { opacity: 1, y: 0, rotate: r, scale: 1 }, transition: { ...spring.soft, delay: d } });
   return (
-    <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:17rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
-      <div className="ab-hero__copy [display:flex] [flex-direction:column] [gap:2.4rem] [max-width:120rem]">
-        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em]" {...rise(0.2)}>/ About AffinityCore</motion.p>
-        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:8.4rem] [line-height:1.02] [letter-spacing:-0.28rem] [color:var(--ink-3)] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:7.2rem] [@media(max-width:_1099px)]:[font-size:5.2rem] [@media(max-width:_640px)]:[font-size:4.32rem] [@media(max-width:_640px)]:[letter-spacing:-0.14rem]" animateNow delay={0.3} stagger={0.05} lines={['Trusted medical billing', 'company to boost RCM.']} bold={['boost', 'RCM.']} />
-      </div>
-      <div className="ab-hero__row [display:flex] [align-items:flex-end] [justify-content:space-between] [gap:3.2rem_6rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start]">
-        <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:64rem]" {...rise(0.75)}>
-          Your practice deserves more than billing support. It needs a partner focused on growth. At AffinityCore, we combine precision-driven workflows with advanced technology to optimize every step of your revenue cycle, from accurate coding to faster reimbursements.
+    <section className="ab-hero container [position:relative] [isolation:isolate] [overflow:hidden] [padding-inline:var(--gutter)] [padding-top:16rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:13rem] [@media(max-width:_767px)]:[padding-top:11rem]">
+      {/* faint ledger grid, fading out toward the edges */}
+      <span className="[position:absolute] [inset:0] [z-index:-1] [background-image:linear-gradient(#ece6ff_1px,_transparent_1px),_linear-gradient(90deg,_#ece6ff_1px,_transparent_1px)] [background-size:6.4rem_6.4rem] [background-position:center_top] [mask-image:radial-gradient(70%_80%_at_50%_40%,_#000_30%,_transparent_80%)]" aria-hidden />
+
+      <div className="ab-hero__copy [position:relative] [z-index:4] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [gap:2.4rem] [max-width:120rem] [margin-inline:auto]">
+        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--purple)] [letter-spacing:0.04em]" {...rise(0.2)}>/ About AffinityCore</motion.p>
+        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:8.4rem] [line-height:1.02] [letter-spacing:-0.28rem] [color:var(--ink-3)] [text-align:center] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:7.6rem] [@media(max-width:_1099px)]:[font-size:5.2rem] [@media(max-width:_640px)]:[font-size:4rem] [@media(max-width:_640px)]:[letter-spacing:-0.12rem]" animateNow delay={0.3} stagger={0.05} lines={['Trusted medical billing', 'company to boost RCM.']} bold={['boost', 'RCM.']} />
+        <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:68rem]" {...rise(0.75)}>
+          Your practice deserves more than billing support. It needs a partner focused on growth. We combine precision-driven workflows with advanced technology to optimize every step of your revenue cycle, from accurate coding to faster reimbursements.
         </motion.p>
-        <motion.div className="ab-hero__cta [flex:none] [display:flex] [flex-wrap:wrap] [align-items:center] [gap:1.6rem_2rem]" {...rise(0.9)}>
+        <motion.div className="ab-hero__cta [display:flex] [flex-wrap:wrap] [justify-content:center] [align-items:center] [gap:1.6rem]" {...rise(0.9)}>
           <Button to="/contact">Request a free revenue analysis</Button>
-          <a href="tel:+12148512698" className="ab-hero__call [display:inline-flex] [align-items:center] [gap:1rem] [height:5.6rem] [padding-inline:2.4rem] [border-radius:999px] [border:1px_solid_#d9cffd] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [transition:background_0.3s,_border-color_0.3s] [&:hover]:[background:#f4f0ff] [&:hover]:[border-color:var(--purple)] [@media(max-width:_1099px)]:[height:48px]"><Phone size={18} aria-hidden />214-851-2698</a>
+          <a href="tel:+12148512698" className="ab-hero__call [display:inline-flex] [align-items:center] [gap:1rem] [height:5.6rem] [padding-inline:2.4rem] [border-radius:999px] [border:1px_solid_#d9cffd] [background:#fff] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [transition:background_0.3s,_border-color_0.3s] [&:hover]:[background:#f4f0ff] [&:hover]:[border-color:var(--purple)] [@media(max-width:_1099px)]:[height:48px]"><Phone size={18} aria-hidden />214-851-2698</a>
         </motion.div>
       </div>
 
-      <div className="ab-hero__panels [position:relative] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_2.05fr)] [gap:1.6rem] [margin-top:6.4rem] [height:60rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[height:52rem] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[margin-top:4.8rem]">
-        {/* arcs panel */}
-        <motion.div className="ab-hero__arcs [position:relative] [overflow:hidden] [border-radius:2.4rem] [background:var(--grad)] [@media(max-width:_1099px)]:[order:2] [@media(max-width:_1099px)]:[height:18rem]" aria-hidden
-          initial={off ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.5 }}>
-          <svg className="[position:absolute] [inset:0] [width:100%] [height:100%]" viewBox="0 0 400 600" preserveAspectRatio="xMinYMid slice" fill="none">
-            {ARCS.map((r, i) => (
-              <motion.path key={r} d={`M0 ${300 - r} A ${r} ${r} 0 0 1 0 ${300 + r}`} stroke="#fff" strokeOpacity={0.8 - i * 0.05} strokeWidth="1.4"
-                initial={off ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, ease: ease.out, delay: 0.7 + i * 0.07 }} />
-            ))}
-          </svg>
+      <div className="ab-hero__stage [position:relative] [height:60rem] [margin-top:2.4rem] [font-size:1rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[height:54rem] [@media(max-width:_1099px)]:[height:52rem] [@media(max-width:_1099px)]:[margin-top:4.8rem] [@media(max-width:_640px)]:[height:50rem] [@media(max-width:_640px)]:[font-size:0.62rem] [@media(max-width:_640px)]:[margin-top:3.2rem]">
+        {/* the arch the team rises from */}
+        <motion.span className="[position:absolute] [left:50%] [bottom:0] [width:min(100rem,_100%)] [height:44rem] [translate:-50%_0] [border-radius:50rem_50rem_0_0] [background:var(--grad)] [transform-origin:bottom] [overflow:hidden] [@media(max-width:_640px)]:[height:26rem] [@media(max-width:_640px)]:[width:110%]" aria-hidden
+          initial={off ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 1.2, ease: ease.curtain, delay: 0.5 }}>
+          <span className="[position:absolute] [inset:0] [background:repeating-linear-gradient(90deg,_rgba(255,_255,_255,_0.08)_0_1px,_transparent_1px_6.4rem)]" />
+        </motion.span>
+        <motion.img src={teamPhoto} alt="The AffinityCore team" decoding="async"
+          className="ab-hero__team [position:absolute] [z-index:2] [left:50%] [bottom:0] [width:min(84rem,_92%)] [height:auto] [max-width:none] [translate:-50%_0] [@media(max-width:_640px)]:[width:100%]"
+          initial={off ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, ease: ease.out, delay: 0.85 }} />
+
+        {/* CMS-1500, box 24 */}
+        <motion.div className={`ab-hero__claim ${CARD} [left:2%] [top:4%] [@media(max-width:_1099px)]:[left:0] [@media(max-width:_1099px)]:[top:0]`} {...pin(1.2, -6)}>
+          <div className="[width:34em] [padding:2em] [border-radius:1.2em] [background:#fff] [border:1px_solid_var(--lav-border)] [box-shadow:0_2.4em_5em_-2em_rgba(40,_20,_120,_0.3)] [font-family:var(--f-mono)] [font-size:max(1.3em,_10px)] [color:#4a4f63] [text-align:left] [@media(max-width:_640px)]:[width:22em] [@media(max-width:_640px)]:[padding:1.4em]">
+            <div className="[display:flex] [justify-content:space-between] [color:var(--purple)] [font-weight:500]"><span>CMS-1500</span><span>BOX 24</span></div>
+            <div className="[margin-top:1.2em] [display:grid] [grid-template-columns:1fr_0.7fr_1fr] [gap:0.6em_1em]">
+              <span className="[color:#8a8fa0]">CPT</span><span className="[color:#8a8fa0]">MOD</span><span className="[color:#8a8fa0]">CHARGE</span>
+              {CLAIM_ROWS.flat().map((c, i) => <span key={i}>{c}</span>)}
+            </div>
+            <motion.span className="[display:inline-flex] [align-items:center] [gap:0.4em] [margin-top:1.4em] [padding:0.4em_1em] [border-radius:999px] [background:#e9f7ee] [color:#1f7a45]"
+              initial={off ? false : { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...spring.pop, delay: 2 }}><Check size={12} strokeWidth={2.6} aria-hidden />Clean claim</motion.span>
+          </div>
         </motion.div>
-        {/* team panel */}
-        <motion.div className="ab-hero__photo [position:relative] [overflow:hidden] [border-radius:2.4rem] [background:var(--soft-bg)] [@media(max-width:_1099px)]:[aspect-ratio:16_/_11]"
-          initial={off ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.6 }}>
-          <span className="[position:absolute] [inset:0] [background:var(--soft-grain)] [opacity:0.5]" aria-hidden />
-          <motion.img src={teamPhoto} alt="The AffinityCore team" decoding="async"
-            className="ab-hero__team [position:absolute] [left:50%] [bottom:0] [height:94%] [width:auto] [max-width:none] [translate:-50%_0] [@media(max-width:_640px)]:[height:auto] [@media(max-width:_640px)]:[width:104%]"
-            initial={off ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.85 }} />
+
+        {/* remittance */}
+        <motion.div className={`ab-hero__era ${CARD} [right:3%] [top:0] [animation-delay:-3s] [@media(max-width:_1099px)]:[right:0] [@media(max-width:_640px)]:[top:6%]`} {...pin(1.35, 5)}>
+          <div className="[width:30em] [padding:2.4em] [border-radius:1.6em] [background:var(--grad)] [color:#fff] [box-shadow:0_2.4em_5em_-2em_rgba(40,_20,_120,_0.5)] [text-align:left] [@media(max-width:_640px)]:[width:19em] [@media(max-width:_640px)]:[padding:1.6em]">
+            <p className="[margin:0] [font-family:var(--f-mono)] [font-size:max(1.2em,_10px)] [letter-spacing:0.08em] [opacity:0.8]">ERA · REMITTANCE</p>
+            <p className="[margin:1em_0_0] [font-size:max(4.4em,_26px)] [font-weight:500] [line-height:1] [letter-spacing:-0.04em]">$20B+</p>
+            <p className="[margin:0.6em_0_0] [font-size:max(1.5em,_12px)] [opacity:0.85]">collections managed for U.S. practices</p>
+          </div>
         </motion.div>
-        {/* lines hanging from the photo into the page */}
-        <div className="ab-hero__hang [position:absolute] [right:0] [top:100%] [width:67%] [height:8rem] [display:flex] [justify-content:space-evenly] [@media(max-width:_1099px)]:[display:none]" aria-hidden>
-          {[0, 1, 2, 3].map((i) => (
-            <motion.span key={i} className="[width:1px] [height:100%] [background:var(--purple)] [transform-origin:top]"
-              initial={off ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.3 + i * 0.08 }} />
-          ))}
-        </div>
+
+        {/* HIPAA */}
+        <motion.div className={`ab-hero__hipaa ${CARD} [right:11%] [bottom:12%] [animation-delay:-5s] [@media(max-width:_640px)]:[display:none]`} {...pin(1.5, -3)}>
+          <div className="[display:flex] [align-items:center] [gap:1em] [padding:1em_1.8em_1em_1em] [border-radius:999px] [background:#fff] [box-shadow:0_2em_4em_-1.6em_rgba(40,_20,_120,_0.35)] [font-size:max(1.5em,_13px)] [color:var(--ink-2)]">
+            <img src={hipaa} alt="" className="[height:2.6em] [width:auto]" /><span><b className="[font-weight:500]">HIPAA compliant</b> · BAA with every client</span>
+          </div>
+        </motion.div>
+
+        {/* years */}
+        <motion.div className={`ab-hero__years ${CARD} [left:9%] [bottom:16%] [animation-delay:-1.5s] [@media(max-width:_640px)]:[display:none]`} {...pin(1.6, 4)}>
+          <div className="[padding:1em_1.6em] [border-radius:0.8em] [background:var(--navy)] [color:#fff] [font-family:var(--f-mono)] [font-size:max(1.4em,_12px)] [letter-spacing:0.04em]">40+ YEARS IN REVENUE CYCLE</div>
+        </motion.div>
       </div>
     </section>
   );
