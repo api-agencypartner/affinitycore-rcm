@@ -117,10 +117,10 @@ function Manifesto() {
 /* ------------------------------------------------------------------ */
 /* 2b. Mission and vision: today → where we're headed                  */
 /* ------------------------------------------------------------------ */
-/* Draft statements written from the site's own positioning [Confirm with Affinity Core] (see docs/CONTENT-TO-CONFIRM.md). */
+/* AffinityCore's own mission and vision statements (supplied by the client, Dec 2026). */
 const MISSION_VISION = [
-  { k: 'Mission', tag: 'Today', t: 'Get every practice paid in full for the care it gives.', b: 'We code, bill and follow up on every claim as if it were our own practice’s, get it right the first time, and explain the numbers in plain English.' },
-  { k: 'Vision', tag: 'Where we’re headed', t: 'No practice should lose revenue to paperwork.', b: 'We want billing to be the part of running a practice nobody has to worry about, so doctors spend their time on patients, not payers.' },
+  { k: 'Mission', tag: 'Today', t: 'Our mission is to deliver transformative healthcare solutions that combine innovation, data-driven insight and regulatory compliance, empowering organizations to achieve operational excellence and measurable impact.' },
+  { k: 'Vision', tag: 'Where we’re headed', t: 'AffinityCore envisions a world where healthcare organizations thrive on innovation, insight and compliance, setting new standards for operational excellence.' },
 ];
 
 function MissionVision() {
@@ -147,8 +147,7 @@ function MissionVision() {
             <motion.article key={m.k} className="ab-mv__item [display:flex] [flex-direction:column] [gap:2rem] [@media(max-width:_767px)]:[gap:1.4rem]"
               initial={off ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.9, ease: ease.out, delay: 0.2 + i * 0.9 }}>
               <p className="[font-family:var(--f-mono)] [font-size:max(1.4rem,13px)] [letter-spacing:0.06em] [text-transform:uppercase] [color:#c9bbff]">/ Our {m.k.toLowerCase()}</p>
-              <h3 className="[font-weight:500] [font-size:4.4rem] [line-height:1.1] [letter-spacing:-0.1rem] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.2rem] [@media(max-width:_640px)]:[font-size:2.8rem]">{m.t}</h3>
-              <p className="[font-size:max(1.8rem,16px)] [line-height:1.6] [color:rgba(255,_255,_255,_0.8)] [max-width:52rem]">{m.b}</p>
+              <h3 className="[font-weight:500] [font-size:3.2rem] [line-height:1.3] [letter-spacing:-0.06rem] [text-wrap:pretty] [max-width:64rem] [@media(max-width:_1099px)]:[font-size:2.6rem] [@media(max-width:_640px)]:[font-size:2.2rem]">{m.t}</h3>
             </motion.article>
           ))}
         </div>

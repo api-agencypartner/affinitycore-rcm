@@ -19,4 +19,4 @@ These lines were marked “[Confirm with Affinity Core]” on the live site. The
 
 ## About page: mission and vision (Dec 2026)
 
-- Draft statements in `src/views/About.tsx` → `MISSION_VISION`, written from the site’s positioning. Mission: “Get every practice paid in full for the care it gives.” Vision: “No practice should lose revenue to paperwork.” Replace with Affinity Core’s own wording if they have one.
+- Done: `MISSION_VISION` in `src/views/About.tsx` now uses AffinityCore’s own statements (supplied Dec 2, 2026).
