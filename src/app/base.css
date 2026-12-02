@@ -78,6 +78,7 @@
 @keyframes jy-pulse { 50% { box-shadow: 0 0 0 0.8rem rgba(43, 196, 138, 0); } }
 @keyframes jy-ring { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
 /* SpecialtyWall: each track holds two copies, so moving by half (plus half a gap) loops seamlessly */
+@keyframes ab-float { 50% { transform: translateY(-1rem); } }
 @keyframes spw-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 0.8rem)); } }
 @keyframes spw-down { from { transform: translateY(calc(-50% - 0.8rem)); } to { transform: translateY(0); } }
 @keyframes jy-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-2.5%, 1.5%, 0); } }
