@@ -32,15 +32,15 @@ export function WhySpecialty() {
 
   return (
     <section className={`wsb ${SEC}`} id="why-affinitycore" aria-labelledby="wsb-title">
-      <div className="wsb__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:8rem] [align-items:end] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:2rem]">
+      <div className="wsb__head [display:flex] [flex-direction:column] [gap:2rem] [max-width:96rem]">
         <div className="[display:flex] [flex-direction:column] [gap:1.6rem]">
           <Eyebrow>{W.eyebrow}</Eyebrow>
           <span id="wsb-title"><SplitWords className={H2} lines={W.lines} stagger={0.04} /></span>
         </div>
-        <Reveal as="p" className={`wsb__lead ${LEAD} [max-width:60rem]`}>{W.lead}</Reveal>
+        <Reveal as="p" className={`wsb__lead ${LEAD} [max-width:64rem]`}>{W.lead}</Reveal>
       </div>
 
-      <div className="wsb__grid [display:grid] [grid-template-columns:minmax(0,_5fr)_minmax(0,_7fr)] [gap:4rem] [margin-top:6.4rem] [align-items:start] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[margin-top:4rem] [@media(max-width:_1099px)]:[gap:3.2rem]">
+      <div className="wsb__grid [display:grid] [grid-template-columns:minmax(0,_5fr)_minmax(0,_7fr)] [gap:8rem] [margin-top:6.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[gap:5rem] [align-items:start] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[margin-top:4rem] [@media(max-width:_1099px)]:[gap:3.2rem]">
         {/* reasons */}
         <ul className="wsb__reasons [display:flex] [flex-direction:column]">
           {W.reasons.map(([icon, t, d], i) => {
@@ -59,13 +59,12 @@ export function WhySpecialty() {
         </ul>
 
         {/* same claim, two billers */}
-        <Reveal className="wsb__compare [border-radius:3.2rem] [background:var(--panel)] [border:1px_solid_#ece8fa] [padding:3.2rem] [@media(max-width:_1099px)]:[padding:2.4rem] [@media(max-width:_640px)]:[padding:2rem] [@media(max-width:_640px)]:[border-radius:2.4rem]">
+        <Reveal className="wsb__compare [min-width:0]">
           <div className="[display:flex] [justify-content:space-between] [align-items:center] [gap:1.6rem] [flex-wrap:wrap]">
             <p className={`${MONO} [color:#5b5f72]`}>{W.compareTitle}</p>
-            <p className={`${MONO} [color:#6b6f7c] [@media(max-width:_640px)]:[display:none]`} aria-hidden>Use ← → to switch</p>
           </div>
           <div role="tablist" aria-label="Specialty examples" onKeyDown={key}
-            className="wsb__tabs [display:flex] [gap:0.8rem] [margin-top:1.6rem] [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:[display:none] [@media(max-width:_640px)]:[margin-inline:-2rem] [@media(max-width:_640px)]:[padding-inline:2rem]">
+            className="wsb__tabs [display:flex] [gap:0.8rem] [margin-top:1.6rem] [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:[display:none] [@media(max-width:_640px)]:[margin-inline:-2rem] [@media(max-width:_640px)]:[padding-inline:2rem] [padding-bottom:0.2rem]">
             {W.examples.map((x, i) => (
               <button key={x.specialty} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`wsb-tab-${i}`} aria-controls={`wsb-panel-${i}`} aria-selected={on === i} tabIndex={on === i ? 0 : -1} onClick={() => setOn(i)}
                 className={`[flex:none] [padding:1rem_1.8rem] [border-radius:99rem] [font-size:max(1.6rem,15px)] [white-space:nowrap] [border-width:1px] [border-style:solid] [transition:background_0.3s,_color_0.3s,_border-color_0.3s] ${on === i ? '[background:var(--purple)] [border-color:var(--purple)] [color:#fff]' : '[background:#fff] [border-color:#e3def5] [color:var(--ink-2)] [&:hover]:[border-color:#cbbdfd]'}`}>
