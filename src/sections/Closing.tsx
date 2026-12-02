@@ -120,9 +120,10 @@ export function CTA({ eyebrow = '/ Ready when you are', lines = ['Your focus: be
 const BARS: [number, number, number][] = [[55, 296, 259], [313, 240, 259], [572, 149, 258], [830, 1, 258], [1088, 149, 258], [1346, 240, 259], [1605, 296, 259]];
 const COLS = [
   ['Company', ['About Us', 'Careers', 'Case Studies', 'Blog', 'Contact']],
-  ['Services', ['All services', 'Revenue Cycle Management', 'Credentialing', 'Charge Entry', 'Medical Coding', 'Medical Billing', 'Payment Posting', 'Denial Management', 'A/R Recovery', 'Peer-to-Peer Review', 'Medical Billing Audits']],
-  ['Specialties', ['All specialties', 'Internal Medicine', 'Cardiology', 'Mental Health', 'Urgent Care', 'Orthopedics', 'Radiology']],
-  ...(SHOW_STATES ? [['States', ['All 50 states', 'Texas', 'Florida', 'California', 'New York', 'Pennsylvania', 'Illinois']] as const] : []),
+  /* five links per column, then a View all link to the hub */
+  ['Services', ['Revenue Cycle Management', 'Medical Billing', 'Medical Coding', 'Denial Management', 'Credentialing', 'View all services']],
+  ['Specialties', ['Internal Medicine', 'Cardiology', 'Mental Health', 'Orthopedics', 'Radiology', 'View all specialties']],
+  ...(SHOW_STATES ? [['States', ['Texas', 'Florida', 'California', 'New York', 'Pennsylvania', 'View all states']] as const] : []),
 ] as const;
 
 const FOOT_LINKS: Record<string, string> = {
@@ -130,12 +131,12 @@ const FOOT_LINKS: Record<string, string> = {
   'Medical Coding': u('/services/medical-coding'), 'Denial Management': u('/services/denial-management'),
   'A/R Recovery': u('/services/ar-recovery'), 'Peer-to-Peer Review': u('/services/peer-to-peer-review'), 'Credentialing': u('/services/credentialing'),
   'Charge Entry': u('/services/charge-entry'), 'Payment Posting': u('/services/payment-posting'), 'Medical Billing Audits': u('/services/medical-billing-audits'),
-  'All services': u('/services'), 'All specialties': u('/specialties'),
+  'View all services': u('/services'), 'View all specialties': u('/specialties'), 'View all states': u('/states'),
   'Internal Medicine': u('/specialties/internal-medicine'), 'Cardiology': u('/specialties/cardiology'), 'Mental Health': u('/specialties/mental-health'),
   'Urgent Care': u('/specialties/urgent-care'), 'Orthopedics': u('/specialties/orthopedics'), 'Radiology': u('/specialties/radiology'),
   'FAQs': '#faq', 'Case Studies': u('/case-studies'), 'Blog': u('/blog'), 'Contact': u('/contact'), 'Free assessment': u('/contact'),
   'About Us': u('/about'), 'Careers': u('/careers'),
-  'Texas': u('/states/texas'), 'Florida': u('/states/florida'), 'California': u('/states/california'), 'New York': u('/states/new-york'), 'Pennsylvania': u('/states/pennsylvania'), 'Illinois': u('/states/illinois'), 'All 50 states': u('/states'),
+  'Texas': u('/states/texas'), 'Florida': u('/states/florida'), 'California': u('/states/california'), 'New York': u('/states/new-york'), 'Pennsylvania': u('/states/pennsylvania'), 'Illinois': u('/states/illinois'),
 };
 const footHref = (l: string) => FOOT_LINKS[l] ?? '#';
 
