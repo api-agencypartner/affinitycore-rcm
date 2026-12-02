@@ -13,9 +13,8 @@ import { HeroCapture } from '../components/HeroCapture';
 import { USMap } from '../components/USMap';
 import { CTA, FAQ } from '../sections/Closing';
 import { Assessment } from '../sections/Assessment';
-import { About } from '../sections/About';
-import { HomeCopyCtx } from '../copyContext';
-import { HOME_V2 } from '../data/copy-v2/home';
+import { WhySpecialty } from '../components/WhySpecialty';
+import { WHY_STATES } from '../data/why-specialty';
 import { Link, goAnchor, u } from '../router';
 import { STATES } from '../data/states';
 import { MACS, MAC_OF, REGION_OF } from '../data/states-all';
@@ -26,8 +25,9 @@ import { ease, vp } from '../motion';
 /** Cards shown per step on small screens (0 = no limit on desktop). */
 function useStep() {
   const get = () => (typeof window === 'undefined' ? 0 : window.innerWidth <= 767 ? 12 : window.innerWidth <= 1099 ? 18 : 0);
-  const [n, setN] = useState(get);
-  useEffect(() => { const f = () => setN(get()); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  /* starts at 0 (all cards, as in the server HTML) and applies the phone/tablet limit after mount, so hydration matches */
+  const [n, setN] = useState(0);
+  useEffect(() => { const f = () => setN(get()); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   return n;
 }
 
@@ -204,10 +204,7 @@ export function StatesHub() {
       <Hero />
       <Finder />
       <ByContractor />
-      {/* the landing page's “why practices switch” fold, in its homepage copy */}
-      <HomeCopyCtx.Provider value={HOME_V2}>
-        <About />
-      </HomeCopyCtx.Provider>
+      <WhySpecialty data={WHY_STATES} />
       <Assessment source="states-hub" />
       <FAQ items={FAQS} eyebrow="/ State billing FAQs" lines={['What practices ask', 'about billing by state.']} />
       <CTA eyebrow="/ Free revenue review" lines={['Your state’s rules,', 'your numbers.']} />

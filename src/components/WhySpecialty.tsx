@@ -1,18 +1,19 @@
 'use client';
-/* “Why AffinityCore for specialty billing” (specialties hub): heading, lead and four reasons the billing is specialty-specific. */
+/* “Why AffinityCore” fold: heading, lead on the right and four reasons in a row. Specialties hub uses WHY_SPECIALTY (default),
+   the states hub passes WHY_STATES. */
 import { motion } from 'motion/react';
-import { UserCheck, ListChecks, MapPin, BarChart3, Check, type LucideIcon } from 'lucide-react';
+import { UserCheck, ListChecks, MapPin, BarChart3, Landmark, ShieldCheck, Timer, Users, Check, type LucideIcon } from 'lucide-react';
 import { Eyebrow, Reveal, SplitWords } from './ui';
 import { ease } from '../motion';
 import { useMotionOff } from '../motionPref';
-import { WHY_SPECIALTY as W } from '../data/why-specialty';
+import { WHY_SPECIALTY, type WhyFold } from '../data/why-specialty';
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
 const LEAD = '[font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]';
-const ICONS: Record<string, LucideIcon> = { UserCheck, ListChecks, MapPin, BarChart3 };
+const ICONS: Record<string, LucideIcon> = { UserCheck, ListChecks, MapPin, BarChart3, Landmark, ShieldCheck, Timer, Users };
 
-export function WhySpecialty() {
+export function WhySpecialty({ data: W = WHY_SPECIALTY }: { data?: WhyFold } = {}) {
   const off = useMotionOff();
 
   return (
