@@ -118,6 +118,7 @@ function Index({ v2 }: { v2: boolean }) {
   /* a rule tab shows only the specialties it hits; the rest are hidden, not greyed out */
   /* a search always looks through every specialty, whichever tab is on */
   const shown = SPECIALTIES.filter((s) => matches(s, q) && (!lens || !!s.rules[lens]) && (tab !== 'top' || !!q || TOP_SPECIALTIES.includes(s.slug)));
+  const flat = tab === 'top' && !q;
   const hits = lens ? shown.filter((s) => s.rules[lens]).length : shown.length;
   const rule = RULES.find((r) => r.id === lens);
 
@@ -175,12 +176,13 @@ function Index({ v2 }: { v2: boolean }) {
 
       <div className="xi__groups [margin-top:4.8rem] [display:flex] [flex-direction:column]">
         {/* the grid is keyed by tab + search so its reveal replays; otherwise newly shown cards stay at opacity 0 */}
-        {GROUPS.filter((g) => shown.some((s) => s.group === g)).map((g) => (
+        {/* Top specialties: one ungrouped grid in TOP_SPECIALTIES order; every other tab (and any search) is grouped */}
+        {(flat ? ['top'] : GROUPS.filter((g) => shown.some((s) => s.group === g))).map((g) => (
           <div key={g} className="xi__group [display:grid] [grid-template-columns:minmax(0,_1fr)] [gap:2rem] [padding:2.4rem_0] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[gap:1.6rem] [@media(max-width:_767px)]:[padding:2rem_0] [@media(max-width:_767px)]:[gap:1.4rem]">
-            <p className="xi__glabel [padding-top:0] [padding-right:0] [line-height:1.5] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:var(--ink-2)] [&_span]:[margin-left:0.6rem] [&_span]:[color:#69657a] [@media(max-width:_1099px)]:[padding-top:0.4rem]">{g} <span>{shown.filter((s) => s.group === g).length}</span></p>
+            {!flat && <p className="xi__glabel [padding-top:0] [padding-right:0] [line-height:1.5] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:var(--ink-2)] [&_span]:[margin-left:0.6rem] [&_span]:[color:#69657a] [@media(max-width:_1099px)]:[padding-top:0.4rem]">{g} <span>{shown.filter((s) => s.group === g).length}</span></p>}
             <motion.ul key={`${tab}|${q}`} className="xi__grid [display:grid] [grid-template-columns:repeat(6,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_767px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_767px)]:[gap:1rem]" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}>
-              {shown.filter((s) => s.group === g).map((s) => <Tile key={s.slug} s={s} lens={lens} focus={focus === s.slug} pics={false} />)}
+              {(flat ? [...shown].sort((a, b) => TOP_SPECIALTIES.indexOf(a.slug) - TOP_SPECIALTIES.indexOf(b.slug)) : shown.filter((s) => s.group === g)).map((s) => <Tile key={s.slug} s={s} lens={lens} focus={focus === s.slug} pics={false} />)}
             </motion.ul>
           </div>
         ))}

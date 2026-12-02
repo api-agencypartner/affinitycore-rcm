@@ -14,7 +14,6 @@ import { USMap } from '../components/USMap';
 import { CTA, FAQ } from '../sections/Closing';
 import { Assessment } from '../sections/Assessment';
 import { About } from '../sections/About';
-import { StatesFold } from '../sections/StatesFold';
 import { HomeCopyCtx } from '../copyContext';
 import { HOME_V2 } from '../data/copy-v2/home';
 import { Link, goAnchor, u } from '../router';
@@ -205,9 +204,8 @@ export function StatesHub() {
       <Hero />
       <Finder />
       <ByContractor />
-      {/* the landing page's States fold and “why practices switch” fold, in their homepage copy */}
+      {/* the landing page's “why practices switch” fold, in its homepage copy */}
       <HomeCopyCtx.Provider value={HOME_V2}>
-        <StatesFold />
         <About />
       </HomeCopyCtx.Provider>
       <Assessment source="states-hub" />
