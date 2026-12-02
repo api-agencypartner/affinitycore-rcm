@@ -2,7 +2,7 @@
 import { SPECIALTIES } from '../data/specialties';
 /**
  * About page (/about). The story is told from the practice's side: what happens on your account while you see patients.
- *  1. Hero: big headline and copy, then an arcs panel beside the team photo (after Ease)
+ *  1. Hero: dark panel, centred headline with a portrait and the team set inside the words (after Webflow TV), facts row
  *  2. Manifesto: a paragraph that inks in word by word as you scroll
  *  3. What we believe: four principles
  *  4. Your account team: an orbit of the six roles around your practice (tap a role to see what they do)
@@ -11,7 +11,7 @@ import { SPECIALTIES } from '../data/specialties';
  *  7. Careers band, FAQ, CTA
  * Anything about the company that needs AffinityCore's sign-off is marked.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence, type MotionValue } from 'motion/react';
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, Building2, ClipboardCheck, FileSearch, Headset, KeyRound, MapPin, Phone, ShieldCheck, Undo2, Users,
@@ -19,68 +19,93 @@ import {
 import { Button, CountUp, Eyebrow, Reveal, SplitWords } from '../components/ui';
 import { CTA, FAQ } from '../sections/Closing';
 import { Link } from '../router';
-import { ease, vp } from '../motion';
+import { ease, spring, vp } from '../motion';
 import { US_STATES } from '../data/usMap';
 import { setJsonLd, pageJsonLd } from '../data/seo';
 import { isMotionOff, useMotionOff } from '../motionPref';
 import flutedPurple from '../assets/fluted-purple.jpg';
 import teamPhoto from '../assets/about-team.webp';
+import f2 from '../assets/careers/face-2.webp';
 
 const CONFIRM = '';
 
 /* ------------------------------------------------------------------ */
 /* 1. Hero                                                             */
 /* ------------------------------------------------------------------ */
-/* Hero after Ease: a big two-line headline over the copy, then two panels side by side.
-   Left: a purple panel of concentric arcs that draw in. Right: the team on a soft lavender stage.
-   Thin lines hang from the photo into the page. */
-const ARCS = [60, 110, 160, 210, 260, 310, 360, 410, 460];
+/* Hero after Webflow TV: a dark purple panel, the headline centred with people set inside the words
+   (one portrait in a circle, the team in a rounded frame), copy and buttons centred under it, facts along the bottom. */
+const HERO_FACTS = [
+  { k: '$20B+', v: 'collections managed' },
+  { k: '40+ years', v: 'in revenue cycle' },
+  { k: '30+ people', v: 'one U.S.-based team' },
+  { k: 'HIPAA', v: 'BAA with every client' },
+];
+type Tok = string | { img: 'face' | 'team' };
+const HEAD: Tok[][] = [
+  ['Trusted', { img: 'face' }, 'medical', 'billing'],
+  ['company', { img: 'team' }, 'to', 'boost', 'RCM.'],
+];
+const ACCENT_W = new Set(['boost', 'RCM.']);
+
+function InlinePic({ kind, d, off }: { kind: 'face' | 'team'; d: number; off: boolean }) {
+  const base = '[position:relative] [display:inline-block] [height:0.86em] [vertical-align:-0.1em] [margin-inline:0.14em] [overflow:hidden] [background:var(--grad)] [box-shadow:0_0_0_0.04em_rgba(255,_255,_255,_0.22)]';
+  return (
+    <motion.span aria-hidden className={kind === 'face' ? `ab-hero__pic ab-hero__pic--face ${base} [width:0.86em] [border-radius:50%]` : `ab-hero__pic ab-hero__pic--team ${base} [width:1.9em] [border-radius:0.22em]`}
+      initial={off ? false : { opacity: 0, scale: 0.6, rotate: kind === 'face' ? -12 : 8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ ...spring.pop, delay: d }}>
+      {kind === 'face'
+        ? <img src={f2} alt="" className="[position:absolute] [left:50%] [bottom:-4%] [width:108%] [max-width:none] [translate:-50%_0]" />
+        : <img src={teamPhoto} alt="" className="[position:absolute] [left:50%] [top:4%] [width:112%] [max-width:none] [translate:-50%_0]" />}
+    </motion.span>
+  );
+}
 
 function Hero() {
   const off = useMotionOff();
   const rise = (d: number) => ({ initial: off ? false : { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: ease.out, delay: d } });
+  let n = 0;
   return (
-    <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:17rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
-      <div className="ab-hero__copy [display:flex] [flex-direction:column] [gap:2.4rem] [max-width:120rem]">
-        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em]" {...rise(0.2)}>/ About AffinityCore</motion.p>
-        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:8.4rem] [line-height:1.02] [letter-spacing:-0.28rem] [color:var(--ink-3)] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:7.2rem] [@media(max-width:_1099px)]:[font-size:5.2rem] [@media(max-width:_640px)]:[font-size:4.32rem] [@media(max-width:_640px)]:[letter-spacing:-0.14rem]" animateNow delay={0.3} stagger={0.05} lines={['Trusted medical billing', 'company to boost RCM.']} bold={['boost', 'RCM.']} />
-      </div>
-      <div className="ab-hero__row [display:flex] [align-items:flex-end] [justify-content:space-between] [gap:3.2rem_6rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start]">
-        <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:64rem]" {...rise(0.75)}>
-          Your practice deserves more than billing support. It needs a partner focused on growth. At AffinityCore, we combine precision-driven workflows with advanced technology to optimize every step of your revenue cycle, from accurate coding to faster reimbursements.
-        </motion.p>
-        <motion.div className="ab-hero__cta [flex:none] [display:flex] [flex-wrap:wrap] [align-items:center] [gap:1.6rem_2rem]" {...rise(0.9)}>
-          <Button to="/contact">Request a free revenue analysis</Button>
-          <a href="tel:+12148512698" className="ab-hero__call [display:inline-flex] [align-items:center] [gap:1rem] [height:5.6rem] [padding-inline:2.4rem] [border-radius:999px] [border:1px_solid_#d9cffd] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [transition:background_0.3s,_border-color_0.3s] [&:hover]:[background:#f4f0ff] [&:hover]:[border-color:var(--purple)] [@media(max-width:_1099px)]:[height:48px]"><Phone size={18} aria-hidden />214-851-2698</a>
-        </motion.div>
-      </div>
+    <section className="ab-hero container [padding:11rem_2.4rem_0] [@media(max-width:_1099px)]:[padding:9.6rem_1.2rem_0]">
+      <div className="ab-hero__panel [position:relative] [isolation:isolate] [overflow:hidden] [border-radius:3.2rem] [background:#140b30] [color:#fff] [min-height:max(80rem,_calc(100svh_-_13rem))] [display:flex] [flex-direction:column] [align-items:center] [justify-content:center] [padding:12rem_6rem_4rem] [text-align:center] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[padding:8rem_2rem_2.4rem] [@media(max-width:_1099px)]:[border-radius:2.4rem]">
+        {/* light: a purple glow rising from below, a cooler one top-left, fluted ribs and grain */}
+        <span className="[position:absolute] [inset:0] [z-index:-1] [background:radial-gradient(55%_60%_at_50%_118%,_rgba(106,_65,_249,_0.85),_rgba(106,_65,_249,_0.18)_55%,_transparent_80%),_radial-gradient(40%_45%_at_8%_0%,_rgba(138,_107,_255,_0.28),_transparent_70%),_radial-gradient(35%_40%_at_95%_20%,_rgba(17,_22,_69,_0.9),_transparent_70%)]" aria-hidden />
+        <span className="[position:absolute] [inset:0] [z-index:-1] [background:repeating-linear-gradient(90deg,_rgba(255,_255,_255,_0.04)_0_1px,_transparent_1px_8rem)] [mask-image:radial-gradient(70%_80%_at_50%_100%,_#000,_transparent)]" aria-hidden />
+        <span className="[position:absolute] [inset:0] [z-index:-1] [background:var(--soft-grain)] [opacity:0.35] [mix-blend-mode:screen]" aria-hidden />
 
-      <div className="ab-hero__panels [position:relative] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_2.05fr)] [gap:1.6rem] [margin-top:6.4rem] [height:60rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[height:52rem] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[margin-top:4.8rem]">
-        {/* arcs panel */}
-        <motion.div className="ab-hero__arcs [position:relative] [overflow:hidden] [border-radius:2.4rem] [background:var(--grad)] [@media(max-width:_1099px)]:[order:2] [@media(max-width:_1099px)]:[height:18rem]" aria-hidden
-          initial={off ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.5 }}>
-          <svg className="[position:absolute] [inset:0] [width:100%] [height:100%]" viewBox="0 0 400 600" preserveAspectRatio="xMinYMid slice" fill="none">
-            {ARCS.map((r, i) => (
-              <motion.path key={r} d={`M0 ${300 - r} A ${r} ${r} 0 0 1 0 ${300 + r}`} stroke="#fff" strokeOpacity={0.8 - i * 0.05} strokeWidth="1.4"
-                initial={off ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, ease: ease.out, delay: 0.7 + i * 0.07 }} />
-            ))}
-          </svg>
-        </motion.div>
-        {/* team panel */}
-        <motion.div className="ab-hero__photo [position:relative] [overflow:hidden] [border-radius:2.4rem] [background:var(--soft-bg)] [@media(max-width:_1099px)]:[aspect-ratio:16_/_11]"
-          initial={off ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.6 }}>
-          <span className="[position:absolute] [inset:0] [background:var(--soft-grain)] [opacity:0.5]" aria-hidden />
-          <motion.img src={teamPhoto} alt="The AffinityCore team" decoding="async"
-            className="ab-hero__team [position:absolute] [left:50%] [bottom:0] [height:94%] [width:auto] [max-width:none] [translate:-50%_0] [@media(max-width:_640px)]:[height:auto] [@media(max-width:_640px)]:[width:104%]"
-            initial={off ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.85 }} />
-        </motion.div>
-        {/* lines hanging from the photo into the page */}
-        <div className="ab-hero__hang [position:absolute] [right:0] [top:100%] [width:67%] [height:8rem] [display:flex] [justify-content:space-evenly] [@media(max-width:_1099px)]:[display:none]" aria-hidden>
-          {[0, 1, 2, 3].map((i) => (
-            <motion.span key={i} className="[width:1px] [height:100%] [background:var(--purple)] [transform-origin:top]"
-              initial={off ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.3 + i * 0.08 }} />
+        <motion.p className="[margin:0_0_3.2rem] [font-family:var(--f-mono)] [font-size:max(1.5rem,13px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#c9bbff]" {...rise(0.15)}>/ About AffinityCore</motion.p>
+        <h1 className="ab-hero__title [margin:0] [max-width:150rem] [font-weight:500] [font-size:11.2rem] [line-height:1.06] [letter-spacing:-0.4rem] [text-wrap:balance] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:10rem] [@media(max-width:_1099px)]:[font-size:6rem] [@media(max-width:_640px)]:[font-size:3.9rem] [@media(max-width:_640px)]:[letter-spacing:-0.12rem]">
+          {HEAD.map((line, li) => (
+            <span key={li} className="[display:block] [@media(max-width:_640px)]:[display:inline]">
+              {line.map((t, ti) => {
+                const d = 0.25 + n++ * 0.06;
+                if (typeof t !== 'string') return <InlinePic key={ti} kind={t.img} d={d + 0.2} off={off} />;
+                return (
+                  <Fragment key={ti}>
+                    <span className="[display:inline-block] [overflow:hidden] [vertical-align:top] [padding-bottom:0.1em] [margin-bottom:-0.1em]">
+                      <motion.span className={`[display:inline-block] ${ACCENT_W.has(t) ? '[color:#b6a2ff]' : ''}`} initial={off ? false : { y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.95, ease: ease.out, delay: d }}>{t}</motion.span>
+                    </span>{' '}
+                  </Fragment>
+                );
+              })}
+              {' '}
+            </span>
           ))}
-        </div>
+        </h1>
+        <motion.p className="[margin:3.6rem_0_0] [max-width:72rem] [font-size:max(1.9rem,16px)] [line-height:1.6] [color:rgba(255,_255,_255,_0.74)]" {...rise(0.95)}>
+          Your practice deserves more than billing support. It needs a partner focused on growth. We combine precision-driven workflows with advanced technology to optimize every step of your revenue cycle, from accurate coding to faster reimbursements.
+        </motion.p>
+        <motion.div className="ab-hero__cta [display:flex] [flex-wrap:wrap] [justify-content:center] [align-items:center] [gap:1.6rem] [margin-top:4rem]" {...rise(1.1)}>
+          <Button to="/contact" light>Request a free revenue analysis</Button>
+          <a href="tel:+12148512698" className="ab-hero__call [display:inline-flex] [align-items:center] [gap:1rem] [height:5.6rem] [padding-inline:2.4rem] [border-radius:999px] [border:1px_solid_rgba(255,_255,_255,_0.28)] [font-weight:500] [font-size:max(1.8rem,16px)] [color:#fff] [transition:background_0.3s,_border-color_0.3s] [&:hover]:[background:rgba(255,_255,_255,_0.08)] [&:hover]:[border-color:#fff] [@media(max-width:_1099px)]:[height:48px]"><Phone size={18} aria-hidden />214-851-2698</a>
+        </motion.div>
+
+        <motion.ul className="ab-hero__facts [width:100%] [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [margin-top:auto] [padding-top:8rem] [@media(max-width:_1099px)]:[padding-top:6.4rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[row-gap:2.4rem]" aria-label="AffinityCore at a glance" {...rise(1.3)}>
+          {HERO_FACTS.map((f, i) => (
+            <li key={f.k} className={`[display:flex] [flex-direction:column] [gap:0.4rem] [padding:2.4rem_2rem_0] [border-top:1px_solid_rgba(255,_255,_255,_0.14)] ${i ? '[border-left:1px_solid_rgba(255,_255,_255,_0.14)] [@media(max-width:_1099px)]:[&:nth-child(3)]:[border-left:0]' : ''}`}>
+              <b className="[font-weight:500] [font-size:max(3rem,22px)] [letter-spacing:-0.06rem]">{f.k}</b>
+              <small className="[font-family:var(--f-mono)] [font-size:max(1.3rem,12px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:rgba(255,_255,_255,_0.6)]">{f.v}</small>
+            </li>
+          ))}
+        </motion.ul>
       </div>
     </section>
   );
