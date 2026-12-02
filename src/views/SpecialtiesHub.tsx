@@ -1,6 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, LayoutGroup, useInView } from 'motion/react';
+import { SHOW_STATES } from '../data/states';
+import { About } from '../sections/About';
+import { StatesFold } from '../sections/StatesFold';
 import { ArrowRight, BookOpen, Check, CheckCircle2, X, Search } from 'lucide-react';
 import { Button, Eyebrow, Reveal, SplitWords, CountUp } from '../components/ui';
 import { ScrollArrows } from '../components/ScrollArrows';
@@ -83,10 +86,10 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
           <img src={photo} alt="" decoding="async" onLoad={() => setLoaded(true)} />
         </span>
       )}
-      <span className="xt__top [display:flex] [align-items:center] [gap:1.2rem] [@media(max-width:_767px)]:[gap:0.8rem] [@media(max-width:_480px)]:[flex-direction:column] [@media(max-width:_480px)]:[align-items:flex-start]">
+      <span className="xt__top [display:flex] [align-items:center] [gap:1.2rem] [@media(max-width:_767px)]:[gap:0.8rem]">
         <span className="xt__icon [flex:0_0_auto] [display:grid] [place-items:center] [color:var(--purple)] [transition:color_0.4s] [&_svg]:[stroke-width:1.7] [&_svg]:[width:2.2rem] [&_svg]:[height:2.2rem] [@media(max-width:_767px)]:[&_svg]:[width:18px] [@media(max-width:_767px)]:[&_svg]:[height:18px]"><Icon /></span>
-        <b className="xt__name [flex:1_1_auto] [min-width:0] [font-weight:500] [font-size:1.9rem] [line-height:1.2] [letter-spacing:-0.02rem] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis] [@media(max-width:_1099px)]:[white-space:normal] [@media(max-width:_1099px)]:[text-wrap:balance] [@media(max-width:_1099px)]:[font-size:max(1.8rem,15px)] [@media(max-width:_767px)]:[font-size:14px] [@media(max-width:_380px)]:[font-size:13px]! [@media(max-width:_767px)]:[line-height:1.3]" title={CARD_NAMES[s.slug] ? s.name : undefined}>{CARD_NAMES[s.slug] ? <><span aria-hidden>{CARD_NAMES[s.slug]}</span><span className="sr-only">{s.name}</span></> : s.name}</b>
-        {s.page && <span className="xt__go [width:3.6rem] [height:3.6rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [.xt:hover_&]:[transform:rotate(-45deg)] [.xt_&]:[display:none] [@media(max-width:_1099px)]:[.xt_&]:[display:grid] [@media(max-width:_1099px)]:[.xt_&]:[width:auto] [@media(max-width:_1099px)]:[.xt_&]:[height:auto] [@media(max-width:_1099px)]:[.xt_&]:[border-radius:0] [@media(max-width:_1099px)]:[.xt_&]:[background:none] [@media(max-width:_1099px)]:[.xt_&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.xt_&]:[transform:none] [@media(max-width:_1099px)]:[.xt_&_svg]:[width:2rem] [@media(max-width:_1099px)]:[.xt_&_svg]:[height:2rem] [@media(max-width:_767px)]:[width:2.8rem] [@media(max-width:_767px)]:[height:2.8rem] [background:var(--grad)] [border-color:transparent]"><ArrowRight size={16} /></span>}
+        <b className="xt__name [flex:1_1_auto] [min-width:0] [font-weight:500] [font-size:1.9rem] [line-height:1.2] [letter-spacing:-0.02rem] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis] [@media(max-width:_1099px)]:[white-space:normal] [@media(max-width:_1099px)]:[text-wrap:balance] [@media(max-width:_1099px)]:[font-size:max(1.8rem,15px)] [@media(max-width:_767px)]:[font-size:14px] [@media(max-width:_767px)]:[hyphens:auto] [@media(max-width:_380px)]:[font-size:13px]! [@media(max-width:_767px)]:[line-height:1.3]" title={CARD_NAMES[s.slug] ? s.name : undefined}>{CARD_NAMES[s.slug] ? <><span aria-hidden>{CARD_NAMES[s.slug]}</span><span className="sr-only">{s.name}</span></> : s.name}</b>
+        {s.page && <span className="xt__go [width:3.6rem] [height:3.6rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [.xt:hover_&]:[transform:rotate(-45deg)] [.xt_&]:[display:none] [@media(max-width:_1099px)]:[.xt_&]:[display:grid] [@media(max-width:_1099px)]:[.xt_&]:[width:auto] [@media(max-width:_1099px)]:[.xt_&]:[height:auto] [@media(max-width:_1099px)]:[.xt_&]:[border-radius:0] [@media(max-width:_1099px)]:[.xt_&]:[background:none] [@media(max-width:_1099px)]:[.xt_&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.xt_&]:[transform:none] [@media(max-width:_1099px)]:[.xt_&_svg]:[width:2rem] [@media(max-width:_1099px)]:[.xt_&_svg]:[height:2rem] [@media(max-width:_767px)]:[.xt_&]:[display:none] [background:var(--grad)] [border-color:transparent]"><ArrowRight size={16} /></span>}
       </span>
       {lens && <span className="xt__body [margin-top:0.4rem] [display:flex] [align-items:flex-end] [overflow:hidden] [@media(max-width:_767px)]:[display:none]">
         <AnimatePresence mode="wait" initial={false}>
@@ -309,6 +312,8 @@ export function SpecialtiesHub({ v2 = true }: { v2?: boolean } = {}) {
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <Hero v2={v2} />
       <Index v2={v2} />
+      <About />
+      {SHOW_STATES && <StatesFold pills dark wide />}
       <Assessment />
       <FAQ items={FAQS} eyebrow="/ Specialty FAQs" lines={['What practices ask', 'about specialty billing.']} />
       <CTA eyebrow="/ Your specialty, your numbers" lines={['See how your specialty', 'is really getting paid.']} />

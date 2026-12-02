@@ -3,10 +3,11 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/
 import {
   RefreshCw, Receipt, FileCheck2, ShieldAlert, Hourglass, BadgeCheck, UserCheck, ClipboardCheck, MessageSquareText, PhoneCall,
   ArrowRight, BarChart3, BookOpen, Users, Menu as MenuIcon, X, Plus,
+  Activity, Baby, Bandage, Bone, Brain, BrainCircuit, Droplet, Droplets, Eye, Flower2, Footprints, HeartPulse, Microscope, Pill, Radiation, Ribbon, Salad, ScanFace, Scissors, Siren, Stethoscope, Syringe, Venus,
 } from 'lucide-react';
 import { Button, Logo, UsFlag } from '../components/ui';
 import { SERVICES as SVC_DATA } from '../data/services';
-import { SPECIALTIES as SP_ALL, GROUPS as SP_GROUPS } from '../data/specialties';
+import { SPECIALTIES as SP_ALL } from '../data/specialties';
 import { SearchButton } from '../components/Search';
 import { StateFlag } from '../components/StateFlag';
 import { STATES as STATE_DATA, FEATURED as STATE_FEATURED, SHOW_STATES } from '../data/states';
@@ -76,48 +77,32 @@ function ServicesMenu() {
 }
 
 
-const SPEC_COLS = [
-  ['Primary & urgent', 'Rehab & therapy', 'Behavioral health'],
-  ['Medical specialties'],
-  ['Surgical & procedural'],
-  ['Laboratory & diagnostic', 'Post-acute & long-term care', 'Suppliers, dental & transport'],
-] as const;
+const SPECIALTIES: [ReactNode, string][] = [
+  [<Scissors />, 'Ambulatory Surgery Centers'], [<Flower2 />, 'Allergy & Immunology'], [<Syringe />, 'Anesthesia'], [<HeartPulse />, 'Cardiology'],
+  [<ScanFace />, 'Dermatology'], [<Salad />, 'Gastroenterology'], [<Stethoscope />, 'Internal Medicine'], [<BrainCircuit />, 'Mental Health'],
+  [<Droplet />, 'Nephrology'], [<Brain />, 'Neurology'], [<Venus />, 'Obstetrics & Gynecology'], [<Ribbon />, 'Oncology'],
+  [<Eye />, 'Ophthalmology'], [<Bone />, 'Orthopedics'], [<Activity />, 'Pain Management'], [<Microscope />, 'Pathology'],
+  [<Baby />, 'Pediatrics'], [<Footprints />, 'Podiatry'], [<Pill />, 'Psychiatry'], [<Radiation />, 'Radiology'],
+  [<Siren />, 'Urgent Care'], [<Droplets />, 'Urology'], [<Bandage />, 'Wound Care'],
+];
+
+/** Built specialty pages open directly; the rest open the overview focused on that specialty. */
+const specHref = (name: string) => {
+  const x = SP_ALL.find((y) => y.name === name);
+  if (!x) return u('/specialties');
+  return x.page ? u(`/specialties/${x.slug}`) : u(`/specialties?focus=${x.slug}`);
+};
 
 function SpecialtiesMenu() {
-  /* Grouped by specialty group; sub-specialties live on their parent's page, so parents show how many they cover. */
-  const groups = SP_GROUPS.map((g) => ({ g, items: SP_ALL.filter((x) => x.group === g && !x.parent) })).filter((x) => x.items.length);
-  /* Fixed columns so short groups share a column; any group not listed here falls into the last one. */
-  const placed = SPEC_COLS.flat() as string[];
-  const cols = SPEC_COLS.map((c, i) => groups.filter(({ g }) => (c as readonly string[]).includes(g) || (i === SPEC_COLS.length - 1 && !placed.includes(g)))
-    .sort((a, b) => (c as readonly string[]).indexOf(a.g) - (c as readonly string[]).indexOf(b.g)));
   return (
-    <div className="dd__specs [width:120rem] [max-width:calc(100vw_-_4rem)] [padding:2.4rem] [max-height:calc(100svh_-_12rem)] [overflow-y:auto] [overscroll-behavior:contain]">
-      <motion.div className="dd__spec-cols [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [column-gap:2.4rem] [align-items:start]" variants={list} initial="hidden" animate="show">
-        {cols.map((col, ci) => (
-        <div key={ci} className="dd__spec-col">
-        {col.map(({ g, items }) => (
-          <motion.section key={g} variants={itemV} className="dd__spec-group [break-inside:avoid] [padding-bottom:2rem]" aria-label={g}>
-            <p className="[padding:0_1rem_0.6rem] [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#69657a]">{g}</p>
-            <ul>
-              {items.map((x) => {
-                const kids = SP_ALL.filter((c) => c.parent === x.slug).length;
-                const Icon = x.icon;
-                return (
-                  <li key={x.slug}>
-                    <a href={x.page ? u(`/specialties/${x.slug}`) : u(`/specialties?focus=${x.slug}`)} className="dd__spec [display:flex] [align-items:center] [gap:1rem] [padding:0.7rem_1rem] [border-radius:1rem] [font-size:max(1.6rem,15px)] [line-height:1.3] [color:var(--ink-2)] [transition:background_0.3s,_color_0.3s] [&:hover]:[background:#f7f5ff] [&:hover]:[color:var(--purple)]" onClick={() => closeAll()}>
-                      <Icon aria-hidden className="[flex:none] [width:1.8rem] [height:1.8rem] [color:var(--purple)] [stroke-width:1.7]" />
-                      <span>{x.name}</span>
-                      {kids > 0 && <small className="[margin-left:auto] [padding:0.1rem_0.7rem] [border-radius:2rem] [background:#f1edff] [font-family:var(--f-mono)] [font-size:max(1.1rem,11px)] [color:var(--purple)]" aria-label={`${kids} sub-specialties`}>+{kids}</small>}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.section>
+    <div className="dd__specs [width:120rem] [padding:2.4rem]">
+      <motion.ul className="dd__spec-grid [display:grid] [grid-template-columns:repeat(4,_1fr)] [gap:0.2rem_0.8rem]" variants={list} initial="hidden" animate="show">
+        {SPECIALTIES.map(([icon, t]) => (
+          <motion.li key={t} variants={itemV}>
+            <a href={specHref(t)} className="dd__spec [&:hover]:[background:#f7f5ff] [display:flex] [align-items:center] [gap:1.2rem] [padding:0.9rem_1rem] [border-radius:1.2rem] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [transition:background_0.3s]" onClick={() => closeAll()}><span className="dd__icon dd__icon--sm [background:#f1edff] [color:var(--purple)] [display:grid] [place-items:center] [flex-shrink:0] [transition:background_0.3s,_color_0.3s] [&_svg]:[stroke-width:1.7] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [&_svg]:[width:1.9rem] [&_svg]:[height:1.9rem] [.dd\_\_svc:hover_&]:[background:var(--purple)] [.dd\_\_svc:hover_&]:[color:#fff] [.dd\_\_spec:hover_&]:[background:var(--purple)] [.dd\_\_spec:hover_&]:[color:#fff] [.dd\_\_insight_&]:[margin-bottom:0.8rem] [.dd\_\_insight:hover_&]:[background:var(--purple)] [.dd\_\_insight:hover_&]:[color:#fff]">{icon}</span>{t}</a>
+          </motion.li>
         ))}
-        </div>
-        ))}
-      </motion.div>
+      </motion.ul>
       <a href={u("/specialties")} className="dd__foot [display:flex] [justify-content:space-between] [align-items:center] [margin-top:1.6rem] [padding:1.6rem_2rem] [border-radius:1.4rem] [background:#f7f5ff] [font-size:max(1.7rem,15px)] [color:#4a4f63] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.6rem] [&_span]:[color:var(--purple)] [&_span]:[font-weight:600] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [.dd\_\_states_&]:[margin-top:1.2rem]" onClick={() => closeAll()}>Don’t see your specialty? We likely bill for it. <span>View all {SP_ALL.length} specialties <ArrowRight /></span></a>
     </div>
   );
