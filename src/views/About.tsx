@@ -2,7 +2,7 @@
 import { SPECIALTIES } from '../data/specialties';
 /**
  * About page (/about). The story is told from the practice's side: what happens on your account while you see patients.
- *  1. Hero: "a day on your account" timeline that plays beside the headline
+ *  1. Hero: headline, buttons and a credentials row (team faces, HIPAA + BAA, years in RCM)
  *  2. Manifesto: a paragraph that inks in word by word as you scroll
  *  3. What we believe: four principles
  *  4. Your account team: an orbit of the six roles around your practice (tap a role to see what they do)
@@ -35,44 +35,6 @@ const CONFIRM = '';
 /* ------------------------------------------------------------------ */
 /* 1. Hero                                                             */
 /* ------------------------------------------------------------------ */
-const DAY: { t: string; what: string; who: string; tone?: 'ok' | 'win' }[] = [
-  { t: '7:40 AM', what: 'Eligibility checked for today’s 38 patients', who: 'Front-end team' },
-  { t: '9:15 AM', what: 'Prior auth approved for Thursday’s MRI', who: 'Auth specialist', tone: 'ok' },
-  { t: '11:30 AM', what: 'Yesterday’s visits coded and scrubbed', who: 'Certified coder' },
-  { t: '1:05 PM', what: 'CO-197 denial appealed with the clinical note', who: 'Denial team' },
-  { t: '3:50 PM', what: '$18,240 posted, one underpayment flagged', who: 'Payment posting', tone: 'win' },
-  { t: '5:10 PM', what: 'Daily summary sent to your practice manager', who: 'Account lead' },
-];
-
-function DayOnYourAccount() {
-  const [n, setN] = useState(0);
-  const motionOff = useMotionOff();
-  useEffect(() => {
-    if (motionOff) { setN(DAY.length); return; }
-    const t = window.setInterval(() => setN((x) => (x >= DAY.length + 2 ? 1 : x + 1)), 1100);
-    return () => window.clearInterval(t);
-  }, [motionOff]);
-  const shown = Math.min(n, DAY.length);
-  return (
-    <motion.div className="ab-day [position:relative] [padding:3.2rem] [border-radius:3.2rem] [background:var(--soft-grain),_radial-gradient(60%_70%_at_0%_0%,_rgba(255,_255,_255,_0.22),_transparent_60%),_radial-gradient(70%_80%_at_100%_100%,_rgba(201,_0,_251,_0.28),_transparent_60%),_linear-gradient(160deg,_#8a6bff_0%,_#6a41f9_55%,_#4a24d8_100%)] [border:1px_solid_rgba(255,_255,_255,_0.18)] [box-shadow:0_3rem_8rem_rgba(106,_65,_249,_0.32)] [min-width:0] [@media(max-width:_767px)]:[padding:2rem]" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.35 }} aria-label="An example day on a client account">
-      <div className="ab-day__head [display:flex] [justify-content:space-between] [align-items:center] [gap:1.2rem] [padding-bottom:2rem] [border-bottom:1px_solid_rgba(255,_255,_255,_0.2)]">
-        <span className="ab-day__live [display:inline-flex] [align-items:center] [gap:0.8rem] [font-family:var(--f-mono)] [font-size:max(1.3rem,13px)] [letter-spacing:0.06em] [text-transform:uppercase] [color:#fff] [&_i]:[width:0.8rem] [&_i]:[height:0.8rem] [&_i]:[border-radius:50%] [&_i]:[background:#4ade80] [&_i]:[box-shadow:0_0_0_0.4rem_rgba(74,_222,_128,_0.25)]"><i />A day on your account</span>
-        <span className="ab-day__date [font-size:max(1.4rem,14px)] [color:rgba(255,_255,_255,_0.75)] [@media(max-width:_767px)]:[display:none]">While you see patients</span>
-      </div>
-      <ol className="ab-day__list [list-style:none] [margin:0] [padding:1.6rem_0_0] [position:relative] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[left:9.85rem] [&::before]:[top:2.8rem] [&::before]:[bottom:1.6rem] [&::before]:[width:2px] [&::before]:[background:rgba(255,_255,_255,_0.22)] [&_li]:[position:relative] [&_li]:[display:grid] [&_li]:[grid-template-columns:8rem_2.2rem_minmax(0,_1fr)] [&_li]:[gap:1.2rem] [&_li]:[align-items:start] [&_li]:[padding:1.1rem_0] [&_li]:[opacity:0.28] [&_li]:[transform:translateX(-0.6rem)] [&_li]:[transition:opacity_0.6s,_transform_0.6s_cubic-bezier(.16,1,.3,1)] [&_time]:[padding-top:0.3rem] [&_time]:[font-family:var(--f-mono)] [&_time]:[font-size:max(1.3rem,13px)] [&_time]:[color:rgba(255,_255,_255,_0.72)] [&_time]:[text-align:right] [@media(max-width:_767px)]:[&::before]:[left:7.05rem] [@media(max-width:_767px)]:[&_li]:[grid-template-columns:5.6rem_1.6rem_minmax(0,_1fr)] [@media(max-width:_767px)]:[&_li]:[gap:0.8rem] [@media(max-width:_767px)]:[&_time]:[font-size:max(1.15rem,11.5px)]">
-        {DAY.map((d, i) => (
-          <li key={d.t} className={`${i < shown ? String.raw`is-in [.ab-day\_\_list_li&]:[opacity:1] [.ab-day\_\_list_li&]:[transform:none]` : ''} ${i === shown - 1 ? String.raw`is-now [.sc-stat\_\_bars_i&]:[background:var(--grad)]` : ''} ${d.tone ? `is-${d.tone}` : ''}`}>
-            <time>{d.t}</time>
-            <span className="ab-day__dot [position:relative] [z-index:1] [width:1.4rem] [height:1.4rem] [margin:0.4rem_auto_0] [border-radius:50%] [background:rgba(255,_255,_255,_0.2)] [border:2px_solid_rgba(255,_255,_255,_0.5)] [transition:background_0.4s,_border-color_0.4s,_box-shadow_0.4s] [.ab-day\_\_list_li.is-in_&]:[background:#fff] [.ab-day\_\_list_li.is-in_&]:[border-color:#fff] [.ab-day\_\_list_li.is-now_&]:[box-shadow:0_0_0_0.6rem_rgba(255,_255,_255,_0.22)] [.ab-day\_\_list_li.is-ok.is-in_&]:[background:#22c55e] [.ab-day\_\_list_li.is-ok.is-in_&]:[border-color:#22c55e] [.ab-day\_\_list_li.is-win.is-in_&]:[background:#22c55e] [.ab-day\_\_list_li.is-win.is-in_&]:[border-color:#22c55e]" aria-hidden />
-            <span className="ab-day__txt [padding:1.2rem_1.6rem] [border-radius:1.6rem] [background:rgba(255,_255,_255,_0.86)] [border:1px_solid_rgba(255,_255,_255,_0.6)] [transition:box-shadow_0.4s,_background_0.4s] [.ab-day\_\_list_li.is-now_&]:[background:#fff] [.ab-day\_\_list_li.is-now_&]:[box-shadow:0_1.2rem_3rem_rgba(30,_10,_120,_0.28)] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(1.6rem,15px)] [&_b]:[line-height:1.35] [&_b]:[color:var(--ink-2)] [&_small]:[display:block] [&_small]:[margin-top:0.3rem] [&_small]:[font-size:max(1.3rem,13px)] [&_small]:[color:#646776] [.ab-day\_\_list_li.is-win_&_b]:[color:var(--purple)] [@media(max-width:_767px)]:[padding:1rem_1.2rem] [@media(max-width:_767px)]:[&_b]:[font-size:max(1.45rem,14px)]"><b>{d.what}</b><small>{d.who}</small></span>
-          </li>
-        ))}
-      </ol>
-      <p className="ab-day__fine [@media(max-width:_1099px)]:[font-size:13.5px]! [@media(max-width:_1099px)]:[line-height:1.55] [margin-top:1.2rem] [font-size:max(1.2rem,12px)] [color:rgba(255,_255,_255,_0.7)]">Illustrative day. Every account’s rhythm is set with the practice.</p>
-    </motion.div>
-  );
-}
-
 /* Credentials under the hero buttons: the team (faces), HIPAA + BAA, and track record. Same badge frame as the home hero. */
 const FACES = [f0, f1, f2, f3];
 const CRED = '[display:flex] [align-items:center] [gap:1.4rem] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(1.6rem,15px)] [&_b]:[color:var(--ink-2)] [&_small]:[display:block] [&_small]:[margin-top:0.2rem] [&_small]:[font-size:max(1.3rem,13px)] [&_small]:[color:#6b6f7c]';
@@ -80,7 +42,7 @@ const BADGE = '[flex:none] [display:grid] [place-items:center] [height:6.4rem] [
 
 function HeroCreds() {
   return (
-    <motion.ul className="ab-cred [display:flex] [flex-wrap:wrap] [gap:2.4rem_4rem] [margin-top:3.2rem] [padding-top:3.2rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_640px)]:[flex-direction:column] [@media(max-width:_640px)]:[gap:2rem]" aria-label="Credentials"
+    <motion.ul className="ab-cred [display:flex] [flex-direction:column] [gap:2.4rem] [padding-left:4rem] [border-left:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[margin-top:4rem] [@media(max-width:_1099px)]:[padding:3.2rem_0_0] [@media(max-width:_1099px)]:[border-left:0] [@media(max-width:_1099px)]:[border-top:1px_solid_#ece8f7] [@media(min-width:_641px)_and_(max-width:_1099px)]:[flex-direction:row] [@media(min-width:_641px)_and_(max-width:_1099px)]:[flex-wrap:wrap] [@media(max-width:_640px)]:[gap:2rem]" aria-label="Credentials"
       initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.05 }}>
       <li className={`ab-cred__team ${CRED}`}>
         <span className="[flex:none] [display:flex] [padding-left:1.2rem]" aria-hidden>
@@ -106,7 +68,7 @@ function HeroCreds() {
 
 function Hero() {
   return (
-    <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_0.95fr)] [gap:6.4rem] [align-items:center] [padding-top:18rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
+    <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1.25fr)_minmax(0,_0.75fr)] [column-gap:8rem] [align-items:end] [padding-top:18rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[column-gap:5rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
       <div className="ab-hero__copy [display:flex] [flex-direction:column] [gap:2rem] [min-width:0]">
         <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ About AffinityCore</motion.p>
         <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['The people who make', 'sure care gets paid.']} bold={['care', 'gets', 'paid.']} />
@@ -117,9 +79,8 @@ function Hero() {
           <Button to="/contact">Meet your billing team</Button>
           <Link to="/case-studies" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">See our results <ArrowRight size={18} /></Link>
         </motion.div>
-        <HeroCreds />
       </div>
-      <DayOnYourAccount />
+      <HeroCreds />
     </section>
   );
 }
