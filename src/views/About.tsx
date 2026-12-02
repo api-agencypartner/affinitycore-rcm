@@ -2,7 +2,7 @@
 import { SPECIALTIES } from '../data/specialties';
 /**
  * About page (/about). The story is told from the practice's side: what happens on your account while you see patients.
- *  1. Hero: headline, buttons and a credentials row (team faces, HIPAA + BAA, years in RCM)
+ *  1. Hero: centred headline, three photos of billing work, and a credentials row (team faces, HIPAA + BAA, years in RCM)
  *  2. Manifesto: a paragraph that inks in word by word as you scroll
  *  3. What we believe: four principles
  *  4. Your account team: an orbit of the six roles around your practice (tap a role to see what they do)
@@ -25,6 +25,9 @@ import { setJsonLd, pageJsonLd } from '../data/seo';
 import { isMotionOff, useMotionOff } from '../motionPref';
 import flutedPurple from '../assets/fluted-purple.jpg';
 import hipaa from '../assets/hipaa-badge.png';
+import deskBilling from '../assets/case-billing-desk.jpg';
+import deskCoder from '../assets/case-coder-desk.jpg';
+import deskPhone from '../assets/case-urgent-desk.jpg';
 import f0 from '../assets/careers/face-0.webp';
 import f1 from '../assets/careers/face-1.webp';
 import f2 from '../assets/careers/face-2.webp';
@@ -42,7 +45,7 @@ const BADGE = '[flex:none] [display:grid] [place-items:center] [height:6.4rem] [
 
 function HeroCreds() {
   return (
-    <motion.ul className="ab-cred [display:flex] [flex-direction:column] [gap:2.4rem] [padding-left:4rem] [border-left:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[margin-top:4rem] [@media(max-width:_1099px)]:[padding:3.2rem_0_0] [@media(max-width:_1099px)]:[border-left:0] [@media(max-width:_1099px)]:[border-top:1px_solid_#ece8f7] [@media(min-width:_641px)_and_(max-width:_1099px)]:[flex-direction:row] [@media(min-width:_641px)_and_(max-width:_1099px)]:[flex-wrap:wrap] [@media(max-width:_640px)]:[gap:2rem]" aria-label="Credentials"
+    <motion.ul className="ab-cred [display:flex] [flex-wrap:wrap] [justify-content:center] [gap:2.4rem_6.4rem] [margin-top:5.6rem] [@media(max-width:_1099px)]:[gap:2.4rem_4rem] [@media(max-width:_640px)]:[flex-direction:column] [@media(max-width:_640px)]:[align-items:flex-start] [@media(max-width:_640px)]:[margin-top:4rem]" aria-label="Credentials"
       initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.05 }}>
       <li className={`ab-cred__team ${CRED}`}>
         <span className="[flex:none] [display:flex] [padding-left:1.2rem]" aria-hidden>
@@ -66,20 +69,39 @@ function HeroCreds() {
   );
 }
 
+/* Hero: centred headline, then three documentary photos of billing work (Envato, licensed), then the credentials row. */
+const HERO_PHOTOS = [
+  { src: deskCoder, pos: '60% 30%', cls: '[height:42rem] [@media(max-width:_1099px)]:[height:26rem]' },
+  { src: deskBilling, pos: '55% 40%', cls: '[height:54rem] [@media(max-width:_1099px)]:[height:32rem]' },
+  { src: deskPhone, pos: '60% 30%', cls: '[height:42rem] [@media(max-width:_1099px)]:[height:26rem]' },
+];
+
 function Hero() {
+  const off = useMotionOff();
   return (
-    <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1.25fr)_minmax(0,_0.75fr)] [column-gap:8rem] [align-items:end] [padding-top:18rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[column-gap:5rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
-      <div className="ab-hero__copy [display:flex] [flex-direction:column] [gap:2rem] [min-width:0]">
-        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ About AffinityCore</motion.p>
-        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['The people who make', 'sure care gets paid.']} bold={['care', 'gets', 'paid.']} />
-        <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>
+    <section className="ab-hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:18rem] [@media(max-width:_1099px)]:[padding-top:14rem] [@media(max-width:_767px)]:[padding-top:12rem]">
+      <div className="ab-hero__copy [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [gap:2rem] [max-width:96rem] [margin-inline:auto] [@media(max-width:_640px)]:[align-items:flex-start] [@media(max-width:_640px)]:[text-align:left]">
+        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em]" initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ About AffinityCore</motion.p>
+        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:7.2rem] [line-height:1.04] [letter-spacing:-0.2rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.8rem] [@media(max-width:_640px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['The people who make', 'sure care gets paid.']} bold={['care', 'gets', 'paid.']} />
+        <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:68rem]" initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>
           AffinityCore is a U.S.-based revenue cycle team in Plano, Texas. Certified coders, billers and denial specialists who work inside your systems, answer in your time zone, and treat every claim like it’s our own money on the line.
         </motion.p>
-        <motion.div className="ab-hero__cta [display:flex] [flex-wrap:wrap] [align-items:center] [gap:2.4rem] [margin-top:1.2rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 }}>
+        <motion.div className="ab-hero__cta [display:flex] [flex-wrap:wrap] [justify-content:center] [align-items:center] [gap:2.4rem] [margin-top:1.2rem] [@media(max-width:_640px)]:[justify-content:flex-start]" initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 }}>
           <Button to="/contact">Meet your billing team</Button>
-          <Link to="/case-studies" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">See our results <ArrowRight size={18} /></Link>
+          <Link to="/case-studies" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)]">See our results <ArrowRight size={18} /></Link>
         </motion.div>
       </div>
+
+      <div className="ab-hero__photos [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1.45fr)_minmax(0,_1fr)] [gap:2rem] [align-items:end] [margin-top:8rem] [@media(max-width:_1099px)]:[margin-top:5.6rem] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)]" aria-hidden>
+        {HERO_PHOTOS.map((ph, i) => (
+          <motion.div key={i} className={`ab-hero__photo [position:relative] [overflow:hidden] [border-radius:2.4rem] [@media(max-width:_640px)]:[border-radius:1.6rem] ${ph.cls} ${i === 1 ? '[@media(max-width:_640px)]:[grid-column:1_/_-1] [@media(max-width:_640px)]:[order:-1]' : ''}`}
+            initial={off ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 1 + (i === 1 ? 0 : 0.15) }}>
+            <img src={ph.src} alt="" decoding="async" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover]" style={{ objectPosition: ph.pos }} />
+            <span className="[position:absolute] [inset:0] [background:linear-gradient(180deg,_transparent_55%,_rgba(60,_30,_170,_0.18))]" />
+          </motion.div>
+        ))}
+      </div>
+
       <HeroCreds />
     </section>
   );
