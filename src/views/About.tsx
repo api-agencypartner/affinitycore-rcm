@@ -42,13 +42,12 @@ function Hero() {
   const rise = (d: number) => ({ initial: off ? false : { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: ease.out, delay: d } });
   const pin = (d: number, r: number) => ({ initial: off ? false : { opacity: 0, y: 40, rotate: 0, scale: 0.92 }, animate: { opacity: 1, y: 0, rotate: r, scale: 1 }, transition: { ...spring.soft, delay: d } });
   return (
-    <section className="ab-hero container [position:relative] [isolation:isolate] [overflow:hidden] [padding-inline:var(--gutter)] [padding-top:16rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:13rem] [@media(max-width:_767px)]:[padding-top:11rem]">
-      {/* faint ledger grid, fading out toward the edges */}
-      <span className="[position:absolute] [inset:0] [z-index:-1] [background-image:linear-gradient(#ece6ff_1px,_transparent_1px),_linear-gradient(90deg,_#ece6ff_1px,_transparent_1px)] [background-size:6.4rem_6.4rem] [background-position:center_top] [mask-image:radial-gradient(70%_80%_at_50%_40%,_#000_30%,_transparent_80%)]" aria-hidden />
-
-      <div className="ab-hero__copy [position:relative] [z-index:4] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [gap:2.4rem] [max-width:120rem] [margin-inline:auto]">
+    <section className="ab-hero container [position:relative] [isolation:isolate] [overflow:hidden] [padding-inline:var(--gutter)] [padding-top:max(12rem,_13svh)] [@media(min-width:_1100px)]:[display:flex] [@media(min-width:_1100px)]:[flex-direction:column] [@media(min-width:_1100px)]:[height:100svh] [@media(min-width:_1100px)]:[min-height:64rem] [@media(min-width:_1100px)]:[max-height:130rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:13rem] [@media(max-width:_767px)]:[padding-top:11rem]">
+      {/* soft lavender light instead of a grid */}
+      <span className="[position:absolute] [inset:0] [z-index:-1] [background:radial-gradient(45%_55%_at_12%_18%,_rgba(138,_107,_255,_0.16),_transparent_70%),_radial-gradient(40%_50%_at_90%_26%,_rgba(106,_65,_249,_0.13),_transparent_70%),_radial-gradient(60%_45%_at_50%_100%,_rgba(138,_107,_255,_0.14),_transparent_75%),_linear-gradient(180deg,_#f6f3ff_0%,_#fbfaff_55%,_#fff_100%)]" aria-hidden />
+      <div className="ab-hero__copy [position:relative] [z-index:4] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [gap:min(2.4rem,_2.4svh)] [max-width:120rem] [margin-inline:auto] [flex:none]">
         <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--purple)] [letter-spacing:0.04em]" {...rise(0.2)}>/ About AffinityCore</motion.p>
-        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:8.4rem] [line-height:1.02] [letter-spacing:-0.28rem] [color:var(--ink-3)] [text-align:center] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:7.6rem] [@media(max-width:_1099px)]:[font-size:5.2rem] [@media(max-width:_640px)]:[font-size:4rem] [@media(max-width:_640px)]:[letter-spacing:-0.12rem]" animateNow delay={0.3} stagger={0.05} lines={['Trusted medical billing', 'company to boost RCM.']} bold={['boost', 'RCM.']} />
+        <SplitWords as="h1" className="page-title [font-weight:500] [font-size:min(8.4rem,_7.6svh)] [line-height:1.02] [letter-spacing:-0.28rem] [color:var(--ink-3)] [text-align:center] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:min(7.6rem,_7.4svh)] [@media(max-width:_1099px)]:[font-size:5.2rem] [@media(max-width:_640px)]:[font-size:4rem] [@media(max-width:_640px)]:[letter-spacing:-0.12rem]" animateNow delay={0.3} stagger={0.05} lines={['Trusted medical billing', 'company to boost RCM.']} bold={['boost', 'RCM.']} />
         <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:68rem]" {...rise(0.75)}>
           Your practice deserves more than billing support. It needs a partner focused on growth. We combine precision-driven workflows with advanced technology to optimize every step of your revenue cycle, from accurate coding to faster reimbursements.
         </motion.p>
@@ -58,14 +57,14 @@ function Hero() {
         </motion.div>
       </div>
 
-      <div className="ab-hero__stage [position:relative] [height:60rem] [margin-top:2.4rem] [font-size:1rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[height:54rem] [@media(max-width:_1099px)]:[height:52rem] [@media(max-width:_1099px)]:[margin-top:4.8rem] [@media(max-width:_640px)]:[height:50rem] [@media(max-width:_640px)]:[font-size:0.62rem] [@media(max-width:_640px)]:[margin-top:3.2rem]">
+      <div className="ab-hero__stage [position:relative] [margin-top:2.4rem] [font-size:1rem] [@media(min-width:_1100px)]:[flex:1] [@media(min-width:_1100px)]:[min-height:0] [@media(min-width:_1100px)]:[font-size:min(1rem,_0.85svh)] [@media(max-width:_1099px)]:[height:52rem] [@media(max-width:_1099px)]:[margin-top:4.8rem] [@media(max-width:_640px)]:[height:50rem] [@media(max-width:_640px)]:[font-size:0.62rem] [@media(max-width:_640px)]:[margin-top:3.2rem]">
         {/* the arch the team rises from */}
-        <motion.span className="[position:absolute] [left:50%] [bottom:0] [width:min(100rem,_100%)] [height:44rem] [translate:-50%_0] [border-radius:50rem_50rem_0_0] [background:var(--grad)] [transform-origin:bottom] [overflow:hidden] [@media(max-width:_640px)]:[height:26rem] [@media(max-width:_640px)]:[width:110%]" aria-hidden
+        <motion.span className="[position:absolute] [left:50%] [bottom:0] [width:min(100rem,_100%)] [height:44rem] [@media(min-width:_1100px)]:[height:76%] [@media(min-width:_1100px)]:[width:auto] [@media(min-width:_1100px)]:[aspect-ratio:100_/_44] [translate:-50%_0] [border-radius:50rem_50rem_0_0] [background:var(--grad)] [transform-origin:bottom] [overflow:hidden] [@media(max-width:_640px)]:[height:26rem] [@media(max-width:_640px)]:[width:110%]" aria-hidden
           initial={off ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 1.2, ease: ease.curtain, delay: 0.5 }}>
           <span className="[position:absolute] [inset:0] [background:repeating-linear-gradient(90deg,_rgba(255,_255,_255,_0.08)_0_1px,_transparent_1px_6.4rem)]" />
         </motion.span>
         <motion.img src={teamPhoto} alt="The AffinityCore team" decoding="async"
-          className="ab-hero__team [position:absolute] [z-index:2] [left:50%] [bottom:0] [width:min(84rem,_92%)] [height:auto] [max-width:none] [translate:-50%_0] [@media(max-width:_640px)]:[width:100%]"
+          className="ab-hero__team [position:absolute] [z-index:2] [left:50%] [bottom:0] [width:min(84rem,_92%)] [height:auto] [max-width:none] [@media(min-width:_1100px)]:[height:97%] [@media(min-width:_1100px)]:[width:auto] [translate:-50%_0] [@media(max-width:_640px)]:[width:100%]"
           initial={off ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, ease: ease.out, delay: 0.85 }} />
 
         {/* CMS-1500, box 24 */}
