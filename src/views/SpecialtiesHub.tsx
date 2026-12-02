@@ -16,7 +16,6 @@ import { SPECIALTIES, TOP_SPECIALTIES, GROUPS, CARD_NAMES, RULES, SPOT, ERROR_TY
 import { ease } from '../motion';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
-import { useTouch } from '../components/useNarrow';
 import { useMotionOff } from '../motionPref';
 import { specialtyPhoto } from '../data/sp-photos';
 import { SpecialtyWall } from '../components/SpecialtyWall';
@@ -108,7 +107,6 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
 }
 
 function Index({ v2 }: { v2: boolean }) {
-  const touch = useTouch();
   /* tabs: Top specialties (default) → All specialties → one tab per rule */
   const [tab, setTab] = useState<'top' | 'all' | RuleId>('top');
   const lens: RuleId | null = tab === 'top' || tab === 'all' ? null : tab;
@@ -166,13 +164,14 @@ function Index({ v2 }: { v2: boolean }) {
       <div className="xi__chips-nav [display:none] [@media(max-width:_1099px)]:[display:flex] [justify-content:flex-end] [&:empty]:[display:none]"><ScrollArrows target={chipsRef} label="filters" /></div>
       <SpecialtySearch q={q} setQ={setQ} />
       </div>
-      <div className="xi__why [min-height:3.4rem] [margin-top:2.8rem] [font-size:2.2rem] [line-height:1.4] [color:var(--ink-2)] [max-width:90rem] [&_b]:[font-weight:500] [&_b]:[color:var(--purple)] [@media(max-width:_1099px)]:[font-size:max(1.8rem,16px)] [@media(max-width:_1099px)]:[min-height:7.6rem]">
+      {/* only a rule tab explains itself; Top and All show no line here */}
+      {rule && <div className="xi__why [min-height:3.4rem] [margin-top:2.8rem] [font-size:2.2rem] [line-height:1.4] [color:var(--ink-2)] [max-width:90rem] [&_b]:[font-weight:500] [&_b]:[color:var(--purple)] [@media(max-width:_1099px)]:[font-size:max(1.8rem,16px)] [@media(max-width:_1099px)]:[min-height:7.6rem]">
         <AnimatePresence mode="wait" initial={false}>
           <motion.p key={lens ?? 'all'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
-            {rule ? <><b>{rule.label}.</b> {rule.why}</> : (tab === 'top' ? 'The specialties we bill most. ' : '') + 'Pick a rule above to see which specialties it hits.'}
+            <b>{rule.label}.</b> {rule.why}
           </motion.p>
         </AnimatePresence>
-      </div>
+      </div>}
 
       <div className="xi__groups [margin-top:4.8rem] [display:flex] [flex-direction:column]">
         {/* the grid is keyed by tab + search so its reveal replays; otherwise newly shown cards stay at opacity 0 */}
