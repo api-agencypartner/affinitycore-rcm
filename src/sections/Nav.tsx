@@ -82,7 +82,7 @@ const SPECIALTIES: [ReactNode, string][] = [
   [<ScanFace />, 'Dermatology'], [<Salad />, 'Gastroenterology'], [<Stethoscope />, 'Internal Medicine'], [<BrainCircuit />, 'Mental Health'],
   [<Droplet />, 'Nephrology'], [<Brain />, 'Neurology'], [<Venus />, 'Obstetrics & Gynecology'], [<Ribbon />, 'Oncology'],
   [<Eye />, 'Ophthalmology'], [<Bone />, 'Orthopedics'], [<Activity />, 'Pain Management'], [<Microscope />, 'Pathology'],
-  [<Baby />, 'Pediatrics'], [<Footprints />, 'Podiatry'], [<Pill />, 'Psychiatry'], [<Radiation />, 'Radiology'],
+  [<Baby />, 'Pediatrics'], [<Footprints />, 'Podiatry'], [<Stethoscope />, 'Primary Care'], [<Pill />, 'Psychiatry'], [<Radiation />, 'Radiology'],
   [<Siren />, 'Urgent Care'], [<Droplets />, 'Urology'], [<Bandage />, 'Wound Care'],
 ];
 
