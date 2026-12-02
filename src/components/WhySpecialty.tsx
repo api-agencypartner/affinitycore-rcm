@@ -17,12 +17,12 @@ export function WhySpecialty() {
 
   return (
     <section className={`wsb ${SEC}`} id="why-affinitycore" aria-labelledby="wsb-title">
-      <div className="wsb__head [display:flex] [flex-direction:column] [gap:2rem] [max-width:96rem]">
+      <div className="wsb__head [display:grid] [grid-template-columns:minmax(0,_1.15fr)_minmax(0,_0.85fr)] [column-gap:8rem] [align-items:end] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[column-gap:5rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[row-gap:2rem]">
         <div className="[display:flex] [flex-direction:column] [gap:1.6rem]">
           <Eyebrow>{W.eyebrow}</Eyebrow>
           <span id="wsb-title"><SplitWords className={H2} lines={W.lines} stagger={0.04} /></span>
         </div>
-        <Reveal as="p" className={`wsb__lead ${LEAD} [max-width:64rem]`}>{W.lead}</Reveal>
+        <Reveal as="p" className={`wsb__lead ${LEAD} [max-width:60rem] [justify-self:end] [padding-bottom:0.6rem] [@media(max-width:_1099px)]:[justify-self:start] [@media(max-width:_1099px)]:[padding-bottom:0]`}>{W.lead}</Reveal>
       </div>
 
       <div className="wsb__grid [margin-top:6.4rem] [@media(max-width:_1099px)]:[margin-top:4rem]">
