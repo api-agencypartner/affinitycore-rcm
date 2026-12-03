@@ -258,7 +258,7 @@ export function HowWeWork({ s }: { s: Pick<ServiceFull, 'doc' | 'steps' | 'how'>
    Breaks the left-copy / right-visual rhythm of the folds around it. The stat sits centred in a soft
    lavender panel, a line drops from it to a "what we do about it" node, and the work order opens
    underneath as a wide ticket with the scope as chips (any count wraps cleanly). */
-function ProblemWork({ s, workTitle = 'Everything on the work order.', staticStat }: { s: ServiceFull; workTitle?: string; staticStat?: boolean }) {
+export function ProblemWork({ s, workTitle = 'Everything on the work order.', staticStat }: { s: ServiceFull; workTitle?: string; staticStat?: boolean }) {
   const { stat, ticket } = s;
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { once: true, amount: 0.35 });
