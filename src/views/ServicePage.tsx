@@ -25,6 +25,9 @@ import docPhoto from '../assets/form-doctor.jpg';
 import fluted from '../assets/fluted-frost.jpg';
 import { ClaimFocus } from '../components/ClaimFocus';
 import { EhrWall } from '../components/CardiologyV2';
+import { Compare } from '../components/Compare';
+import { RCM_COMPARE } from '../data/compare';
+import { Testimonials } from '../sections/Testimonials';
 import { StatesFold } from '../sections/StatesFold';
 import { HomeCopyCtx } from '../copyContext';
 import { isMotionOff, useMotionOff } from '../motionPref';
@@ -407,7 +410,8 @@ export type ServicePageCopy = {
   midBody?: string; guide?: ServiceGuideCopy; included?: string[];
   /** Final FAQ list (question, answer), in display order. */ faqs?: string[][];
   /** Lead-source tag for the forms, and whether to write JSON-LD (test pages skip it). */ source?: string; jsonLd?: boolean;
-  /** Preview layout (duplicate RCM page): no case studies or guide; the specialty-page EHR fold and dark states fold. */
+  /** Preview layout (duplicate RCM page): switching + in-house comparison with pricing after the report story; specialty-page EHR and dark states folds;
+      testimonials in place of case studies, guide and mid-page CTA. */
   specialtyFolds?: { ehr: string; statesLines: string[] };
 };
 
@@ -437,15 +441,17 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       <IntroBlock d={intro} />
       <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} />
       <HowWeWork s={s} />
+      {c.specialtyFolds && <><Switching what="your revenue cycle" /><Compare d={RCM_COMPARE} /></>}
       {c.specialtyFolds ? (<>
         <EhrWall t={{ ehr: c.specialtyFolds.ehr }} />
         <HomeCopyCtx.Provider value={{ statesLines: c.specialtyFolds.statesLines }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
       </>) : <EhrStrip what={s.name.toLowerCase()} lines={c.platforms?.lines} copy={c.platforms?.copy} />}
       <SpecialtyChips service={s.name} eyebrow={c.specialties?.eyebrow} heading={c.specialties?.heading} />
-      <MidCta title={`See what better ${s.name.toLowerCase()} is worth to you.`} body={c.midBody ?? 'We’ll review a month of your claims and show you the dollars, line by line. Free, no contract.'} />
+      {!c.specialtyFolds && <MidCta title={`See what better ${s.name.toLowerCase()} is worth to you.`} body={c.midBody ?? 'We’ll review a month of your claims and show you the dollars, line by line. Free, no contract.'} />}
       <Rail s={s} />
       {!c.specialtyFolds && <Proof service={s.slug} />}
       {!c.specialtyFolds && <PageGuide g={serviceGuide(s, c.guide)} />}
+      {c.specialtyFolds && <Testimonials />}
       <Assessment formFirst calc={s.calc} source={source} included={c.included} />
       <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
       <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
