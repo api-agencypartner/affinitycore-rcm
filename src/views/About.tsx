@@ -2,7 +2,7 @@
 import { SPECIALTIES } from '../data/specialties';
 /**
  * About page (/about). The story is told from the practice's side: what happens on your account while you see patients.
- *  1. Hero: centred headline, the team rising from a purple arch, billing paperwork pinned around them
+ *  1. Hero: centred headline, the team rising from a purple arch, facts pinned around them
  *  2. Manifesto: a paragraph that inks in word by word as you scroll
  *  3. What we believe: four principles
  *  4. Your account team: an orbit of the six roles around your practice (tap a role to see what they do)
@@ -14,7 +14,7 @@ import { SPECIALTIES } from '../data/specialties';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence, type MotionValue } from 'motion/react';
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, Check, Building2, ClipboardCheck, FileSearch, Headset, KeyRound, MapPin, Phone, ShieldCheck, Undo2, Users,
+  ArrowRight, ArrowUpRight, BadgeCheck, Building2, ClipboardCheck, FileSearch, Headset, KeyRound, MapPin, Phone, ShieldCheck, Undo2, Users,
 } from 'lucide-react';
 import { Button, CountUp, Eyebrow, Reveal, SplitWords } from '../components/ui';
 import { CTA, FAQ } from '../sections/Closing';
@@ -33,9 +33,8 @@ const CONFIRM = '';
 /* 1. Hero                                                             */
 /* ------------------------------------------------------------------ */
 /* Hero as a billing-desk collage: centred headline on a faint grid, the team rising from a purple arch,
-   and the paperwork of the job pinned around them (a CMS-1500 line, a remittance, HIPAA, years in RCM). */
-const CLAIM_ROWS = [['99214', '25', '$168.00'], ['93000', '—', '$42.00'], ['36415', '—', '$12.00']];
-const CARD = '[position:absolute] [z-index:3] [animation:ab-float_7s_ease-in-out_infinite]';
+   and the facts pinned around them (a remittance, HIPAA, years in RCM). */
+const CARD = '[position:absolute] [animation:ab-float_7s_ease-in-out_infinite]';
 
 function Hero() {
   const off = useMotionOff();
@@ -63,25 +62,10 @@ function Hero() {
           initial={off ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 1.2, ease: ease.curtain, delay: 0.5 }}>
           <span className="[position:absolute] [inset:0] [background:repeating-linear-gradient(90deg,_rgba(255,_255,_255,_0.08)_0_1px,_transparent_1px_6.4rem)]" />
         </motion.span>
-        <motion.img src={teamPhoto} alt="The AffinityCore team" decoding="async"
-          className="ab-hero__team [position:absolute] [z-index:2] [left:50%] [bottom:0] [width:min(84rem,_92%)] [height:auto] [max-width:none] [@media(min-width:_1100px)]:[height:97%] [@media(min-width:_1100px)]:[width:auto] [translate:-50%_0] [@media(max-width:_640px)]:[width:100%]"
-          initial={off ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, ease: ease.out, delay: 0.85 }} />
-
-        {/* CMS-1500, box 24 */}
-        <motion.div className={`ab-hero__claim ${CARD} [left:2%] [top:4%] [@media(max-width:_1099px)]:[left:0] [@media(max-width:_1099px)]:[top:0]`} {...pin(1.2, -6)}>
-          <div className="[width:34em] [padding:2em] [border-radius:1.2em] [background:#fff] [border:1px_solid_var(--lav-border)] [box-shadow:0_2.4em_5em_-2em_rgba(40,_20,_120,_0.3)] [font-family:var(--f-mono)] [font-size:max(1.3em,_10px)] [color:#4a4f63] [text-align:left] [@media(max-width:_640px)]:[width:22em] [@media(max-width:_640px)]:[padding:1.4em]">
-            <div className="[display:flex] [justify-content:space-between] [color:var(--purple)] [font-weight:500]"><span>CMS-1500</span><span>BOX 24</span></div>
-            <div className="[margin-top:1.2em] [display:grid] [grid-template-columns:1fr_0.7fr_1fr] [gap:0.6em_1em]">
-              <span className="[color:#8a8fa0]">CPT</span><span className="[color:#8a8fa0]">MOD</span><span className="[color:#8a8fa0]">CHARGE</span>
-              {CLAIM_ROWS.flat().map((c, i) => <span key={i}>{c}</span>)}
-            </div>
-            <motion.span className="[display:inline-flex] [align-items:center] [gap:0.4em] [margin-top:1.4em] [padding:0.4em_1em] [border-radius:999px] [background:#e9f7ee] [color:#1f7a45]"
-              initial={off ? false : { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...spring.pop, delay: 2 }}><Check size={12} strokeWidth={2.6} aria-hidden />Clean claim</motion.span>
-          </div>
-        </motion.div>
-
+        {/* facts tucked behind the people, in front of the arch */}
+        <div className="ab-hero__pins [position:absolute] [z-index:1] [left:50%] [bottom:0] [width:min(84rem,_92%)] [aspect-ratio:1600_/_1106] [translate:-50%_0] [@media(min-width:_1100px)]:[height:97%] [@media(min-width:_1100px)]:[width:auto] [@media(max-width:_640px)]:[width:100%]">
         {/* remittance */}
-        <motion.div className={`ab-hero__era ${CARD} [right:3%] [top:0] [animation-delay:-3s] [@media(max-width:_1099px)]:[right:0] [@media(max-width:_640px)]:[top:6%]`} {...pin(1.35, 5)}>
+        <motion.div className={`ab-hero__era ${CARD} [right:-38%] [top:18%] [animation-delay:-3s] [@media(max-width:_640px)]:[right:2%] [@media(max-width:_640px)]:[top:-66%]`} {...pin(1.35, 5)}>
           <div className="[width:30em] [padding:2.4em] [border-radius:1.6em] [background:var(--grad)] [color:#fff] [box-shadow:0_2.4em_5em_-2em_rgba(40,_20,_120,_0.5)] [text-align:left] [@media(max-width:_640px)]:[width:19em] [@media(max-width:_640px)]:[padding:1.6em]">
             <p className="[margin:0] [font-family:var(--f-mono)] [font-size:max(1.2em,_10px)] [letter-spacing:0.08em] [opacity:0.8]">ERA · REMITTANCE</p>
             <p className="[margin:1em_0_0] [font-size:max(4.4em,_26px)] [font-weight:500] [line-height:1] [letter-spacing:-0.04em]">$20B+</p>
@@ -90,16 +74,21 @@ function Hero() {
         </motion.div>
 
         {/* HIPAA */}
-        <motion.div className={`ab-hero__hipaa ${CARD} [right:11%] [bottom:12%] [animation-delay:-5s] [@media(max-width:_640px)]:[display:none]`} {...pin(1.5, -3)}>
+        <motion.div className={`ab-hero__hipaa ${CARD} [left:-50%] [bottom:22%] [animation-delay:-5s] [@media(max-width:_640px)]:[display:none]`} {...pin(1.5, -3)}>
           <div className="[display:flex] [align-items:center] [gap:1em] [padding:1em_1.8em_1em_1em] [border-radius:999px] [background:#fff] [box-shadow:0_2em_4em_-1.6em_rgba(40,_20,_120,_0.35)] [font-size:max(1.5em,_13px)] [color:var(--ink-2)]">
             <img src={hipaa} alt="" className="[height:2.6em] [width:auto]" /><span><b className="[font-weight:500]">HIPAA compliant</b> · BAA with every client</span>
           </div>
         </motion.div>
 
         {/* years */}
-        <motion.div className={`ab-hero__years ${CARD} [left:9%] [bottom:16%] [animation-delay:-1.5s] [@media(max-width:_640px)]:[display:none]`} {...pin(1.6, 4)}>
+        <motion.div className={`ab-hero__years ${CARD} [left:-30%] [top:14%] [animation-delay:-1.5s] [@media(max-width:_640px)]:[left:0] [@media(max-width:_640px)]:[top:-30%]`} {...pin(1.6, 4)}>
           <div className="[padding:1em_1.6em] [border-radius:0.8em] [background:var(--navy)] [color:#fff] [font-family:var(--f-mono)] [font-size:max(1.4em,_12px)] [letter-spacing:0.04em]">40+ YEARS IN REVENUE CYCLE</div>
         </motion.div>
+        </div>
+        <motion.img src={teamPhoto} alt="The AffinityCore team" decoding="async"
+          className="ab-hero__team [position:absolute] [z-index:2] [left:50%] [bottom:0] [width:min(84rem,_92%)] [height:auto] [max-width:none] [@media(min-width:_1100px)]:[height:97%] [@media(min-width:_1100px)]:[width:auto] [translate:-50%_0] [@media(max-width:_640px)]:[width:100%]"
+          initial={off ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, ease: ease.out, delay: 0.85 }} />
+
       </div>
     </section>
   );
