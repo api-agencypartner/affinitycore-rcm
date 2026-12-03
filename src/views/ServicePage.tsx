@@ -62,7 +62,7 @@ function WorkQueue({ s }: { s: ServiceFull }) {
   );
 }
 
-export function Hero({ s, source, plain }: { s: ServiceFull; source?: string; plain?: boolean }) {
+function Hero({ s, source }: { s: ServiceFull; source?: string }) {
   return (
     <section className="sp-hero [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:center] [padding:16.4rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[min-height:0]">
       <div className="sp-hero__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
@@ -78,7 +78,7 @@ export function Hero({ s, source, plain }: { s: ServiceFull; source?: string; pl
       </div>
       <motion.div className="sp-hero__stage sp-hero__stage--x [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[gap:2rem] [position:relative] [height:min(70rem,_calc(100svh_-_20rem))] [min-height:58rem] [border-radius:3.2rem] [overflow:hidden] [isolation:isolate] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background:rgba(255,_255,_255,_0.55)] [@media(max-width:_1099px)]:[height:62rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[aspect-ratio:auto] [@media(min-width:_768px)_and_(max-width:_1099px)]:[width:100%] [@media(min-width:_768px)_and_(max-width:_1099px)]:[max-width:72rem] [@media(min-width:_768px)_and_(max-width:_1099px)]:[justify-self:center] [@media(max-width:_640px)]:[height:46rem] [@media(max-width:_640px)]:[min-height:0]" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
         <div className="sp-board__bg [position:absolute] [inset:0] [z-index:-2] [overflow:hidden] [&_img]:[position:absolute] [&_img]:[inset:-4%] [&_img]:[width:108%] [&_img]:[height:108%] [&_img]:[max-width:none] [&_img]:[object-fit:cover] [&_img]:[animation:jy-drift_26s_ease-in-out_infinite_alternate]" aria-hidden><img src={fluted} alt="" /></div>
-        <ClaimFocus slug={s.slug} plain={plain} />
+        <ClaimFocus slug={s.slug} />
         <motion.div className="hero-chip sp-hero__chip [position:absolute] [display:flex] [align-items:center] [gap:1.2rem] [padding:2.4rem] [border-radius:1.4rem] [background:rgba(248,_246,_255,_0.8)] [backdrop-filter:blur(1.2rem)] [color:var(--navy)] [white-space:nowrap] [z-index:4] [&_strong]:[display:block] [&_strong]:[font-weight:500] [&_strong]:[font-size:2.4rem] [&_strong]:[line-height:2.2rem] [&_strong]:[margin-bottom:0.8rem] [&_small]:[display:block] [&_small]:[font-size:max(1.4rem,14px)] [&_small]:[line-height:1.8rem] [right:2.4rem] [top:2.4rem] [@media(max-width:_1099px)]:[display:none] [.sp-hero\_\_stage--x_&]:[z-index:3]" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.1 }}>
           <span><strong>{s.chip[0]}</strong><small>{s.chip[1]}</small></span>
         </motion.div>
@@ -258,7 +258,7 @@ export function HowWeWork({ s }: { s: Pick<ServiceFull, 'doc' | 'steps' | 'how'>
    Breaks the left-copy / right-visual rhythm of the folds around it. The stat sits centred in a soft
    lavender panel, a line drops from it to a "what we do about it" node, and the work order opens
    underneath as a wide ticket with the scope as chips (any count wraps cleanly). */
-export function ProblemWork({ s, workTitle = 'Everything on the work order.', staticStat }: { s: ServiceFull; workTitle?: string; staticStat?: boolean }) {
+function ProblemWork({ s, workTitle = 'Everything on the work order.', staticStat }: { s: ServiceFull; workTitle?: string; staticStat?: boolean }) {
   const { stat, ticket } = s;
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { once: true, amount: 0.35 });

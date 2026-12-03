@@ -146,7 +146,7 @@ function routeAt(u: number) {
 }
 const ROUTE = 'M0 70 C 140 70 170 24 300 24 S 460 116 600 116 S 760 24 900 24 S 1060 116 1200 116 S 1360 70 1500 70';
 
-export function Journey() {
+function Journey() {
   const mobile = useMedia('(max-width: 1099px)');
   return mobile ? <JourneyList /> : <JourneyPinned />;
 }
@@ -345,7 +345,7 @@ function flow(sealed: Set<number>) {
   return { d, ys, r };
 }
 
-export function LeakMap() {
+function LeakMap() {
   const [sel, setSel] = useState(2);
   const [sealed, setSealed] = useState<Set<number>>(new Set());
   const { d, ys, r } = flow(sealed);

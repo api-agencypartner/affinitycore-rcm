@@ -20,6 +20,3 @@ These lines were marked “[Confirm with Affinity Core]” on the live site. The
 ## About page: mission and vision (Dec 2026)
 
 - Done: `MISSION_VISION` in `src/views/About.tsx` now uses AffinityCore’s own statements (supplied Dec 2, 2026).
-
-## Revenue cycle management v2 preview (Dec 2026, /services/revenue-cycle-management-2/)
-- FAQ pricing answer: “Usually a share of what we collect”.
