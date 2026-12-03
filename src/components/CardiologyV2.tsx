@@ -165,7 +165,7 @@ const ACCESS: [string, string][] = [
   ['Out through your clearinghouse', 'Claims, auths and appeals go out on the rails you already pay for.'],
 ];
 
-export function EhrFlow({ t }: { t: SpecialtyTemplate }) {
+export function EhrFlow({ t }: { t: Pick<SpecialtyTemplate, 'ehr'> }) {
   const off = useMotionOff();
   return (
     <section className={`cve ${SEC}`} id="ehr">

@@ -56,6 +56,7 @@ Every page ends **FAQ → CTA → Footer**. Section `id`s matter: `#assessment` 
 - **About** adds a Mission and Vision fold (`MissionVision`, dark fluted panel, “Today → Where we’re headed” line) after “Why we exist”. **Careers** hero is `CareersHero` (big centred headline with team portraits set inside it as purple pills, heads breaking the pill top; portraits in `src/assets/careers/`, roles in `CAREERS_HERO`). **States hub** cards are flag + name only, 6 per row.
 - **Other**: `/states/[slug]` (50), `/case-studies/[slug]`, `/blog/[slug]`, `/about`, `/careers`, `/contact`, `/privacy-policy`, `/terms`, `/accessibility`, `/thank-you`, 404.
 - **Redirect-only, noindex**: `/specialties/cardiology-billing-services/` and `/specialties/cardiology-2/` (→ `/specialties/cardiology/`), `/specialties-2/` (→ `/specialties/`). Old preview URLs, kept so shared links don't 404; delete when no longer needed. The copy-v2 and medical-billing-copy preview pages were removed in Dec 2026.
+- **Preview, noindex, unlinked**: `/services/revenue-cycle-management-2/` (`RcmCopyPage` in `ServicePage.tsx`): duplicate of the RCM page for layout tests, via `copy.specialtyFolds`: no case studies or guide; the specialty-page EHR fold (`EhrWall`) and dark states fold (`StatesFold pills dark wide`) replace the EHR strip.
 - **Loader**: plays only when the site is entered on `/` (`LOADER_WORDS` in Shell). Child pages open straight to content. The purple curtain runs on the home page only.
 
 ## 4. Design system

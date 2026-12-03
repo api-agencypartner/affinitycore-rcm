@@ -24,6 +24,9 @@ import docPhoto from '../assets/form-doctor.jpg';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
 import { ClaimFocus } from '../components/ClaimFocus';
+import { EhrWall } from '../components/CardiologyV2';
+import { StatesFold } from '../sections/StatesFold';
+import { HomeCopyCtx } from '../copyContext';
 import { isMotionOff, useMotionOff } from '../motionPref';
 
 const PHOTOS = { h1, h2, h3, doc: docPhoto };
@@ -404,6 +407,8 @@ export type ServicePageCopy = {
   midBody?: string; guide?: ServiceGuideCopy; included?: string[];
   /** Final FAQ list (question, answer), in display order. */ faqs?: string[][];
   /** Lead-source tag for the forms, and whether to write JSON-LD (test pages skip it). */ source?: string; jsonLd?: boolean;
+  /** Preview layout (duplicate RCM page): no case studies or guide; the specialty-page EHR fold and dark states fold. */
+  specialtyFolds?: { ehr: string; statesLines: string[] };
 };
 
 export function ServicePage({ slug }: { slug: string }) {
@@ -432,15 +437,28 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       <IntroBlock d={intro} />
       <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} />
       <HowWeWork s={s} />
-      <EhrStrip what={s.name.toLowerCase()} lines={c.platforms?.lines} copy={c.platforms?.copy} />
+      {c.specialtyFolds ? (<>
+        <EhrWall t={{ ehr: c.specialtyFolds.ehr }} />
+        <HomeCopyCtx.Provider value={{ statesLines: c.specialtyFolds.statesLines }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
+      </>) : <EhrStrip what={s.name.toLowerCase()} lines={c.platforms?.lines} copy={c.platforms?.copy} />}
       <SpecialtyChips service={s.name} eyebrow={c.specialties?.eyebrow} heading={c.specialties?.heading} />
       <MidCta title={`See what better ${s.name.toLowerCase()} is worth to you.`} body={c.midBody ?? 'We’ll review a month of your claims and show you the dollars, line by line. Free, no contract.'} />
       <Rail s={s} />
-      <Proof service={s.slug} />
-      <PageGuide g={serviceGuide(s, c.guide)} />
+      {!c.specialtyFolds && <Proof service={s.slug} />}
+      {!c.specialtyFolds && <PageGuide g={serviceGuide(s, c.guide)} />}
       <Assessment formFirst calc={s.calc} source={source} included={c.included} />
       <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
       <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
     </main>
   );
+}
+
+/** Duplicate RCM page for layout tests (/services/revenue-cycle-management-2/, noindex). Same copy as the live page. */
+export function RcmCopyPage() {
+  const slug = 'revenue-cycle-management';
+  const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
+  return <ServicePageView s={s} copy={{ ...copy, source: `service:${slug}-copy`, jsonLd: false, specialtyFolds: {
+    ehr: 'with our own logins and a full audit trail',
+    statesLines: ['Revenue cycle management', 'in all 50 states, under', 'every Medicare contractor.'],
+  } }} />;
 }
