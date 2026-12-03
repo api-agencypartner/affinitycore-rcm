@@ -3,7 +3,7 @@ import { ServicePageV2 } from '../../../views/ServicePageV2';
 import { pageJsonLd } from '../../../data/seo';
 import { RCM_V2 } from '../../../data/service-v2/rcm';
 
-/* Preview of the v2 service template (Dec 2026 research). Not linked anywhere, noindex,
+/* Preview of a shorter RCM page (~1,000 words) built from existing folds. Not linked anywhere, noindex,
    canonical to the live page. JSON-LD is rendered in the server HTML here, as the research recommends. */
 const description = 'Revenue cycle management services for U.S. practices: eligibility, credentialing, coding, claims, posting, denials and A/R run by one team, with a monthly KPI report.';
 export const metadata: Metadata = {

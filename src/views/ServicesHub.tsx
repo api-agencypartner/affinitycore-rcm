@@ -123,8 +123,9 @@ function Recover({ on }: { on: boolean }) {
 const WIDGETS = [Enrollment, Capture, Scrub, Remit, Recover];
 
 function useMedia(q: string) {
-  const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
-  useEffect(() => { const mq = window.matchMedia(q); const on = () => setM(mq.matches); mq.addEventListener('change', on); return () => mq.removeEventListener('change', on); }, [q]);
+  // starts false on server and first client render (no hydration mismatch), then reads the real value
+  const [m, setM] = useState(false);
+  useEffect(() => { const mq = window.matchMedia(q); const on = () => setM(mq.matches); on(); mq.addEventListener('change', on); return () => mq.removeEventListener('change', on); }, [q]);
   return m;
 }
 
@@ -145,7 +146,7 @@ function routeAt(u: number) {
 }
 const ROUTE = 'M0 70 C 140 70 170 24 300 24 S 460 116 600 116 S 760 24 900 24 S 1060 116 1200 116 S 1360 70 1500 70';
 
-function Journey() {
+export function Journey() {
   const mobile = useMedia('(max-width: 1099px)');
   return mobile ? <JourneyList /> : <JourneyPinned />;
 }
@@ -344,7 +345,7 @@ function flow(sealed: Set<number>) {
   return { d, ys, r };
 }
 
-function LeakMap() {
+export function LeakMap() {
   const [sel, setSel] = useState(2);
   const [sealed, setSealed] = useState<Set<number>>(new Set());
   const { d, ys, r } = flow(sealed);
