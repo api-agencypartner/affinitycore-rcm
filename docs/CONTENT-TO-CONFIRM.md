@@ -20,3 +20,9 @@ These lines were marked “[Confirm with Affinity Core]” on the live site. The
 ## About page: mission and vision (Dec 2026)
 
 - Done: `MISSION_VISION` in `src/views/About.tsx` now uses AffinityCore’s own statements (supplied Dec 2, 2026).
+
+## Revenue cycle management v2 preview (Dec 2026, /services/revenue-cycle-management-2/)
+- Timeline day markers (first claims in week 2, first report by day 30, steady state by day 90).
+- KPI targets shown as common industry targets (NCR 95%+, days in A/R under 40, clean claims 95%+, denials under 5%, A/R over 120 days under 12%).
+- Pricing line in the in-house comparison: “One monthly fee, tied to what we collect”.
+- Byline reviewer: name and credential of the certified coder who reviews the page.

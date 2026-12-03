@@ -62,7 +62,7 @@ function WorkQueue({ s }: { s: ServiceFull }) {
   );
 }
 
-function Hero({ s, source }: { s: ServiceFull; source?: string }) {
+export function Hero({ s, source }: { s: ServiceFull; source?: string }) {
   return (
     <section className="sp-hero [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:center] [padding:16.4rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[min-height:0]">
       <div className="sp-hero__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
