@@ -592,7 +592,6 @@ export function ServicesHub() {
       <NeedPicker />
       <Engagement />
       <MidCta title="Not sure which way fits? We’ll tell you." body="We’ll review a month of your claims and show you whether full RCM or one service makes more sense. Free, no contract." />
-      <Proof />
       <Assessment />
       <FAQ items={HUB_FAQS} eyebrow="/ Services FAQs" lines={['What practices ask', 'before choosing a service.']} />
       <CTA eyebrow="/ Not sure where to start?" lines={['We’ll find your leaks.', 'Free, in your own numbers.']} />
