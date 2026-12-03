@@ -8,6 +8,19 @@ export const RCM_V2 = {
     title: ['Revenue cycle management,', 'run by one team.'] as [string, string],
     accent: 'one',
   },
+  /** "Who it's for": practice size picker (competitors MedCare and OmniMD both segment by practice size). */
+  pod: {
+    eyebrow: '/ Who it’s for',
+    lines: ['A team sized', 'to your practice.'],
+    lead: 'Pick your size. This is who works your revenue cycle, and how you hear from us.',
+    sizes: [
+      { id: 'solo', label: '1–3 providers', team: [0, 1], extra: 0, title: 'Solo and small practices', rows: [['Your team', 'An account manager and a billing specialist'], ['You hear from us', 'Every two weeks, plus a monthly report'], ['Live in', 'About 3 weeks']] },
+      { id: 'group', label: '4–20 providers', team: [0, 1, 2, 3], extra: 0, title: 'Group practices', rows: [['Your team', 'Billing, coding, A/R and credentialing specialists'], ['You hear from us', 'Weekly, with reports by provider'], ['Live in', 'About 30 days']] },
+      { id: 'multi', label: '20+ providers', team: [0, 1, 2, 3], extra: 4, title: 'Multi-location groups', rows: [['Your team', 'A dedicated pod for every location'], ['You hear from us', 'Weekly by site, with a quarterly review'], ['Live in', 'Phased, site by site']] },
+    ],
+  },
+  specialtiesLines: ['Revenue cycle management', 'for your specialty.'],
+  statesLines: ['Revenue cycle management', 'in all 50 states.'],
   faqLines: ['Revenue cycle management', 'questions, answered.'],
   faqs: [
     ['What is revenue cycle management?', 'Every step between a patient booking a visit and your practice being paid in full: eligibility, credentialing, coding, claims, posting, denials, A/R and patient billing. An RCM service runs all of it for you, with one report.'],

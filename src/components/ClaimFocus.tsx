@@ -43,7 +43,8 @@ function local(f: HTMLElement, id: string) {
   return { x, y, r: Math.max(80, Math.min(140, el.offsetWidth * 0.7)) };
 }
 
-export function ClaimFocus({ slug }: { slug: string }) {
+/** plain: the paper form only, without the purple x-ray layer and lens ring (v2 service template). */
+export function ClaimFocus({ slug, plain = false }: { slug: string; plain?: boolean }) {
   const boxes = SERVICE_BOXES[slug] ?? ['*'];
   const stageRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
@@ -127,8 +128,8 @@ export function ClaimFocus({ slug }: { slug: string }) {
         }}>
         <div className="cx-paper [position:relative] [width:92rem] [border-radius:1.6rem] [overflow:hidden] [box-shadow:0_5rem_12rem_-2rem_rgba(57,_28,_160,_0.28),_0_0.6rem_1.6rem_rgba(57,_28,_160,_0.08)] [.cf_&]:[box-shadow:0_4rem_10rem_-2rem_rgba(57,_28,_160,_0.3)]" ref={formRef}>
           <Form active={active} typed={typed} />
-          <motion.div className="cx-xwrap [position:absolute] [inset:0] [pointer-events:none] [will-change:clip-path]" style={{ clipPath: clip, WebkitClipPath: clip }} aria-hidden><Form xray active={active} typed /></motion.div>
-          <motion.span className="cx-ring [position:absolute] [left:0] [top:0] [translate:-50%_-50%] [border-radius:50%] [border:2px_solid_rgba(255,_255,_255,_0.9)] [pointer-events:none] [@media(prefers-reduced-motion:_reduce)]:[display:none] [border-color:var(--purple)]! [box-shadow:0_0_0_4px_rgba(255,_255,_255,_0.85),_0_1.2rem_4rem_rgba(106,_65,_249,_0.3),_inset_0_0_2rem_rgba(106,_65,_249,_0.12)]" style={{ x: lx, y: ly, width: ringS, height: ringS }} aria-hidden />
+          {!plain && <motion.div className="cx-xwrap [position:absolute] [inset:0] [pointer-events:none] [will-change:clip-path]" style={{ clipPath: clip, WebkitClipPath: clip }} aria-hidden><Form xray active={active} typed /></motion.div>}
+          {!plain && <motion.span className="cx-ring [position:absolute] [left:0] [top:0] [translate:-50%_-50%] [border-radius:50%] [border:2px_solid_rgba(255,_255,_255,_0.9)] [pointer-events:none] [@media(prefers-reduced-motion:_reduce)]:[display:none] [border-color:var(--purple)]! [box-shadow:0_0_0_4px_rgba(255,_255,_255,_0.85),_0_1.2rem_4rem_rgba(106,_65,_249,_0.3),_inset_0_0_2rem_rgba(106,_65,_249,_0.12)]" style={{ x: lx, y: ly, width: ringS, height: ringS }} aria-hidden />}
         </div>
       </motion.div>
       <XrayReadout className="cf-read [position:absolute]! [left:2.4rem]! [bottom:2.4rem]! [width:42rem]! [max-width:calc(100%_-_4.8rem)]! [margin:0] [margin-top:0]! [z-index:3]! [@media(max-width:_1099px)]:[left:1.2rem]! [@media(max-width:_1099px)]:[bottom:1.2rem]! [@media(max-width:_1099px)]:[max-width:calc(100%_-_2.4rem)]! [@media(max-width:_1099px)]:[padding:1.6rem_1.8rem] [@media(max-width:_1099px)]:[&_p]:[min-height:0]" active={active} stop={i} hover={hover} steps={boxes} label="X-ray · the boxes we own"
