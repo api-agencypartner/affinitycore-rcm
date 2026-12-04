@@ -5,6 +5,14 @@ import { motion, useInView, animate, useMotionValue, useTransform, type MotionVa
 import { ease, dur, fadeUp, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
 
+/** True while the element is on screen (200px margin) and motion is on. Gate every looping
+ *  animation on it: loops that keep running off screen restyle the page every frame and make scrolling stutter. */
+export function useLive(ref: React.RefObject<Element | null>) {
+  const seen = useInView(ref, { margin: '200px 0px' });
+  const off = useMotionOff();
+  return seen && !off;
+}
+
 /* ---------- Arrow ---------- */
 export const Arrow = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden>
