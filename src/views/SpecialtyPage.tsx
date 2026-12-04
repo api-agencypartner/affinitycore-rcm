@@ -6,7 +6,7 @@ import { HeroCapture } from '../components/HeroCapture';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView, useMotionValue, useTransform, type MotionValue } from 'motion/react';
 import { ArrowRight, Check, ChevronLeft, ExternalLink } from 'lucide-react';
-import { Button, Eyebrow, Reveal, SplitWords } from '../components/ui';
+import { Button, Eyebrow, Reveal, SplitWords, useLive } from '../components/ui';
 import { CTA, FAQ } from '../sections/Closing';
 import { SIGNATURE } from '../components/SpecialtyWidgets';
 import { SIGNATURE_NEW } from '../components/SpecialtyWidgets2';
@@ -81,12 +81,14 @@ function BeatStrip({ s }: { s: SpecialtyFull }) {
   const n = s.beats.length;
   const [k, setK] = useState(0); // beats coded so far
   const motionOff = useMotionOff();
-  useEffect(() => { if (motionOff) { setK(n); return; } const id = setInterval(() => setK((v) => (v + 1) % (n + 2)), 1400); return () => clearInterval(id); }, [n, motionOff]);
+  const box = useRef<HTMLDivElement>(null);
+  const live = useLive(box); // the strip only codes beats while it is on screen
+  useEffect(() => { if (motionOff) { setK(n); return; } if (!live) return; const id = setInterval(() => setK((v) => (v + 1) % (n + 2)), 1400); return () => clearInterval(id); }, [n, motionOff, live]);
   const done = Math.min(k, n);
   const W = n * BEAT_W;
   const d = wavePath(s.wave, n);
   return (
-    <div className="ecg w-card w-glass [border-radius:2.17rem] [border:1.5px_solid_rgba(255,_255,_255,_0.7)] [background:linear-gradient(168deg,_rgba(255,_255,_255,_0.85)_8%,_rgba(242,_240,_255,_0.74)_92%)] [box-shadow:0_1.55rem_4.66rem_rgba(128,_70,_251,_0.35),_inset_0_1.5px_0_rgba(255,_255,_255,_0.9)] [backdrop-filter:blur(2.5rem)] [font-family:var(--f-man)] [color:#0d0c15] [padding:2.4rem]">
+    <div ref={box} className="ecg w-card w-glass [border-radius:2.17rem] [border:1.5px_solid_rgba(255,_255,_255,_0.7)] [background:linear-gradient(168deg,_rgba(255,_255,_255,_0.85)_8%,_rgba(242,_240,_255,_0.74)_92%)] [box-shadow:0_1.55rem_4.66rem_rgba(128,_70,_251,_0.35),_inset_0_1.5px_0_rgba(255,_255,_255,_0.9)] [backdrop-filter:blur(2.5rem)] [font-family:var(--f-man)] [color:#0d0c15] [padding:2.4rem]">
       <div className="ecg__head [display:flex] [justify-content:space-between] [align-items:baseline] [font-size:max(1.5rem,14px)] [color:#575568] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.8rem] [&_span_i]:[width:0.7rem] [&_span_i]:[height:0.7rem] [&_span_i]:[border-radius:50%] [&_span_i]:[background:var(--purple)] [&_span_i]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.16)] [&_span_i]:[animation:jy-pulse-p_1.4s_ease-in-out_infinite] [&_b]:[font-weight:700] [&_b]:[font-size:2.6rem] [&_b]:[color:#0d0c15] [&_b]:[font-variant-numeric:tabular-nums] [&_b_small]:[font-weight:500] [&_b_small]:[font-size:max(1.3rem,13px)] [&_b_small]:[color:#575568]"><span><i />Today’s {(s.short ?? s.name).toLowerCase()} claims</span><b>{done}<small> / {n} coded</small></b></div>
       <div className="ecg__trace [position:relative] [height:9.6rem] [margin:1.6rem_-0.4rem_0.8rem] [border-radius:1.2rem] [background-color:rgba(255,_255,_255,_0.6)] [background-image:linear-gradient(rgba(106,_65,_249,_0.08)_1px,_transparent_1px),_linear-gradient(90deg,_rgba(106,_65,_249,_0.08)_1px,_transparent_1px)] [background-size:1.2rem_1.2rem] [&_svg]:[position:absolute] [&_svg]:[inset:0.8rem_0_2.4rem] [&_svg]:[width:100%] [&_svg]:[height:calc(100%_-_3.2rem)] [&_svg]:[overflow:visible]">
         <svg viewBox={`0 0 ${W} 80`} preserveAspectRatio="none" aria-hidden>

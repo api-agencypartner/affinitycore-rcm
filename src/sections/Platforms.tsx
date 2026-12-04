@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
-import { Button, Eyebrow, Reveal, SplitWords } from '../components/ui';
+import { Button, Eyebrow, Reveal, SplitWords, useLive } from '../components/ui';
 import { ease, vp } from '../motion';
 import oracle from '../assets/ehr-oracle.png';
 import meditech from '../assets/ehr-meditech.svg';
@@ -23,7 +23,7 @@ const LOGOS = [
   { src: ecw, alt: 'eClinicalWorks', x: 1423, y: 454, w: 232, h: 92, iw: 160, depth: 0.8 },
 ];
 
-function Pill({ l, i, p }: { l: (typeof LOGOS)[number]; i: number; p: MotionValue<number> }) {
+function Pill({ l, i, p, live }: { l: (typeof LOGOS)[number]; i: number; p: MotionValue<number>; live: boolean }) {
   const y = useTransform(p, [0, 1], [`${8 * l.depth}rem`, `${-8 * l.depth}rem`]);
   const fromLeft = l.x < 960;
   return (
@@ -33,7 +33,7 @@ function Pill({ l, i, p }: { l: (typeof LOGOS)[number]; i: number; p: MotionValu
         transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.2 + i * 0.07 }}
         whileHover={{ y: -4, boxShadow: '0 1.6rem 4rem rgba(106,65,249,0.22)' }}>
         <motion.img src={l.src} alt={l.alt} style={{ width: `${l.iw / 10}rem` }}
-          animate={{ y: [0, -6, 0] }} transition={{ duration: 3 + (i % 3) * 0.7, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }} />
+          animate={live ? { y: [0, -6, 0] } : { y: 0 }} transition={live ? { duration: 3 + (i % 3) * 0.7, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 } : { duration: 0.3 }} />
       </motion.div>
     </motion.div>
   );
@@ -42,6 +42,7 @@ function Pill({ l, i, p }: { l: (typeof LOGOS)[number]; i: number; p: MotionValu
 /** `copy` / `lines` let child pages reuse the homepage fold with their own wording. */
 export function Platforms({ lines = ['Works inside the', 'systems you already use.'], copy, cta = 'Check your platform' }: { lines?: string[]; copy?: string; cta?: string } = {}) {
   const ref = useRef<HTMLElement>(null);
+  const live = useLive(ref); // the logo float loop runs only while the fold is on screen
   const { scrollYProgress: raw } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const scrollYProgress = useSpring(raw, { stiffness: 80, damping: 24, mass: 0.6 });
   const arcs = [801, 1001, 919, 1119]; // ellipse centres → edges at x≈181, 381 (left) and 1539, 1739 (right)
@@ -66,7 +67,7 @@ export function Platforms({ lines = ['Works inside the', 'systems you already us
           );
         })}
       </svg>
-      {LOGOS.map((l, i) => <Pill key={l.alt} l={l} i={i} p={scrollYProgress} />)}
+      {LOGOS.map((l, i) => <Pill key={l.alt} l={l} i={i} p={scrollYProgress} live={live} />)}
       </div>
 
       <div className="plat__center [position:absolute] [left:50%] [top:17rem] [translate:-50%_0] [width:86rem] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [gap:1.2rem] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[left:auto] [@media(max-width:_1099px)]:[top:auto] [@media(max-width:_1099px)]:[translate:none] [@media(max-width:_1099px)]:[width:100%]">

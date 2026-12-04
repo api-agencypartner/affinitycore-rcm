@@ -1,7 +1,11 @@
 import { motion } from 'motion/react';
+import { createContext, useContext, useRef } from 'react';
 import { useHomeCopy } from '../copyContext';
 import { RefreshCw, FileText, ArrowRight } from 'lucide-react';
-import { Button, CountUp, Eyebrow, SplitWords } from '../components/ui';
+import { Button, CountUp, Eyebrow, SplitWords, useLive } from '../components/ui';
+
+/** Whether the Services fold is on screen: its looping widgets (orbit, live dots) stop when it isn't. */
+const LiveCtx = createContext(true);
 import { ease, vp } from '../motion';
 import { go, goAnchor } from '../router';
 
@@ -35,15 +39,16 @@ function Link({ children, to = '#assessment' }: { children: string; to?: string 
 
 /* RCM — Visit → Claim → Paid orbit */
 function Orbit() {
+  const live = useContext(LiveCtx);
   return (
     <motion.div className="orbit [position:relative] [width:100%] [height:26.9rem] [display:grid] [place-items:center] [.svc-card>&]:[height:24rem] [.svc-card>&]:[flex-shrink:0] [.svc-card>&+div]:[margin-top:3.2rem]! [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[.svc-card>&]:[height:30rem] [@media(max-width:_1099px)]:[.svc-card>&]:[flex:none] [@media(max-width:_1099px)]:[.svc-card>&]:[margin-bottom:1.6rem] [@media(max-width:_767px)]:[.svc-card_&]:[display:none]!" variants={inner()}>
       <div className="orbit__ring [position:absolute] [width:21rem] [height:21rem] [border-radius:50%] [background:radial-gradient(circle,_#fff_55%,_#f4f1ff_100%)] [box-shadow:0_2rem_5rem_rgba(106,_65,_249,_0.1)] [border:1px_solid_#ece7ff]" />
       <div className="orbit__dash [position:absolute] [width:14.2rem] [height:14.2rem] [border-radius:50%] [border:1px_dashed_rgba(106,_65,_249,_0.45)]" />
-      <motion.div className="orbit__core [position:relative] [width:9.4rem] [height:9.4rem] [border-radius:50%] [background:var(--purple)] [color:#fff] [display:grid] [place-items:center] [box-shadow:0_1.4rem_3rem_rgba(106,_65,_249,_0.4)] [&_svg]:[width:3.5rem] [&_svg]:[height:3.5rem]" animate={{ rotate: 360 }} transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}><RefreshCw /></motion.div>
-      <motion.div className="orbit__spin [position:absolute] [width:0] [height:0] [left:50%] [top:50%]" animate={{ rotate: 360 }} transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}>
+      <motion.div className="orbit__core [position:relative] [width:9.4rem] [height:9.4rem] [border-radius:50%] [background:var(--purple)] [color:#fff] [display:grid] [place-items:center] [box-shadow:0_1.4rem_3rem_rgba(106,_65,_249,_0.4)] [&_svg]:[width:3.5rem] [&_svg]:[height:3.5rem]" animate={live ? { rotate: 360 } : { rotate: 0 }} transition={live ? { duration: 6, repeat: Infinity, ease: 'linear' } : { duration: 0 }}><RefreshCw /></motion.div>
+      <motion.div className="orbit__spin [position:absolute] [width:0] [height:0] [left:50%] [top:50%]" animate={live ? { rotate: 360 } : { rotate: 0 }} transition={live ? { duration: 24, repeat: Infinity, ease: 'linear' } : { duration: 0 }}>
         {[['Visit', -128], ['Claim', -8], ['Paid', 108]].map(([l, a]) => (
           <span key={l} className="orbit__tag [position:absolute] [left:0] [top:0] [&>span]:[display:block] [&>span]:[translate:-50%_-50%] [&>span]:[padding:0.7rem_1.6rem] [&>span]:[border-radius:3rem] [&>span]:[background:#fff] [&>span]:[border:1px_solid_#ece7ff] [&>span]:[box-shadow:0_0.6rem_1.6rem_rgba(25,_37,_51,_0.08)] [&>span]:[font-weight:500] [&>span]:[font-size:max(1.5rem,14px)] [&>span]:[white-space:nowrap]" style={{ transform: `rotate(${a}deg) translateX(10.4rem) rotate(${-(a as number)}deg)` }}>
-            <motion.span animate={{ rotate: -360 }} transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}>{l}</motion.span>
+            <motion.span animate={live ? { rotate: -360 } : { rotate: 0 }} transition={live ? { duration: 24, repeat: Infinity, ease: 'linear' } : { duration: 0 }}>{l}</motion.span>
           </span>
         ))}
       </motion.div>
@@ -87,11 +92,12 @@ function Coding() {
 
 /* Peer-to-peer: a denied case, its packet ticking ready, then approved on the call */
 function P2P() {
+  const live = useContext(LiveCtx);
   const steps = ['Criteria mapped', 'Chart evidence', 'Physician brief'];
   return (
     <motion.div className="mini mini--ar mini--p2p [position:relative] [border-radius:1.6rem] [background:#fff] [border:1px_solid_#f0edff] [box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.12)] [padding:2rem] [font-family:var(--f-man)] [.svc-card>&]:[height:24rem] [.svc-card>&]:[flex-shrink:0] [.svc-card>&+div]:[margin-top:3.2rem]! [margin:0.4rem_0_0] [@media(max-width:_1099px)]:[.svc-card>&]:[height:auto] [display:flex] [flex-direction:column] [overflow:hidden] [@media(max-width:_767px)]:[.svc-card_&]:[display:none]!" variants={inner()}>
       <div className="mini__row [display:flex] [justify-content:space-between] [align-items:flex-start]"><p className="mini__label [white-space:nowrap] [font-size:1.15rem] [letter-spacing:0.1rem] [text-transform:uppercase] [color:#3b3f4c]">Peer-to-peer · 78452</p>
-        <span className="mini__pill [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [border-radius:2rem] [border:1px_solid_#e8e5f2] [font-size:1.1rem] [color:#3b3f4c]"><motion.i className="dot [display:inline-block] [width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#18b26b]" animate={{ scale: [1, 1.6, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1.6, repeat: Infinity }} />Booked</span></div>
+        <span className="mini__pill [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [border-radius:2rem] [border:1px_solid_#e8e5f2] [font-size:1.1rem] [color:#3b3f4c]"><motion.i className="dot [display:inline-block] [width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#18b26b]" animate={live ? { scale: [1, 1.6, 1], opacity: [1, 0.5, 1] } : { scale: 1, opacity: 1 }} transition={live ? { duration: 1.6, repeat: Infinity } : { duration: 0 }} />Booked</span></div>
       <div className="mini__p2p [display:flex] [flex-direction:column] [gap:0.7rem] [margin-top:1.6rem] [.mini--p2p_&]:[gap:0.5rem] [.mini--p2p_&]:[margin-top:1.2rem]">
         {steps.map((t, i) => (
           <motion.div key={t} className="mini__p2pr [display:flex] [align-items:center] [gap:1rem] [padding:0.9rem_1.1rem] [border-radius:0.8rem] [border:1px_solid_#ecebf2] [font-size:max(1.25rem,12px)] [font-weight:500] [color:#23243a] [.mini--p2p_&]:[padding:0.65rem_1rem] [.mini--p2p_&]:[font-size:max(1.2rem,12px)]" variants={{ hidden: { opacity: 0, x: -10 }, show: { opacity: 1, x: 0, transition: { delay: 0.6 + i * 0.18, duration: 0.45 } } }}>
@@ -109,11 +115,12 @@ function P2P() {
 
 /* Denials — queue bars */
 function Denials() {
+  const live = useContext(LiveCtx);
   const rows = [['Eligibility', 24, 0.72], ['Coding', 15, 0.46], ['Authorization', 9, 0.28]] as const;
   return (
     <motion.div className="mini mini--denial [position:relative] [border-radius:1.6rem] [background:#fff] [border:1px_solid_#f0edff] [box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.12)] [font-family:var(--f-man)] [.svc-card>&]:[height:24rem] [.svc-card>&]:[flex-shrink:0] [.svc-card>&+div]:[margin-top:3.2rem]! [width:30.7rem] [align-self:center] [padding:1.8rem] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[.svc-card>&]:[height:auto] [display:flex] [flex-direction:column] [@media(max-width:_767px)]:[.svc-card_&]:[display:none]!" variants={inner()}>
       <div className="mini__row [display:flex] [justify-content:space-between] [align-items:flex-start]"><p className="mini__label [white-space:nowrap] [font-size:1.15rem] [letter-spacing:0.1rem] [text-transform:uppercase] [color:#3b3f4c]">Denial queue</p>
-        <span className="mini__pill [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [border-radius:2rem] [border:1px_solid_#e8e5f2] [font-size:1.1rem] [color:#3b3f4c]"><motion.i className="dot [display:inline-block] [width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#18b26b]" animate={{ scale: [1, 1.6, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1.6, repeat: Infinity }} />On track</span></div>
+        <span className="mini__pill [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [border-radius:2rem] [border:1px_solid_#e8e5f2] [font-size:1.1rem] [color:#3b3f4c]"><motion.i className="dot [display:inline-block] [width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#18b26b]" animate={live ? { scale: [1, 1.6, 1], opacity: [1, 0.5, 1] } : { scale: 1, opacity: 1 }} transition={live ? { duration: 1.6, repeat: Infinity } : { duration: 0 }} />On track</span></div>
       {rows.map(([l, n, w], i) => (
         <div key={l} className="mini__queue [display:flex] [align-items:center] [gap:1rem] [margin-top:1.3rem] [font-size:1.05rem] [color:#6b6f7c] [&_small]:[width:8.2rem]">
           <small>{l}</small>
@@ -137,8 +144,11 @@ function Denials() {
 
 export function Services() {
   const hc = useHomeCopy();
+  const ref = useRef<HTMLElement>(null);
+  const live = useLive(ref);
   return (
-    <section className="svc container [padding-inline:var(--gutter)] [padding-top:16rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[max-width:100vw] [@media(max-width:_1099px)]:[padding-top:10rem]" id="services">
+    <LiveCtx.Provider value={live}>
+    <section ref={ref} className="svc container [padding-inline:var(--gutter)] [padding-top:16rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[max-width:100vw] [@media(max-width:_1099px)]:[padding-top:10rem]" id="services">
       <div className="svc__head [display:flex] [justify-content:space-between] [align-items:flex-end] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start] [@media(max-width:_1099px)]:[gap:2rem]">
         <div>
           <Eyebrow>/ Services</Eyebrow>
@@ -184,5 +194,6 @@ export function Services() {
         </motion.article>
       </motion.div>
     </section>
+    </LiveCtx.Provider>
   );
 }
