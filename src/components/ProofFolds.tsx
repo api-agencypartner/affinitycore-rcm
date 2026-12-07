@@ -65,9 +65,12 @@ export function GainsList({ name }: { name: string }) {
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1100px)');
     const measure = () => {
-      if (!mq.matches || !pin.current || !head.current) { setM(null); return; }
+      if (!pin.current || !head.current) { setM(null); return; }
       const h = pin.current.offsetHeight, hh = head.current.offsetHeight, vh = window.innerHeight;
-      setM({ top: Math.max(0, (vh - h) / 2), h, hh, run: (total * STEP_VH * vh) / 100 });
+      /* desktop: centred in the viewport; tablet and phone: centred in the space under the nav (7rem),
+         so the white space while the list is pinned splits evenly above and below instead of pooling under it */
+      const nav = 7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      setM({ top: mq.matches ? Math.max(0, (vh - h) / 2) : nav + Math.max(0, (vh - nav - h) / 2), h, hh, run: (total * STEP_VH * vh) / 100 });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -113,7 +116,7 @@ export function GainsList({ name }: { name: string }) {
 
       {/* right: the rail is as tall as the steps need; the list pins inside it */}
       <div ref={rail} className="pf-gain__rail [position:relative] [@media(max-width:_1099px)]:[margin-top:3.2rem]" style={{ height: m ? m.h + m.run : `calc(100vh + ${total * STEP_VH}vh)` }}>
-        <div ref={pin} style={m ? { top: m.top } : undefined} className="pf-gain__pin [position:sticky] [top:0] [display:flex] [flex-direction:column] [justify-content:center] [gap:2rem] [@media(max-width:_1099px)]:[top:7rem] [@media(max-width:_1099px)]:[height:calc(100svh_-_7rem)] [@media(max-width:_1099px)]:[padding-top:0] [@media(max-width:_1099px)]:[justify-content:flex-start]">
+        <div ref={pin} style={m ? { top: m.top } : undefined} className="pf-gain__pin [position:sticky] [top:0] [display:flex] [flex-direction:column] [justify-content:center] [gap:2rem] [@media(max-width:_1099px)]:[top:7rem] [@media(max-width:_1099px)]:[padding-top:0] [@media(max-width:_1099px)]:[justify-content:flex-start]">
           <Meter n={n} total={total} pct={pct} className="[width:100%] [padding:1.6rem_2rem]! [gap:1rem]! [@media(min-width:_1100px)]:[display:none]!" />
 
           <div className="pf-gain__steps [position:relative] [padding-left:2.8rem]">
