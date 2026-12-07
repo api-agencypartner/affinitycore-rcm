@@ -16,6 +16,7 @@ import { Button, CountUp, useLive } from './ui';
 import { HeroCapture } from './HeroCapture';
 import { ease } from '../motion';
 import { useMotionOff } from '../motionPref';
+import hipaa from '../assets/hipaa-badge.png';
 import phoneWide from '../assets/dn-phone.jpg';
 import chartWide from '../assets/dn-chart.jpg';
 import phoneTall from '../assets/dn-phone-tall.jpg';
@@ -154,7 +155,7 @@ export function DenialHeroAura({ source }: { source: string }) {
       <div className="dha__grid [display:grid] [grid-template-columns:minmax(0,_0.95fr)_minmax(0,_1.05fr)] [gap:7.2rem] [align-items:center] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
         <div className="dha__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
           <Crumbs />
-          <motion.span className="dha__chip [align-self:flex-start] [display:inline-flex] [align-items:center] [gap:0.8rem] [padding:0.7rem_1.4rem] [border:1px_solid_#e4e1f0] [border-radius:99rem] [background:#fff] [font-size:max(1.4rem,13px)] [color:#4a4f63] [&_svg]:[color:var(--purple)]" {...up(0.25)}><ShieldCheck size={15} />HIPAA compliant · BAA with every client</motion.span>
+          <motion.span className="dha__chip [align-self:flex-start] [display:inline-flex] [align-items:center] [gap:1.2rem] [padding:0.6rem_1.8rem_0.6rem_0.6rem] [border:1px_solid_#ebe7f7] [border-radius:99rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)] [font-size:max(1.5rem,14px)] [color:#4a4f63] [&_b]:[font-weight:500] [&_b]:[color:var(--ink-2)]" {...up(0.25)}><img src={hipaa} alt="HIPAA compliant" className="[width:4.4rem] [height:4.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7]" /><span><b>HIPAA compliant</b> · BAA with every client</span></motion.span>
           <h1 className="dha__title [font-weight:500] [font-size:6.4rem] [line-height:1.04] [letter-spacing:-0.2rem] [color:var(--ink-3)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:4.4rem] [@media(max-width:_640px)]:[font-size:4rem]">
             <motion.span className="[display:block]" {...up(0.3)}>Denied isn’t done.</motion.span>
             <motion.span className="[display:block] [color:var(--purple)]" {...up(0.42)}>We work it back to paid.</motion.span>

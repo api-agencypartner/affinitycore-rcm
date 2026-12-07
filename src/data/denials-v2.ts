@@ -12,39 +12,40 @@ export type DecoderRow = {
   /** What the payer is saying, in plain words */ means: string;
   /** What we do, 3 short steps */ fix: [string, string, string];
   route: 'Corrected claim' | 'Appeal' | 'Appeal or bill patient' | 'Contract dispute';
+  /** Illustrative remittance line: CPT, what it is, billed, paid */ line: [string, string, number, number];
 };
 
 export const DECODER: { eyebrow: string; lines: string[]; lead: string; rows: DecoderRow[]; note: string } = {
   eyebrow: '/ Denials we work',
   lines: ['Every reason code,', 'worked a different way.'],
-  lead: 'A denial is a sentence in the payer’s own shorthand. These are the ones we see most on physician claims, and what we do with each one.',
+  lead: 'A denial arrives as a code on the remittance. Pick a line to see what the payer is really saying, and what we do about it.',
   rows: [
     { code: 'CO-197', kind: 'Authorization', label: 'Prior auth missing',
       means: 'The payer says it never received an approval for this service.',
-      fix: ['Find the auth in your EHR or the payer portal', 'Attach it and request reprocessing', 'Request a retro-auth if none exists'], route: 'Corrected claim' },
+      fix: ['Find the auth in your EHR or the payer portal', 'Attach it and request reprocessing', 'Request a retro-auth if none exists'], route: 'Corrected claim' , line: ['93306', 'Echo, complete', 1240, 0] },
     { code: 'CO-16', kind: 'Missing info', label: 'Claim incomplete',
       means: 'Something the payer needs is missing or invalid, like an NPI, a referral or a date.',
-      fix: ['Read the remark code to find the field', 'Correct it at the source in your PM system', 'Resubmit the same day'], route: 'Corrected claim' },
+      fix: ['Read the remark code to find the field', 'Correct it at the source in your PM system', 'Resubmit the same day'], route: 'Corrected claim' , line: ['99214', 'Office visit', 186, 0] },
     { code: 'CO-50', kind: 'Medical necessity', label: 'Not medically necessary',
       means: 'The payer doesn’t think the record supports doing this service.',
-      fix: ['Pull the note, orders and history', 'Write the appeal against the payer’s own policy', 'Set up a peer-to-peer if the physician is needed'], route: 'Appeal' },
+      fix: ['Pull the note, orders and history', 'Write the appeal against the payer’s own policy', 'Set up a peer-to-peer if the physician is needed'], route: 'Appeal' , line: ['72148', 'MRI lumbar spine', 1050, 0] },
     { code: 'CO-97', kind: 'Bundling', label: 'Paid inside another service',
       means: 'The payer folded this line into another one billed on the same day.',
-      fix: ['Check the NCCI edit pair', 'Add modifier 59 or 25 only where the note supports it', 'Appeal with the documentation when it was distinct'], route: 'Appeal' },
+      fix: ['Check the NCCI edit pair', 'Add modifier 59 or 25 only where the note supports it', 'Appeal with the documentation when it was distinct'], route: 'Appeal' , line: ['20610', 'Knee injection', 210, 0] },
     { code: 'CO-29', kind: 'Timely filing', label: 'Filed too late',
       means: 'The payer says the claim arrived after its filing limit.',
-      fix: ['Find proof of the first clean submission', 'Appeal with the clearinghouse acceptance report', 'Fix the hold that made it late'], route: 'Appeal' },
+      fix: ['Find proof of the first clean submission', 'Appeal with the clearinghouse acceptance report', 'Fix the hold that made it late'], route: 'Appeal' , line: ['99204', 'New patient visit', 310, 0] },
     { code: 'CO-27', kind: 'Eligibility', label: 'Coverage ended',
       means: 'The patient’s plan wasn’t active on the date of service.',
-      fix: ['Re-run eligibility for that date', 'Bill the right primary or secondary plan', 'Move it to patient balance if nothing applies'], route: 'Appeal or bill patient' },
+      fix: ['Re-run eligibility for that date', 'Bill the right primary or secondary plan', 'Move it to patient balance if nothing applies'], route: 'Appeal or bill patient' , line: ['80053', 'Metabolic panel', 38, 0] },
     { code: 'CO-18', kind: 'Duplicate', label: 'Billed twice',
       means: 'The payer thinks it already received this exact claim.',
-      fix: ['Check whether the first claim paid', 'If it’s a separate service, resubmit with the right modifier', 'Void the true duplicate'], route: 'Corrected claim' },
+      fix: ['Check whether the first claim paid', 'If it’s a separate service, resubmit with the right modifier', 'Void the true duplicate'], route: 'Corrected claim' , line: ['93000', 'ECG', 74, 0] },
     { code: 'Paid low', kind: 'Underpayment', label: 'Paid under your contract',
       means: 'No denial code at all: the claim paid, just less than your contracted rate.',
-      fix: ['Compare every ERA line to your fee schedule', 'Dispute the short payment with the contract attached', 'Track the payer until the rate is fixed'], route: 'Contract dispute' },
+      fix: ['Compare every ERA line to your fee schedule', 'Dispute the short payment with the contract attached', 'Track the payer until the rate is fixed'], route: 'Contract dispute' , line: ['99215', 'Office visit, high', 260, 148] },
   ],
-  note: 'Codes are standard claim adjustment reason codes. Exact handling depends on the payer’s policy.',
+  note: 'Illustrative remittance. Codes are standard claim adjustment reason codes; exact handling depends on the payer’s policy.',
 };
 
 /* ---------- Specialty lens: where each specialty's claims get denied ---------- */

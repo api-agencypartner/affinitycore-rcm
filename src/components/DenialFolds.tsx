@@ -37,46 +37,75 @@ export function DenialDecoder() {
   const [i, setI] = useState(0);
   const row = d.rows[i];
   const off = useMotionOff();
+  const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+  const billed = d.rows.reduce((a, r) => a + r.line[2], 0), paid = d.rows.reduce((a, r) => a + r.line[3], 0);
   return (
     <section className={`dcd ${SEC}`} id="denials-we-work">
-      <div className="dcd__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:end] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:2rem]">
-        <div className="[display:flex] [flex-direction:column] [gap:2rem]"><Eyebrow>{d.eyebrow}</Eyebrow><SplitWords className={H2} lines={d.lines} /></div>
-        <p className={`${LEAD} [max-width:56rem]`}>{d.lead}</p>
+      <div className="dcd__head [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [gap:2rem]">
+        <Eyebrow>{d.eyebrow}</Eyebrow>
+        <SplitWords className={H2} lines={d.lines} />
+        <p className={`${LEAD} [max-width:66rem] [text-wrap:balance]`}>{d.lead}</p>
       </div>
-      <div className="dcd__body [display:grid] [grid-template-columns:minmax(0,_0.9fr)_minmax(0,_1.1fr)] [gap:2.4rem] [margin-top:6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[margin-top:4rem]">
-        <div className="dcd__list [display:flex] [flex-direction:column] [gap:0.4rem] [@media(max-width:_1099px)]:[flex-direction:row] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[gap:0.8rem] [@media(max-width:_1099px)]:[margin-inline:-2rem] [@media(max-width:_1099px)]:[padding:0.4rem_2rem] [@media(max-width:_1099px)]:[scrollbar-width:none] [@media(max-width:_1099px)]:[&::-webkit-scrollbar]:[display:none]" role="tablist" aria-label="Denial reason codes">
-          {d.rows.map((r, k) => (
-            <button key={r.code} type="button" role="tab" aria-selected={k === i} aria-controls="dcd-panel"
-              onClick={(e) => { setI(k); centre(e.currentTarget); }}
-              className={`dcd__code [position:relative] [display:grid] [grid-template-columns:11rem_minmax(0,_1fr)_auto] [align-items:center] [gap:1.6rem] [padding:1.8rem_2rem] [border-radius:1.6rem] [text-align:left] [transition:background_0.35s,_color_0.35s] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:2px] [@media(max-width:_1099px)]:[flex:0_0_auto] [@media(max-width:_1099px)]:[grid-template-columns:auto] [@media(max-width:_1099px)]:[gap:0.2rem] [@media(max-width:_1099px)]:[padding:1.2rem_1.8rem] [@media(max-width:_1099px)]:[border:1px_solid_#e6e1f7] ${k === i ? '[background:var(--ink-2)] [color:#fff] [@media(max-width:_1099px)]:[border-color:var(--ink-2)]' : '[background:transparent] [color:var(--ink-2)] [&:hover]:[background:var(--panel)]'}`}>
-              <b className={`${MONO} [font-weight:500] [font-size:max(1.7rem,15px)] [letter-spacing:0.02em] ${k === i ? '[color:#cbbdff]' : '[color:var(--purple)]'}`}>{r.code}</b>
-              <span className="[font-size:max(1.8rem,15px)] [white-space:nowrap]">{r.label}</span>
-              <ArrowRight size={18} aria-hidden className={`[transition:opacity_0.3s,_transform_0.3s] [@media(max-width:_1099px)]:[display:none] ${k === i ? '[opacity:1]' : '[opacity:0] [transform:translateX(-0.6rem)]'}`} />
-            </button>
-          ))}
+      <div className="dcd__desk [position:relative] [margin-top:6rem] [padding:6rem] [border-radius:3.2rem] [background:var(--soft-bg,_#f6f3ff)] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_0.95fr)] [gap:4.8rem] [align-items:center] [overflow:hidden] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding:2.4rem_1.6rem] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:4rem]">
+        {/* The remittance: paper, mono, one line per denial */}
+        <div className="dcd__era [position:relative] [background:#fff] [border-radius:1.6rem] [padding:3.2rem_3.2rem_2.4rem] [box-shadow:0_4rem_10rem_-3rem_rgba(57,28,160,.28),0_0.6rem_1.6rem_rgba(57,28,160,.06)] [rotate:-1.2deg] [@media(max-width:_1099px)]:[rotate:none] [@media(max-width:_1099px)]:[padding:2rem_1.4rem_1.6rem]">
+          <div className="[display:flex] [align-items:flex-start] [justify-content:space-between] [gap:1.6rem] [padding-bottom:2rem] [border-bottom:2px_solid_var(--ink-2)]">
+            <div>
+              <b className="[display:block] [font-weight:600] [font-size:max(2rem,16px)] [color:var(--ink-2)]">Remittance advice</b>
+              <span className={`${MONO} [display:block] [margin-top:0.6rem] [font-size:max(1.2rem,11px)] [color:#7a7e8e]`}>Payer: Aetna · ERA 835 · Check 004418</span>
+            </div>
+            <span className={`${MONO} [font-size:max(1.2rem,11px)] [color:#7a7e8e] [text-align:right] [@media(max-width:_640px)]:[display:none]`}>Sample Cardiology Group<br />NPI 1234567893</span>
+          </div>
+          <div className={`${MONO} [display:grid] [grid-template-columns:8rem_minmax(0,_1fr)_9rem_9rem_10rem] [gap:1.2rem] [padding:1.4rem_1.2rem_1rem] [font-size:max(1.1rem,10px)] [color:#9a98ab] [@media(max-width:_640px)]:[grid-template-columns:6.4rem_minmax(0,_1fr)_8.4rem] [@media(max-width:_640px)]:[&>:nth-child(3)]:[display:none] [@media(max-width:_640px)]:[&>:nth-child(4)]:[display:none]`} aria-hidden>
+            <span>CPT</span><span>Service</span><span className="[text-align:right]">Billed</span><span className="[text-align:right]">Paid</span><span className="[text-align:right]">Adj. code</span>
+          </div>
+          <ul className="[list-style:none]" role="tablist" aria-label="Denied lines on the remittance">
+            {d.rows.map((r, k) => {
+              const on = k === i;
+              return (
+                <li key={r.code} role="presentation">
+                  <button type="button" role="tab" aria-selected={on} aria-controls="dcd-panel" onClick={() => setI(k)} onMouseEnter={() => setI(k)}
+                    className={`dcd__line ${MONO} [position:relative] [width:100%] [display:grid] [grid-template-columns:8rem_minmax(0,_1fr)_9rem_9rem_10rem] [gap:1.2rem] [align-items:center] [padding:1.3rem_1.2rem] [border-radius:1rem] [text-align:left] [font-size:max(1.4rem,12px)] [letter-spacing:0.02em]! [text-transform:none]! [border-top:1px_dashed_#e6e1f2] [transition:background_0.3s,_color_0.3s] [&:focus-visible]:[outline:2px_solid_var(--purple)] [@media(max-width:_640px)]:[grid-template-columns:6.4rem_minmax(0,_1fr)_8.4rem] [@media(max-width:_640px)]:[&>:nth-child(3)]:[display:none] [@media(max-width:_640px)]:[&>:nth-child(4)]:[display:none] ${on ? '[background:#f1ecff] [color:var(--ink-2)] [border-top-color:transparent]' : '[color:#4a4f63] [&:hover]:[background:#faf9ff]'}`}>
+                      <span>{r.line[0]}</span>
+                      <span className="[font-family:var(--f-sans)] [letter-spacing:0] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{r.line[1]}</span>
+                      <span className="[text-align:right]">{usd(r.line[2])}</span>
+                      <span className={`[text-align:right] ${r.line[3] === 0 ? '[color:#c2405a]' : ''}`}>{usd(r.line[3])}</span>
+                      <span className="[justify-self:end]"><span className={`[display:inline-block] [padding:0.4rem_0.9rem] [border-radius:0.6rem] [font-weight:500] [white-space:nowrap] [transition:background_0.3s,_color_0.3s] ${on ? '[background:var(--purple)] [color:#fff]' : '[background:#f3f1f9] [color:var(--ink-2)]'}`}>{r.code}</span></span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className={`${MONO} [display:flex] [justify-content:space-between] [gap:1.6rem] [margin-top:1rem] [padding:1.6rem_1.2rem_0] [border-top:2px_solid_var(--ink-2)] [font-size:max(1.3rem,12px)] [color:var(--ink-2)]`}>
+            <span>Total billed {usd(billed)}</span><span>Paid {usd(paid)}</span>
+          </div>
         </div>
-        <div id="dcd-panel" role="tabpanel" aria-live="polite" className="dcd__panel [position:relative] [overflow:hidden] [border-radius:3.2rem] [background:var(--navy)] [color:#fff] [padding:4.8rem] [min-height:52rem] [isolation:isolate] [@media(max-width:_1099px)]:[padding:3.2rem_2.4rem] [@media(max-width:_1099px)]:[min-height:0] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[right:-16rem] [&::before]:[top:-16rem] [&::before]:[width:52rem] [&::before]:[height:52rem] [&::before]:[border-radius:50%] [&::before]:[z-index:-1] [&::before]:[background:radial-gradient(circle,rgba(138,107,255,.45),transparent_65%)]">
+
+        {/* The translation */}
+        <div id="dcd-panel" role="tabpanel" aria-live="polite" className="dcd__read [min-height:46rem] [@media(max-width:_1099px)]:[min-height:0]">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={row.code} initial={off ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={off ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: ease.out }}
-              className="[display:flex] [flex-direction:column] [height:100%]">
-              <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [flex-wrap:wrap]">
-                <span className={`${MONO} [font-size:max(1.3rem,12px)] [color:#b9a8ff]`}>{row.kind}</span>
-                <span className="[padding:0.8rem_1.4rem] [border-radius:99rem] [background:rgba(255,255,255,.1)] [border:1px_solid_rgba(255,255,255,.18)] [font-size:max(1.4rem,13px)]">{row.route}</span>
+            <motion.div key={row.code} initial={off ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={off ? undefined : { opacity: 0, x: -8 }} transition={{ duration: 0.45, ease: ease.out }}>
+              <div className="[display:flex] [align-items:center] [gap:1.2rem] [flex-wrap:wrap]">
+                <span className={`${MONO} [padding:0.6rem_1.2rem] [border-radius:0.8rem] [background:var(--ink-2)] [color:#fff] [font-size:max(1.4rem,13px)]`}>{row.code}</span>
+                <span className={`${MONO} [font-size:max(1.3rem,12px)] [color:var(--purple)]`}>{row.kind}</span>
               </div>
-              <b className={`${MONO} [display:block] [margin-top:2.4rem] [font-weight:400] [font-size:8.8rem] [line-height:1] [letter-spacing:-0.02em] [@media(max-width:_640px)]:[font-size:5.6rem]`}>{row.code}</b>
-              <p className="[margin-top:2rem] [font-size:max(2.4rem,18px)] [line-height:1.35] [color:#fff] [max-width:52rem]">{row.means}</p>
-              <ol className="[list-style:none] [margin-top:auto] [padding-top:4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
+              <p className="[margin-top:2.4rem] [font-weight:500] [font-size:4rem] [line-height:1.15] [letter-spacing:-0.1rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3rem]">“{row.means}”</p>
+              <ol className="[list-style:none] [position:relative] [margin-top:3.6rem] [display:flex] [flex-direction:column] [gap:2rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[left:1.5rem] [&::before]:[top:1.6rem] [&::before]:[bottom:1.6rem] [&::before]:[width:2px] [&::before]:[background:#ddd4ff]">
                 {row.fix.map((f, k) => (
-                  <li key={f} className="[padding:2rem] [border-radius:1.8rem] [background:rgba(255,255,255,.07)] [border:1px_solid_rgba(255,255,255,.12)] [font-size:max(1.6rem,15px)] [line-height:1.45] [color:rgba(255,255,255,.9)]">
-                    <span className="[display:grid] [place-items:center] [width:2.8rem] [height:2.8rem] [margin-bottom:1.4rem] [border-radius:50%] [background:var(--purple)] [font-size:max(1.3rem,12px)] [font-weight:600]">{k + 1}</span>{f}
+                  <li key={f} className="[position:relative] [display:flex] [align-items:center] [gap:1.6rem] [font-size:max(1.8rem,16px)] [line-height:1.4] [color:var(--ink-2)]">
+                    <span className="[flex:none] [display:grid] [place-items:center] [width:3.2rem] [height:3.2rem] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)] [color:var(--purple)] [font-size:max(1.3rem,12px)] [font-weight:600]">{k + 1}</span>{f}
                   </li>
                 ))}
               </ol>
+              <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [flex-wrap:wrap] [margin-top:3.6rem] [padding-top:2.4rem] [border-top:1px_solid_#e3ddf6]">
+                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">Route: <b className="[font-weight:500] [color:var(--ink-2)]">{row.route}</b></span>
+                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">At stake: <b className="[font-weight:500] [color:var(--purple)]">{usd(row.line[2] - row.line[3])}</b></span>
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
       </div>
-      <p className="dcd__note [margin-top:2rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{d.note}</p>
+      <p className="dcd__note [margin-top:2rem] [text-align:center] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{d.note}</p>
     </section>
   );
 }
