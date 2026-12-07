@@ -26,3 +26,4 @@ These lines were marked “[Confirm with Affinity Core]” on the live site. The
 - First-30-days timeline (BAA + logins in days 1–3, backlog sorted week 1, first appeals week 2, root-cause report day 30). Confirm it matches onboarding.
 - Hero widgets are illustrative: 92% overturned, "↑ 6 pts this quarter", $48,210 recovered this month.
 - Proof band on the same page (`PROOF` in `src/data/denials-v2.ts`): 38% fewer denials in 90 days, $212K backlog recovered in a quarter, 14 days denial to paid. Placeholders, shown with an "Illustrative figures" note. Replace with real client results.
+- SEO pass on the same page (`DENIAL_SEO` in `src/data/denials-v2.ts`): four answer-first FAQs cite Experian Health State of Claims 2026 (40% / 14%), CMS (120-day Medicare redetermination) and MGMA via AAFP (~$25 rework, more than half never reworked). The "under 5%" healthy-rate line is a common industry benchmark, not a single source.

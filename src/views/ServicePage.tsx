@@ -26,6 +26,7 @@ import fluted from '../assets/fluted-frost.jpg';
 import { ClaimFocus } from '../components/ClaimFocus';
 import { DenialHeroAura, DenialHeroPomio } from '../components/DenialHeroes';
 import { DenialDecoder, SpecialtyLens, DenialEngage, DenialProof } from '../components/DenialFolds';
+import { DENIAL_SEO } from '../data/denials-v2';
 import { EhrWall } from '../components/CardiologyV2';
 import { Compare } from '../components/Compare';
 import { RCM_COMPARE } from '../data/compare';
@@ -497,5 +498,8 @@ export function DenialHeroPage({ v }: { v: 'aura' | 'pomio' }) {
   const slug = 'denial-management';
   const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
   const source = `service:${slug}-${v}`;
-  return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: v === 'aura' ? <DenialHeroAura source={source} /> : <DenialHeroPomio />, denialsV2: v === 'aura' }} />;
+  if (v === 'pomio') return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: <DenialHeroPomio /> }} />;
+  const base = copy.faqs ?? searchFaqs({ name: s.name, kind: 'service', faqs: s.faqs });
+  return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: <DenialHeroAura source={source} />, denialsV2: true,
+    title: DENIAL_SEO.title, workTitle: DENIAL_SEO.workTitle, faqs: [...DENIAL_SEO.faqs, ...base] }} />;
 }

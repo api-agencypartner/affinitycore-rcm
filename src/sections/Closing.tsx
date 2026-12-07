@@ -47,14 +47,11 @@ export function FAQ({ items = FAQS, eyebrow = '/ FAQs', lines = ['Questions prac
                   <span>{q}</span>
                   <motion.span className="faq__icon [display:grid] [&_svg]:[width:2.4rem] [&_svg]:[height:2.4rem]" animate={{ rotate: isOpen ? 45 : 0, color: isOpen ? '#6a41f9' : '#192533' }} transition={{ duration: 0.35, ease: ease.out }}><Plus /></motion.span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div className="faq__a [overflow:hidden] [&_p]:[padding-top:2.4rem] [&_p]:[max-width:78.2rem] [&_p]:[font-size:max(1.8rem,16px)] [&_p]:[line-height:2.9rem] [&_p]:[color:var(--navy)] [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6]" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: ease.out }}>
-                      <motion.p initial={{ y: -8 }} animate={{ y: 0 }} exit={{ y: -8 }} transition={{ duration: 0.45, ease: ease.out }}>{a}</motion.p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* SEO/AEO: every answer is in the server HTML; closed answers collapse to 0 height and are hidden from AT */}
+                <motion.div className="faq__a [overflow:hidden] [&_p]:[padding-top:2.4rem] [&_p]:[max-width:78.2rem] [&_p]:[font-size:max(1.8rem,16px)] [&_p]:[line-height:2.9rem] [&_p]:[color:var(--navy)] [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6]" initial={false} animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                  transition={{ duration: 0.45, ease: ease.out }} aria-hidden={!isOpen} inert={!isOpen || undefined} style={{ height: isOpen ? 'auto' : 0 }}>
+                  <p>{a}</p>
+                </motion.div>
               </motion.li>
             );
           })}

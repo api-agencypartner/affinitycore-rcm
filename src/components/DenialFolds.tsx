@@ -91,26 +91,47 @@ export function DenialDecoder() {
 
         {/* The translation */}
         <div id="dcd-panel" role="tabpanel" aria-live="polite" className="dcd__read [min-height:46rem] [@media(max-width:_1099px)]:[min-height:0]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={row.code} initial={off ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={off ? undefined : { opacity: 0, x: -8 }} transition={{ duration: 0.45, ease: ease.out }}>
+          {d.rows.map((r, k) => k === i ? (
+            <motion.div key={r.code} id={`dcd-${k}`} initial={off ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: ease.out }}>
               <div className="[display:flex] [align-items:center] [gap:1.2rem] [flex-wrap:wrap]">
-                <span className={`${MONO} [padding:0.6rem_1.2rem] [border-radius:0.8rem] [background:var(--ink-2)] [color:#fff] [font-size:max(1.4rem,13px)]`}>{row.code}</span>
-                <span className={`${MONO} [font-size:max(1.3rem,12px)] [color:var(--purple)]`}>{row.kind}</span>
+                <span className={`${MONO} [padding:0.6rem_1.2rem] [border-radius:0.8rem] [background:var(--ink-2)] [color:#fff] [font-size:max(1.4rem,13px)]`}>{r.code}</span>
+                <span className={`${MONO} [font-size:max(1.3rem,12px)] [color:var(--purple)]`}>{r.kind}</span>
               </div>
-              <p className="[margin-top:2.4rem] [font-weight:500] [font-size:4rem] [line-height:1.15] [letter-spacing:-0.1rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3rem]">“{row.means}”</p>
+              <p className="[margin-top:2.4rem] [font-weight:500] [font-size:4rem] [line-height:1.15] [letter-spacing:-0.1rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3rem]">“{r.means}”</p>
               <ol className="[list-style:none] [position:relative] [margin-top:3.6rem] [display:flex] [flex-direction:column] [gap:2rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[left:1.5rem] [&::before]:[top:1.6rem] [&::before]:[bottom:1.6rem] [&::before]:[width:2px] [&::before]:[background:#ddd4ff]">
-                {row.fix.map((f, k) => (
+                {r.fix.map((f, k) => (
                   <li key={f} className="[position:relative] [display:flex] [align-items:center] [gap:1.6rem] [font-size:max(1.8rem,16px)] [line-height:1.4] [color:var(--ink-2)]">
                     <span className="[flex:none] [display:grid] [place-items:center] [width:3.2rem] [height:3.2rem] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)] [color:var(--purple)] [font-size:max(1.3rem,12px)] [font-weight:600]">{k + 1}</span>{f}
                   </li>
                 ))}
               </ol>
               <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [flex-wrap:wrap] [margin-top:3.6rem] [padding-top:2.4rem] [border-top:1px_solid_#e3ddf6]">
-                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">Route: <b className="[font-weight:500] [color:var(--ink-2)]">{row.route}</b></span>
-                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">At stake: <b className="[font-weight:500] [color:var(--purple)]">{usd(row.line[2] - row.line[3])}</b></span>
+                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">Route: <b className="[font-weight:500] [color:var(--ink-2)]">{r.route}</b></span>
+                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">At stake: <b className="[font-weight:500] [color:var(--purple)]">{usd(r.line[2] - r.line[3])}</b></span>
+                {r.rel && <Link to={r.rel[1]} className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]">{r.rel[0]} <ArrowUpRight size={15} /></Link>}
               </div>
             </motion.div>
-          </AnimatePresence>
+          ) : (
+            <div key={r.code} id={`dcd-${k}`} className="[display:none]">
+              <div className="[display:flex] [align-items:center] [gap:1.2rem] [flex-wrap:wrap]">
+                <span className={`${MONO} [padding:0.6rem_1.2rem] [border-radius:0.8rem] [background:var(--ink-2)] [color:#fff] [font-size:max(1.4rem,13px)]`}>{r.code}</span>
+                <span className={`${MONO} [font-size:max(1.3rem,12px)] [color:var(--purple)]`}>{r.kind}</span>
+              </div>
+              <p className="[margin-top:2.4rem] [font-weight:500] [font-size:4rem] [line-height:1.15] [letter-spacing:-0.1rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3rem]">“{r.means}”</p>
+              <ol className="[list-style:none] [position:relative] [margin-top:3.6rem] [display:flex] [flex-direction:column] [gap:2rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[left:1.5rem] [&::before]:[top:1.6rem] [&::before]:[bottom:1.6rem] [&::before]:[width:2px] [&::before]:[background:#ddd4ff]">
+                {r.fix.map((f, k) => (
+                  <li key={f} className="[position:relative] [display:flex] [align-items:center] [gap:1.6rem] [font-size:max(1.8rem,16px)] [line-height:1.4] [color:var(--ink-2)]">
+                    <span className="[flex:none] [display:grid] [place-items:center] [width:3.2rem] [height:3.2rem] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)] [color:var(--purple)] [font-size:max(1.3rem,12px)] [font-weight:600]">{k + 1}</span>{f}
+                  </li>
+                ))}
+              </ol>
+              <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [flex-wrap:wrap] [margin-top:3.6rem] [padding-top:2.4rem] [border-top:1px_solid_#e3ddf6]">
+                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">Route: <b className="[font-weight:500] [color:var(--ink-2)]">{r.route}</b></span>
+                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">At stake: <b className="[font-weight:500] [color:var(--purple)]">{usd(r.line[2] - r.line[3])}</b></span>
+                {r.rel && <Link to={r.rel[1]} className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]">{r.rel[0]} <ArrowUpRight size={15} /></Link>}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       <p className="dcd__note [margin-top:2rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{d.note}</p>
@@ -161,26 +182,39 @@ export function SpecialtyLens() {
         </div>
         <div className="spl__stage [position:relative] [min-height:60rem] [height:100%] [border-radius:3.2rem] [overflow:hidden] [background:#e9e5f6] [isolation:isolate] [@media(max-width:_1099px)]:[height:56rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_640px)]:[height:52rem]">
           <AnimatePresence initial={false}>
-            <motion.img key={s.slug} src={specialtyPhoto(s.slug)} alt="" aria-hidden
+            <motion.img key={s.slug} src={specialtyPhoto(s.slug)} alt={`${s.name} practice`}
               className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [z-index:-1]"
               initial={off ? false : { opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: ease.out }} />
           </AnimatePresence>
           <div className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(180deg,rgba(17,22,69,0)_35%,rgba(17,22,69,.55))]" aria-hidden />
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={s.slug} className="spl__card [position:absolute] [left:2.4rem] [right:2.4rem] [bottom:2.4rem] [padding:2.8rem] [border-radius:2.4rem] [color:#fff] [background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08))] [backdrop-filter:blur(2rem)_saturate(160%)] [-webkit-backdrop-filter:blur(2rem)_saturate(160%)] [border:1px_solid_rgba(255,255,255,.35)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.45),0_3rem_6rem_-2rem_rgba(10,5,40,.5)] [@media(max-width:_640px)]:[padding:2rem] [@media(max-width:_640px)]:[left:1.2rem] [@media(max-width:_640px)]:[right:1.2rem] [@media(max-width:_640px)]:[bottom:1.2rem]"
-              initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={off ? undefined : { opacity: 0, y: 8 }} transition={{ duration: 0.45, ease: ease.out }}>
+          {list.map((x, k) => k === i ? (
+            <motion.div key={x.slug} className="spl__card [position:absolute] [left:2.4rem] [right:2.4rem] [bottom:2.4rem] [padding:2.8rem] [border-radius:2.4rem] [color:#fff] [background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08))] [backdrop-filter:blur(2rem)_saturate(160%)] [-webkit-backdrop-filter:blur(2rem)_saturate(160%)] [border:1px_solid_rgba(255,255,255,.35)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.45),0_3rem_6rem_-2rem_rgba(10,5,40,.5)] [@media(max-width:_640px)]:[padding:2rem] [@media(max-width:_640px)]:[left:1.2rem] [@media(max-width:_640px)]:[right:1.2rem] [@media(max-width:_640px)]:[bottom:1.2rem]"
+              initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: ease.out }}>
               <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem]">
-                <b className="[font-weight:500] [font-size:max(2.8rem,20px)] [letter-spacing:-0.04rem]">{s.name}</b>
-                <button type="button" onClick={() => go(`/specialties/${s.slug}`)} aria-label={`${s.name} billing`} className="[flex:none] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
+                <b className="[font-weight:500] [font-size:max(2.8rem,20px)] [letter-spacing:-0.04rem]">{x.name}</b>
+                <button type="button" onClick={() => go(`/specialties/${x.slug}`)} aria-label={`${x.name} billing`} className="[flex:none] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
               </div>
-              <p className="[margin-top:1.2rem] [font-size:max(1.7rem,15px)] [line-height:1.5] [color:rgba(255,255,255,.92)] [max-width:56rem]">{s.watch}</p>
+              <p className="[margin-top:1.2rem] [font-size:max(1.7rem,15px)] [line-height:1.5] [color:rgba(255,255,255,.92)] [max-width:56rem]">{x.watch}</p>
               <div className="[display:flex] [flex-wrap:wrap] [gap:0.8rem] [margin-top:2rem]">
-                {s.codes.map(([c, t]) => (
+                {x.codes.map(([c, t]) => (
                   <span key={c} className="[display:inline-flex] [align-items:center] [gap:0.8rem] [padding:0.7rem_1.2rem] [border-radius:99rem] [background:rgba(255,255,255,.14)] [border:1px_solid_rgba(255,255,255,.22)] [font-size:max(1.4rem,13px)]"><b className={`${MONO} [font-weight:500]`}>{c}</b><span className="[opacity:0.85] [@media(max-width:_480px)]:[display:none]">{t}</span></span>
                 ))}
               </div>
             </motion.div>
-          </AnimatePresence>
+          ) : (
+            <div key={x.slug} className="[display:none]">
+              <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem]">
+                <b className="[font-weight:500] [font-size:max(2.8rem,20px)] [letter-spacing:-0.04rem]">{x.name}</b>
+                <button type="button" onClick={() => go(`/specialties/${x.slug}`)} aria-label={`${x.name} billing`} className="[flex:none] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
+              </div>
+              <p className="[margin-top:1.2rem] [font-size:max(1.7rem,15px)] [line-height:1.5] [color:rgba(255,255,255,.92)] [max-width:56rem]">{x.watch}</p>
+              <div className="[display:flex] [flex-wrap:wrap] [gap:0.8rem] [margin-top:2rem]">
+                {x.codes.map(([c, t]) => (
+                  <span key={c} className="[display:inline-flex] [align-items:center] [gap:0.8rem] [padding:0.7rem_1.2rem] [border-radius:99rem] [background:rgba(255,255,255,.14)] [border:1px_solid_rgba(255,255,255,.22)] [font-size:max(1.4rem,13px)]"><b className={`${MONO} [font-weight:500]`}>{c}</b><span className="[opacity:0.85] [@media(max-width:_480px)]:[display:none]">{t}</span></span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
