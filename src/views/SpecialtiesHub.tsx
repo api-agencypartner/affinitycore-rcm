@@ -6,7 +6,7 @@ import { WhySpecialty } from '../components/WhySpecialty';
 import { StatesFold } from '../sections/StatesFold';
 import { HomeCopyCtx } from '../copyContext';
 import { HOME_V2 } from '../data/copy-v2/home';
-import { ArrowRight, BookOpen, Check, CheckCircle2, X, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, CheckCircle2, X, Search, Phone } from 'lucide-react';
 import { Button, Eyebrow, Reveal, SplitWords, CountUp } from '../components/ui';
 import { ScrollArrows } from '../components/ScrollArrows';
 import { CTA, FAQ } from '../sections/Closing';
@@ -185,16 +185,12 @@ function Index({ v2 }: { v2: boolean }) {
             </motion.ul>
           </div>
         ))}
-        {q && !shown.length && (
-          <div className="xi__empty [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [padding:4rem_0] [border-top:1px_solid_#ece8f7] [font-size:max(2rem,16px)] [color:#4a4f63] [&_b]:[font-weight:500] [&_b]:[color:var(--ink-2)] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start]">
-            <p><b>No match for “{q}”.</b> We bill for more specialties than we list here.</p>
-            <Link to="#assessment" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">Ask us about yours <ArrowRight size={18} /></Link>
-          </div>
-        )}
       </div>
       <Reveal className="xi__foot [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [margin-top:2.4rem] [padding-top:3.2rem] [border-top:1px_solid_#ece8f7] [font-size:max(2rem,16px)] [color:var(--ink-2)] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start]">
         <p>Don’t see yours? We likely bill for it.</p>
-        <Link to="#assessment" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">Ask us on a free call <ArrowRight size={18} /></Link>
+        <p className="xi__call [display:inline-flex] [align-items:center] [flex-wrap:wrap] [gap:1.2rem_2rem] [font-size:max(1.8rem,16px)] [color:#4a4f63]">Ask us on a free call
+          <a href="tel:+12148512698" className="xi__tel [display:inline-flex] [align-items:center] [gap:1rem] [font-weight:500] [color:var(--purple)] [transition:color_0.3s] [&:hover]:[color:var(--ink-2)] [&_i]:[display:grid] [&_i]:[place-items:center] [&_i]:[width:4rem] [&_i]:[height:4rem] [&_i]:[border-radius:50%] [&_i]:[background:var(--lav)] [&_i]:[border:1px_solid_var(--lav-border)] [&_i]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_i]:[transform:rotate(-12deg)]"><i aria-hidden="true"><Phone size={18} /></i>214-851-2698</a>
+        </p>
       </Reveal>
     </section>
   );
