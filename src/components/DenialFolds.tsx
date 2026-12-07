@@ -16,6 +16,7 @@ import { useMotionOff, isMotionOff } from '../motionPref';
 import { DECODER, ENGAGE, SPECIALTY_LENS, PROOF } from '../data/denials-v2';
 import { SPECIALTIES } from '../data/specialties';
 import { specialtyPhoto } from '../data/sp-photos';
+import { Form } from './ClaimXray';
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
@@ -310,27 +311,20 @@ function QueueArt() {
     </div>
   );
 }
-const BOXES: [string, string, string][] = [['21', 'Diagnosis', 'I25.10'], ['23', 'Prior auth', 'A-55190'], ['24D', 'CPT · mod', '93306 · 26'], ['24F', 'Charges', '$1,240.00']];
+/* The full CMS-1500 (same form as the Services hub x-ray): its left two-thirds scaled to the card, cropped by the card corner */
 function ClaimArt() {
+  const box = useRef<HTMLDivElement>(null), form = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(0.5);
+  useEffect(() => {
+    const fit = () => { const b = box.current, f = form.current; if (b && f && f.offsetWidth) setK(b.clientWidth / (f.offsetWidth * 0.64)); };
+    fit(); const ro = new ResizeObserver(fit); if (box.current) ro.observe(box.current); return () => ro.disconnect();
+  }, []);
   return (
-    <div className="dng__claim [border-radius:1.8rem_0_3.2rem_0] [background:#fff] [padding:2.4rem_2.4rem_2.8rem] [box-shadow:0_3rem_6rem_-2rem_rgba(20,10,80,.45)] [color:var(--ink-2)]">
-      <div className="[display:flex] [align-items:baseline] [gap:1.2rem] [padding-bottom:1.2rem] [border-bottom:1.5px_solid_var(--purple)]">
-        <b className="[font-weight:600] [font-size:2.8rem] [line-height:1] [letter-spacing:-0.06rem] [color:var(--purple)] [-webkit-text-stroke:0.5px_var(--purple)]">1500</b>
-        <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:var(--purple)]`}>Health insurance claim form</span>
+    <div ref={box} className="dng__claim [position:relative] [height:34rem] [overflow:hidden] [border-radius:1.8rem_0_3.2rem_0] [background:#fffdfa] [box-shadow:0_3rem_6rem_-2rem_rgba(20,10,80,.45)] [@media(max-width:_1099px)]:[height:30rem] [@media(max-width:_640px)]:[height:24rem]">
+      <div ref={form} className="[position:absolute] [left:0] [top:0] [width:92rem] [transform-origin:0_0] [pointer-events:none]" style={{ transform: `scale(${k})` }}>
+        <Form active="" typed />
       </div>
-      <div className="[display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [border-left:1px_solid_#e3dcfb]">
-        {BOXES.map(([n, l, v]) => (
-          <div key={n} className="[position:relative] [padding:1.2rem] [border-right:1px_solid_#e3dcfb] [border-bottom:1px_solid_#e3dcfb]">
-            <span className={`${MONO} [display:block] [font-size:max(1rem,9px)] [color:#8a6bff]`}>{n}. {l}</span>
-            <b className={`${MONO} [display:block] [margin-top:0.6rem] [font-weight:500] [font-size:max(1.4rem,12px)] [letter-spacing:0.02em] [text-transform:none]`}>{v}</b>
-            <span className="[position:absolute] [right:0.8rem] [top:0.8rem] [display:grid] [place-items:center] [width:1.8rem] [height:1.8rem] [border-radius:50%] [background:var(--purple)] [color:#fff]"><Check size={10} strokeWidth={3.4} /></span>
-          </div>
-        ))}
-      </div>
-      <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem] [margin-top:1.6rem]">
-        <span className="[font-size:max(1.4rem,13px)] [color:#4a4f63]">Scrubbed against payer rules</span>
-        <span className={`${MONO} [padding:0.5rem_1rem] [border-radius:99rem] [background:var(--purple)] [color:#fff] [font-size:max(1.1rem,10px)]`}>Ready</span>
-      </div>
+      <span className={`${MONO} [position:absolute] [right:1.2rem] [bottom:1.2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:99rem] [background:var(--purple)] [color:#fff] [font-size:max(1.1rem,10px)] [box-shadow:0_0.8rem_2rem_-0.6rem_rgba(80,40,220,.6)]`}><Check size={11} strokeWidth={3.4} />Scrubbed · ready</span>
     </div>
   );
 }
