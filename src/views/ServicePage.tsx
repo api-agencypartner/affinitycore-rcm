@@ -24,6 +24,9 @@ import docPhoto from '../assets/form-doctor.jpg';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
 import { ClaimFocus } from '../components/ClaimFocus';
+import { ServiceStage } from '../components/ServiceStage';
+import { CRED_STAGE } from '../data/service-stage';
+import doctorPhoto from '../assets/hero-4.jpg';
 import { EhrWall } from '../components/CardiologyV2';
 import { Compare } from '../components/Compare';
 import { RCM_COMPARE } from '../data/compare';
@@ -68,7 +71,7 @@ function WorkQueue({ s }: { s: ServiceFull }) {
   );
 }
 
-function Hero({ s, source }: { s: ServiceFull; source?: string }) {
+function Hero({ s, source, art }: { s: ServiceFull; source?: string; art?: React.ReactNode }) {
   return (
     <section className="sp-hero [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:center] [padding:16.4rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[min-height:0]">
       <div className="sp-hero__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
@@ -83,11 +86,13 @@ function Hero({ s, source }: { s: ServiceFull; source?: string }) {
         <TrustRow />
       </div>
       <motion.div className="sp-hero__stage sp-hero__stage--x [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[gap:2rem] [position:relative] [height:min(70rem,_calc(100svh_-_20rem))] [min-height:58rem] [border-radius:3.2rem] [overflow:hidden] [isolation:isolate] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background:rgba(255,_255,_255,_0.55)] [@media(max-width:_1099px)]:[height:62rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[aspect-ratio:auto] [@media(min-width:_768px)_and_(max-width:_1099px)]:[width:100%] [@media(min-width:_768px)_and_(max-width:_1099px)]:[max-width:72rem] [@media(min-width:_768px)_and_(max-width:_1099px)]:[justify-self:center] [@media(max-width:_640px)]:[height:46rem] [@media(max-width:_640px)]:[min-height:0]" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
+        {art ?? (<>
         <div className="sp-board__bg [position:absolute] [inset:0] [z-index:-2] [overflow:hidden] [&_img]:[position:absolute] [&_img]:[inset:-4%] [&_img]:[width:108%] [&_img]:[height:108%] [&_img]:[max-width:none] [&_img]:[object-fit:cover] [&_img]:[animation:jy-drift_26s_ease-in-out_infinite_alternate]" aria-hidden><img src={fluted} alt="" /></div>
         <ClaimFocus slug={s.slug} />
         <motion.div className="hero-chip sp-hero__chip [position:absolute] [display:flex] [align-items:center] [gap:1.2rem] [padding:2.4rem] [border-radius:1.4rem] [background:rgba(248,_246,_255,_0.8)] [backdrop-filter:blur(1.2rem)] [color:var(--navy)] [white-space:nowrap] [z-index:4] [&_strong]:[display:block] [&_strong]:[font-weight:500] [&_strong]:[font-size:2.4rem] [&_strong]:[line-height:2.2rem] [&_strong]:[margin-bottom:0.8rem] [&_small]:[display:block] [&_small]:[font-size:max(1.4rem,14px)] [&_small]:[line-height:1.8rem] [right:2.4rem] [top:2.4rem] [@media(max-width:_1099px)]:[display:none] [.sp-hero\_\_stage--x_&]:[z-index:3]" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 1.1 }}>
           <span><strong>{s.chip[0]}</strong><small>{s.chip[1]}</small></span>
         </motion.div>
+        </>)}
       </motion.div>
     </section>
   );
@@ -413,6 +418,7 @@ export type ServicePageCopy = {
   /** Preview layout (duplicate RCM page): switching + in-house comparison with pricing after the report story; specialty-page EHR and dark states folds;
       testimonials in place of case studies, guide and mid-page CTA. */
   specialtyFolds?: { ehr: string; statesLines: string[] };
+  /** Preview hero: a photo with live widgets in place of the claim-form close-up. */ heroArt?: React.ReactNode;
 };
 
 export function ServicePage({ slug }: { slug: string }) {
@@ -437,7 +443,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
   }, [s, faqs, c.title, c.jsonLd]);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
-      <Hero s={s} source={source} />
+      <Hero s={s} source={source} art={c.heroArt} />
       <IntroBlock d={intro} />
       <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} />
       <HowWeWork s={s} />
@@ -467,4 +473,11 @@ export function RcmCopyPage() {
     ehr: 'with our own logins and a full audit trail',
     statesLines: ['Revenue cycle management', 'in all 50 states, under', 'every Medicare contractor.'],
   } }} />;
+}
+
+/** Duplicate credentialing page for hero tests (/services/credentialing-2/, noindex): photo + live widgets hero. */
+export function CredentialingStagePage() {
+  const slug = 'credentialing';
+  const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
+  return <ServicePageView s={s} copy={{ ...copy, source: `service:${slug}-stage`, jsonLd: false, heroArt: <ServiceStage d={CRED_STAGE} photo={doctorPhoto} /> }} />;
 }
