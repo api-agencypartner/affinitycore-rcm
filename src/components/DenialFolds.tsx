@@ -75,7 +75,7 @@ export function DenialDecoder() {
                   <button type="button" role="tab" aria-selected={on} aria-controls="dcd-panel" onClick={() => setI(k)} onMouseEnter={() => setI(k)}
                     className={`dcd__line ${MONO} [position:relative] [width:100%] [display:grid] [grid-template-columns:8rem_minmax(0,_1fr)_9rem_9rem_10rem] [gap:1.2rem] [align-items:center] [padding:1.3rem_1.2rem] [border-radius:1rem] [text-align:left] [font-size:max(1.4rem,12px)] [letter-spacing:0.02em]! [text-transform:none]! [border-top:1px_dashed_#e6e1f2] [transition:background_0.3s,_color_0.3s] [&:focus-visible]:[outline:2px_solid_var(--purple)] [@media(max-width:_640px)]:[grid-template-columns:6.4rem_minmax(0,_1fr)_8.4rem] [@media(max-width:_640px)]:[&>:nth-child(3)]:[display:none] [@media(max-width:_640px)]:[&>:nth-child(4)]:[display:none] ${on ? '[background:#f1ecff] [color:var(--ink-2)] [border-top-color:transparent]' : '[color:#4a4f63] [&:hover]:[background:#faf9ff]'}`}>
                       <span>{r.line[0]}</span>
-                      <span className="[font-family:var(--f-sans)] [letter-spacing:0] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{r.line[1]}</span>
+                      <span className="[font-family:var(--f-sans)] [letter-spacing:0] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis] [@media(max-width:_640px)]:[white-space:normal] [@media(max-width:_640px)]:[overflow:visible] [@media(max-width:_640px)]:[line-height:1.3]">{r.line[1]}</span>
                       <span className="[text-align:right]">{usd(r.line[2])}</span>
                       <span className={`[text-align:right] ${r.line[3] === 0 ? '[color:#c2405a]' : ''}`}>{usd(r.line[3])}</span>
                       <span className="[justify-self:end]"><span className={`[display:inline-block] [padding:0.4rem_0.9rem] [border-radius:0.6rem] [font-weight:500] [white-space:nowrap] [transition:background_0.3s,_color_0.3s] ${on ? '[background:var(--purple)] [color:#fff]' : '[background:#f3f1f9] [color:var(--ink-2)]'}`}>{r.code}</span></span>
@@ -94,7 +94,7 @@ export function DenialDecoder() {
           {d.rows.map((r, k) => k === i ? (
             <motion.div key={r.code} id={`dcd-${k}`} initial={off ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: ease.out }}>
               <div className="[display:flex] [align-items:center] [gap:1.2rem] [flex-wrap:wrap]">
-                <span className={`${MONO} [padding:0.6rem_1.2rem] [border-radius:0.8rem] [background:var(--ink-2)] [color:#fff] [font-size:max(1.4rem,13px)]`}>{r.code}</span>
+                <span className={`${MONO} [padding:0.6rem_1.2rem] [border-radius:0.8rem] [background:var(--purple)] [color:#fff] [font-size:max(1.4rem,13px)]`}>{r.code}</span>
                 <span className={`${MONO} [font-size:max(1.3rem,12px)] [color:var(--purple)]`}>{r.kind}</span>
               </div>
               <p className="[margin-top:2.4rem] [font-weight:500] [font-size:4rem] [line-height:1.15] [letter-spacing:-0.1rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3rem]">“{r.means}”</p>
@@ -114,7 +114,7 @@ export function DenialDecoder() {
           ) : (
             <div key={r.code} id={`dcd-${k}`} className="[display:none]">
               <div className="[display:flex] [align-items:center] [gap:1.2rem] [flex-wrap:wrap]">
-                <span className={`${MONO} [padding:0.6rem_1.2rem] [border-radius:0.8rem] [background:var(--ink-2)] [color:#fff] [font-size:max(1.4rem,13px)]`}>{r.code}</span>
+                <span className={`${MONO} [padding:0.6rem_1.2rem] [border-radius:0.8rem] [background:var(--purple)] [color:#fff] [font-size:max(1.4rem,13px)]`}>{r.code}</span>
                 <span className={`${MONO} [font-size:max(1.3rem,12px)] [color:var(--purple)]`}>{r.kind}</span>
               </div>
               <p className="[margin-top:2.4rem] [font-weight:500] [font-size:4rem] [line-height:1.15] [letter-spacing:-0.1rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3rem]">“{r.means}”</p>
@@ -232,10 +232,11 @@ export function DenialEngage() {
         <div className="[display:flex] [flex-direction:column] [gap:2rem]"><Eyebrow>{d.eyebrow}</Eyebrow><SplitWords className={H2} lines={d.lines} /></div>
         <p className={`${LEAD} [max-width:52rem]`}>{d.lead}</p>
       </div>
-      <div className="dng__models [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:6rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[margin-top:4rem]">
+      <div className="dng__models [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:6rem] [@media(max-width:_1439px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[margin-top:4rem]">
         {d.models.map((m, k) => (
-          <motion.div key={m.tag} className={`dng__card [position:relative] [display:flex] [flex-direction:column] [gap:1.6rem] [padding:4rem] [border-radius:3.2rem] [overflow:hidden] [isolation:isolate] [@media(max-width:_1099px)]:[padding:2.8rem_2.4rem] ${m.featured ? '[background:var(--grad)] [color:#fff] [box-shadow:0_3rem_8rem_-3rem_rgba(80,40,220,.5)]' : '[background:var(--panel)] [border:1px_solid_#ece8f8] [color:var(--ink-2)]'}`}
+          <motion.div key={m.tag} className={`dng__card [position:relative] [display:grid] [grid-template-columns:minmax(0,_1.15fr)_minmax(0,_0.85fr)] [column-gap:2.4rem] [padding:4rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[row-gap:3.2rem] [border-radius:3.2rem] [overflow:hidden] [isolation:isolate] [@media(max-width:_1099px)]:[padding:2.8rem_2.4rem] ${m.featured ? '[background:var(--grad)] [color:#fff] [box-shadow:0_3rem_8rem_-3rem_rgba(80,40,220,.5)]' : '[background:var(--panel)] [border:1px_solid_#ece8f8] [color:var(--ink-2)]'}`}
             initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.9, ease: ease.out, delay: k * 0.1 }}>
+            <div className="dng__text [position:relative] [z-index:1] [display:flex] [flex-direction:column] [gap:1.6rem] [min-width:0]">
             <span className={`${MONO} [font-size:max(1.3rem,12px)] ${m.featured ? '[color:rgba(255,255,255,.8)]' : '[color:var(--purple)]'}`}>{m.tag}</span>
             <b className="[font-weight:500] [font-size:3.6rem] [line-height:1.1] [letter-spacing:-0.08rem] [@media(max-width:_1099px)]:[font-size:2.8rem]">{m.title}</b>
             <p className={`[font-size:max(1.7rem,15px)] [line-height:1.55] [max-width:48rem] ${m.featured ? '[color:rgba(255,255,255,.88)]' : '[color:#4a4f63]'}`}>{m.body}</p>
@@ -245,6 +246,8 @@ export function DenialEngage() {
               ))}
             </ul>
             <div className="[margin-top:auto] [padding-top:2.4rem]">{m.featured ? <Button light to={m.to}>{m.cta}</Button> : <Button>{m.cta}</Button>}</div>
+            </div>
+            <div className="dng__art [position:relative] [align-self:end] [margin:0_-4rem_-4rem_0] [min-width:0] [@media(max-width:_1099px)]:[margin:0_-2.4rem_-2.8rem_0]" aria-hidden>{k === 0 ? <QueueArt /> : <ClaimArt />}</div>
           </motion.div>
         ))}
       </div>
@@ -283,5 +286,51 @@ export function DenialProof() {
       </div>
       <p className="[margin-top:1.6rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{PROOF.note}</p>
     </section>
+  );
+}
+
+/* Static artifacts for the two engagement cards */
+const QUEUE: [string, string, string, number][] = [['CO-197', 'Aetna', '$1,240', 9], ['CO-50', 'BCBS', '$1,050', 16], ['CO-29', 'Cigna', '$310', 28], ['CO-97', 'UHC', '$210', 41]];
+function QueueArt() {
+  return (
+    <div className="dng__queue [border-radius:1.8rem_0_3.2rem_0] [background:#fff] [border:1px_solid_#ece8f8] [border-right:0] [border-bottom:0] [padding:2.4rem_2.4rem_2.8rem] [box-shadow:0_3rem_6rem_-3rem_rgba(57,28,160,.3)]">
+      <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem]">
+        <b className="[font-weight:500] [font-size:max(1.6rem,14px)] [color:var(--ink-2)]">Denial queue</b>
+        <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#7a7e8e]`}>By deadline</span>
+      </div>
+      <ul className="[list-style:none] [margin-top:1.6rem] [display:flex] [flex-direction:column] [gap:0.8rem]">
+        {QUEUE.map(([c, payer, amt, days], k) => (
+          <li key={c} className={`[display:grid] [grid-template-columns:auto_minmax(0,_1fr)_auto] [align-items:center] [gap:1.2rem] [padding:1.2rem_1.4rem] [border-radius:1.2rem] ${k === 0 ? '[background:#f1ecff]' : '[background:#faf9ff]'}`}>
+            <span className={`${MONO} [padding:0.4rem_0.8rem] [border-radius:0.6rem] [font-size:max(1.1rem,10px)] ${k === 0 ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:var(--ink-2)] [box-shadow:inset_0_0_0_1px_#e6e1f2]'}`}>{c}</span>
+            <span className="[min-width:0] [font-size:max(1.4rem,13px)] [color:var(--ink-2)] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{payer} · <b className="[font-weight:500]">{amt}</b></span>
+            <span className={`${MONO} [font-size:max(1.1rem,10px)] ${k === 0 ? '[color:var(--purple)]' : '[color:#7a7e8e]'}`}>{days}d left</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+const BOXES: [string, string, string][] = [['21', 'Diagnosis', 'I25.10'], ['23', 'Prior auth', 'A-55190'], ['24D', 'CPT · mod', '93306 · 26'], ['24F', 'Charges', '$1,240.00']];
+function ClaimArt() {
+  return (
+    <div className="dng__claim [border-radius:1.8rem_0_3.2rem_0] [background:#fff] [padding:2.4rem_2.4rem_2.8rem] [box-shadow:0_3rem_6rem_-2rem_rgba(20,10,80,.45)] [color:var(--ink-2)]">
+      <div className="[display:flex] [align-items:baseline] [gap:1.2rem] [padding-bottom:1.2rem] [border-bottom:1.5px_solid_var(--purple)]">
+        <b className="[font-weight:600] [font-size:2.8rem] [line-height:1] [letter-spacing:-0.06rem] [color:var(--purple)] [-webkit-text-stroke:0.5px_var(--purple)]">1500</b>
+        <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:var(--purple)]`}>Health insurance claim form</span>
+      </div>
+      <div className="[display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [border-left:1px_solid_#e3dcfb]">
+        {BOXES.map(([n, l, v]) => (
+          <div key={n} className="[position:relative] [padding:1.2rem] [border-right:1px_solid_#e3dcfb] [border-bottom:1px_solid_#e3dcfb]">
+            <span className={`${MONO} [display:block] [font-size:max(1rem,9px)] [color:#8a6bff]`}>{n}. {l}</span>
+            <b className={`${MONO} [display:block] [margin-top:0.6rem] [font-weight:500] [font-size:max(1.4rem,12px)] [letter-spacing:0.02em] [text-transform:none]`}>{v}</b>
+            <span className="[position:absolute] [right:0.8rem] [top:0.8rem] [display:grid] [place-items:center] [width:1.8rem] [height:1.8rem] [border-radius:50%] [background:var(--purple)] [color:#fff]"><Check size={10} strokeWidth={3.4} /></span>
+          </div>
+        ))}
+      </div>
+      <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem] [margin-top:1.6rem]">
+        <span className="[font-size:max(1.4rem,13px)] [color:#4a4f63]">Scrubbed against payer rules</span>
+        <span className={`${MONO} [padding:0.5rem_1rem] [border-radius:99rem] [background:var(--purple)] [color:#fff] [font-size:max(1.1rem,10px)]`}>Ready</span>
+      </div>
+    </div>
   );
 }

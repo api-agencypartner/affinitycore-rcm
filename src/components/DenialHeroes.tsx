@@ -118,7 +118,7 @@ function OverturnGauge() {
         </span>
         <span className="[min-width:0]">
           <b className="[display:block] [font-weight:500] [font-size:max(1.8rem,15px)] [line-height:1.25] [letter-spacing:-0.02rem]">Overturned on appeal</b>
-          <span className="[display:inline-flex] [align-items:center] [gap:0.4rem] [margin-top:1rem] [padding:0.4rem_1rem] [border-radius:99rem] [background:rgba(106,65,249,.1)] [color:#5b3be0] [font-size:max(1.4rem,13px)] [font-weight:500] [white-space:nowrap]">↑ 6 pts this quarter</span>
+          <span className="[display:inline-flex] [align-items:center] [gap:0.4rem] [margin-top:1rem] [padding:0.4rem_1rem] [border-radius:99rem] [background:rgba(106,65,249,.1)] [color:#5b3be0] [font-size:max(1.4rem,13px)] [font-weight:500] [white-space:nowrap] [@media(max-width:_480px)]:[white-space:normal]">↑ 6 pts this quarter</span>
         </span>
       </div>
     </motion.div>
