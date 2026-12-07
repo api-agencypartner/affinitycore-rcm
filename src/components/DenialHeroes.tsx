@@ -152,8 +152,8 @@ export function DenialHeroAura({ source }: { source: string }) {
   const zoom = `[animation:jy-drift_22s_ease-in-out_infinite_alternate] ${live ? '' : '[animation-play-state:paused]'}`;
   return (
     <section className="dha [padding:13.2rem_var(--gutter)_0] [@media(max-width:_1099px)]:[padding-top:11rem]">
-      <div className="dha__grid [display:grid] [grid-template-columns:minmax(0,_0.95fr)_minmax(0,_1.05fr)] [gap:7.2rem] [align-items:center] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
-        <div className="dha__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
+      <div className="dha__grid [display:grid] [grid-template-columns:minmax(0,_0.95fr)_minmax(0,_1.05fr)] [gap:7.2rem] [align-items:stretch] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
+        <div className="dha__copy [display:flex] [flex-direction:column] [justify-content:center] [gap:2.8rem]">
           <Crumbs />
           <motion.span className="dha__chip [align-self:flex-start] [display:inline-flex] [align-items:center] [gap:1.2rem] [padding:0.6rem_1.8rem_0.6rem_0.6rem] [border:1px_solid_#ebe7f7] [border-radius:99rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)] [font-size:max(1.5rem,14px)] [color:#4a4f63] [&_b]:[font-weight:500] [&_b]:[color:var(--ink-2)]" {...up(0.25)}><img src={hipaa} alt="HIPAA compliant" className="[width:4.4rem] [height:4.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7]" /><span><b>HIPAA compliant</b> · BAA with every client</span></motion.span>
           <h1 className="dha__title [font-weight:500] [font-size:6.4rem] [line-height:1.04] [letter-spacing:-0.2rem] [color:var(--ink-3)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:4.4rem] [@media(max-width:_640px)]:[font-size:4rem]">
@@ -168,7 +168,7 @@ export function DenialHeroAura({ source }: { source: string }) {
             ))}
           </motion.ul>
         </div>
-        <motion.div ref={stackRef} className="dha__stack [display:grid] [grid-template-rows:minmax(0,_1fr)_minmax(0,_1fr)] [gap:1.2rem] [height:clamp(64rem,_calc(100svh_-_17rem),_86rem)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[grid-template-rows:none] [@media(max-width:_1099px)]:[grid-auto-rows:38rem] [@media(max-width:_640px)]:[grid-auto-rows:34rem]"
+        <motion.div ref={stackRef} className="dha__stack [display:grid] [grid-template-rows:minmax(0,_1fr)_minmax(0,_1fr)] [gap:1.2rem] [height:clamp(60rem,_calc(100svh_-_20rem),_76rem)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[grid-template-rows:none] [@media(max-width:_1099px)]:[grid-auto-rows:38rem] [@media(max-width:_640px)]:[grid-auto-rows:34rem]"
           initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
           <div className="dha__tile [position:relative] [overflow:hidden] [border-radius:3.2rem] [background:#ece9f6] [isolation:isolate]">
             <img src={phoneWide} alt="A billing specialist on the phone with a payer, laptop open on the desk" className={`[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [object-position:40%_60%] [z-index:-1] ${off ? '' : zoom}`} />
@@ -181,9 +181,9 @@ export function DenialHeroAura({ source }: { source: string }) {
           </div>
         </motion.div>
       </div>
-      <motion.div className="dha__payers [display:flex] [align-items:center] [justify-content:space-between] [gap:3.2rem] [margin-top:4.8rem] [padding:3.2rem_0] [border-top:1px_solid_#ecebf5] [border-bottom:1px_solid_#ecebf5] [@media(max-width:_1099px)]:[flex-wrap:wrap] [@media(max-width:_1099px)]:[justify-content:flex-start] [@media(max-width:_1099px)]:[gap:1.6rem_3.2rem]" {...up(1.2)} aria-label="Payers we work denials with">
-        <span className="[font-size:max(1.5rem,14px)] [color:#6b6f7c] [max-width:22rem] [line-height:1.4] [@media(max-width:_1099px)]:[max-width:none] [@media(max-width:_1099px)]:[width:100%]">Denials worked with every major payer, in all 50 states</span>
-        {PAYERS.map((p) => <span key={p} className="[font-weight:600] [font-size:max(2.2rem,17px)] [letter-spacing:-0.05rem] [color:#3d4152] [opacity:0.7]">{p}</span>)}
+      <motion.div className="dha__payers [display:flex] [align-items:center] [gap:4.8rem] [margin-top:4.8rem] [white-space:nowrap] [overflow:hidden] [mask-image:linear-gradient(90deg,#000_85%,transparent)] [@media(max-width:_1099px)]:[gap:2.8rem] [@media(max-width:_1099px)]:[margin-top:3.2rem]" {...up(1.2)} aria-label="Payers we work denials with">
+        <span className="[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em] [font-size:max(1.2rem,12px)] [color:#7a7e8e]">Every major payer</span>
+        {PAYERS.map((p) => <span key={p} className="[font-weight:600] [font-size:max(1.9rem,15px)] [letter-spacing:-0.04rem] [color:#3d4152] [opacity:0.55]">{p}</span>)}
       </motion.div>
     </section>
   );

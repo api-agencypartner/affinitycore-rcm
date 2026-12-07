@@ -24,7 +24,7 @@ const targets = (): Target[] => (_t ??= [
   ...STATES.map((x) => ({ to: `/states/${x.slug}`, re: new RegExp(`\\b(${esc(x.name)})(?= practices)`, 'i') })),
   { to: '#assessment', re: /\b(free review of one month of your claims|free revenue assessment)\b/i },
 ]);
-function linkify(paras: string[], self: string): ReactNode[] {
+export function linkify(paras: string[], self: string): ReactNode[] {
   const used = new Set<string>([self]);
   return paras.map((text) => {
     const out: ReactNode[] = []; let rest = text; let k = 0;

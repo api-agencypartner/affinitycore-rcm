@@ -1,5 +1,5 @@
 'use client';
-import { IntroBlock, serviceIntro } from '../components/IntroBlock';
+import { IntroBlock, serviceIntro, linkify } from '../components/IntroBlock';
 import { COPY_V2_SERVICES, serviceV2 } from '../data/copy-v2/services';
 import type { ServiceGuideCopy } from '../components/PageGuide';
 import { PageGuide, serviceGuide } from '../components/PageGuide';
@@ -25,7 +25,7 @@ import docPhoto from '../assets/form-doctor.jpg';
 import fluted from '../assets/fluted-frost.jpg';
 import { ClaimFocus } from '../components/ClaimFocus';
 import { DenialHeroAura, DenialHeroPomio } from '../components/DenialHeroes';
-import { DenialDecoder, SpecialtyLens, DenialEngage } from '../components/DenialFolds';
+import { DenialDecoder, SpecialtyLens, DenialEngage, DenialProof } from '../components/DenialFolds';
 import { EhrWall } from '../components/CardiologyV2';
 import { Compare } from '../components/Compare';
 import { RCM_COMPARE } from '../data/compare';
@@ -266,7 +266,7 @@ export function HowWeWork({ s }: { s: Pick<ServiceFull, 'doc' | 'steps' | 'how'>
    Breaks the left-copy / right-visual rhythm of the folds around it. The stat sits centred in a soft
    lavender panel, a line drops from it to a "what we do about it" node, and the work order opens
    underneath as a wide ticket with the scope as chips (any count wraps cleanly). */
-function ProblemWork({ s, workTitle = 'Everything on the work order.', staticStat }: { s: ServiceFull; workTitle?: string; staticStat?: boolean }) {
+function ProblemWork({ s, workTitle = 'Everything on the work order.', staticStat, intro }: { s: ServiceFull; workTitle?: string; staticStat?: boolean; intro?: React.ReactNode }) {
   const { stat, ticket } = s;
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { once: true, amount: 0.35 });
@@ -282,6 +282,8 @@ function ProblemWork({ s, workTitle = 'Everything on the work order.', staticSta
           <Reveal as="p" className="pw__label [max-width:72rem] [font-weight:500] [font-size:2.8rem] [line-height:1.3] [letter-spacing:-0.04rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:2.2rem]">{stat.label}</Reveal>
           <a className="prob__src [font-family:var(--f-mono)] [font-size:max(1.3rem,13px)] [color:#636673] [text-decoration:underline] [text-underline-offset:0.3em] [.prob--solo_&]:[grid-column:2] [.prob--solo_&]:[justify-self:start] [.prob--solo_&]:[padding-bottom:1.6rem] [@media(max-width:_1099px)]:[.prob--solo_&]:[grid-column:1]" href={stat.href} target="_blank" rel="noopener noreferrer">Source: {stat.source}</a>
         </div>
+
+        {intro && <div className="pw__intro [max-width:78rem] [margin-top:4.8rem] [@media(max-width:_767px)]:[text-align:left] [display:flex] [flex-direction:column] [gap:1.6rem] [font-size:max(1.8rem,16px)] [line-height:1.7] [color:#4a4f63] [&_a]:[color:var(--purple)] [&_a]:[text-decoration:underline] [&_a]:[text-underline-offset:0.2em]">{intro}</div>}
 
         <div className="pw__link [position:relative] [display:flex] [flex-direction:column] [align-items:center] [height:14rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[height:9rem] [@media(max-width:_1099px)]:[margin-top:2.4rem]" aria-hidden>
           <motion.i className="pw__line [display:block] [width:1px] [flex:1] [background:linear-gradient(180deg,_rgba(106,_65,_249,_0),_var(--purple))] [transform-origin:top_center]" initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={vp} transition={{ duration: 0.9, ease: ease.inOut }} />
@@ -442,22 +444,25 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
   }, [s, faqs, c.title, c.jsonLd]);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
-      {c.hero ?? <Hero s={s} source={source} />}
-      <IntroBlock d={intro} />
-      <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} />
-      {c.denialsV2 && <DenialDecoder />}
-      <HowWeWork s={s} />
-      {c.specialtyFolds && <><Switching what="your revenue cycle" /><Compare d={RCM_COMPARE} /></>}
       {c.denialsV2 ? (<>
+        {c.hero}
+        <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} intro={linkify([intro.body, intro.more], `/services/${s.slug}`).map((n, k) => <p key={k}>{n}</p>)} />
+        <DenialDecoder />
+        <DenialProof />
+        <Testimonials />
+        <SpecialtyLens />
         <EhrWall t={{ ehr: 'with our own logins, so appeals go out from your systems' }} />
         <HomeCopyCtx.Provider value={{ statesLines: ['Denials worked', 'in all 50 states, under', 'every Medicare contractor.'] }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
-        <SpecialtyLens />
         <DenialEngage />
-        <Rail s={s} />
         <Assessment formFirst calc={s.calc} source={source} included={c.included} />
         <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
         <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
       </>) : <>
+      {c.hero ?? <Hero s={s} source={source} />}
+      <IntroBlock d={intro} />
+      <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} />
+      <HowWeWork s={s} />
+      {c.specialtyFolds && <><Switching what="your revenue cycle" /><Compare d={RCM_COMPARE} /></>}
       {c.specialtyFolds ? (<>
         <EhrWall t={{ ehr: c.specialtyFolds.ehr }} />
         <HomeCopyCtx.Provider value={{ statesLines: c.specialtyFolds.statesLines }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>

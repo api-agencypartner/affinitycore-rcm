@@ -15,8 +15,8 @@ export type DecoderRow = {
   /** Illustrative remittance line: CPT, what it is, billed, paid */ line: [string, string, number, number];
 };
 
-export const DECODER: { eyebrow: string; lines: string[]; lead: string; rows: DecoderRow[]; note: string } = {
-  eyebrow: '/ Denials we work',
+export const DECODER: { eyebrow: string; lines: string[]; lead: string; rows: DecoderRow[]; steps: [string, string][]; note: string } = {
+  eyebrow: '/ How we work a denial',
   lines: ['Every reason code,', 'worked a different way.'],
   lead: 'A denial arrives as a code on the remittance. Pick a line to see what the payer is really saying, and what we do about it.',
   rows: [
@@ -45,6 +45,7 @@ export const DECODER: { eyebrow: string; lines: string[]; lead: string; rows: De
       means: 'No denial code at all: the claim paid, just less than your contracted rate.',
       fix: ['Compare every ERA line to your fee schedule', 'Dispute the short payment with the contract attached', 'Track the payer until the rate is fixed'], route: 'Contract dispute' , line: ['99215', 'Office visit, high', 260, 148] },
   ],
+  steps: [['Triage', 'Sorted by dollars and deadline'], ['Read', 'The reason, not just the code'], ['Fix', 'Resubmit or appeal'], ['Track', 'Followed until paid'], ['Prevent', 'Root cause fixed upstream']] as [string, string][],
   note: 'Illustrative remittance. Codes are standard claim adjustment reason codes; exact handling depends on the payer’s policy.',
 };
 
@@ -63,7 +64,7 @@ export const ENGAGE = {
   lead: 'Keep your billing team and give us the denials, or let us run billing so fewer get denied in the first place.',
   models: [
     { tag: 'Denials only', title: 'We work your denial queue', body: 'Your team keeps billing. We take every denial and the backlog, by deadline and dollar value.',
-      points: ['Backlog sorted on day one', 'Fee tied to what we recover [Confirm with Affinity Core]', 'Monthly report by payer and reason code'], cta: 'Send us a month of denials' },
+      points: ['A dedicated, certified denial specialist', 'Backlog sorted on day one', 'Fee tied to what we recover [Confirm with Affinity Core]', 'Monthly report by payer and reason code'], cta: 'Send us a month of denials' },
     { tag: 'Full billing', title: 'Denials handled inside billing', body: 'We run your claims end to end, so the causes are fixed before the claim goes out.',
       points: ['No separate denial fee [Confirm with Affinity Core]', 'Claims scrubbed against payer rules', 'One team, one report'], cta: 'See revenue cycle management', to: '/services/revenue-cycle-management', featured: true },
   ],
@@ -75,4 +76,14 @@ export const ENGAGE = {
     ['Day 30', 'Root-cause report', 'Denials by payer, reason and provider, with the fix for each pattern.'],
   ] as [string, string, string][],
   note: 'Timeline is typical for a single-location practice. [Confirm with Affinity Core]',
+};
+
+/* ---------- Proof band (placeholder until the client sends real results) ---------- */
+export const PROOF = {
+  stats: [
+    ['38%', 'fewer denials within 90 days [Confirm with Affinity Core]'],
+    ['$212K', 'recovered from one practice’s backlog in the first quarter [Confirm with Affinity Core]'],
+    ['14 days', 'average from denial to paid [Confirm with Affinity Core]'],
+  ] as [string, string][],
+  note: 'Illustrative figures until client results are confirmed.',
 };

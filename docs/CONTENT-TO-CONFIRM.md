@@ -25,3 +25,4 @@ These lines were marked “[Confirm with Affinity Core]” on the live site. The
 - Engagement models (`src/data/denials-v2.ts` ENGAGE): "fee tied to what we recover" for denials-only work, and "no separate denial fee" inside full billing. Confirm the actual pricing model.
 - First-30-days timeline (BAA + logins in days 1–3, backlog sorted week 1, first appeals week 2, root-cause report day 30). Confirm it matches onboarding.
 - Hero widgets are illustrative: 92% overturned, "↑ 6 pts this quarter", $48,210 recovered this month.
+- Proof band on the same page (`PROOF` in `src/data/denials-v2.ts`): 38% fewer denials in 90 days, $212K backlog recovered in a quarter, 14 days denial to paid. Placeholders, shown with an "Illustrative figures" note. Replace with real client results.

@@ -13,7 +13,7 @@ import { Button, Eyebrow, SplitWords, useLive } from './ui';
 import { Link, go } from '../router';
 import { ease, vp } from '../motion';
 import { useMotionOff, isMotionOff } from '../motionPref';
-import { DECODER, ENGAGE, SPECIALTY_LENS } from '../data/denials-v2';
+import { DECODER, ENGAGE, SPECIALTY_LENS, PROOF } from '../data/denials-v2';
 import { SPECIALTIES } from '../data/specialties';
 import { specialtyPhoto } from '../data/sp-photos';
 
@@ -41,12 +41,20 @@ export function DenialDecoder() {
   const billed = d.rows.reduce((a, r) => a + r.line[2], 0), paid = d.rows.reduce((a, r) => a + r.line[3], 0);
   return (
     <section className={`dcd ${SEC}`} id="denials-we-work">
-      <div className="dcd__head [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [gap:2rem]">
-        <Eyebrow>{d.eyebrow}</Eyebrow>
-        <SplitWords className={H2} lines={d.lines} />
-        <p className={`${LEAD} [max-width:66rem] [text-wrap:balance]`}>{d.lead}</p>
+      <div className="dcd__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:end] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:2rem]">
+        <div className="[display:flex] [flex-direction:column] [gap:2rem]"><Eyebrow>{d.eyebrow}</Eyebrow><SplitWords className={H2} lines={d.lines} /></div>
+        <p className={`${LEAD} [max-width:56rem]`}>{d.lead}</p>
       </div>
-      <div className="dcd__desk [position:relative] [margin-top:6rem] [padding:6rem] [border-radius:3.2rem] [background:var(--soft-bg,_#f6f3ff)] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_0.95fr)] [gap:4.8rem] [align-items:center] [overflow:hidden] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding:2.4rem_1.6rem] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:4rem]">
+      <ol className="dcd__steps [list-style:none] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.6rem] [margin-top:5.6rem] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[margin:4rem_-2rem_0] [@media(max-width:_1099px)]:[padding:0_2rem] [@media(max-width:_1099px)]:[scrollbar-width:none] [@media(max-width:_1099px)]:[&::-webkit-scrollbar]:[display:none]">
+        {d.steps.map(([t, b], k) => (
+          <li key={t} className="[display:flex] [flex-direction:column] [gap:0.6rem] [padding-top:2rem] [border-top:2px_solid_#e6dfff] [@media(max-width:_1099px)]:[flex:0_0_20rem]">
+            <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:var(--purple)]`}>{String(k + 1).padStart(2, '0')}</span>
+            <b className="[font-weight:500] [font-size:max(2.2rem,18px)] [color:var(--ink-2)]">{t}</b>
+            <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:#4a4f63]">{b}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="dcd__desk [position:relative] [margin-top:4rem] [padding:6rem] [border-radius:3.2rem] [background:var(--panel)] [border:1px_solid_#efebfb] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_0.95fr)] [gap:4.8rem] [align-items:center] [overflow:hidden] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding:2.4rem_1.6rem] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:4rem]">
         {/* The remittance: paper, mono, one line per denial */}
         <div className="dcd__era [position:relative] [background:#fff] [border-radius:1.6rem] [padding:3.2rem_3.2rem_2.4rem] [box-shadow:0_4rem_10rem_-3rem_rgba(57,28,160,.28),0_0.6rem_1.6rem_rgba(57,28,160,.06)] [rotate:-1.2deg] [@media(max-width:_1099px)]:[rotate:none] [@media(max-width:_1099px)]:[padding:2rem_1.4rem_1.6rem]">
           <div className="[display:flex] [align-items:flex-start] [justify-content:space-between] [gap:1.6rem] [padding-bottom:2rem] [border-bottom:2px_solid_var(--ink-2)]">
@@ -105,7 +113,7 @@ export function DenialDecoder() {
           </AnimatePresence>
         </div>
       </div>
-      <p className="dcd__note [margin-top:2rem] [text-align:center] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{d.note}</p>
+      <p className="dcd__note [margin-top:2rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{d.note}</p>
     </section>
   );
 }
@@ -132,7 +140,7 @@ export function SpecialtyLens() {
   const pick = (k: number, el?: HTMLElement | null) => { setI(k); setHeld(true); centre(el ?? null); };
   return (
     <section ref={ref} className={`spl ${SEC}`}>
-      <div className="spl__grid [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:8rem] [align-items:center] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem]">
+      <div className="spl__grid [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:8rem] [align-items:stretch] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem]">
         <div className="spl__copy [display:flex] [flex-direction:column] [gap:2rem] [min-width:0]">
           <Eyebrow>{d.eyebrow}</Eyebrow>
           <SplitWords className={H2} lines={d.lines} />
@@ -151,7 +159,7 @@ export function SpecialtyLens() {
           </ul>
           <Link to="/specialties" className="spl__all [display:inline-flex] [align-items:center] [gap:0.8rem] [margin-top:1.2rem] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--purple)] [@media(max-width:_1099px)]:[display:none]">All {total} specialties <ArrowUpRight size={16} /></Link>
         </div>
-        <div className="spl__stage [position:relative] [height:68rem] [border-radius:3.2rem] [overflow:hidden] [background:#e9e5f6] [isolation:isolate] [@media(max-width:_1099px)]:[height:56rem] [@media(max-width:_640px)]:[height:52rem]">
+        <div className="spl__stage [position:relative] [min-height:60rem] [height:100%] [border-radius:3.2rem] [overflow:hidden] [background:#e9e5f6] [isolation:isolate] [@media(max-width:_1099px)]:[height:56rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_640px)]:[height:52rem]">
           <AnimatePresence initial={false}>
             <motion.img key={s.slug} src={specialtyPhoto(s.slug)} alt="" aria-hidden
               className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [z-index:-1]"
@@ -220,6 +228,26 @@ export function DenialEngage() {
         </ol>
         <p className="[margin-top:2.4rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{clean(d.note)}</p>
       </div>
+    </section>
+  );
+}
+
+/* ================================================================== */
+/* Proof band: three results, right above the testimonials             */
+/* ================================================================== */
+export function DenialProof() {
+  return (
+    <section className={`dpr ${SEC}`} aria-label="Results">
+      <div className="dpr__band [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [border-top:1px_solid_#ece8f8] [border-bottom:1px_solid_#ece8f8] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
+        {PROOF.stats.map(([v, l], k) => (
+          <motion.div key={v} className={`[display:flex] [flex-direction:column] [gap:1.2rem] [padding:4.8rem_4rem] [@media(max-width:_1099px)]:[padding:3.2rem_2rem] ${k ? '[border-left:1px_solid_#ece8f8] [@media(max-width:_767px)]:[border-left:0] [@media(max-width:_767px)]:[border-top:1px_solid_#ece8f8]' : ''}`}
+            initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: k * 0.1 }}>
+            <b className="[font-weight:500] [font-size:7.2rem] [line-height:1] [letter-spacing:-0.2rem] [color:var(--purple)] [@media(max-width:_1099px)]:[font-size:5.2rem]">{v}</b>
+            <span className="[font-size:max(1.8rem,16px)] [line-height:1.45] [color:var(--ink-2)] [max-width:32rem]">{clean(l)}</span>
+          </motion.div>
+        ))}
+      </div>
+      <p className="[margin-top:1.6rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{PROOF.note}</p>
     </section>
   );
 }
