@@ -65,7 +65,10 @@ export function GainsList({ name }: { name: string }) {
     return { top: r.top, start: 0.75 * vh, run: r.height + 0.3 * vh };
   };
   const { scrollY } = useScroll();
+  /* a clicked step holds until the visitor scrolls on by more than ~a row, so clicking never moves the page */
+  const hold = useRef<number | null>(null);
   const update = () => {
+    if (hold.current !== null) { if (Math.abs(window.scrollY - hold.current) < 60) return; hold.current = null; }
     const sp = span(); if (!sp) return;
     const p = (sp.start - sp.top) / sp.run;
     setActive(Math.max(0, Math.min(total - 1, Math.floor(Math.max(0, Math.min(0.9999, p)) * total))));
@@ -74,14 +77,8 @@ export function GainsList({ name }: { name: string }) {
   useEffect(update, []); // eslint-disable-line react-hooks/exhaustive-deps
   const n = active + 1;
   const pct = Math.round((GAINS.pct * n) / total);
-  /* clicking a step scrolls to it, so scroll stays the single source of truth */
-  const goTo = (i: number) => {
-    const sp = span(); if (!sp) return;
-    const target = sp.start - ((i + 0.5) / total) * sp.run; // where the list top must sit for step i
-    const top = window.scrollY + sp.top - target;
-    const L = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
-    if (L) L.scrollTo(top, { duration: 0.9 }); else window.scrollTo({ top, behavior: 'smooth' });
-  };
+  /* clicking a step opens it in place (no page scroll, so nothing jumps) */
+  const goTo = (i: number) => { hold.current = window.scrollY; setActive(i); };
   return (
     <section className={`pf-gain ${SEC} [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem] [display:grid] [grid-template-columns:minmax(0,_5fr)_minmax(0,_6fr)] [column-gap:10rem] [@media(max-width:_1599px)]:[column-gap:6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]`}>
       {/* left: heading + meter, pinned on desktop */}
