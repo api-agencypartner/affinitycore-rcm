@@ -54,8 +54,11 @@ function SpecialtySearch({ q, setQ }: { q: string; setQ: (v: string) => void }) 
   const input = useRef<HTMLInputElement>(null);
   const show = open || !!q;
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
+  /* desktop: a fixed 48px slot in the row; the field is anchored to its right edge and only its width animates,
+     so it opens over the tabs and closes back into the icon without any scale distortion */
   return (
-    <motion.div className={String.raw`xs [position:relative] [flex:none] [display:flex] [align-items:center] [height:4.8rem] [width:4.8rem] [border-radius:3rem] [background:#fff] [border:1px_solid_#e2dbf8] [overflow:hidden] [transition:border-color_0.3s,_box-shadow_0.3s] [&.is-open]:[width:34rem] [&.is-open]:[border-color:var(--purple)] [&.is-open]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.1)] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[border-color:#e2dbf8] [@media(max-width:_1099px)]:[box-shadow:none] [@media(max-width:_1099px)]:[&.is-open]:[width:100%] [@media(max-width:_1099px)]:[&.is-open]:[border-color:#e2dbf8] [@media(max-width:_1099px)]:[&.is-open]:[box-shadow:none] [@media(min-width:_1100px)]:[&.is-open]:[position:absolute] [@media(min-width:_1100px)]:[&.is-open]:[z-index:2] [@media(min-width:_1100px)]:[&.is-open]:[right:0] [@media(min-width:_1100px)]:[&.is-open]:[top:0] [@media(min-width:_1100px)]:[&.is-open]:[bottom:0] [@media(min-width:_1100px)]:[&.is-open]:[margin-block:auto] [@media(min-width:_1100px)]:[&.is-open]:[width:max(38rem,_320px)] [@media(min-width:_1100px)]:[&.is-open]:[max-width:100%] ${show ? 'is-open' : ''}`} layout transition={{ type: 'spring', stiffness: 320, damping: 32 }}>
+    <div className="xs-slot [position:relative] [flex:none] [width:4.8rem] [height:4.8rem] [@media(max-width:_1099px)]:[width:100%]">
+    <div className={`xs [position:relative] [flex:none] [display:flex] [align-items:center] [height:4.8rem] [width:4.8rem] [border-radius:3rem] [background:#fff] [border:1px_solid_#e2dbf8] [overflow:hidden] [transition:width_0.6s_cubic-bezier(.16,1,.3,1),_border-color_0.3s,_box-shadow_0.3s] [&.is-open]:[border-color:var(--purple)] [&.is-open]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.1)] [@media(min-width:_1100px)]:[position:absolute] [@media(min-width:_1100px)]:[z-index:2] [@media(min-width:_1100px)]:[right:0] [@media(min-width:_1100px)]:[top:0] [@media(min-width:_1100px)]:[&.is-open]:[width:max(38rem,_320px)] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[border-color:#e2dbf8] [@media(max-width:_1099px)]:[box-shadow:none] [@media(max-width:_1099px)]:[&.is-open]:[border-color:#e2dbf8] [@media(max-width:_1099px)]:[&.is-open]:[box-shadow:none] ${show ? 'is-open' : ''}`}>
       <button type="button" className="xs__btn [flex:none] [width:4.6rem] [height:4.6rem] [display:grid] [place-items:center] [color:var(--purple)] [.xs:not(.is-open)_&:hover]:[background:#f4f0ff]" aria-label={show ? 'Search specialties' : 'Open specialty search'} onClick={() => (show ? input.current?.focus() : setOpen(true))}>
         <Search size={18} />
       </button>
@@ -64,7 +67,8 @@ function SpecialtySearch({ q, setQ }: { q: string; setQ: (v: string) => void }) 
         onChange={(e) => setQ(e.target.value)} onBlur={() => { if (!q) setOpen(false); }}
         onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); setOpen(false); (e.target as HTMLInputElement).blur(); } }} />
       {q && <button type="button" className="xs__clear [flex:none] [width:3.2rem] [height:3.2rem] [margin-right:0.8rem] [border-radius:50%] [display:grid] [place-items:center] [color:#6b6f7c] [background:#f4f0ff]" aria-label="Clear search" onClick={() => { setQ(''); input.current?.focus(); }}><X size={16} /></button>}
-    </motion.div>
+    </div>
+    </div>
   );
 }
 
