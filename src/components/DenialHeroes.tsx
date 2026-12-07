@@ -23,6 +23,7 @@ import chartTall from '../assets/dn-chart-tall.jpg';
 
 const PAYERS = ['Medicare', 'Aetna', 'Cigna', 'UnitedHealthcare', 'Blue Cross', 'Humana'];
 const MONO = '[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em]';
+const GLASS = String.raw`[isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.18))] [backdrop-filter:blur(2.4rem)_saturate(170%)] [-webkit-backdrop-filter:blur(2.4rem)_saturate(170%)] [border:1px_solid_rgba(255,255,255,.6)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.85),inset_0_-1px_0_rgba(255,255,255,.18),0_3rem_6rem_-2.4rem_rgba(30,20,90,.45)] [color:var(--ink-2)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[pointer-events:none] [&::before]:[background:radial-gradient(120%_80%_at_0%_0%,rgba(255,255,255,.55),transparent_55%),radial-gradient(90%_70%_at_100%_100%,rgba(138,107,255,.16),transparent_60%)]`;
 const up = (d: number) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: ease.out, delay: d } });
 
 /* A tick counter that runs while `live`, and jumps to `end` when motion is off. */
@@ -49,15 +50,16 @@ function Crumbs() {
 /* Iteration A · Aura: copy left, two-photo stack right                */
 /* ================================================================== */
 function CallCard() {
-  // 0–3 ringing (on hold), then connected and timing; loops every ~18s
+  // Live call: the wave moves and the timer runs while on screen
   const ref = useRef<HTMLDivElement>(null);
   const live = useLive(ref); const off = useMotionOff();
-  const t = useTick(live, off, 1000, 18, 14);
-  const on = t >= 3;
-  const secs = 12 * 60 + 41 + Math.max(0, t - 3);
+  // Already connected on load: the wave and timer show at once (no ringing phase with empty dashes)
+  const t = useTick(live, off, 1000, 600, 2);
+  const on = true;
+  const secs = 12 * 60 + 41 + t;
   const clock = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
   return (
-    <motion.div ref={ref} className="dha__call [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(40rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] [border-radius:2rem] [background:rgba(255,_255,_255,_0.86)] [backdrop-filter:blur(1.2rem)] [box-shadow:0_2.4rem_5rem_-2rem_rgba(40,_25,_120,_0.35)] [color:var(--ink-2)]" {...up(1.1)}>
+    <motion.div ref={ref} className={`dha__call [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(40rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] ${GLASS}`} {...up(1.1)}>
       <div className="dha__call-top [display:flex] [align-items:center] [gap:1.2rem]">
         <span className={`dha__call-ic [position:relative] [width:4rem] [height:4rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [transition:background_0.5s] ${on ? '[background:var(--purple)]' : '[background:#b9a8ff]'}`}>
           <Phone size={18} />
@@ -91,17 +93,18 @@ function OverturnGauge() {
   }, [off]);
   const arc = (138.2 * v / 100).toFixed(1);
   return (
-    <motion.div ref={ref} className="dha__gauge [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(32rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] [border-radius:2rem] [color:#fff] [background:linear-gradient(150deg,rgba(40,30,90,.62),rgba(40,30,90,.38))] [border:1px_solid_rgba(255,255,255,.25)] [backdrop-filter:blur(1.4rem)] [box-shadow:0_2.4rem_5rem_-2rem_rgba(10,5,40,.6)]" {...up(1.25)}>
+    <motion.div ref={ref} className={`dha__gauge [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(32rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] ${GLASS}`} {...up(1.25)}>
       <div className="[display:flex] [align-items:center] [justify-content:space-between]">
-        <span className="[display:flex] [align-items:center] [gap:0.8rem] [font-size:max(1.4rem,13px)]">Overturned on appeal</span>
+        <span className="[display:flex] [align-items:center] [gap:0.8rem] [font-size:max(1.4rem,13px)] [color:#4a4f63]">Overturned on appeal</span>
       </div>
       <div className="[display:flex] [align-items:flex-end] [justify-content:space-between] [margin-top:1.4rem]">
         <div>
           <b className="[display:block] [font-weight:500] [font-size:5.6rem] [line-height:1] [letter-spacing:-0.14rem] [font-variant-numeric:tabular-nums]">{v}%</b>
         </div>
         <svg width="104" height="60" viewBox="0 0 104 60" aria-hidden className="[width:10.4rem] [height:auto]">
-          <path d="M8 56 A44 44 0 0 1 96 56" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="8" strokeLinecap="round" />
-          <path d="M8 56 A44 44 0 0 1 96 56" fill="none" stroke="#c4b4ff" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${arc} 200`} />
+          <defs><linearGradient id="dha-arc" x1="0" x2="1"><stop offset="0" stopColor="#b7a6ff" /><stop offset="1" stopColor="#6a41f9" /></linearGradient></defs>
+          <path d="M8 56 A44 44 0 0 1 96 56" fill="none" stroke="rgba(106,65,249,.14)" strokeWidth="8" strokeLinecap="round" />
+          <path d="M8 56 A44 44 0 0 1 96 56" fill="none" stroke="url(#dha-arc)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${arc} 200`} />
         </svg>
       </div>
     </motion.div>
@@ -115,14 +118,14 @@ function AppealChip() {
   const steps = ['Reason found', 'Auth attached', 'Appeal filed'];
   const done = Math.min(3, t);
   return (
-    <motion.div ref={ref} className="dha__appeal [position:absolute] [right:2.4rem] [bottom:2.4rem] [width:min(26rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] [border-radius:1.8rem] [background:rgba(255,_255,_255,_0.9)] [box-shadow:0_2rem_4rem_-2rem_rgba(40,_25,_120,_0.35)] [color:var(--ink-2)] [@media(max-width:_640px)]:[display:none]" {...up(1.4)}>
+    <motion.div ref={ref} className={`dha__appeal [position:absolute] [right:2.4rem] [bottom:2.4rem] [width:min(26rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] ${GLASS} [@media(max-width:_640px)]:[display:none]`} {...up(1.4)}>
       <div className="[display:flex] [align-items:center] [justify-content:space-between]">
         <b className="[font-weight:500] [font-size:max(1.5rem,14px)] [white-space:nowrap]">Appeal</b>
       </div>
       <ul className="[list-style:none] [margin-top:1.2rem] [display:flex] [flex-direction:column] [gap:0.8rem]">
         {steps.map((s, i) => (
-          <li key={s} className="[display:flex] [align-items:center] [gap:1rem] [font-size:max(1.4rem,13px)] [color:#4a4f63]">
-            <span className={`[width:1.8rem] [height:1.8rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [transition:background_0.4s,_border-color_0.4s] [border:1.5px_solid] ${i < done ? '[background:var(--purple)] [border-color:var(--purple)] [color:#fff]' : '[background:#fff] [border-color:#cfc6f2] [color:transparent]'}`}><Check size={10} strokeWidth={3.4} /></span>{s}
+          <li key={s} className="[display:flex] [align-items:center] [gap:1rem] [font-size:max(1.4rem,13px)] [color:var(--ink-2)]">
+            <span className={`[width:1.8rem] [height:1.8rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [transition:background_0.4s,_border-color_0.4s] [border:1.5px_solid] ${i < done ? '[background:var(--purple)] [border-color:var(--purple)] [color:#fff]' : '[background:rgba(255,255,255,.5)] [border-color:rgba(106,65,249,.35)] [color:transparent]'}`}><Check size={10} strokeWidth={3.4} /></span>{s}
           </li>
         ))}
       </ul>
