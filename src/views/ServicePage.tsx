@@ -24,6 +24,7 @@ import docPhoto from '../assets/form-doctor.jpg';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
 import { ClaimFocus } from '../components/ClaimFocus';
+import { DenialHeroAura, DenialHeroPomio } from '../components/DenialHeroes';
 import { EhrWall } from '../components/CardiologyV2';
 import { Compare } from '../components/Compare';
 import { RCM_COMPARE } from '../data/compare';
@@ -413,6 +414,7 @@ export type ServicePageCopy = {
   /** Preview layout (duplicate RCM page): switching + in-house comparison with pricing after the report story; specialty-page EHR and dark states folds;
       testimonials in place of case studies, guide and mid-page CTA. */
   specialtyFolds?: { ehr: string; statesLines: string[] };
+  /** Preview hero iteration that replaces the whole hero section. */ hero?: React.ReactNode;
 };
 
 export function ServicePage({ slug }: { slug: string }) {
@@ -437,7 +439,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
   }, [s, faqs, c.title, c.jsonLd]);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
-      <Hero s={s} source={source} />
+      {c.hero ?? <Hero s={s} source={source} />}
       <IntroBlock d={intro} />
       <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} />
       <HowWeWork s={s} />
@@ -467,4 +469,13 @@ export function RcmCopyPage() {
     ehr: 'with our own logins and a full audit trail',
     statesLines: ['Revenue cycle management', 'in all 50 states, under', 'every Medicare contractor.'],
   } }} />;
+}
+
+/** Denial-management duplicates for hero tests (Dec 2026, noindex): /services/denial-management-2/ (Aura, photo stack)
+    and /services/denial-management-3/ (Pomio, centred headline + work panel). Same page below the hero. */
+export function DenialHeroPage({ v }: { v: 'aura' | 'pomio' }) {
+  const slug = 'denial-management';
+  const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
+  const source = `service:${slug}-${v}`;
+  return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: v === 'aura' ? <DenialHeroAura source={source} /> : <DenialHeroPomio /> }} />;
 }
