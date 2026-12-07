@@ -67,7 +67,7 @@ export const ENGAGE = {
     { tag: 'Denials only', title: 'We work your denial queue', body: 'Your team keeps billing. We take every denial and the backlog, by deadline and dollar value.',
       points: ['A dedicated, certified denial specialist', 'Backlog sorted on day one', 'Fee tied to what we recover [Confirm with Affinity Core]', 'Monthly report by payer and reason code'], cta: 'Send us a month of denials' },
     { tag: 'Full billing', title: 'Denials handled inside billing', body: 'We run your claims end to end, so the causes are fixed before the claim goes out.',
-      points: ['No separate denial fee [Confirm with Affinity Core]', 'Claims scrubbed against payer rules', 'One team, one report'], cta: 'See revenue cycle management', to: '/services/revenue-cycle-management', featured: true },
+      points: ['No separate denial fee [Confirm with Affinity Core]', 'Claims scrubbed against payer rules', 'One team, one report'], cta: 'Get a free revenue assessment', to: '#assessment', featured: true },
   ],
   stepsTitle: 'Your first 30 days',
   steps: [

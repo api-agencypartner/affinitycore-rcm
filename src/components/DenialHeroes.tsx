@@ -135,7 +135,7 @@ function RecoveredCard() {
       <b className="[display:block] [margin-top:0.6rem] [font-weight:500] [font-size:4rem] [line-height:1] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">${Math.round(v).toLocaleString('en-US')}</b>
       <span className="[display:flex] [align-items:flex-end] [gap:0.6rem] [height:5.6rem] [margin-top:2rem]" aria-hidden>
         {WEEKS.map((h, i) => (
-          <motion.i key={i} className={`[display:block] [flex:1] [border-radius:0.6rem] ${i === WEEKS.length - 1 ? '[background:linear-gradient(180deg,#9a7dff,#5b33f0)]' : '[background:rgba(106,65,249,.22)]'}`}
+          <motion.i key={i} className={`[display:block] [flex:1] [border-radius:0.6rem] ${i === WEEKS.length - 1 ? '[background:linear-gradient(180deg,#4f28ea,#3412b8)]' : '[background:#6f52ec]'}`}
             style={{ height: `${h * 100}%`, transformOrigin: 'bottom' }}
             initial={off ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 1, ease: ease.out, delay: 1.6 + i * 0.08 }} />
         ))}
@@ -154,21 +154,28 @@ export function DenialHeroAura({ source }: { source: string }) {
   return (
     <section className="dha [padding:13.2rem_var(--gutter)_0] [@media(max-width:_1099px)]:[padding-top:11rem]">
       <div className="dha__grid [display:grid] [grid-template-columns:minmax(0,_0.95fr)_minmax(0,_1.05fr)] [gap:7.2rem] [align-items:stretch] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
-        <div className="dha__copy [display:flex] [flex-direction:column] [justify-content:center] [gap:2.8rem]">
+        <div className="dha__copy [display:flex] [flex-direction:column] [justify-content:center]">
           <Crumbs />
-          <motion.span className="dha__chip [align-self:flex-start] [display:inline-flex] [align-items:center] [gap:1.2rem] [padding:0.6rem_1.8rem_0.6rem_0.6rem] [border:1px_solid_#ebe7f7] [border-radius:99rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)] [font-size:max(1.5rem,14px)] [color:#4a4f63] [&_b]:[font-weight:500] [&_b]:[color:var(--ink-2)]" {...up(0.25)}><img src={hipaa} alt="HIPAA compliant" className="[width:4.4rem] [height:4.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7]" /><span>BAA with every client</span></motion.span>
-          <motion.h1 className="dha__h1 [font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em] [font-weight:500] [font-size:max(1.5rem,14px)] [color:var(--purple)]" {...up(0.28)}>{DENIAL_SEO.h1}</motion.h1>
-          <p className="dha__title [font-weight:500] [font-size:6.4rem] [line-height:1.04] [letter-spacing:-0.2rem] [color:var(--ink-3)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:4.4rem] [@media(max-width:_640px)]:[font-size:4rem]">
+          <div className="dha__head [display:flex] [flex-direction:column] [gap:1.6rem] [margin-top:4rem] [@media(max-width:_1099px)]:[margin-top:2.8rem]">
+            <motion.h1 className="dha__h1 [font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em] [font-weight:500] [font-size:max(1.5rem,14px)] [color:var(--purple)]" {...up(0.28)}>{DENIAL_SEO.h1}</motion.h1>
+            <p className="dha__title [font-weight:500] [font-size:6.4rem] [line-height:1.04] [letter-spacing:-0.2rem] [color:var(--ink-3)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:4.4rem] [@media(max-width:_640px)]:[font-size:4rem]">
             <motion.span className="[display:block]" {...up(0.3)}>Denied isn’t done.</motion.span>
             <motion.span className="[display:block] [color:var(--purple)]" {...up(0.42)}>We work it back to paid.</motion.span>
           </p>
-          <motion.p className="dha__sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:54rem]" {...up(0.6)}>{DENIAL_SEO.opening}</motion.p>
-          <motion.div {...up(0.75)}><HeroCapture source={source} /></motion.div>
-          <motion.ul className="dha__list [list-style:none] [display:flex] [flex-direction:column] [gap:1.2rem] [margin-top:0.8rem]" {...up(0.9)}>
-            {LEFT_BULLETS.map((b) => (
-              <li key={b} className="[display:flex] [align-items:center] [gap:1.2rem] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]"><span className="[width:2.2rem] [height:2.2rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [background:var(--purple)] [color:#fff]"><Check size={12} strokeWidth={3} /></span>{b}</li>
-            ))}
-          </motion.ul>
+          </div>
+          <motion.p className="dha__sub [margin-top:2.4rem] [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem]" {...up(0.6)}>{DENIAL_SEO.opening}</motion.p>
+          <motion.div className="dha__cta [margin-top:3.2rem]" {...up(0.75)}><HeroCapture source={source} /></motion.div>
+          <motion.div className="dha__trust [display:grid] [grid-template-columns:minmax(0,_1fr)_auto] [align-items:center] [gap:3.2rem] [margin-top:4rem] [padding-top:3.2rem] [border-top:1px_solid_#ece8f8] [max-width:640px] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[gap:2.4rem]" {...up(0.9)}>
+            <ul className="dha__list [list-style:none] [display:flex] [flex-direction:column] [gap:1.2rem]">
+              {LEFT_BULLETS.map((b) => (
+                <li key={b} className="[display:flex] [align-items:center] [gap:1.2rem] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]"><span className="[width:2.2rem] [height:2.2rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [background:var(--purple)] [color:#fff]"><Check size={12} strokeWidth={3} /></span>{b}</li>
+              ))}
+            </ul>
+            <div className="dha__hipaa [display:flex] [flex-direction:column] [align-items:center] [gap:0.8rem] [padding-left:3.2rem] [border-left:1px_solid_#ece8f8] [text-align:center] [@media(max-width:_640px)]:[flex-direction:row] [@media(max-width:_640px)]:[padding-left:0] [@media(max-width:_640px)]:[border-left:0] [@media(max-width:_640px)]:[text-align:left] [@media(max-width:_640px)]:[gap:1.2rem]">
+              <img src={hipaa} alt="HIPAA compliant" className="[width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7,0_0.8rem_2.4rem_rgba(40,20,120,.08)]" />
+              <span className="[font-size:max(1.4rem,13px)] [line-height:1.35] [color:#4a4f63] [max-width:12rem] [@media(max-width:_640px)]:[max-width:none]">BAA with every client</span>
+            </div>
+          </motion.div>
         </div>
         <motion.div ref={stackRef} className="dha__stack [display:grid] [grid-template-rows:minmax(0,_1fr)_minmax(0,_1fr)] [gap:1.2rem] [height:clamp(60rem,_calc(100svh_-_20rem),_76rem)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[grid-template-rows:none] [@media(max-width:_1099px)]:[grid-auto-rows:38rem] [@media(max-width:_640px)]:[grid-auto-rows:34rem]"
           initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
