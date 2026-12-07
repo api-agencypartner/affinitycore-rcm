@@ -184,8 +184,9 @@ export function ClaimXray({ onChange }: { onChange?: (s: XrayState) => void }) {
       lx.set(c.x); ly.set(c.y); lr.set(c.r); setActive(id); setStop(i);
     };
     let i = stop;
-    const first = setTimeout(() => goTo(i), 2200);
-    const id = setInterval(() => { i = (i + 1) % TOUR.length; goTo(i); }, 2800);
+    // Touch screens can't hover, so the tour is the main way to see the lens: first move after 1.2s, then every 2.5s
+    const first = setTimeout(() => goTo(i), 1200);
+    const id = setInterval(() => { i = (i + 1) % TOUR.length; goTo(i); }, 2500);
     return () => { clearTimeout(first); clearInterval(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hover, typed, center, inView, motionOff]);
@@ -216,11 +217,21 @@ export function ClaimXray({ onChange }: { onChange?: (s: XrayState) => void }) {
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); };
   }, [hover, narrow, lx, ly, lr]);
+  // Touch input never counts as hover; on phones and tablets a tap pauses the tour for 3s only
+  const resume = useRef(0);
+  useEffect(() => () => window.clearTimeout(resume.current), []);
   const onMove = (e: React.PointerEvent) => { if (e.pointerType !== 'touch') { ptr.current = { x: e.clientX, y: e.clientY }; dirty.current = true; } };
   const onTap = (e: React.MouseEvent) => {
     const hit = (e.target as Element).closest('[data-box]')?.getAttribute('data-box');
     if (!hit) return;
-    if (narrow) { const c = center(hit); if (c) { lx.set(c.x); ly.set(c.y); lr.set(c.r); setActive(hit); setHover(true); } return; }
+    if (narrow) {
+      // Tap = show that box; the tour picks up again from there after 3s
+      const c = center(hit); if (!c) return;
+      lx.set(c.x); ly.set(c.y); lr.set(c.r); setActive(hit);
+      const k = TOUR.indexOf(hit); if (k >= 0) setStop(k);
+      setHover(true); window.clearTimeout(resume.current); resume.current = window.setTimeout(() => setHover(false), 3000);
+      return;
+    }
     go(`/services/${BOX[hit].slug}`);
   };
 
@@ -233,7 +244,7 @@ export function ClaimXray({ onChange }: { onChange?: (s: XrayState) => void }) {
         <motion.div className="cx-tilt [position:absolute] [right:7rem] [@media(max-width:_1099px)]:[right:auto] [@media(max-width:_1099px)]:[left:0] [top:2rem] [transform-style:preserve-3d] [will-change:transform] [cursor:crosshair] [@media(max-width:_1099px)]:[top:0] [@media(max-width:_1099px)]:[cursor:pointer]" style={{ scale, transformOrigin: narrow ? '0 0' : '40% 50%' }}
           initial={{ opacity: 0, y: 60, rotateY: -30, rotateX: 20 }} animate={{ opacity: 1, y: 0, ...tilt }}
           transition={{ type: 'spring', stiffness: 70, damping: 18, mass: 1, opacity: { duration: 0.8 } }}
-          onPointerEnter={(e) => { if (e.pointerType !== 'touch') setHover(true); }} onPointerLeave={() => { if (!narrow) setHover(false); }}
+          onPointerEnter={(e) => { if (e.pointerType === 'mouse' && window.matchMedia('(hover: hover)').matches) setHover(true); }} onPointerLeave={(e) => { if (!narrow && e.pointerType === 'mouse') setHover(false); }}
           onPointerMove={onMove} onClick={onTap}>
           <div className="cx-paper [position:relative] [width:92rem] [border-radius:1.6rem] [overflow:hidden] [box-shadow:0_5rem_12rem_-2rem_rgba(57,_28,_160,_0.28),_0_0.6rem_1.6rem_rgba(57,_28,_160,_0.08)] [.cf_&]:[box-shadow:0_4rem_10rem_-2rem_rgba(57,_28,_160,_0.3)]" ref={formRef}>
             <Form active={active} typed={typed} />
