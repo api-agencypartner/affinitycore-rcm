@@ -241,7 +241,7 @@ export function DenialEngage() {
             <p className={`[font-size:max(1.7rem,15px)] [line-height:1.55] [max-width:48rem] ${m.featured ? '[color:rgba(255,255,255,.88)]' : '[color:#4a4f63]'}`}>{m.body}</p>
             <ul className="[list-style:none] [display:flex] [flex-direction:column] [gap:1.2rem] [margin-top:0.8rem]">
               {m.points.map((p) => (
-                <li key={p} className="[display:flex] [align-items:center] [gap:1.2rem] [font-size:max(1.7rem,15px)]"><span className={`[flex:none] [width:2.4rem] [height:2.4rem] [border-radius:50%] [display:grid] [place-items:center] ${m.featured ? '[background:#fff] [color:var(--purple)]' : '[background:var(--ink-2)] [color:#fff]'}`}><Check size={13} strokeWidth={3} /></span>{clean(p)}</li>
+                <li key={p} className="[display:flex] [align-items:center] [gap:1.2rem] [font-size:max(1.7rem,15px)]"><span className={`[flex:none] [width:2.4rem] [height:2.4rem] [border-radius:50%] [display:grid] [place-items:center] ${m.featured ? '[background:#fff] [color:var(--purple)]' : '[background:var(--purple)] [color:#fff]'}`}><Check size={13} strokeWidth={3} /></span>{clean(p)}</li>
               ))}
             </ul>
             <div className="[margin-top:auto] [padding-top:2.4rem]">{m.featured ? <Button light to={m.to}>{m.cta}</Button> : <Button>{m.cta}</Button>}</div>

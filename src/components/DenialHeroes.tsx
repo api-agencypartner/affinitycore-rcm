@@ -156,7 +156,7 @@ export function DenialHeroAura({ source }: { source: string }) {
       <div className="dha__grid [display:grid] [grid-template-columns:minmax(0,_0.95fr)_minmax(0,_1.05fr)] [gap:7.2rem] [align-items:stretch] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
         <div className="dha__copy [display:flex] [flex-direction:column] [justify-content:center] [gap:2.8rem]">
           <Crumbs />
-          <motion.span className="dha__chip [align-self:flex-start] [display:inline-flex] [align-items:center] [gap:1.2rem] [padding:0.6rem_1.8rem_0.6rem_0.6rem] [border:1px_solid_#ebe7f7] [border-radius:99rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)] [font-size:max(1.5rem,14px)] [color:#4a4f63] [&_b]:[font-weight:500] [&_b]:[color:var(--ink-2)]" {...up(0.25)}><img src={hipaa} alt="HIPAA compliant" className="[width:4.4rem] [height:4.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7]" /><span><b>HIPAA compliant</b> · BAA with every client</span></motion.span>
+          <motion.span className="dha__chip [align-self:flex-start] [display:inline-flex] [align-items:center] [gap:1.2rem] [padding:0.6rem_1.8rem_0.6rem_0.6rem] [border:1px_solid_#ebe7f7] [border-radius:99rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)] [font-size:max(1.5rem,14px)] [color:#4a4f63] [&_b]:[font-weight:500] [&_b]:[color:var(--ink-2)]" {...up(0.25)}><img src={hipaa} alt="HIPAA compliant" className="[width:4.4rem] [height:4.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7]" /><span>BAA with every client</span></motion.span>
           <motion.h1 className="dha__h1 [font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em] [font-weight:500] [font-size:max(1.5rem,14px)] [color:var(--purple)]" {...up(0.28)}>{DENIAL_SEO.h1}</motion.h1>
           <p className="dha__title [font-weight:500] [font-size:6.4rem] [line-height:1.04] [letter-spacing:-0.2rem] [color:var(--ink-3)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:4.4rem] [@media(max-width:_640px)]:[font-size:4rem]">
             <motion.span className="[display:block]" {...up(0.3)}>Denied isn’t done.</motion.span>
@@ -166,7 +166,7 @@ export function DenialHeroAura({ source }: { source: string }) {
           <motion.div {...up(0.75)}><HeroCapture source={source} /></motion.div>
           <motion.ul className="dha__list [list-style:none] [display:flex] [flex-direction:column] [gap:1.2rem] [margin-top:0.8rem]" {...up(0.9)}>
             {LEFT_BULLETS.map((b) => (
-              <li key={b} className="[display:flex] [align-items:center] [gap:1.2rem] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]"><span className="[width:2.2rem] [height:2.2rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [background:var(--ink-2)] [color:#fff]"><Check size={12} strokeWidth={3} /></span>{b}</li>
+              <li key={b} className="[display:flex] [align-items:center] [gap:1.2rem] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]"><span className="[width:2.2rem] [height:2.2rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [background:var(--purple)] [color:#fff]"><Check size={12} strokeWidth={3} /></span>{b}</li>
             ))}
           </motion.ul>
         </div>
