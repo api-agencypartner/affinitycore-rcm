@@ -20,3 +20,8 @@ These lines were marked “[Confirm with Affinity Core]” on the live site. The
 ## About page: mission and vision (Dec 2026)
 
 - Done: `MISSION_VISION` in `src/views/About.tsx` now uses AffinityCore’s own statements (supplied Dec 2, 2026).
+
+## Denial management preview (/services/denial-management-2/, Dec 2026)
+- Engagement models (`src/data/denials-v2.ts` ENGAGE): "fee tied to what we recover" for denials-only work, and "no separate denial fee" inside full billing. Confirm the actual pricing model.
+- First-30-days timeline (BAA + logins in days 1–3, backlog sorted week 1, first appeals week 2, root-cause report day 30). Confirm it matches onboarding.
+- Hero widgets are illustrative: 92% overturned, "↑ 6 pts this quarter", $48,210 recovered this month.

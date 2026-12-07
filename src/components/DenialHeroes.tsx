@@ -9,7 +9,7 @@
  * (end state shown) and pauses off screen via useLive.
  */
 import { useEffect, useRef, useState } from 'react';
-import { motion, animate } from 'motion/react';
+import { motion, animate, AnimatePresence } from 'motion/react';
 import { ChevronLeft, Check, Phone, FileText, CalendarClock, SearchCheck, ShieldCheck, Undo2 } from 'lucide-react';
 import { Link } from '../router';
 import { Button, CountUp, useLive } from './ui';
@@ -50,85 +50,94 @@ function Crumbs() {
 /* Iteration A · Aura: copy left, two-photo stack right                */
 /* ================================================================== */
 function CallCard() {
-  // Live call: the wave moves and the timer runs while on screen
+  // Live call: already connected on load, wave moves and the timer runs while on screen.
+  // After a few seconds the outcome lands ("Auth found · reprocessing"), then the loop resets.
   const ref = useRef<HTMLDivElement>(null);
   const live = useLive(ref); const off = useMotionOff();
-  // Already connected on load: the wave and timer show at once (no ringing phase with empty dashes)
-  const t = useTick(live, off, 1000, 600, 2);
-  const on = true;
+  const t = useTick(live, off, 1000, 14, 9);
+  const done = t >= 6;
   const secs = 12 * 60 + 41 + t;
   const clock = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
   return (
-    <motion.div ref={ref} className={`dha__call [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(40rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] ${GLASS}`} {...up(1.1)}>
-      <div className="dha__call-top [display:flex] [align-items:center] [gap:1.2rem]">
-        <span className={`dha__call-ic [position:relative] [width:4rem] [height:4rem] [border-radius:50%] [display:grid] [place-items:center] [color:#fff] [transition:background_0.5s] ${on ? '[background:var(--purple)]' : '[background:#b9a8ff]'}`}>
-          <Phone size={18} />
-          {!on && !off && <span className="dha__ring [position:absolute] [inset:0] [border-radius:50%] [animation:xt-pulse_1.2s_ease-out_infinite]" aria-hidden />}
+    <motion.div ref={ref} className={`dha__call [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(46rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.1)}>
+      <div className="dha__call-top [display:flex] [align-items:center] [gap:1.4rem]">
+        <span className="dha__call-ic [position:relative] [flex:none] [width:4.4rem] [height:4.4rem] [border-radius:1.4rem] [display:grid] [place-items:center] [color:#fff] [background:linear-gradient(145deg,#9a7dff,#5b33f0)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.4),0_0.8rem_2rem_-0.6rem_rgba(90,50,240,.7)]">
+          <Phone size={19} />
         </span>
         <span className="[flex:1] [min-width:0]">
-          <b className="[display:block] [font-weight:500] [font-size:max(1.6rem,14px)]">{on ? 'On the line with Aetna' : 'Calling Aetna'}</b>
+          <b className="[display:block] [font-weight:500] [font-size:max(1.7rem,15px)] [letter-spacing:-0.02rem]">Aetna provider line</b>
+          <span className="[display:flex] [align-items:center] [gap:0.6rem] [margin-top:0.3rem] [font-size:max(1.4rem,13px)] [color:#5a5f70]"><i className="[width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#2bc48a] [box-shadow:0_0_0_0.3rem_rgba(43,196,138,.18)]" />Live call</span>
         </span>
+        <b className="[font-weight:500] [font-size:max(2rem,16px)] [font-variant-numeric:tabular-nums] [letter-spacing:-0.02rem]">{clock}</b>
       </div>
-      <div className="dha__call-wave [display:flex] [align-items:center] [gap:1.2rem] [margin-top:1.6rem]">
-        <span className="[display:flex] [align-items:center] [gap:0.3rem] [height:2.4rem] [flex:1]" aria-hidden>
-          {Array.from({ length: 26 }, (_, i) => (
-            <i key={i} className="[display:block] [flex:1] [border-radius:1rem] [background:linear-gradient(180deg,#b7a6ff,#6a41f9)] [transform-origin:center] [transition:height_0.4s]"
-              style={{ height: on ? `${30 + ((i * 37 + t * 23) % 70)}%` : '12%' }} />
-          ))}
-        </span>
-        <b className="[font-weight:500] [font-size:max(1.6rem,14px)] [font-variant-numeric:tabular-nums]" aria-live="off">{on ? clock : '—:—'}</b>
+      <span className="dha__call-wave [display:flex] [align-items:center] [gap:0.35rem] [height:3.2rem] [margin-top:1.8rem]" aria-hidden>
+        {Array.from({ length: 34 }, (_, i) => (
+          <i key={i} className="[display:block] [flex:1] [border-radius:1rem] [background:linear-gradient(180deg,#c3b4ff,#6a41f9)] [transition:height_0.45s_cubic-bezier(.16,1,.3,1)]"
+            style={{ height: `${22 + ((i * 37 + t * 23) % 78)}%`, opacity: 0.45 + ((i * 13) % 10) / 18 }} />
+        ))}
+      </span>
+      <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1rem] [margin-top:1.8rem] [padding-top:1.6rem] [border-top:1px_solid_rgba(25,37,51,.08)] [font-size:max(1.5rem,14px)]">
+        <span className="[color:#5a5f70] [white-space:nowrap]">CO-197 denial</span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span key={done ? 'y' : 'n'} initial={off ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}
+            className={`[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1.1rem] [border-radius:99rem] [font-weight:500] [white-space:nowrap] ${done ? '[background:var(--purple)] [color:#fff]' : '[background:rgba(106,65,249,.1)] [color:#5b3be0]'}`}>
+            {done ? <><Check size={13} strokeWidth={3} />Auth found</> : 'Checking auth…'}
+          </motion.span>
+        </AnimatePresence>
       </div>
     </motion.div>
   );
+}
+
+function useCount(to: number, delay: number, dur = 1.8) {
+  const off = useMotionOff();
+  const [v, setV] = useState(off ? to : 0);
+  useEffect(() => {
+    if (off) { setV(to); return; }
+    const c = animate(0, to, { duration: dur, ease: ease.out, delay, onUpdate: (x) => setV(x) });
+    return () => c.stop();
+  }, [off, to, delay, dur]);
+  return v;
 }
 
 function OverturnGauge() {
-  const ref = useRef<HTMLDivElement>(null);
-  const off = useMotionOff();
-  const [v, setV] = useState(off ? 92 : 0);
-  useEffect(() => {
-    if (off) { setV(92); return; }
-    const c = animate(0, 92, { duration: 1.8, ease: ease.out, delay: 1.3, onUpdate: (x) => setV(Math.round(x)) });
-    return () => c.stop();
-  }, [off]);
-  const arc = (138.2 * v / 100).toFixed(1);
+  const v = Math.round(useCount(92, 1.3));
+  const C = 2 * Math.PI * 34;
   return (
-    <motion.div ref={ref} className={`dha__gauge [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(32rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] ${GLASS}`} {...up(1.25)}>
-      <div className="[display:flex] [align-items:center] [justify-content:space-between]">
-        <span className="[display:flex] [align-items:center] [gap:0.8rem] [font-size:max(1.4rem,13px)] [color:#4a4f63]">Overturned on appeal</span>
-      </div>
-      <div className="[display:flex] [align-items:flex-end] [justify-content:space-between] [margin-top:1.4rem]">
-        <div>
-          <b className="[display:block] [font-weight:500] [font-size:5.6rem] [line-height:1] [letter-spacing:-0.14rem] [font-variant-numeric:tabular-nums]">{v}%</b>
-        </div>
-        <svg width="104" height="60" viewBox="0 0 104 60" aria-hidden className="[width:10.4rem] [height:auto]">
-          <defs><linearGradient id="dha-arc" x1="0" x2="1"><stop offset="0" stopColor="#b7a6ff" /><stop offset="1" stopColor="#6a41f9" /></linearGradient></defs>
-          <path d="M8 56 A44 44 0 0 1 96 56" fill="none" stroke="rgba(106,65,249,.14)" strokeWidth="8" strokeLinecap="round" />
-          <path d="M8 56 A44 44 0 0 1 96 56" fill="none" stroke="url(#dha-arc)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${arc} 200`} />
-        </svg>
+    <motion.div className={`dha__gauge [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(42rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.25)}>
+      <div className="[display:flex] [align-items:center] [gap:2rem]">
+        <span className="[position:relative] [flex:none] [width:9.6rem] [height:9.6rem]">
+          <svg viewBox="0 0 80 80" className="[width:100%] [height:100%] [transform:rotate(-90deg)]" aria-hidden>
+            <defs><linearGradient id="dha-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c3b4ff" /><stop offset="1" stopColor="#6a41f9" /></linearGradient></defs>
+            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(106,65,249,.12)" strokeWidth="7" />
+            <circle cx="40" cy="40" r="34" fill="none" stroke="url(#dha-ring)" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${(C * v) / 100} ${C}`} />
+          </svg>
+          <b className="[position:absolute] [inset:0] [display:grid] [place-items:center] [font-weight:500] [font-size:2.6rem] [letter-spacing:-0.06rem] [font-variant-numeric:tabular-nums]">{v}%</b>
+        </span>
+        <span className="[min-width:0]">
+          <b className="[display:block] [font-weight:500] [font-size:max(1.8rem,15px)] [line-height:1.25] [letter-spacing:-0.02rem]">Overturned on appeal</b>
+          <span className="[display:inline-flex] [align-items:center] [gap:0.4rem] [margin-top:1rem] [padding:0.4rem_1rem] [border-radius:99rem] [background:rgba(106,65,249,.1)] [color:#5b3be0] [font-size:max(1.4rem,13px)] [font-weight:500] [white-space:nowrap]">↑ 6 pts this quarter</span>
+        </span>
       </div>
     </motion.div>
   );
 }
 
-function AppealChip() {
-  const ref = useRef<HTMLDivElement>(null);
-  const live = useLive(ref); const off = useMotionOff();
-  const t = useTick(live, off, 1600, 6, 5);
-  const steps = ['Reason found', 'Auth attached', 'Appeal filed'];
-  const done = Math.min(3, t);
+const WEEKS = [0.42, 0.58, 0.5, 0.74, 0.66, 0.9];
+function RecoveredCard() {
+  const v = useCount(48210, 1.5, 2);
+  const off = useMotionOff();
   return (
-    <motion.div ref={ref} className={`dha__appeal [position:absolute] [right:2.4rem] [bottom:2.4rem] [width:min(26rem,_calc(100%_-_4.8rem))] [padding:2rem_2.2rem] ${GLASS} [@media(max-width:_640px)]:[display:none]`} {...up(1.4)}>
-      <div className="[display:flex] [align-items:center] [justify-content:space-between]">
-        <b className="[font-weight:500] [font-size:max(1.5rem,14px)] [white-space:nowrap]">Appeal</b>
-      </div>
-      <ul className="[list-style:none] [margin-top:1.2rem] [display:flex] [flex-direction:column] [gap:0.8rem]">
-        {steps.map((s, i) => (
-          <li key={s} className="[display:flex] [align-items:center] [gap:1rem] [font-size:max(1.4rem,13px)] [color:var(--ink-2)]">
-            <span className={`[width:1.8rem] [height:1.8rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [transition:background_0.4s,_border-color_0.4s] [border:1.5px_solid] ${i < done ? '[background:var(--purple)] [border-color:var(--purple)] [color:#fff]' : '[background:rgba(255,255,255,.5)] [border-color:rgba(106,65,249,.35)] [color:transparent]'}`}><Check size={10} strokeWidth={3.4} /></span>{s}
-          </li>
+    <motion.div className={`dha__rec [position:absolute] [right:2.4rem] [bottom:2.4rem] [width:min(30rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS} [@media(max-width:_640px)]:[display:none]`} {...up(1.4)}>
+      <span className="[display:block] [font-size:max(1.5rem,14px)] [color:#5a5f70]">Recovered this month</span>
+      <b className="[display:block] [margin-top:0.6rem] [font-weight:500] [font-size:4rem] [line-height:1] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">${Math.round(v).toLocaleString('en-US')}</b>
+      <span className="[display:flex] [align-items:flex-end] [gap:0.6rem] [height:5.6rem] [margin-top:2rem]" aria-hidden>
+        {WEEKS.map((h, i) => (
+          <motion.i key={i} className={`[display:block] [flex:1] [border-radius:0.6rem] ${i === WEEKS.length - 1 ? '[background:linear-gradient(180deg,#9a7dff,#5b33f0)]' : '[background:rgba(106,65,249,.22)]'}`}
+            style={{ height: `${h * 100}%`, transformOrigin: 'bottom' }}
+            initial={off ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 1, ease: ease.out, delay: 1.6 + i * 0.08 }} />
         ))}
-      </ul>
+      </span>
     </motion.div>
   );
 }
@@ -167,7 +176,7 @@ export function DenialHeroAura({ source }: { source: string }) {
           <div className="dha__tile [position:relative] [overflow:hidden] [border-radius:3.2rem] [background:#e4e0f4] [isolation:isolate]">
             <img src={chartWide} alt="A clinician signing an appeal on a clipboard" className={`[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [object-position:70%_40%] [z-index:-1] ${off ? '' : zoom}`} />
             <OverturnGauge />
-            <AppealChip />
+            <RecoveredCard />
           </div>
         </motion.div>
       </div>

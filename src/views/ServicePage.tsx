@@ -25,6 +25,7 @@ import docPhoto from '../assets/form-doctor.jpg';
 import fluted from '../assets/fluted-frost.jpg';
 import { ClaimFocus } from '../components/ClaimFocus';
 import { DenialHeroAura, DenialHeroPomio } from '../components/DenialHeroes';
+import { DenialDecoder, SpecialtyLens, DenialEngage } from '../components/DenialFolds';
 import { EhrWall } from '../components/CardiologyV2';
 import { Compare } from '../components/Compare';
 import { RCM_COMPARE } from '../data/compare';
@@ -415,6 +416,8 @@ export type ServicePageCopy = {
       testimonials in place of case studies, guide and mid-page CTA. */
   specialtyFolds?: { ehr: string; statesLines: string[] };
   /** Preview hero iteration that replaces the whole hero section. */ hero?: React.ReactNode;
+  /** Denial preview layout (Dec 2026): reason-code decoder, specialty-page EHR + dark states folds, specialty lens and
+      engagement models; no case studies, guide or mid-page CTA. */ denialsV2?: boolean;
 };
 
 export function ServicePage({ slug }: { slug: string }) {
@@ -442,8 +445,19 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       {c.hero ?? <Hero s={s} source={source} />}
       <IntroBlock d={intro} />
       <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} />
+      {c.denialsV2 && <DenialDecoder />}
       <HowWeWork s={s} />
       {c.specialtyFolds && <><Switching what="your revenue cycle" /><Compare d={RCM_COMPARE} /></>}
+      {c.denialsV2 ? (<>
+        <EhrWall t={{ ehr: 'with our own logins, so appeals go out from your systems' }} />
+        <HomeCopyCtx.Provider value={{ statesLines: ['Denials worked', 'in all 50 states, under', 'every Medicare contractor.'] }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
+        <SpecialtyLens />
+        <DenialEngage />
+        <Rail s={s} />
+        <Assessment formFirst calc={s.calc} source={source} included={c.included} />
+        <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
+        <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
+      </>) : <>
       {c.specialtyFolds ? (<>
         <EhrWall t={{ ehr: c.specialtyFolds.ehr }} />
         <HomeCopyCtx.Provider value={{ statesLines: c.specialtyFolds.statesLines }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
@@ -457,6 +471,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       <Assessment formFirst calc={s.calc} source={source} included={c.included} />
       <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
       <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
+      </>}
     </main>
   );
 }
@@ -477,5 +492,5 @@ export function DenialHeroPage({ v }: { v: 'aura' | 'pomio' }) {
   const slug = 'denial-management';
   const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
   const source = `service:${slug}-${v}`;
-  return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: v === 'aura' ? <DenialHeroAura source={source} /> : <DenialHeroPomio /> }} />;
+  return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: v === 'aura' ? <DenialHeroAura source={source} /> : <DenialHeroPomio />, denialsV2: v === 'aura' }} />;
 }
