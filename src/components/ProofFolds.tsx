@@ -1,7 +1,7 @@
 /* Proof folds for specialty pages: a light results band, and the "what changes" steps:
    11 capabilities as a quiet vertical list. The list pins while you scroll; each step of scroll
    moves the active row on and opens its description, and the collections meter fills step by step. */
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
 import { CountUp, Eyebrow, Reveal, SplitWords } from './ui';
 import { ease, vp } from '../motion';
@@ -57,23 +57,53 @@ export function GainsList({ name }: { name: string }) {
   const rail = useRef<HTMLDivElement>(null);
   const total = GAINS.lines.length;
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: rail, offset: ['start start', 'end end'] });
-  useMotionValueEvent(scrollYProgress, 'change', (p) => setActive(Math.max(0, Math.min(total - 1, Math.floor(p * total)))));
+  const pin = useRef<HTMLDivElement>(null);
+  const head = useRef<HTMLDivElement>(null);
+  /* Desktop: the head and the list are only as tall as their content and pin centred in the viewport,
+     so the fold opens and closes on the same 14rem section gap as every other fold (no 100vh boxes). */
+  const [m, setM] = useState<{ top: number; h: number; hh: number; run: number } | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1100px)');
+    const measure = () => {
+      if (!mq.matches || !pin.current || !head.current) { setM(null); return; }
+      const h = pin.current.offsetHeight, hh = head.current.offsetHeight, vh = window.innerHeight;
+      setM({ top: Math.max(0, (vh - h) / 2), h, hh, run: (total * STEP_VH * vh) / 100 });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (pin.current) ro.observe(pin.current);
+    if (head.current) ro.observe(head.current);
+    window.addEventListener('resize', measure); mq.addEventListener('change', measure);
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure); mq.removeEventListener('change', measure); };
+  }, [total]);
+  /* progress = how far the list has travelled while pinned (0 → 1) */
+  const span = () => {
+    const el = rail.current; if (!el) return null;
+    const vh = window.innerHeight;
+    return m ? { stick: m.top, run: m.run } : { stick: 0, run: el.offsetHeight - vh };
+  };
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', () => {
+    const el = rail.current; const sp = span(); if (!el || !sp || sp.run <= 0) return;
+    const p = (sp.stick - el.getBoundingClientRect().top) / sp.run;
+    setActive(Math.max(0, Math.min(total - 1, Math.floor(Math.max(0, Math.min(0.9999, p)) * total))));
+  });
   const n = active + 1;
   const pct = Math.round((GAINS.pct * n) / total);
   /* clicking a step scrolls to it, so scroll stays the single source of truth */
   const goTo = (i: number) => {
-    const el = rail.current; if (!el) return;
-    const r = el.getBoundingClientRect();
-    const top = window.scrollY + r.top + ((i + 0.5) / total) * (el.offsetHeight - window.innerHeight);
+    const el = rail.current; const sp = span(); if (!el || !sp) return;
+    const top = window.scrollY + el.getBoundingClientRect().top - sp.stick + ((i + 0.5) / total) * sp.run;
     const L = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
     if (L) L.scrollTo(top, { duration: 0.9 }); else window.scrollTo({ top, behavior: 'smooth' });
   };
+  const headOff = 0; // head top-aligned with the list, so the eyebrow sits on the same section gap as other folds
   return (
     <section className={`pf-gain ${SEC} [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem] [display:grid] [grid-template-columns:minmax(0,_5fr)_minmax(0,_6fr)] [column-gap:10rem] [@media(max-width:_1599px)]:[column-gap:6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]`}>
       {/* left: heading + meter, pinned on desktop */}
       <div className="pf-gain__left">
-        <div className="pf-gain__head [display:flex] [flex-direction:column] [gap:2rem] [justify-content:center] [@media(min-width:_1100px)]:[position:sticky] [@media(min-width:_1100px)]:[top:0] [@media(min-width:_1100px)]:[height:100vh] [@media(min-width:_1100px)]:[padding-top:6rem]">
+        <div ref={head} className="pf-gain__head [display:flex] [flex-direction:column] [gap:2rem] [@media(min-width:_1100px)]:[position:sticky]"
+          style={m ? { top: m.top + headOff, marginTop: headOff } : undefined}>
           <Eyebrow>/ What changes when we bill</Eyebrow>
           <SplitWords as="h2" className={H2} lines={[`Up to ${GAINS.pct}% more collected.`, 'No one added to payroll.']} bold={[`${GAINS.pct}%`]} />
           <Reveal as="p" className={`${LEAD} [max-width:52rem]`}>We can boost your {name} collections by up to {GAINS.pct}% without adding a single person to your payroll. Scroll through the steps: each one is another way we bring money in.</Reveal>
@@ -82,8 +112,8 @@ export function GainsList({ name }: { name: string }) {
       </div>
 
       {/* right: the rail is as tall as the steps need; the list pins inside it */}
-      <div ref={rail} className="pf-gain__rail [position:relative] [@media(max-width:_1099px)]:[margin-top:3.2rem]" style={{ height: `calc(100vh + ${total * STEP_VH}vh)` }}>
-        <div className="pf-gain__pin [position:sticky] [top:0] [height:100vh] [display:flex] [flex-direction:column] [justify-content:center] [gap:2rem] [padding-top:6rem] [@media(max-width:_1099px)]:[top:7rem] [@media(max-width:_1099px)]:[height:calc(100svh_-_7rem)] [@media(max-width:_1099px)]:[padding-top:0] [@media(max-width:_1099px)]:[justify-content:flex-start]">
+      <div ref={rail} className="pf-gain__rail [position:relative] [@media(max-width:_1099px)]:[margin-top:3.2rem]" style={{ height: m ? m.h + m.run : `calc(100vh + ${total * STEP_VH}vh)` }}>
+        <div ref={pin} style={m ? { top: m.top } : undefined} className="pf-gain__pin [position:sticky] [top:0] [display:flex] [flex-direction:column] [justify-content:center] [gap:2rem] [@media(max-width:_1099px)]:[top:7rem] [@media(max-width:_1099px)]:[height:calc(100svh_-_7rem)] [@media(max-width:_1099px)]:[padding-top:0] [@media(max-width:_1099px)]:[justify-content:flex-start]">
           <Meter n={n} total={total} pct={pct} className="[width:100%] [padding:1.6rem_2rem]! [gap:1rem]! [@media(min-width:_1100px)]:[display:none]!" />
 
           <div className="pf-gain__steps [position:relative] [padding-left:2.8rem]">
