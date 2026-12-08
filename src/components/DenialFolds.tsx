@@ -18,6 +18,7 @@ import type { EngageData } from '../data/service-v2/types';
 import { SPECIALTIES } from '../data/specialties';
 import { specialtyPhoto } from '../data/sp-photos';
 import { Form } from './ClaimXray';
+import { tabKeys } from './tabKeys';
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
@@ -62,11 +63,11 @@ export function DenialDecoder() {
           <div className="[display:flex] [align-items:flex-start] [justify-content:space-between] [gap:1.6rem] [padding-bottom:2rem] [border-bottom:2px_solid_var(--ink-2)]">
             <div>
               <b className="[display:block] [font-weight:600] [font-size:max(2rem,16px)] [color:var(--ink-2)]">Remittance advice</b>
-              <span className={`${MONO} [display:block] [margin-top:0.6rem] [font-size:max(1.2rem,11px)] [color:#7a7e8e]`}>Payer: Aetna · ERA 835 · Check 004418</span>
+              <span className={`${MONO} [display:block] [margin-top:0.6rem] [font-size:max(1.2rem,11px)] [color:#5f6373]`}>Payer: Aetna · ERA 835 · Check 004418</span>
             </div>
-            <span className={`${MONO} [font-size:max(1.2rem,11px)] [color:#7a7e8e] [text-align:right] [@media(max-width:_640px)]:[display:none]`}>Sample Cardiology Group<br />NPI 1234567893</span>
+            <span className={`${MONO} [font-size:max(1.2rem,11px)] [color:#5f6373] [text-align:right] [@media(max-width:_640px)]:[display:none]`}>Sample Cardiology Group<br />NPI 1234567893</span>
           </div>
-          <div className={`${MONO} [display:grid] [grid-template-columns:8rem_minmax(0,_1fr)_9rem_9rem_10rem] [gap:1.2rem] [padding:1.4rem_1.2rem_1rem] [font-size:max(1.1rem,10px)] [color:#9a98ab] [@media(max-width:_640px)]:[grid-template-columns:6.4rem_minmax(0,_1fr)_8.4rem] [@media(max-width:_640px)]:[&>:nth-child(3)]:[display:none] [@media(max-width:_640px)]:[&>:nth-child(4)]:[display:none]`} aria-hidden>
+          <div className={`${MONO} [display:grid] [grid-template-columns:8rem_minmax(0,_1fr)_9rem_9rem_10rem] [gap:1.2rem] [padding:1.4rem_1.2rem_1rem] [font-size:max(1.1rem,10px)] [color:#5f6373] [@media(max-width:_640px)]:[grid-template-columns:6.4rem_minmax(0,_1fr)_8.4rem] [@media(max-width:_640px)]:[&>:nth-child(3)]:[display:none] [@media(max-width:_640px)]:[&>:nth-child(4)]:[display:none]`} aria-hidden>
             <span>CPT</span><span>Service</span><span className="[text-align:right]">Billed</span><span className="[text-align:right]">Paid</span><span className="[text-align:right]">Adj. code</span>
           </div>
           <ul className="[list-style:none]" role="tablist" aria-label="Denied lines on the remittance">
@@ -74,7 +75,7 @@ export function DenialDecoder() {
               const on = k === i;
               return (
                 <li key={r.code} role="presentation">
-                  <button type="button" role="tab" aria-selected={on} aria-controls="dcd-panel" onClick={() => setI(k)} onMouseEnter={() => setI(k)}
+                  <button type="button" role="tab" id={`dcd-tab-${k}`} aria-selected={on} aria-controls="dcd-panel" tabIndex={on ? 0 : -1} onKeyDown={tabKeys(d.rows.length, i, setI)} onClick={() => setI(k)} onMouseEnter={() => setI(k)}
                     className={`dcd__line ${MONO} [position:relative] [width:100%] [display:grid] [grid-template-columns:8rem_minmax(0,_1fr)_9rem_9rem_10rem] [gap:1.2rem] [align-items:center] [padding:1.3rem_1.2rem] [border-radius:1rem] [text-align:left] [font-size:max(1.4rem,12px)] [letter-spacing:0.02em]! [text-transform:none]! [border-top:1px_dashed_#e6e1f2] [transition:background_0.3s,_color_0.3s] [&:focus-visible]:[outline:2px_solid_var(--purple)] [@media(max-width:_640px)]:[grid-template-columns:6.4rem_minmax(0,_1fr)_8.4rem] [@media(max-width:_640px)]:[&>:nth-child(3)]:[display:none] [@media(max-width:_640px)]:[&>:nth-child(4)]:[display:none] ${on ? '[background:#f1ecff] [color:var(--ink-2)] [border-top-color:transparent]' : '[color:#4a4f63] [&:hover]:[background:#faf9ff]'}`}>
                       <span>{r.line[0]}</span>
                       <span className="[font-family:var(--f-sans)] [letter-spacing:0] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis] [@media(max-width:_640px)]:[white-space:normal] [@media(max-width:_640px)]:[overflow:visible] [@media(max-width:_640px)]:[line-height:1.3]">{r.line[1]}</span>
@@ -92,7 +93,7 @@ export function DenialDecoder() {
         </div>
 
         {/* The translation */}
-        <div id="dcd-panel" role="tabpanel" aria-live="polite" className="dcd__read [min-height:46rem] [@media(max-width:_1099px)]:[min-height:0]">
+        <div id="dcd-panel" role="tabpanel" aria-labelledby={`dcd-tab-${i}`} tabIndex={0} className="dcd__read [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:0.8rem] [&:focus-visible]:[border-radius:1.2rem] [min-height:46rem] [@media(max-width:_1099px)]:[min-height:0]">
           {d.rows.map((r, k) => k === i ? (
             <motion.div key={r.code} id={`dcd-${k}`} initial={off ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: ease.out }}>
               <div className="[display:flex] [align-items:center] [gap:1.2rem] [flex-wrap:wrap]">
@@ -150,19 +151,21 @@ export function SpecialtyLens({ copy }: { copy?: { eyebrow: string; lines: strin
   const total = SPECIALTIES.length;
   const [i, setI] = useState(0);
   const [held, setHeld] = useState(false);
+  /* WCAG 2.2.2: the rotation stops while the pointer or keyboard focus is in the fold, and with Pause animations / reduced motion */
+  const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const live = useLive(ref);
   const off = useMotionOff();
   // Auto-advance every 4s until the visitor picks one (touch screens can't hover)
   useEffect(() => {
-    if (!live || held) return;
+    if (!live || held || off || paused) return;
     const id = window.setInterval(() => setI((v) => (v + 1) % list.length), 4000);
     return () => window.clearInterval(id);
-  }, [live, held, list.length]);
+  }, [live, held, off, paused, list.length]);
   const s = list[i];
   const pick = (k: number, el?: HTMLElement | null) => { setI(k); setHeld(true); centre(el ?? null); };
   return (
-    <section ref={ref} className={`spl ${SEC}`}>
+    <section ref={ref} className={`spl ${SEC}`} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false); }}>
       <div className="spl__grid [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:8rem] [align-items:stretch] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem]">
         <div className="spl__copy [display:flex] [flex-direction:column] [gap:2rem] [min-width:0]">
           <Eyebrow>{d.eyebrow}</Eyebrow>
@@ -171,9 +174,9 @@ export function SpecialtyLens({ copy }: { copy?: { eyebrow: string; lines: strin
           <ul className="spl__list [list-style:none] [margin-top:2rem] [border-top:1px_solid_#ece8f8] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[gap:0.8rem] [@media(max-width:_1099px)]:[border-top:0] [@media(max-width:_1099px)]:[margin:0.8rem_-2rem_0] [@media(max-width:_1099px)]:[padding:0.4rem_2rem] [@media(max-width:_1099px)]:[scrollbar-width:none] [@media(max-width:_1099px)]:[&::-webkit-scrollbar]:[display:none]" role="tablist" aria-label="Specialties">
             {list.map((x, k) => (
               <li key={x.slug} className="[@media(max-width:_1099px)]:[flex:0_0_auto]" role="presentation">
-                <button type="button" role="tab" aria-selected={k === i} onClick={(e) => pick(k, e.currentTarget.parentElement)} onMouseEnter={() => { setI(k); setHeld(true); }}
+                <button type="button" role="tab" id={`spl-tab-${k}`} aria-selected={k === i} aria-controls="spl-panel" tabIndex={k === i ? 0 : -1} onKeyDown={tabKeys(list.length, i, (n) => pick(n))} onClick={(e) => pick(k, e.currentTarget.parentElement)} onMouseEnter={() => { setI(k); setHeld(true); }}
                   className={`spl__item [width:100%] [display:flex] [align-items:center] [gap:2rem] [padding:1.6rem_0] [border-bottom:1px_solid_#ece8f8] [text-align:left] [transition:color_0.3s,_padding_0.4s_cubic-bezier(.16,1,.3,1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [@media(max-width:_1099px)]:[padding:1.1rem_1.8rem] [@media(max-width:_1099px)]:[border:1px_solid_#e6e1f7] [@media(max-width:_1099px)]:[border-radius:99rem] [@media(max-width:_1099px)]:[white-space:nowrap] [@media(max-width:_1099px)]:[gap:0] ${k === i ? '[color:var(--purple)] [padding-left:1.2rem] [@media(max-width:_1099px)]:[background:var(--ink-2)] [@media(max-width:_1099px)]:[color:#fff] [@media(max-width:_1099px)]:[border-color:var(--ink-2)]' : '[color:var(--ink-2)]'}`}>
-                  <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:#9a98ab] [width:3rem] [@media(max-width:_1099px)]:[display:none]`}>{String(k + 1).padStart(2, '0')}</span>
+                  <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:#5f6373] [width:3rem] [@media(max-width:_1099px)]:[display:none]`}>{String(k + 1).padStart(2, '0')}</span>
                   <span className="[flex:1] [font-weight:500] [font-size:max(2.8rem,16px)] [letter-spacing:-0.04rem] [@media(max-width:_1099px)]:[font-size:15px] [@media(max-width:_1099px)]:[font-weight:400]">{x.name}</span>
                   <ArrowRight size={20} aria-hidden className={`[transition:opacity_0.3s] [@media(max-width:_1099px)]:[display:none] ${k === i ? '[opacity:1]' : '[opacity:0]'}`} />
                 </button>
@@ -182,7 +185,7 @@ export function SpecialtyLens({ copy }: { copy?: { eyebrow: string; lines: strin
           </ul>
           <Link to="/specialties" className="spl__all [display:inline-flex] [align-items:center] [gap:0.8rem] [margin-top:1.2rem] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--purple)] [@media(max-width:_1099px)]:[display:none]">All {total} specialties <ArrowUpRight size={16} /></Link>
         </div>
-        <div className="spl__stage [position:relative] [min-height:60rem] [height:100%] [border-radius:3.2rem] [overflow:hidden] [background:#e9e5f6] [isolation:isolate] [@media(max-width:_1099px)]:[height:56rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_640px)]:[height:52rem]">
+        <div id="spl-panel" role="tabpanel" aria-labelledby={`spl-tab-${i}`} className="spl__stage [position:relative] [min-height:60rem] [height:100%] [border-radius:3.2rem] [overflow:hidden] [background:#e9e5f6] [isolation:isolate] [@media(max-width:_1099px)]:[height:56rem] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_640px)]:[height:52rem]">
           <AnimatePresence initial={false}>
             <motion.img key={s.slug} src={specialtyPhoto(s.slug)} alt={`${s.name} practice`}
               className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [z-index:-1]"
@@ -194,7 +197,7 @@ export function SpecialtyLens({ copy }: { copy?: { eyebrow: string; lines: strin
               initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: ease.out }}>
               <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem]">
                 <b className="[font-weight:500] [font-size:max(2.8rem,20px)] [letter-spacing:-0.04rem]">{x.name}</b>
-                <button type="button" onClick={() => go(`/specialties/${x.slug}`)} aria-label={`${x.name} billing`} className="[flex:none] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
+                <button type="button" onClick={() => go(`/specialties/${x.slug}`)} aria-label={`${x.name} billing services`} className="[flex:none] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
               </div>
               <p className="[margin-top:1.2rem] [font-size:max(1.7rem,15px)] [line-height:1.5] [color:rgba(255,255,255,.92)] [max-width:56rem]">{x.watch}</p>
               <div className="[display:flex] [flex-wrap:wrap] [gap:0.8rem] [margin-top:2rem]">
@@ -207,7 +210,7 @@ export function SpecialtyLens({ copy }: { copy?: { eyebrow: string; lines: strin
             <div key={x.slug} className="[display:none]">
               <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem]">
                 <b className="[font-weight:500] [font-size:max(2.8rem,20px)] [letter-spacing:-0.04rem]">{x.name}</b>
-                <button type="button" onClick={() => go(`/specialties/${x.slug}`)} aria-label={`${x.name} billing`} className="[flex:none] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
+                <button type="button" onClick={() => go(`/specialties/${x.slug}`)} aria-label={`${x.name} billing services`} className="[flex:none] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
               </div>
               <p className="[margin-top:1.2rem] [font-size:max(1.7rem,15px)] [line-height:1.5] [color:rgba(255,255,255,.92)] [max-width:56rem]">{x.watch}</p>
               <div className="[display:flex] [flex-wrap:wrap] [gap:0.8rem] [margin-top:2rem]">
@@ -298,14 +301,14 @@ function QueueArt({ q }: { q: EngageData['queue'] }) {
     <div className="dng__queue [border-radius:1.8rem_0_3.2rem_0] [background:#fff] [border:1px_solid_#ece8f8] [border-right:0] [border-bottom:0] [padding:2.4rem_2.4rem_2.8rem] [box-shadow:0_3rem_6rem_-3rem_rgba(57,28,160,.3)]">
       <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem]">
         <b className="[font-weight:500] [font-size:max(1.6rem,14px)] [color:var(--ink-2)]">{q.title}</b>
-        <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#7a7e8e]`}>{q.sort}</span>
+        <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#5f6373]`}>{q.sort}</span>
       </div>
       <ul className="[list-style:none] [margin-top:1.6rem] [display:flex] [flex-direction:column] [gap:0.8rem]">
         {q.rows.map(([c, label, right], k) => (
           <li key={c + label} className={`[display:grid] [grid-template-columns:auto_minmax(0,_1fr)_auto] [align-items:center] [gap:1.2rem] [padding:1.2rem_1.4rem] [border-radius:1.2rem] ${k === 0 ? '[background:#f1ecff]' : '[background:#faf9ff]'}`}>
             <span className={`${MONO} [padding:0.4rem_0.8rem] [border-radius:0.6rem] [font-size:max(1.1rem,10px)] ${k === 0 ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:var(--ink-2)] [box-shadow:inset_0_0_0_1px_#e6e1f2]'}`}>{c}</span>
             <span className="[min-width:0] [font-size:max(1.4rem,13px)] [color:var(--ink-2)] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{label}</span>
-            <span className={`${MONO} [font-size:max(1.1rem,10px)] ${k === 0 ? '[color:var(--purple)]' : '[color:#7a7e8e]'}`}>{right}</span>
+            <span className={`${MONO} [font-size:max(1.1rem,10px)] ${k === 0 ? '[color:var(--purple)]' : '[color:#5f6373]'}`}>{right}</span>
           </li>
         ))}
       </ul>

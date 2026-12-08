@@ -25,7 +25,7 @@ import chartTall from '../assets/dn-chart-tall.jpg';
 
 const PAYERS = ['Medicare', 'Aetna', 'Cigna', 'UnitedHealthcare', 'Blue Cross', 'Humana'];
 const MONO = '[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em]';
-const GLASS = String.raw`[isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.18))] [backdrop-filter:blur(2.4rem)_saturate(170%)] [-webkit-backdrop-filter:blur(2.4rem)_saturate(170%)] [border:1px_solid_rgba(255,255,255,.6)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.85),inset_0_-1px_0_rgba(255,255,255,.18),0_3rem_6rem_-2.4rem_rgba(30,20,90,.45)] [color:var(--ink-2)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[pointer-events:none] [&::before]:[background:radial-gradient(120%_80%_at_0%_0%,rgba(255,255,255,.55),transparent_55%),radial-gradient(90%_70%_at_100%_100%,rgba(138,107,255,.16),transparent_60%)]`;
+const GLASS = String.raw`[isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.6))] [backdrop-filter:blur(2.4rem)_saturate(170%)] [-webkit-backdrop-filter:blur(2.4rem)_saturate(170%)] [border:1px_solid_rgba(255,255,255,.6)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.85),inset_0_-1px_0_rgba(255,255,255,.18),0_3rem_6rem_-2.4rem_rgba(30,20,90,.45)] [color:var(--ink-2)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[pointer-events:none] [&::before]:[background:radial-gradient(120%_80%_at_0%_0%,rgba(255,255,255,.55),transparent_55%),radial-gradient(90%_70%_at_100%_100%,rgba(138,107,255,.16),transparent_60%)]`;
 const up = (d: number) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: ease.out, delay: d } });
 
 /* A tick counter that runs while `live`, and jumps to `end` when motion is off. */
@@ -61,14 +61,14 @@ function CallCard() {
   const secs = 12 * 60 + 41 + t;
   const clock = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
   return (
-    <motion.div ref={ref} className={`dha__call [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(46rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.1)}>
+    <motion.div aria-hidden ref={ref} className={`dha__call [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(46rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.1)}>
       <div className="dha__call-top [display:flex] [align-items:center] [gap:1.4rem]">
         <span className="dha__call-ic [position:relative] [flex:none] [width:4.4rem] [height:4.4rem] [border-radius:1.4rem] [display:grid] [place-items:center] [color:#fff] [background:linear-gradient(145deg,#9a7dff,#5b33f0)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.4),0_0.8rem_2rem_-0.6rem_rgba(90,50,240,.7)]">
           <Phone size={19} />
         </span>
         <span className="[flex:1] [min-width:0]">
           <b className="[display:block] [font-weight:500] [font-size:max(1.7rem,15px)] [letter-spacing:-0.02rem]">Aetna provider line</b>
-          <span className="[display:flex] [align-items:center] [gap:0.6rem] [margin-top:0.3rem] [font-size:max(1.4rem,13px)] [color:#5a5f70]"><i className="[width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#2bc48a] [box-shadow:0_0_0_0.3rem_rgba(43,196,138,.18)]" />Live call</span>
+          <span className="[display:flex] [align-items:center] [gap:0.6rem] [margin-top:0.3rem] [font-size:max(1.4rem,13px)] [color:#3d4152]"><i className="[width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#2bc48a] [box-shadow:0_0_0_0.3rem_rgba(43,196,138,.18)]" />Live call</span>
         </span>
         <b className="[font-weight:500] [font-size:max(2rem,16px)] [font-variant-numeric:tabular-nums] [letter-spacing:-0.02rem]">{clock}</b>
       </div>
@@ -79,10 +79,10 @@ function CallCard() {
         ))}
       </span>
       <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1rem] [margin-top:1.8rem] [padding-top:1.6rem] [border-top:1px_solid_rgba(25,37,51,.08)] [font-size:max(1.5rem,14px)]">
-        <span className="[color:#5a5f70] [white-space:nowrap]">CO-197 denial</span>
+        <span className="[color:#3d4152] [white-space:nowrap]">CO-197 denial</span>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={done ? 'y' : 'n'} initial={off ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}
-            className={`[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1.1rem] [border-radius:99rem] [font-weight:500] [white-space:nowrap] ${done ? '[background:var(--purple)] [color:#fff]' : '[background:rgba(106,65,249,.1)] [color:#5b3be0]'}`}>
+            className={`[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1.1rem] [border-radius:99rem] [font-weight:500] [white-space:nowrap] ${done ? '[background:var(--purple)] [color:#fff]' : '[background:#efeaff] [color:#4a24d6]'}`}>
             {done ? <><Check size={13} strokeWidth={3} />Auth found</> : 'Checking auth…'}
           </motion.span>
         </AnimatePresence>
@@ -106,7 +106,7 @@ function OverturnGauge() {
   const v = Math.round(useCount(92, 1.3));
   const C = 2 * Math.PI * 34;
   return (
-    <motion.div className={`dha__gauge [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(42rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.25)}>
+    <motion.div aria-hidden className={`dha__gauge [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(42rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.25)}>
       <div className="[display:flex] [align-items:center] [gap:2rem]">
         <span className="[position:relative] [flex:none] [width:9.6rem] [height:9.6rem]">
           <svg viewBox="0 0 80 80" className="[width:100%] [height:100%] [transform:rotate(-90deg)]" aria-hidden>
@@ -118,7 +118,7 @@ function OverturnGauge() {
         </span>
         <span className="[min-width:0]">
           <b className="[display:block] [font-weight:500] [font-size:max(1.8rem,15px)] [line-height:1.25] [letter-spacing:-0.02rem]">Overturned on appeal</b>
-          <span className="[display:inline-flex] [align-items:center] [gap:0.4rem] [margin-top:1rem] [padding:0.4rem_1rem] [border-radius:99rem] [background:rgba(106,65,249,.1)] [color:#5b3be0] [font-size:max(1.4rem,13px)] [font-weight:500] [white-space:nowrap] [@media(max-width:_480px)]:[white-space:normal]">↑ 6 pts this quarter</span>
+          <span className="[display:inline-flex] [align-items:center] [gap:0.4rem] [margin-top:1rem] [padding:0.4rem_1rem] [border-radius:99rem] [background:#efeaff] [color:#4a24d6] [font-size:max(1.4rem,13px)] [font-weight:500] [white-space:nowrap] [@media(max-width:_480px)]:[white-space:normal]">↑ 6 pts this quarter</span>
         </span>
       </div>
     </motion.div>
@@ -130,8 +130,8 @@ function RecoveredCard() {
   const v = useCount(48210, 1.5, 2);
   const off = useMotionOff();
   return (
-    <motion.div className={`dha__rec [position:absolute] [right:2.4rem] [bottom:2.4rem] [width:min(30rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS} [@media(max-width:_640px)]:[display:none]`} {...up(1.4)}>
-      <span className="[display:block] [font-size:max(1.5rem,14px)] [color:#5a5f70]">Recovered this month</span>
+    <motion.div aria-hidden className={`dha__rec [position:absolute] [right:2.4rem] [bottom:2.4rem] [width:min(30rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS} [@media(max-width:_640px)]:[display:none]`} {...up(1.4)}>
+      <span className="[display:block] [font-size:max(1.5rem,14px)] [color:#3d4152]">Recovered this month</span>
       <b className="[display:block] [margin-top:0.6rem] [font-weight:500] [font-size:4rem] [line-height:1] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">${Math.round(v).toLocaleString('en-US')}</b>
       <span className="[display:flex] [align-items:flex-end] [gap:0.6rem] [height:5.6rem] [margin-top:2rem]" aria-hidden>
         {WEEKS.map((h, i) => (
@@ -183,7 +183,7 @@ export function DenialHeroAura({ source }: { source: string }) {
           initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
           <div className="dha__tile [position:relative] [overflow:hidden] [border-radius:3.2rem] [background:#ece9f6] [isolation:isolate]">
             <img src={phoneWide} alt="A billing specialist on the phone with a payer, laptop open on the desk" className={`[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [object-position:40%_60%] [z-index:-1] ${off ? '' : zoom}`} />
-            <CallCard />
+            <CallCard /><p className="sr-only">Illustrative example: a call to Aetna about a CO-197 denial, authorization found. 92% of denials overturned, up 6 points this quarter. $48,210 recovered this month.</p>
           </div>
           <div className="dha__tile [position:relative] [overflow:hidden] [border-radius:3.2rem] [background:#e4e0f4] [isolation:isolate]">
             <img src={chartWide} alt="A clinician signing an appeal on a clipboard" className={`[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [object-position:70%_40%] [z-index:-1] ${off ? '' : zoom}`} />
@@ -193,8 +193,8 @@ export function DenialHeroAura({ source }: { source: string }) {
         </motion.div>
       </div>
       <motion.div className="dha__payers [display:flex] [align-items:center] [gap:4.8rem] [margin-top:4.8rem] [white-space:nowrap] [overflow:hidden] [mask-image:linear-gradient(90deg,#000_85%,transparent)] [@media(max-width:_1099px)]:[gap:2.8rem] [@media(max-width:_1099px)]:[margin-top:3.2rem]" {...up(1.2)} aria-label="Payers we work denials with">
-        <span className="[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em] [font-size:max(1.2rem,12px)] [color:#7a7e8e]">Every major payer</span>
-        {PAYERS.map((p) => <span key={p} className="[font-weight:600] [font-size:max(1.9rem,15px)] [letter-spacing:-0.04rem] [color:#3d4152] [opacity:0.55]">{p}</span>)}
+        <span className="[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em] [font-size:max(1.2rem,12px)] [color:#5f6373]">Every major payer</span>
+        {PAYERS.map((p) => <span key={p} className="[font-weight:600] [font-size:max(1.9rem,15px)] [letter-spacing:-0.04rem] [color:#3d4152] [opacity:0.8]">{p}</span>)}
       </motion.div>
     </section>
   );
@@ -254,7 +254,7 @@ export function DenialHeroPomio() {
           <div className="dhp__card [padding:2.4rem_2.4rem_3.2rem] [border-radius:2.4rem_2.4rem_0_0] [background:rgba(255,255,255,.94)] [box-shadow:0_3rem_6rem_-3rem_rgba(60,50,180,.45)] [@media(max-width:_767px)]:[border-radius:2.4rem]">
             <div className="[display:flex] [align-items:center] [justify-content:space-between]">
               <b className="[font-weight:500] [font-size:max(1.8rem,15px)] [color:var(--ink-2)]">Open denials</b>
-              <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#7a7e8e]`}>Worked today</span>
+              <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#5f6373]`}>Worked today</span>
             </div>
             <ul className="[list-style:none] [margin-top:1.6rem] [display:flex] [flex-direction:column] [gap:0.8rem]" aria-live="off">
               {ROWS.map(([title, sub, done, doing], i) => {
@@ -262,7 +262,7 @@ export function DenialHeroPomio() {
                 return (
                   <li key={title} className={`[display:flex] [align-items:center] [gap:1.2rem] [padding:1.2rem_1.4rem] [border-radius:1.2rem] [border:1px_solid_#efedf7] [transition:background_0.5s] ${ok ? '[background:#f8f6ff]' : '[background:#fff]'}`}>
                     <span className={`[width:2rem] [height:2rem] [border-radius:50%] [flex:none] [display:grid] [place-items:center] [border:1.5px_solid] [transition:background_0.5s,_border-color_0.5s] ${ok ? '[background:var(--purple)] [border-color:var(--purple)] [color:#fff]' : '[background:#fff] [border-color:#cfc6f2] [color:transparent]'}`}><Check size={11} strokeWidth={3.2} /></span>
-                    <span className="[flex:1] [min-width:0] [text-align:left]"><b className="[display:block] [font-weight:500] [font-size:max(1.5rem,14px)] [color:var(--ink-2)]">{title}</b><small className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:#7a7e8e]">{sub}</small></span>
+                    <span className="[flex:1] [min-width:0] [text-align:left]"><b className="[display:block] [font-weight:500] [font-size:max(1.5rem,14px)] [color:var(--ink-2)]">{title}</b><small className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:#5f6373]">{sub}</small></span>
                     <span className={`${MONO} [padding:0.5rem_0.9rem] [border-radius:99rem] [font-size:max(1rem,10px)] [transition:background_0.5s,_color_0.5s] ${ok ? '[background:var(--purple)] [color:#fff]' : '[background:#efeafe] [color:#5b3be0]'}`}>{ok ? done : doing}</span>
                   </li>
                 );
@@ -271,18 +271,18 @@ export function DenialHeroPomio() {
           </div>
           <div className="dhp__card [padding:2.4rem_2.4rem_3.2rem] [border-radius:2.4rem_2.4rem_0_0] [background:rgba(255,255,255,.94)] [box-shadow:0_3rem_6rem_-3rem_rgba(60,50,180,.45)] [text-align:left] [@media(max-width:_767px)]:[border-radius:2.4rem]">
             <b className="[display:block] [font-weight:500] [font-size:max(1.8rem,15px)] [color:var(--ink-2)]">Recovered by payer</b>
-            <span className="[display:block] [margin-top:0.3rem] [font-size:max(1.3rem,12px)] [color:#7a7e8e]">This month · illustrative</span>
+            <span className="[display:block] [margin-top:0.3rem] [font-size:max(1.3rem,12px)] [color:#5f6373]">This month · illustrative</span>
             <div className="[margin-top:2rem] [display:flex] [flex-direction:column] [gap:1.4rem]">
               {BARS.map(([k, n, v]) => (
                 <div key={k} className="[display:grid] [grid-template-columns:6.4rem_minmax(0,_1fr)_6.4rem] [align-items:center] [gap:0.8rem]">
-                  <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#5a5f70]`}>{k}</span>
+                  <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#3d4152]`}>{k}</span>
                   <span className="[height:1.6rem] [border-radius:0.5rem] [background:#f2effc] [overflow:hidden]"><span className="[display:block] [height:100%] [border-radius:0.5rem] [background:linear-gradient(90deg,#b7a6ff,#6a41f9)] [transition:width_1.4s_cubic-bezier(.16,1,.3,1)]" style={{ width: `${grow ? Math.round((n / 2300) * 100) : 4}%` }} /></span>
                   <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:var(--purple)] [text-align:right]`}>{v}</span>
                 </div>
               ))}
             </div>
             <div className="[margin-top:2.4rem] [padding-top:1.6rem] [border-top:1px_solid_#efedf7] [display:flex] [align-items:baseline] [justify-content:space-between]">
-              <span className="[font-size:max(1.3rem,12px)] [color:#7a7e8e]">Total recovered</span>
+              <span className="[font-size:max(1.3rem,12px)] [color:#5f6373]">Total recovered</span>
               <b className="[font-weight:500] [font-size:max(2.4rem,18px)] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]"><CountUp value={4330} prefix="$" delay={1.2} /></b>
             </div>
           </div>

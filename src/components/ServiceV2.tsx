@@ -18,10 +18,11 @@ import { ease } from '../motion';
 import { useMotionOff } from '../motionPref';
 import type { ServiceV2, LiveCard, RingCard, BarsCard, DocData, LiveIcon } from '../data/service-v2/types';
 import hipaa from '../assets/hipaa-badge.png';
+import { tabKeys } from './tabKeys';
 
 const PAYERS = ['Medicare', 'Aetna', 'Cigna', 'UnitedHealthcare', 'Blue Cross', 'Humana'];
 const MONO = '[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em]';
-const GLASS = String.raw`[isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.18))] [backdrop-filter:blur(2.4rem)_saturate(170%)] [-webkit-backdrop-filter:blur(2.4rem)_saturate(170%)] [border:1px_solid_rgba(255,255,255,.6)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.85),inset_0_-1px_0_rgba(255,255,255,.18),0_3rem_6rem_-2.4rem_rgba(30,20,90,.45)] [color:var(--ink-2)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[pointer-events:none] [&::before]:[background:radial-gradient(120%_80%_at_0%_0%,rgba(255,255,255,.55),transparent_55%),radial-gradient(90%_70%_at_100%_100%,rgba(138,107,255,.16),transparent_60%)]`;
+const GLASS = String.raw`[isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.6))] [backdrop-filter:blur(2.4rem)_saturate(170%)] [-webkit-backdrop-filter:blur(2.4rem)_saturate(170%)] [border:1px_solid_rgba(255,255,255,.6)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.85),inset_0_-1px_0_rgba(255,255,255,.18),0_3rem_6rem_-2.4rem_rgba(30,20,90,.45)] [color:var(--ink-2)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[pointer-events:none] [&::before]:[background:radial-gradient(120%_80%_at_0%_0%,rgba(255,255,255,.55),transparent_55%),radial-gradient(90%_70%_at_100%_100%,rgba(138,107,255,.16),transparent_60%)]`;
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
 const LEAD = '[font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]';
@@ -60,12 +61,12 @@ function Live({ c }: { c: LiveCard }) {
   const clock = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
   const pct = done ? 100 : 18 + t * 12;
   return (
-    <motion.div ref={ref} className={`svh__live [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(46rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.1)}>
+    <motion.div aria-hidden ref={ref} className={`svh__live [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(46rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.1)}>
       <div className="[display:flex] [align-items:center] [gap:1.4rem]">
         <span className="[flex:none] [width:4.4rem] [height:4.4rem] [border-radius:1.4rem] [display:grid] [place-items:center] [color:#fff] [background:linear-gradient(145deg,#9a7dff,#5b33f0)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.4),0_0.8rem_2rem_-0.6rem_rgba(90,50,240,.7)]"><Ic size={19} /></span>
         <span className="[flex:1] [min-width:0]">
           <b className="[display:block] [font-weight:500] [font-size:max(1.7rem,15px)] [letter-spacing:-0.02rem] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{c.title}</b>
-          <span className="[display:flex] [align-items:center] [gap:0.6rem] [margin-top:0.3rem] [font-size:max(1.4rem,13px)] [color:#5a5f70]"><i className="[width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#2bc48a] [box-shadow:0_0_0_0.3rem_rgba(43,196,138,.18)]" />{c.live}</span>
+          <span className="[display:flex] [align-items:center] [gap:0.6rem] [margin-top:0.3rem] [font-size:max(1.4rem,13px)] [color:#3d4152]"><i className="[width:0.7rem] [height:0.7rem] [border-radius:50%] [background:#2bc48a] [box-shadow:0_0_0_0.3rem_rgba(43,196,138,.18)]" />{c.live}</span>
         </span>
         <b className="[font-weight:500] [font-size:max(2rem,16px)] [font-variant-numeric:tabular-nums] [letter-spacing:-0.02rem] [white-space:nowrap]">{c.meter === 'wave' ? clock : (c.right ?? `${pct}%`)}</b>
       </div>
@@ -82,10 +83,10 @@ function Live({ c }: { c: LiveCard }) {
         </span>
       )}
       <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1rem] [margin-top:1.8rem] [padding-top:1.6rem] [border-top:1px_solid_rgba(25,37,51,.08)] [font-size:max(1.5rem,14px)]">
-        <span className="[color:#5a5f70] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{c.foot}</span>
+        <span className="[color:#3d4152] [min-width:0] [line-height:1.35]">{c.foot}</span>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={done ? 'y' : 'n'} initial={off ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}
-            className={`[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1.1rem] [border-radius:99rem] [font-weight:500] [white-space:nowrap] ${done ? '[background:var(--purple)] [color:#fff]' : '[background:rgba(106,65,249,.1)] [color:#5b3be0]'}`}>
+            className={`[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1.1rem] [border-radius:99rem] [font-weight:500] [white-space:nowrap] ${done ? '[background:var(--purple)] [color:#fff]' : '[background:#efeaff] [color:#4a24d6]'}`}>
             {done ? <><Check size={13} strokeWidth={3} />{c.done}</> : c.pending}
           </motion.span>
         </AnimatePresence>
@@ -98,7 +99,7 @@ function Ring({ c, id }: { c: RingCard; id: string }) {
   const v = Math.round(useCount(c.value, 1.3));
   const C = 2 * Math.PI * 34;
   return (
-    <motion.div className={`svh__ring [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(42rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.25)}>
+    <motion.div aria-hidden className={`svh__ring [position:absolute] [left:2.4rem] [top:2.4rem] [width:min(42rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS}`} {...up(1.25)}>
       <div className="[display:flex] [align-items:center] [gap:2rem] [@media(max-width:_480px)]:[gap:1.4rem]">
         <span className="[position:relative] [flex:none] [width:9.6rem] [height:9.6rem]">
           <svg viewBox="0 0 80 80" className="[width:100%] [height:100%] [transform:rotate(-90deg)]" aria-hidden>
@@ -110,7 +111,7 @@ function Ring({ c, id }: { c: RingCard; id: string }) {
         </span>
         <span className="[min-width:0]">
           <b className="[display:block] [font-weight:500] [font-size:max(1.8rem,15px)] [line-height:1.25] [letter-spacing:-0.02rem]">{c.label}</b>
-          <span className="[display:inline-flex] [align-items:center] [gap:0.4rem] [margin-top:1rem] [padding:0.4rem_1rem] [border-radius:99rem] [background:rgba(106,65,249,.1)] [color:#5b3be0] [font-size:max(1.4rem,13px)] [font-weight:500] [white-space:nowrap] [@media(max-width:_480px)]:[white-space:normal]">{c.delta}</span>
+          <span className="[display:inline-flex] [align-items:center] [gap:0.4rem] [margin-top:1rem] [padding:0.4rem_1rem] [border-radius:99rem] [background:#efeaff] [color:#4a24d6] [font-size:max(1.4rem,13px)] [font-weight:500] [white-space:nowrap] [@media(max-width:_480px)]:[white-space:normal]">{c.delta}</span>
         </span>
       </div>
     </motion.div>
@@ -122,8 +123,8 @@ function Bars({ c }: { c: BarsCard }) {
   const v = useCount(c.value, 1.5, 2);
   const off = useMotionOff();
   return (
-    <motion.div className={`svh__bars [position:absolute] [right:2.4rem] [bottom:2.4rem] [width:min(30rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS} [@media(max-width:_640px)]:[display:none]`} {...up(1.4)}>
-      <span className="[display:block] [font-size:max(1.5rem,14px)] [color:#5a5f70]">{c.label}</span>
+    <motion.div aria-hidden className={`svh__bars [position:absolute] [right:2.4rem] [bottom:2.4rem] [width:min(30rem,_calc(100%_-_4.8rem))] [padding:2.2rem_2.4rem] ${GLASS} [@media(max-width:_640px)]:[display:none]`} {...up(1.4)}>
+      <span className="[display:block] [font-size:max(1.5rem,14px)] [color:#3d4152]">{c.label}</span>
       <b className="[display:block] [margin-top:0.6rem] [font-weight:500] [font-size:4rem] [line-height:1] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">{c.prefix ?? ''}{Math.round(v).toLocaleString('en-US')}{c.suffix ?? ''}</b>
       <span className="[display:flex] [align-items:flex-end] [gap:0.6rem] [height:5.6rem] [margin-top:2rem]" aria-hidden>
         {WEEKS.map((h, i) => (
@@ -185,13 +186,14 @@ export function ServiceHeroV2({ v, source }: { v: ServiceV2; source: string }) {
             <div key={k} className="svh__tile [position:relative] [overflow:hidden] [border-radius:3.2rem] [background:#ece9f6] [isolation:isolate]">
               <img src={ph.src} alt={ph.alt} className={`[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [z-index:-1] ${off ? '' : zoom}`} style={{ objectPosition: ph.pos ?? '50% 50%' }} />
               {k === 0 ? <Live c={h.live} /> : <><Ring c={h.ring} id={v.slug} /><Bars c={h.bars} /></>}
+              {k === 0 && <p className="sr-only">{`Illustrative example: ${h.live.title}, ${h.live.done}. ${h.ring.label}: ${h.ring.value}% (${h.ring.delta}). ${h.bars.label}: ${h.bars.prefix ?? ''}${h.bars.value.toLocaleString('en-US')}${h.bars.suffix ?? ''}.`}</p>}
             </div>
           ))}
         </motion.div>
       </div>
       <motion.div className="svh__payers [display:flex] [align-items:center] [gap:4.8rem] [margin-top:4.8rem] [white-space:nowrap] [overflow:hidden] [mask-image:linear-gradient(90deg,#000_85%,transparent)] [@media(max-width:_1099px)]:[gap:2.8rem] [@media(max-width:_1099px)]:[margin-top:3.2rem]" {...up(1.2)} aria-label="Payers we work with">
-        <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:#7a7e8e]`}>Every major payer</span>
-        {PAYERS.map((p) => <span key={p} className="[font-weight:600] [font-size:max(1.9rem,15px)] [letter-spacing:-0.04rem] [color:#3d4152] [opacity:0.55]">{p}</span>)}
+        <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:#5f6373]`}>Every major payer</span>
+        {PAYERS.map((p) => <span key={p} className="[font-weight:600] [font-size:max(1.9rem,15px)] [letter-spacing:-0.04rem] [color:#3d4152] [opacity:0.8]">{p}</span>)}
       </motion.div>
     </section>
   );
@@ -250,11 +252,11 @@ export function DocReader({ d }: { d: DocData }) {
           <div className="[display:flex] [align-items:flex-start] [justify-content:space-between] [gap:1.6rem] [padding-bottom:2rem] [border-bottom:2px_solid_var(--ink-2)]">
             <div>
               <b className="[display:block] [font-weight:600] [font-size:max(2rem,16px)] [color:var(--ink-2)]">{d.doc.title}</b>
-              <span className={`${MONO} [display:block] [margin-top:0.6rem] [font-size:max(1.2rem,11px)] [color:#7a7e8e]`}>{d.doc.meta}</span>
+              <span className={`${MONO} [display:block] [margin-top:0.6rem] [font-size:max(1.2rem,11px)] [color:#5f6373]`}>{d.doc.meta}</span>
             </div>
-            {d.doc.side && <span className={`${MONO} [font-size:max(1.2rem,11px)] [color:#7a7e8e] [text-align:right] [white-space:pre-line] [@media(max-width:_640px)]:[display:none]`}>{d.doc.side}</span>}
+            {d.doc.side && <span className={`${MONO} [font-size:max(1.2rem,11px)] [color:#5f6373] [text-align:right] [white-space:pre-line] [@media(max-width:_640px)]:[display:none]`}>{d.doc.side}</span>}
           </div>
-          <div className={`sdr__g ${MONO} [display:grid] [gap:1.2rem] [padding:1.4rem_1.2rem_1rem] [font-size:max(1.1rem,10px)] [color:#9a98ab]`} style={grid} aria-hidden>
+          <div className={`sdr__g ${MONO} [display:grid] [gap:1.2rem] [padding:1.4rem_1.2rem_1rem] [font-size:max(1.1rem,10px)] [color:#5f6373]`} style={grid} aria-hidden>
             {d.doc.cols.map((c, k) => <span key={c.label} className={`${c.right ? '[text-align:right]' : ''} ${smHide(k)}`}>{c.label}</span>)}
             <span className="[text-align:right]">{d.doc.tagLabel}</span>
           </div>
@@ -263,7 +265,7 @@ export function DocReader({ d }: { d: DocData }) {
               const on = k === i;
               return (
                 <li key={r.tag + k} role="presentation">
-                  <button type="button" role="tab" aria-selected={on} aria-controls="sdr-panel" onClick={() => setI(k)} onMouseEnter={() => setI(k)}
+                  <button type="button" role="tab" id={`sdr-tab-${k}`} aria-selected={on} aria-controls="sdr-panel" tabIndex={on ? 0 : -1} onKeyDown={tabKeys(d.doc.rows.length, i, setI)} onClick={() => setI(k)} onMouseEnter={() => setI(k)}
                     className={`sdr__g ${rowCls} ${on ? '[background:#f1ecff] [color:var(--ink-2)] [border-top-color:transparent]' : '[color:#4a4f63] [&:hover]:[background:#faf9ff]'}`} style={grid}>
                     {r.cells.map((c, j) => (
                       <span key={j} className={`[min-width:0] ${j === 1 ? '[font-family:var(--f-sans)] [letter-spacing:0] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis] [@media(max-width:_640px)]:[white-space:normal] [@media(max-width:_640px)]:[overflow:visible] [@media(max-width:_640px)]:[line-height:1.3]' : '[white-space:nowrap]'} ${d.doc.cols[j]?.right ? '[text-align:right]' : ''} ${smHide(j)}`}>{c}</span>
@@ -280,7 +282,7 @@ export function DocReader({ d }: { d: DocData }) {
             </div>
           )}
         </div>
-        <div id="sdr-panel" role="tabpanel" aria-live="polite" className="sdr__read [min-height:46rem] [@media(max-width:_1099px)]:[min-height:0]">
+        <div id="sdr-panel" role="tabpanel" aria-labelledby={`sdr-tab-${i}`} tabIndex={0} className="sdr__read [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:0.8rem] [&:focus-visible]:[border-radius:1.2rem] [min-height:46rem] [@media(max-width:_1099px)]:[min-height:0]">
           {d.doc.rows.map((r, k) => k === i ? (
             <motion.div key={r.tag + k} initial={off ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: ease.out }}>{panel(r)}</motion.div>
           ) : (
