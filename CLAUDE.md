@@ -146,7 +146,7 @@ All copy lives in `src/data/`. Views only lay it out. Change words in data, not 
 
 ## 8. Accessibility (WCAG 2.1/2.2 AA, done in Nov; keep it)
 
-Skip links, visible focus ring (3px purple, white on dark), fields get a purple border + 15% glow, keyboard-operable menus and dialogs, Pause animations toggle in the footer, contrast-checked text. Range inputs use `SkinRange` (invisible native input on top). Required fields use `<Req>` + `required`. New interactive widgets need keyboard and screen-reader paths and a reduced-motion state.
+Skip links, visible focus ring (3px purple, white on dark), fields get a purple border + 15% glow, keyboard-operable menus and dialogs, Pause animations toggle in the footer, contrast-checked text. Range inputs use `SkinRange` (invisible native input on top, at least 24px tall). Tab-style folds (row pickers, specialty lens) use `tabKeys()` from `components/tabKeys.ts`: roving tabindex, arrow/Home/End keys, panel labelled by its tab, no `aria-live`. Auto-rotating folds stop on hover, keyboard focus and Pause animations. Text on glass over photos: at least 60% white glass and `#3d4152` or darker. Required fields use `<Req>` + `required`. New interactive widgets need keyboard and screen-reader paths and a reduced-motion state.
 
 ## 9. Recipes
 

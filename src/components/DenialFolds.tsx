@@ -48,7 +48,7 @@ export function DenialDecoder() {
         <div className="[display:flex] [flex-direction:column] [gap:2rem]"><Eyebrow>{d.eyebrow}</Eyebrow><SplitWords className={H2} lines={d.lines} /></div>
         <p className={`${LEAD} [max-width:56rem]`}>{d.lead}</p>
       </div>
-      <ol className="dcd__steps [list-style:none] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.6rem] [margin-top:5.6rem] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[margin:4rem_-2rem_0] [@media(max-width:_1099px)]:[padding:0_2rem] [@media(max-width:_1099px)]:[scrollbar-width:none] [@media(max-width:_1099px)]:[&::-webkit-scrollbar]:[display:none]">
+      <ol tabIndex={0} aria-label="How we work a denial, step by step" className="dcd__steps [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:0.4rem] [&:focus-visible]:[border-radius:1rem] [list-style:none] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.6rem] [margin-top:5.6rem] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[margin:4rem_-2rem_0] [@media(max-width:_1099px)]:[padding:0_2rem] [@media(max-width:_1099px)]:[scrollbar-width:none] [@media(max-width:_1099px)]:[&::-webkit-scrollbar]:[display:none]">
         {d.steps.map(([t, b], k) => (
           <li key={t} className="[display:flex] [flex-direction:column] [gap:0.6rem] [padding-top:2rem] [border-top:2px_solid_#e6dfff] [@media(max-width:_1099px)]:[flex:0_0_20rem]">
             <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:var(--purple)]`}>{String(k + 1).padStart(2, '0')}</span>
@@ -80,7 +80,7 @@ export function DenialDecoder() {
                       <span>{r.line[0]}</span>
                       <span className="[font-family:var(--f-sans)] [letter-spacing:0] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis] [@media(max-width:_640px)]:[white-space:normal] [@media(max-width:_640px)]:[overflow:visible] [@media(max-width:_640px)]:[line-height:1.3]">{r.line[1]}</span>
                       <span className="[text-align:right]">{usd(r.line[2])}</span>
-                      <span className={`[text-align:right] ${r.line[3] === 0 ? '[color:#c2405a]' : ''}`}>{usd(r.line[3])}</span>
+                      <span className={`[text-align:right] ${r.line[3] === 0 ? '[color:#a8263f]' : ''}`}>{usd(r.line[3])}</span>
                       <span className="[justify-self:end]"><span className={`[display:inline-block] [padding:0.4rem_0.9rem] [border-radius:0.6rem] [font-weight:500] [white-space:nowrap] [transition:background_0.3s,_color_0.3s] ${on ? '[background:var(--purple)] [color:#fff]' : '[background:#f3f1f9] [color:var(--ink-2)]'}`}>{r.code}</span></span>
                   </button>
                 </li>

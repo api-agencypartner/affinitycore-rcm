@@ -226,7 +226,7 @@ export function SkinRange({ f, size = '2.4rem', track = '#e6e0fb', fill = 'var(-
   const at = useTransform(src, (v) => `calc(${size} / 2 + (100% - ${size}) * ${Math.min(1, Math.max(0, v))})`);
   const vars = { '--rs': size, '--rt': track, '--rf': fill, '--rr': ring, '--rb': thumb, '--rsh': shadow } as CSSProperties;
   return (
-    <div className={String.raw`rng [position:relative] [display:flex] [align-items:center] [height:var(--rs)] [&_input]:[position:relative]! [&_input]:[z-index:1]! [&_input]:[display:block]! [&_input]:[width:100%]! [&_input]:[height:var(--rs)]! [&_input]:[margin:0]! [&_input]:[opacity:0]! [&_input]:[cursor:pointer]! ${className}`} style={vars}>
+    <div className={String.raw`rng [position:relative] [display:flex] [align-items:center] [height:max(var(--rs),_24px)] [&_input]:[position:relative]! [&_input]:[z-index:1]! [&_input]:[display:block]! [&_input]:[width:100%]! [&_input]:[height:max(var(--rs),_24px)]! [&_input]:[margin:0]! [&_input]:[opacity:0]! [&_input]:[cursor:pointer]! ${className}`} style={vars}>
       <span className="rng__track [position:absolute] [left:0] [right:0] [height:0.6rem] [border-radius:1rem] [background:var(--rt)] [pointer-events:none]" aria-hidden />
       <motion.span className="rng__fill [position:absolute] [left:0] [height:0.6rem] [border-radius:1rem] [background:var(--rf)] [pointer-events:none]" style={{ width: at }} aria-hidden />
       {children}
