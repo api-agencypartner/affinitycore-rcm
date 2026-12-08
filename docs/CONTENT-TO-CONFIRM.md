@@ -36,3 +36,10 @@ Content in `src/data/service-v2/content-a.ts` and `content-b.ts`. Every line bel
 - **Turnaround promises**: charges within 24 hours, charts coded in 24–48 hours, posting within 48 hours, claims submitted the same day, peer-to-peer requested the same day. Confirm these are real service levels.
 - **First 30 days** timelines on every page. Confirm they match onboarding.
 - **FAQ sources**: CAQH 120-day re-attestation; CMS 5-year revalidation; Medicare 12-month timely filing (CMS Pub. 100-04); quarterly NCCI edits; AMA 2021 E/M rules; CMS CERT FY2025 6.55% / $28.83B; CMS-0057-F 72 hours / 7 days from Jan 2026; AAFP 95% adjusted collection rate; MGMA under 40 days in A/R. "95% clean claim rate" and "60–120 days for enrollment" are common industry benchmarks, not a single source.
+
+## "Why AffinityCore" fold (preview on /services/denial-management-4/, Dec 2026)
+Data in `src/data/service-v2/why.ts`.
+- "Certified billers and coders" as a proof line. Confirm certifications (CPC, CCS, etc.).
+- "Your specialist is reachable during your business hours" and "the team covers when someone is out". Confirm.
+- Comparison column "Common in outsourced billing" describes typical patterns, not a named company. Confirm the client is comfortable with that framing.
+- "How you pay: tied to what we recover, or included in full billing". Same pricing confirmation as the engagement cards.
