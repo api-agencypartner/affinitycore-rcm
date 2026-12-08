@@ -23,7 +23,7 @@ const rise = (k: number) => ({ initial: { opacity: 0, y: 18 }, whileInView: { op
 /* ================================================================== */
 export function WhyReasons({ d }: { d: WhyData }) {
   return (
-    <section className={`swy ${SEC}`}>
+    <section className={`swy ${SEC} [padding-bottom:8rem] [@media(max-width:_1099px)]:[padding-bottom:4rem]`}>
       <div className="swy__grid [display:grid] [grid-template-columns:minmax(0,_0.8fr)_minmax(0,_1.2fr)] [gap:8rem] [align-items:start] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4.8rem]">
         <div className="swy__side [position:sticky] [top:12rem] [display:flex] [flex-direction:column] [gap:2.4rem] [@media(max-width:_1099px)]:[position:static]">
           <Eyebrow>{d.eyebrow}</Eyebrow>
