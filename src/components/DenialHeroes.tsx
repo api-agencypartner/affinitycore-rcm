@@ -8,7 +8,7 @@
  * Photos: Envato, licensed to "Affinity Core Website", lavender graded. Every loop stops on useMotionOff()
  * (end state shown) and pauses off screen via useLive.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, animate, AnimatePresence } from 'motion/react';
 import { ChevronLeft, Check, Phone, FileText, CalendarClock, SearchCheck, ShieldCheck, Undo2 } from 'lucide-react';
 import { Link } from '../router';
@@ -40,10 +40,10 @@ function useTick(live: boolean, off: boolean, every: number, n: number, end: num
   return t;
 }
 
-function Crumbs() {
+function Crumbs({ current }: { current?: ReactNode }) {
   return (
     <motion.nav className={`dh-crumbs [display:flex] [align-items:center] [gap:1rem] ${MONO} [font-size:max(1.4rem,14px)] [color:#636673] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:0.4rem] [&_a]:[color:var(--purple)]`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} aria-label="Breadcrumb">
-      <Link to="/services"><ChevronLeft size={16} /> Services</Link><span>/</span><span>Denial management</span>
+      <Link to="/services"><ChevronLeft size={16} /> Services</Link><span>/</span>{current ?? <span>Denial management</span>}
     </motion.nav>
   );
 }
@@ -155,9 +155,8 @@ export function DenialHeroAura({ source }: { source: string }) {
     <section className="dha [padding:13.2rem_var(--gutter)_0] [@media(max-width:_1099px)]:[padding-top:11rem]">
       <div className="dha__grid [display:grid] [grid-template-columns:minmax(0,_0.95fr)_minmax(0,_1.05fr)] [gap:7.2rem] [align-items:stretch] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
         <div className="dha__copy [display:flex] [flex-direction:column] [justify-content:center]">
-          <Crumbs />
-          <div className="dha__head [display:flex] [flex-direction:column] [gap:1.6rem] [margin-top:4rem] [@media(max-width:_1099px)]:[margin-top:2.8rem]">
-            <motion.h1 className="dha__h1 [font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em] [font-weight:500] [font-size:max(1.5rem,14px)] [color:var(--purple)]" {...up(0.28)}>{DENIAL_SEO.h1}</motion.h1>
+          <Crumbs current={<h1 className="dha__h1 [font:inherit] [color:inherit] [margin:0]">{DENIAL_SEO.h1}</h1>} />
+          <div className="dha__head [display:flex] [flex-direction:column] [gap:1.6rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[margin-top:2.8rem]">
             <p className="dha__title [font-weight:500] [font-size:6.4rem] [line-height:1.04] [letter-spacing:-0.2rem] [color:var(--ink-3)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:4.4rem] [@media(max-width:_640px)]:[font-size:4rem]">
             <motion.span className="[display:block]" {...up(0.3)}>Denied isn’t done.</motion.span>
             <motion.span className="[display:block] [color:var(--purple)]" {...up(0.42)}>We work it back to paid.</motion.span>
@@ -171,9 +170,12 @@ export function DenialHeroAura({ source }: { source: string }) {
                 <li key={b} className="[display:flex] [align-items:center] [gap:1.2rem] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]"><span className="[width:2.2rem] [height:2.2rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [background:var(--purple)] [color:#fff]"><Check size={12} strokeWidth={3} /></span>{b}</li>
               ))}
             </ul>
-            <div className="dha__hipaa [display:flex] [flex-direction:column] [align-items:center] [gap:0.8rem] [padding-left:3.2rem] [border-left:1px_solid_#ece8f8] [text-align:center] [@media(max-width:_640px)]:[flex-direction:row] [@media(max-width:_640px)]:[padding-left:0] [@media(max-width:_640px)]:[border-left:0] [@media(max-width:_640px)]:[text-align:left] [@media(max-width:_640px)]:[gap:1.2rem]">
-              <img src={hipaa} alt="HIPAA compliant" className="[width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7,0_0.8rem_2.4rem_rgba(40,20,120,.08)]" />
-              <span className="[font-size:max(1.4rem,13px)] [line-height:1.35] [color:#4a4f63] [max-width:12rem] [@media(max-width:_640px)]:[max-width:none]">BAA with every client</span>
+            <div className="dha__hipaa [display:flex] [align-items:center] [gap:1.2rem] [padding-left:2.4rem] [border-left:1px_solid_#ece8f8] [@media(max-width:_640px)]:[padding-left:0] [@media(max-width:_640px)]:[border-left:0]">
+              <img src={hipaa} alt="" className="[flex:none] [width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7,0_0.8rem_2.4rem_rgba(40,20,120,.08)]" />
+              <span className="[display:flex] [flex-direction:column] [gap:0.3rem] [text-align:left]">
+                <b className="[font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)] [white-space:nowrap]">HIPAA compliant</b>
+                <span className="[font-size:max(1.4rem,13px)] [color:#4a4f63] [white-space:nowrap]">BAA with every client</span>
+              </span>
             </div>
           </motion.div>
         </div>
