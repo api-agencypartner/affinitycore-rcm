@@ -74,7 +74,7 @@ export const CONTENT_A: Draft[] = [
       steps: THIRTY('We sign the BAA and collect every provider document.', 'CAQH profiles built or cleaned up and attested.', 'Applications filed with every payer, slowest first.', 'A status report for every provider and payer.'),
       note: `Timeline is typical for a single-location practice. ${C}`,
     },
-    proof: { stats: [['47 days', `average to in-network across payers ${C}`], ['0', `lapsed CAQH attestations ${C}`], ['5', `payers enrolled per new provider, on average ${C}`]], note: 'Illustrative figures until client results are confirmed.' },
+    proof: { stats: [['47 days', `average to in-network across payers ${C}`], ['0', `lapsed CAQH attestations ${C}`], ['5', `payers enrolled per new provider ${C}`]], note: 'Illustrative figures until client results are confirmed.' },
   },
 
   /* ------------------------------------------------------------------ */

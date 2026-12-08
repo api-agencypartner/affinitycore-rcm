@@ -83,7 +83,7 @@ export const ENGAGE = {
 export const PROOF = {
   stats: [
     ['38%', 'fewer denials within 90 days [Confirm with Affinity Core]'],
-    ['$212K', 'recovered from one practice’s backlog in the first quarter [Confirm with Affinity Core]'],
+    ['$212K', 'recovered from one backlog in a quarter [Confirm with Affinity Core]'],
     ['14 days', 'average from denial to paid [Confirm with Affinity Core]'],
   ] as [string, string][],
   note: 'Illustrative figures until client results are confirmed.',
