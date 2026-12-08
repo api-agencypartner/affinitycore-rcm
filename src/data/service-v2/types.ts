@@ -48,7 +48,7 @@ export type ServiceV2 = {
   doc: DocData;
   lens: { eyebrow: string; lines: string[]; lead: string };
   engage: EngageData;
-  proof: { stats: [string, string][]; note: string };
+  proof: { stats: [string, string][]; note: string; /** icon key per stat (see PROOF_ICONS in DenialFolds) */ icons?: string[] };
 };
 
 /** Strip the hidden review marker (see CLAUDE.md, Copy voice) */

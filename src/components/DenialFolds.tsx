@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Timer, ShieldCheck, Network, Clock, SearchCheck, CheckCheck, BadgeCheck, TrendingDown, TrendingUp, CalendarCheck, Banknote, ListChecks, Percent, FileSearch, type LucideIcon } from 'lucide-react';
 import { Button, Eyebrow, SplitWords, useLive } from './ui';
 import { Link, go } from '../router';
 import { ease, vp } from '../motion';
@@ -136,7 +136,6 @@ export function DenialDecoder() {
           ))}
         </div>
       </div>
-      <p className="dcd__note [margin-top:2rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{d.note}</p>
     </section>
   );
 }
@@ -275,19 +274,21 @@ export function DenialEngage({ data }: { data?: EngageData }) {
 /* ================================================================== */
 /* Proof band: three results, right above the testimonials             */
 /* ================================================================== */
-export function DenialProof({ proof = PROOF }: { proof?: { stats: [string, string][]; note: string } }) {
+const PROOF_ICONS: Record<string, LucideIcon> = { timer: Timer, shield: ShieldCheck, network: Network, clock: Clock, found: SearchCheck, clean: CheckCheck, badge: BadgeCheck, down: TrendingDown, up: TrendingUp, calendar: CalendarCheck, money: Banknote, list: ListChecks, percent: Percent, audit: FileSearch };
+export function DenialProof({ proof = PROOF }: { proof?: { stats: [string, string][]; note: string; icons?: string[] } }) {
+  const icons = proof.icons ?? ['down', 'money', 'timer'];
   return (
     <section className={`dpr ${SEC}`} aria-label="Results">
       <div className="dpr__band [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [border-top:1px_solid_#ece8f8] [border-bottom:1px_solid_#ece8f8] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
         {proof.stats.map(([v, l], k) => (
           <motion.div key={v} className={`[display:flex] [flex-direction:column] [gap:1.2rem] [padding:4.8rem_4rem] [@media(max-width:_1099px)]:[padding:3.2rem_2rem] ${k ? '[border-left:1px_solid_#ece8f8] [@media(max-width:_767px)]:[border-left:0] [@media(max-width:_767px)]:[border-top:1px_solid_#ece8f8]' : ''}`}
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: k * 0.1 }}>
+            {(() => { const Ic = PROOF_ICONS[icons[k]] ?? Check; return <span className="dpr__icon [display:grid] [place-items:center] [width:5.2rem] [height:5.2rem] [border-radius:1.6rem] [margin-bottom:1.2rem] [color:#fff] [background:linear-gradient(145deg,#9a7dff,#5b33f0)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.4),0_0.8rem_2rem_-0.6rem_rgba(90,50,240,.6)] [@media(max-width:_1099px)]:[width:4.4rem] [@media(max-width:_1099px)]:[height:4.4rem]" aria-hidden><Ic size={22} strokeWidth={1.8} /></span>; })()}
             <b className="[font-weight:500] [font-size:7.2rem] [line-height:1] [letter-spacing:-0.2rem] [color:var(--purple)] [@media(max-width:_1099px)]:[font-size:5.2rem]">{v}</b>
             <span className="[font-size:max(1.8rem,16px)] [line-height:1.45] [color:var(--ink-2)] [max-width:32rem]">{clean(l)}</span>
           </motion.div>
         ))}
       </div>
-      <p className="[margin-top:1.6rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{proof.note}</p>
     </section>
   );
 }
