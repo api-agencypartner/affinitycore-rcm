@@ -19,8 +19,8 @@ import { useMotionOff } from '../motionPref';
 import type { ServiceV2, LiveCard, RingCard, BarsCard, DocData, LiveIcon } from '../data/service-v2/types';
 import hipaa from '../assets/hipaa-badge.png';
 import { tabKeys } from './tabKeys';
+import { PayerStrip } from './PayerStrip';
 
-const PAYERS = ['Medicare', 'Aetna', 'Cigna', 'UnitedHealthcare', 'Blue Cross', 'Humana'];
 const MONO = '[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em]';
 const GLASS = String.raw`[isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.6))] [backdrop-filter:blur(2.4rem)_saturate(170%)] [-webkit-backdrop-filter:blur(2.4rem)_saturate(170%)] [border:1px_solid_rgba(255,255,255,.6)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.85),inset_0_-1px_0_rgba(255,255,255,.18),0_3rem_6rem_-2.4rem_rgba(30,20,90,.45)] [color:var(--ink-2)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[pointer-events:none] [&::before]:[background:radial-gradient(120%_80%_at_0%_0%,rgba(255,255,255,.55),transparent_55%),radial-gradient(90%_70%_at_100%_100%,rgba(138,107,255,.16),transparent_60%)]`;
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem]';
@@ -191,10 +191,7 @@ export function ServiceHeroV2({ v, source }: { v: ServiceV2; source: string }) {
           ))}
         </motion.div>
       </div>
-      <motion.div className="svh__payers [display:flex] [align-items:center] [gap:4.8rem] [margin-top:3.6rem] [white-space:nowrap] [overflow:hidden] [mask-image:linear-gradient(90deg,#000_85%,transparent)] [@media(max-width:_1099px)]:[gap:2.8rem] [@media(max-width:_1099px)]:[margin-top:3.2rem]" {...up(1.2)} aria-label="Payers we work with">
-        <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:#5f6373]`}>Every major payer</span>
-        {PAYERS.map((p) => <span key={p} className="[font-weight:600] [font-size:max(1.9rem,15px)] [letter-spacing:-0.04rem] [color:#3d4152] [opacity:0.8]">{p}</span>)}
-      </motion.div>
+      <PayerStrip className="svh__payers" anim={up(1.2)} label="Payers we work with" />
     </section>
   );
 }
@@ -238,9 +235,9 @@ export function DocReader({ d }: { d: DocData }) {
         <div className="[display:flex] [flex-direction:column] [gap:2rem]"><Eyebrow>{d.eyebrow}</Eyebrow><SplitWords className={H2} lines={d.lines} /></div>
         <p className={`${LEAD} [max-width:56rem]`}>{d.lead}</p>
       </div>
-      <ol tabIndex={0} aria-label="How it works, step by step" className="sdr__steps [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:0.4rem] [&:focus-visible]:[border-radius:1rem] [list-style:none] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.6rem] [margin-top:5.6rem] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[margin:4rem_-2rem_0] [@media(max-width:_1099px)]:[padding:0_2rem] [@media(max-width:_1099px)]:[scrollbar-width:none] [@media(max-width:_1099px)]:[&::-webkit-scrollbar]:[display:none]">
+      <ol aria-label="How it works, step by step" className="sdr__steps [list-style:none] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.6rem] [margin-top:5.6rem] [@media(max-width:_1099px)]:[margin-top:4rem] [@media(max-width:_1099px)]:[gap:2.4rem_1.6rem] [@media(max-width:_767px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]">
         {d.steps.map(([t, b], k) => (
-          <li key={t} className="[display:flex] [flex-direction:column] [gap:0.6rem] [padding-top:2rem] [border-top:2px_solid_#e6dfff] [@media(max-width:_1099px)]:[flex:0_0_20rem]">
+          <li key={t} className="[display:flex] [flex-direction:column] [gap:0.6rem] [padding-top:2rem] [border-top:2px_solid_#e6dfff]">
             <b className="[font-weight:500] [font-size:max(2.2rem,18px)] [color:var(--ink-2)]">{t}</b>
             <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:#4a4f63]">{b}</span>
           </li>

@@ -91,5 +91,6 @@
 @keyframes sc-blink { 50% { opacity: 0; } }
 @keyframes sc-wave { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
 @keyframes paPulse{0%{box-shadow:0 0 0 0 #6a41f966}100%{box-shadow:0 0 0 .9rem #6a41f900}}
+@keyframes payer-marquee { to { transform: translateX(-50%); } }
 @keyframes paPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes abpulse { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }

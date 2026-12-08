@@ -7,6 +7,7 @@ import { motion } from 'motion/react';
 import { US_STATES, US_BORDERS, US_VIEWBOX } from '../data/usMap';
 import { STATES } from '../data/states';
 import { go } from '../router';
+import { StateFlag } from './StateFlag';
 
 export function USMap({ active, onActive }: { active?: string | null; onActive?: (id: string | null) => void }) {
   const [hover, setHover] = useState<string | null>(null);
@@ -15,7 +16,7 @@ export function USMap({ active, onActive }: { active?: string | null; onActive?:
   const set = (id: string | null) => { setHover(id); onActive?.(id); };
   const lab = hot ? US_STATES.find((s) => s.id === hot) : null;
   return (
-    <div className="usm [&_svg]:[display:block] [&_svg]:[width:100%] [&_svg]:[height:auto] [&_svg]:[overflow:visible]">
+    <div className="usm [position:relative] [&_svg]:[display:block] [&_svg]:[width:100%] [&_svg]:[height:auto] [&_svg]:[overflow:visible]">
       <svg viewBox={US_VIEWBOX} role="group" aria-label="Map of the United States. Every state links to its billing page.">
         <g className="usm__states">
           {US_STATES.map((s) => {
@@ -30,13 +31,15 @@ export function USMap({ active, onActive }: { active?: string | null; onActive?:
           })}
         </g>
         <path className="usm__borders [fill:none] [stroke:#fff] [stroke-width:1] [stroke-linejoin:round] [pointer-events:none]" d={US_BORDERS} />
-        {lab && (
-          <g transform={`translate(${lab.cx} ${lab.cy - 22})`} pointerEvents="none" className="usm__tip [&_rect]:[fill:#140b30] [&_text]:[fill:#fff] [&_text]:[font-family:var(--f-sans)] [&_text]:[font-size:13px] [&_text]:[font-weight:500]">
-            <rect x={-((lab.name.length * 7.6 + (page[lab.id] ? 44 : 0)) / 2) - 12} y="-30" width={lab.name.length * 7.6 + (page[lab.id] ? 44 : 0) + 24} height="30" rx="15" />
-            <text y="-10" textAnchor="middle">{lab.name}{page[lab.id] ? '  →' : ''}</text>
-          </g>
-        )}
       </svg>
+      {lab && (
+        /* Glass tooltip as HTML over the map (frosted, with the state's flag), placed at the state's label point */
+        <div className={String.raw`usm__tip [position:absolute] [z-index:2] [translate:-50%_calc(-100%_-_1.2rem)] [pointer-events:none] [display:inline-flex] [align-items:center] [gap:1rem] [padding:0.8rem_1.8rem_0.8rem_0.9rem] [border-radius:999px] [white-space:nowrap] [font-weight:500] [font-size:max(1.8rem,16px)] [line-height:1.2] [color:#140b30] [background:rgba(255,255,255,0.72)] [backdrop-filter:blur(14px)_saturate(160%)] [-webkit-backdrop-filter:blur(14px)_saturate(160%)] [border:1px_solid_rgba(106,65,249,0.18)] [box-shadow:inset_0_1px_0_rgba(255,255,255,0.8),0_1.2rem_3.2rem_-1rem_rgba(20,11,48,0.45)]`}
+          style={{ left: `${(lab.cx / 975) * 100}%`, top: `${(lab.cy / 610) * 100}%` }}>
+          {page[lab.id] && <StateFlag abbr={page[lab.id].abbr} className="[width:2.8rem]! [min-width:24px] [border-radius:0.4rem]!" />}
+          <span>{lab.name}{page[lab.id] ? ' →' : ''}</span>
+        </div>
+      )}
     </div>
   );
 }

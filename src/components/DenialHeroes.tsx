@@ -17,13 +17,13 @@ import { HeroCapture } from './HeroCapture';
 import { ease } from '../motion';
 import { useMotionOff } from '../motionPref';
 import { DENIAL_SEO } from '../data/denials-v2';
+import { PayerStrip } from './PayerStrip';
 import hipaa from '../assets/hipaa-badge.png';
 import phoneWide from '../assets/dn-phone.jpg';
 import chartWide from '../assets/dn-chart.jpg';
 import phoneTall from '../assets/dn-phone-tall.jpg';
 import chartTall from '../assets/dn-chart-tall.jpg';
 
-const PAYERS = ['Medicare', 'Aetna', 'Cigna', 'UnitedHealthcare', 'Blue Cross', 'Humana'];
 const MONO = '[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em]';
 const GLASS = String.raw`[isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.6))] [backdrop-filter:blur(2.4rem)_saturate(170%)] [-webkit-backdrop-filter:blur(2.4rem)_saturate(170%)] [border:1px_solid_rgba(255,255,255,.6)] [box-shadow:inset_0_1px_0_rgba(255,255,255,.85),inset_0_-1px_0_rgba(255,255,255,.18),0_3rem_6rem_-2.4rem_rgba(30,20,90,.45)] [color:var(--ink-2)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[pointer-events:none] [&::before]:[background:radial-gradient(120%_80%_at_0%_0%,rgba(255,255,255,.55),transparent_55%),radial-gradient(90%_70%_at_100%_100%,rgba(138,107,255,.16),transparent_60%)]`;
 const up = (d: number) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: ease.out, delay: d } });
@@ -192,10 +192,7 @@ export function DenialHeroAura({ source }: { source: string }) {
           </div>
         </motion.div>
       </div>
-      <motion.div className="dha__payers [display:flex] [align-items:center] [gap:4.8rem] [margin-top:3.6rem] [white-space:nowrap] [overflow:hidden] [mask-image:linear-gradient(90deg,#000_85%,transparent)] [@media(max-width:_1099px)]:[gap:2.8rem] [@media(max-width:_1099px)]:[margin-top:3.2rem]" {...up(1.2)} aria-label="Payers we work denials with">
-        <span className="[font-family:var(--f-mono)] [text-transform:uppercase] [letter-spacing:0.06em] [font-size:max(1.2rem,12px)] [color:#5f6373]">Every major payer</span>
-        {PAYERS.map((p) => <span key={p} className="[font-weight:600] [font-size:max(1.9rem,15px)] [letter-spacing:-0.04rem] [color:#3d4152] [opacity:0.8]">{p}</span>)}
-      </motion.div>
+      <PayerStrip className="dha__payers" anim={up(1.2)} label="Payers we work denials with" />
     </section>
   );
 }

@@ -60,7 +60,7 @@ export function StatesFold({ pills = false, dark = false, wide = false }: { pill
         </div>
         <motion.div className="stf__map [position:relative] [min-width:0] [@media(max-width:_1099px)]:[order:-1]" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 1, ease: ease.out }}>
           <USMap active={active} onActive={setActive} />
-          <p className="stf__hint [margin-top:1.6rem] [text-align:center] [font-size:max(1.4rem,14px)] [color:#6b6f7c]">{touch ? 'Tap any state to open its page.' : 'Hover any state, click to open its page.'}</p>
+          <p className="stf__hint [margin-top:1.6rem] [text-align:center] [font-size:max(1.8rem,16px)] [color:#6b6f7c]">{touch ? 'Tap any state to open its page.' : 'Hover any state, click to open its page.'}</p>
         </motion.div>
       </div>
     </section>
@@ -73,6 +73,6 @@ export function StatesFold({ pills = false, dark = false, wide = false }: { pill
       [&_.eyebrow]:[color:#c4b8ff]! [&_h2]:[color:#fff]! [&_.stf\_\_p]:[color:#cfc8ea]! [&_.stf\_\_hint]:[color:#a99fd0]! [&_.stf\_\_more]:[color:#cfc8ea]! [&_.stf\_\_more_svg]:[color:#c4b8ff]! [&_.stf\_\_more_a]:[color:#fff]!
       [&_.usm\_\_st]:[fill:rgba(255,255,255,0.1)]! [&_.usm\_\_st.is-page]:[fill:rgba(196,184,255,0.22)]! [&_.usm\_\_st.is-page:hover]:[fill:#a48bff]! [&_.usm\_\_st.is-hot]:[fill:#a48bff]! [&_.usm\_\_borders]:[stroke:#2b1c6b]!
       [&_.stf\_\_pills_a]:[background:rgba(255,255,255,0.08)]! [&_.stf\_\_pills_a]:[border-color:rgba(255,255,255,0.18)]! [&_.stf\_\_pills_a]:[color:#fff]! [&_.stf\_\_pills_a_svg]:[color:#c4b8ff]! [&_.stf\_\_pills_a:hover]:[background:rgba(255,255,255,0.14)]! [&_.stf\_\_pills_a:hover]:[border-color:#a48bff]! [&_.stf\_\_pills_.state-flag]:[box-shadow:0_0_0_1px_rgba(255,255,255,0.25)]!
-      [&_.usm\_\_tip_rect]:[fill:#fff]! [&_.usm\_\_tip_text]:[fill:#140b30]!`}>{body}</div>
+      [&_.usm\_\_tip]:[background:rgba(255,255,255,0.14)]! [&_.usm\_\_tip]:[color:#fff]! [&_.usm\_\_tip]:[border-color:rgba(255,255,255,0.32)]! [&_.usm\_\_tip]:[box-shadow:inset_0_1px_0_rgba(255,255,255,0.35),0_1.6rem_4rem_-1rem_rgba(0,0,0,0.5)]!`}>{body}</div>
   );
 }
