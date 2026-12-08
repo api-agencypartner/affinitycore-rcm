@@ -29,7 +29,7 @@ import { DenialDecoder, SpecialtyLens, DenialEngage, DenialProof } from '../comp
 import { DENIAL_SEO } from '../data/denials-v2';
 import { ServiceHeroV2, DocReader } from '../components/ServiceV2';
 import { WhyReasons, WhyCompare } from '../components/WhyUs';
-import { WHY_DENIAL } from '../data/service-v2/why';
+import { WHY_DENIAL, WHY } from '../data/service-v2/why';
 import { getServiceV2, serviceV2Folds } from '../data/service-v2';
 import type { ServiceV2 } from '../data/service-v2/types';
 import { EhrWall } from '../components/CardiologyV2';
@@ -426,7 +426,7 @@ export type ServicePageCopy = {
   /** Preview hero iteration that replaces the whole hero section. */ hero?: React.ReactNode;
   /** Denial preview layout (Dec 2026): reason-code decoder, specialty-page EHR + dark states folds, specialty lens and
       engagement models; no case studies, guide or mid-page CTA. */ denialsV2?: boolean;
-  /** Optional "Why AffinityCore" fold, placed after the testimonials (test pages). */ why?: React.ReactNode;
+  /** Optional "Why AffinityCore" fold, placed before the testimonials. */ why?: React.ReactNode;
   /** v2 service template content (Dec 2026): same layout as denialsV2, with this service's signature fold and copy. */ v2?: ServiceV2;
 };
 
@@ -439,7 +439,7 @@ export function ServicePage({ slug }: { slug: string }) {
     const hero = slug === 'denial-management' ? <DenialHeroAura source={source} /> : <ServiceHeroV2 v={v} source={source} />;
     /* JSON-LD is rendered on the server in app/services/[slug]/page.tsx */
     return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero, v2: v, denialsV2: true,
-      title: v.seo.title, workTitle: v.seo.workTitle, faqs: [...v.seo.faqs, ...base] }} />;
+      title: v.seo.title, workTitle: v.seo.workTitle, faqs: [...v.seo.faqs, ...base], why: WHY[slug] && <WhyReasons d={WHY[slug]} /> }} />;
   }
   if (!COPY_V2_SERVICES.includes(slug)) return <ServicePageView s={getService(slug)} />;
   const { s, copy } = serviceV2(slug);
@@ -467,8 +467,8 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
         <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} intro={linkify([intro.body, intro.more], `/services/${s.slug}`).map((n, k) => <p key={k}>{n}</p>)} />
         {!c.v2 || c.v2.slug === 'denial-management' ? <DenialDecoder /> : <DocReader d={c.v2.doc} />}
         <DenialProof proof={c.v2?.proof} />
-        <Testimonials />
         {c.why}
+        <Testimonials />
         <SpecialtyLens copy={c.v2?.lens} />
         <EhrWall t={{ ehr: serviceV2Folds(s.slug).ehr }} />
         <HomeCopyCtx.Provider value={{ statesLines: [serviceV2Folds(s.slug).states, 'in all 50 states, under', 'every Medicare contractor.'] }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>

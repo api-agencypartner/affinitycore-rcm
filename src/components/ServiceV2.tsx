@@ -165,13 +165,13 @@ export function ServiceHeroV2({ v, source }: { v: ServiceV2; source: string }) {
           </p>
           <motion.p className="svh__sub [margin-top:2rem] [font-size:max(1.8rem,16px)] [line-height:1.55] [color:#4a4f63] [max-width:76rem]" {...up(0.6)}>{v.seo.opening}</motion.p>
           <motion.div className="svh__cta dha [margin-top:2.8rem]" {...up(0.75)}><HeroCapture source={source} /></motion.div>
-          <motion.div className="svh__trust [display:grid] [grid-template-columns:minmax(0,_1fr)_auto] [align-items:center] [gap:2.4rem] [margin-top:2.8rem] [padding-top:2.4rem] [border-top:1px_solid_#ece8f8] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[gap:2.4rem]" {...up(0.9)}>
+          <motion.div className="svh__trust [display:grid] [grid-template-columns:auto_minmax(0,_1fr)] [align-items:center] [gap:2.4rem] [margin-top:2.8rem] [padding-top:2.4rem] [border-top:1px_solid_#ece8f8] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[gap:2.4rem]" {...up(0.9)}>
             <ul className="[list-style:none] [display:flex] [flex-direction:column] [gap:1rem]">
               {h.bullets.map((b) => (
                 <li key={b} className="[display:flex] [align-items:center] [gap:1.2rem] [font-size:max(1.6rem,15px)] [color:var(--ink-2)] [@media(min-width:_1100px)]:[white-space:nowrap]"><span className="[width:2.2rem] [height:2.2rem] [border-radius:50%] [display:grid] [place-items:center] [flex:none] [background:var(--purple)] [color:#fff]"><Check size={12} strokeWidth={3} /></span>{b}</li>
               ))}
             </ul>
-            <div className="[display:flex] [align-items:center] [gap:1.2rem] [padding-left:2.4rem] [border-left:1px_solid_#ece8f8] [@media(max-width:_640px)]:[padding-left:0] [@media(max-width:_640px)]:[border-left:0]">
+            <div className="[display:flex] [align-items:center] [gap:1.2rem] [order:-1] [padding-right:3.2rem] [border-right:1px_solid_#ece8f8] [@media(max-width:_640px)]:[padding-right:0] [@media(max-width:_640px)]:[border-right:0]">
               <img src={hipaa} alt="" className="[flex:none] [width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7,0_0.8rem_2.4rem_rgba(40,20,120,.08)]" />
               <span className="[display:flex] [flex-direction:column] [gap:0.3rem]">
                 <b className="[font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)] [white-space:nowrap]">HIPAA compliant</b>

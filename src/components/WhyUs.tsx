@@ -5,7 +5,7 @@
  * Under test on /services/denial-management-4/ (Dec 2026).
  */
 import { motion } from 'motion/react';
-import { Check, ListChecks, Wrench, CalendarClock, Stethoscope, ShieldCheck, BarChart3, type LucideIcon } from 'lucide-react';
+import { Check, ListChecks, Wrench, CalendarClock, Stethoscope, ShieldCheck, BarChart3, Clock, SearchCheck, BadgeCheck, Banknote, PhoneCall, Users, type LucideIcon } from 'lucide-react';
 import { Button, Eyebrow, SplitWords } from './ui';
 import { ease, vp } from '../motion';
 import type { WhyData, WhyIcon } from '../data/service-v2/why';
@@ -15,7 +15,7 @@ const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter
 const LEAD = '[font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]';
 const MONO = '[font-family:var(--f-mono)] [letter-spacing:0.06em] [text-transform:uppercase]';
 const clean = (t: string) => t.replace(/\s*\[Confirm with Affinity ?Core\]/g, '').trim();
-const ICONS: Record<WhyIcon, LucideIcon> = { list: ListChecks, root: Wrench, calendar: CalendarClock, specialty: Stethoscope, shield: ShieldCheck, report: BarChart3 };
+const ICONS: Record<WhyIcon, LucideIcon> = { list: ListChecks, root: Wrench, calendar: CalendarClock, specialty: Stethoscope, shield: ShieldCheck, report: BarChart3, clock: Clock, search: SearchCheck, badge: BadgeCheck, money: Banknote, phone: PhoneCall, users: Users };
 const rise = (k: number) => ({ initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: vp, transition: { duration: 0.8, ease: ease.out, delay: (k % 2) * 0.08 } });
 
 /* ================================================================== */
@@ -47,7 +47,6 @@ export function WhyReasons({ d }: { d: WhyData }) {
                 <span className="[display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] [background:#f1ecff] [color:var(--purple)]" aria-hidden><Ic size={20} strokeWidth={1.8} /></span>
                 <h3 className="[font-weight:500] [font-size:max(2.4rem,18px)] [line-height:1.25] [letter-spacing:-0.04rem] [color:var(--ink-2)] [text-wrap:balance]">{r.title}</h3>
                 <p className="[font-size:max(1.7rem,15px)] [line-height:1.6] [color:#4a4f63]">{r.body}</p>
-                <span className={`${MONO} [display:inline-flex] [align-items:center] [gap:0.8rem] [margin-top:0.4rem] [font-size:max(1.2rem,12px)] [color:var(--purple)]`}><Check size={14} strokeWidth={2.6} aria-hidden />{clean(r.proof)}</span>
               </motion.li>
             );
           })}
@@ -61,7 +60,8 @@ export function WhyReasons({ d }: { d: WhyData }) {
 /* B: comparison                                                       */
 /* ================================================================== */
 export function WhyCompare({ d }: { d: WhyData }) {
-  const [us, them, inhouse] = d.compare.cols;
+  if (!d.compare || !d.close) return null;
+  const cmp = d.compare; const [us, them, inhouse] = cmp.cols; const close = d.close;
   const cell = '[padding:2.4rem_2.4rem] [vertical-align:top] [text-align:left] [font-size:max(1.7rem,15px)] [line-height:1.5] [@media(max-width:_767px)]:[display:block] [@media(max-width:_767px)]:[padding:1.2rem_2rem]';
   const lab = `${MONO} [display:none] [margin-bottom:0.4rem] [font-size:max(1.1rem,11px)] [color:#5f6373] [@media(max-width:_767px)]:[display:block]`;
   return (
@@ -83,8 +83,8 @@ export function WhyCompare({ d }: { d: WhyData }) {
             </tr>
           </thead>
           <tbody className="[@media(max-width:_767px)]:[display:flex] [@media(max-width:_767px)]:[flex-direction:column] [@media(max-width:_767px)]:[gap:1.6rem]">
-            {d.compare.rows.map((r, k) => {
-              const last = k === d.compare.rows.length - 1;
+            {cmp.rows.map((r, k) => {
+              const last = k === cmp.rows.length - 1;
               return (
                 <tr key={r.label} className="swc__row [@media(max-width:_767px)]:[display:block] [@media(max-width:_767px)]:[border:1px_solid_#ece8f8] [@media(max-width:_767px)]:[border-radius:2rem] [@media(max-width:_767px)]:[overflow:hidden] [@media(max-width:_767px)]:[padding-bottom:0.8rem]">
                   <th scope="row" className={`${cell} [font-weight:500] [color:var(--ink-2)] [border-top:1px_solid_#ece8f8] [@media(max-width:_767px)]:[border-top:0] [@media(max-width:_767px)]:[padding-top:2rem] [@media(max-width:_767px)]:[font-size:max(1.9rem,17px)]`}>{r.label}</th>
@@ -99,12 +99,12 @@ export function WhyCompare({ d }: { d: WhyData }) {
             })}
           </tbody>
         </table>
-        <p className="swc__note [margin-top:2rem] [font-size:max(1.4rem,13px)] [color:#5f6373]">{d.compare.note}</p>
+        <p className="swc__note [margin-top:2rem] [font-size:max(1.4rem,13px)] [color:#5f6373]">{cmp.note}</p>
       </motion.div>
       <div className="swc__close [display:flex] [align-items:center] [justify-content:space-between] [gap:3.2rem] [margin-top:4.8rem] [padding:4rem_4.8rem] [border-radius:3.2rem] [background:var(--panel)] [border:1px_solid_#ece8f8] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start] [@media(max-width:_1099px)]:[padding:3.2rem_2.4rem]">
         <div className="[max-width:72rem]">
-          <b className="[display:block] [font-weight:500] [font-size:max(3.2rem,22px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:var(--ink-2)]">{d.close.title}</b>
-          <p className={`${LEAD} [margin-top:1.2rem]`}>{d.close.body}</p>
+          <b className="[display:block] [font-weight:500] [font-size:max(3.2rem,22px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:var(--ink-2)]">{close.title}</b>
+          <p className={`${LEAD} [margin-top:1.2rem]`}>{close.body}</p>
         </div>
         <Button>Get a free revenue assessment</Button>
       </div>
