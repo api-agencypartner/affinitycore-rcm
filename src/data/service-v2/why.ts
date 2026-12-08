@@ -21,7 +21,7 @@ export const WHY_DENIAL: WhyData = {
   eyebrow: '/ Why AffinityCore',
   lines: ['Why practices hand us', 'their denials.'],
   lead: 'Most denials aren’t lost because they can’t be won. They’re lost because nobody had time to work them before the deadline. Here is what changes when AffinityCore runs your denial management.',
-  facts: [['40+ years', 'in revenue cycle management'], ['$20B+', 'in collections managed'], ['30+', 'U.S.-based billing specialists']],
+  facts: [['40+', 'years in revenue cycle management'], ['$20B+', 'in collections managed'], ['30+', 'U.S.-based billing specialists']],
   reasons: [
     { icon: 'list', title: 'Every denial gets worked, not just the big ones.',
       body: 'Busy billing teams rework the high-dollar denials and let the $40 ones go. Those add up: an MGMA study cited by the AAFP found more than half of denied claims are never reworked. We work every denied line, sorted by deadline and dollars at stake.',
@@ -60,7 +60,7 @@ export const WHY_DENIAL: WhyData = {
 };
 
 /* ---------- Variation A content for every service (live Dec 2026, placed before the testimonials) ---------- */
-const FACTS: [string, string][] = [['40+ years', 'in revenue cycle management'], ['$20B+', 'in collections managed'], ['30+', 'U.S.-based billing specialists']];
+const FACTS: [string, string][] = [['40+', 'years in revenue cycle management'], ['$20B+', 'in collections managed'], ['30+', 'U.S.-based billing specialists']];
 const SYSTEMS = (what: string) => ({ icon: 'shield' as const, title: 'U.S.-based, in your time zone, inside your systems.',
   body: `We work in your EHR, practice management system and payer portals with our own logins, so every ${what} stays where your team can see it. Your specialist is reachable during your business hours, under a BAA.` });
 const W = (lines: string[], lead: string, reasons: WhyReason[]): WhyData => ({ eyebrow: '/ Why AffinityCore', lines, lead, facts: FACTS, reasons });

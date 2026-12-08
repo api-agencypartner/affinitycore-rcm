@@ -29,11 +29,11 @@ export function WhyReasons({ d }: { d: WhyData }) {
           <Eyebrow>{d.eyebrow}</Eyebrow>
           <SplitWords className={H2} lines={d.lines} />
           <p className={LEAD}>{d.lead}</p>
-          <dl className="swy__facts [margin-top:1.6rem] [border-top:1px_solid_#ece8f8]">
+          <dl className="swy__facts [margin-top:1.6rem] [border-top:1px_solid_#ece8f8] [@media(max-width:_767px)]:[display:grid] [@media(max-width:_767px)]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_767px)]:[border-bottom:1px_solid_#ece8f8]">
             {d.facts.map(([v, l]) => (
-              <div key={v} className="[display:flex] [align-items:baseline] [gap:2rem] [padding:2rem_0] [border-bottom:1px_solid_#ece8f8]">
-                <dt className="[flex:none] [min-width:19rem] [font-weight:500] [font-size:3.6rem] [line-height:1] [letter-spacing:-0.08rem] [color:var(--purple)]">{v}</dt>
-                <dd className="[font-size:max(1.7rem,15px)] [color:var(--ink-2)]">{l}</dd>
+              <div key={v} className="[display:flex] [align-items:baseline] [gap:2rem] [padding:2rem_0] [border-bottom:1px_solid_#ece8f8] [@media(max-width:_767px)]:[flex-direction:column] [@media(max-width:_767px)]:[gap:0.6rem] [@media(max-width:_767px)]:[border-bottom:0] [@media(max-width:_767px)]:[padding:2rem_1.2rem_2rem_0]">
+                <dt className="[flex:none] [min-width:19rem] [@media(max-width:_767px)]:[min-width:0] [@media(max-width:_767px)]:[font-size:3.2rem] [@media(max-width:_767px)]:[white-space:nowrap] [font-weight:500] [font-size:3.6rem] [line-height:1] [letter-spacing:-0.08rem] [color:var(--purple)]">{v}</dt>
+                <dd className="[font-size:max(1.7rem,15px)] [color:var(--ink-2)] [@media(max-width:_767px)]:[font-size:14px] [@media(max-width:_767px)]:[line-height:1.35]">{l}</dd>
               </div>
             ))}
           </dl>
