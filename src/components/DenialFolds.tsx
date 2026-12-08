@@ -279,7 +279,7 @@ export function DenialProof({ proof = PROOF }: { proof?: { stats: [string, strin
   const icons = proof.icons ?? ['down', 'money', 'timer'];
   return (
     <section className={`dpr ${SEC} [padding-top:5.6rem]! [@media(max-width:_1099px)]:[padding-top:4rem]!`} aria-label="Results">
-      <div className="dpr__band [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [border:1px_solid_#ece8f8] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
+      <div className="dpr__band [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [border:1px_solid_#ece8f8] [border-radius:3.2rem] [overflow:hidden] [@media(max-width:_767px)]:[border-radius:2.4rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
         {proof.stats.map(([v, l], k) => (
           <motion.div key={v} className={`[display:flex] [flex-direction:column] [gap:1.2rem] [padding:4.8rem_4rem] [@media(max-width:_1099px)]:[padding:3.2rem_2rem] [@media(max-width:_767px)]:[display:grid] [@media(max-width:_767px)]:[grid-template-columns:auto_minmax(0,_1fr)] [@media(max-width:_767px)]:[column-gap:1.8rem] [@media(max-width:_767px)]:[row-gap:0.6rem] [@media(max-width:_767px)]:[align-items:center] [@media(max-width:_767px)]:[padding:2.4rem_2rem] ${k ? '[border-left:1px_solid_#ece8f8] [@media(max-width:_767px)]:[border-left:0] [@media(max-width:_767px)]:[border-top:1px_solid_#ece8f8]' : ''}`}
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: k * 0.1 }}>
