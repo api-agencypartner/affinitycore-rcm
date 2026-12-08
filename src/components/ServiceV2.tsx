@@ -218,7 +218,7 @@ export function DocReader({ d }: { d: DocData }) {
       <ol className="[list-style:none] [position:relative] [margin-top:3.6rem] [display:flex] [flex-direction:column] [gap:2rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[left:1.5rem] [&::before]:[top:1.6rem] [&::before]:[bottom:1.6rem] [&::before]:[width:2px] [&::before]:[background:#ddd4ff]">
         {r.fix.map((f, k) => (
           <li key={f} className="[position:relative] [display:flex] [align-items:center] [gap:1.6rem] [font-size:max(1.8rem,16px)] [line-height:1.4] [color:var(--ink-2)]">
-            <span className="[flex:none] [display:grid] [place-items:center] [width:3.2rem] [height:3.2rem] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)] [color:var(--purple)] [font-size:max(1.3rem,12px)] [font-weight:600]">{k + 1}</span>{f}
+            <span className="[flex:none] [display:grid] [place-items:center] [width:3.2rem] [height:3.2rem] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)] [color:var(--purple)] [font-size:max(1.3rem,12px)] [font-weight:600]"><Check size={14} strokeWidth={3} aria-hidden /></span>{f}
           </li>
         ))}
       </ol>
@@ -241,7 +241,6 @@ export function DocReader({ d }: { d: DocData }) {
       <ol tabIndex={0} aria-label="How it works, step by step" className="sdr__steps [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:0.4rem] [&:focus-visible]:[border-radius:1rem] [list-style:none] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.6rem] [margin-top:5.6rem] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[margin:4rem_-2rem_0] [@media(max-width:_1099px)]:[padding:0_2rem] [@media(max-width:_1099px)]:[scrollbar-width:none] [@media(max-width:_1099px)]:[&::-webkit-scrollbar]:[display:none]">
         {d.steps.map(([t, b], k) => (
           <li key={t} className="[display:flex] [flex-direction:column] [gap:0.6rem] [padding-top:2rem] [border-top:2px_solid_#e6dfff] [@media(max-width:_1099px)]:[flex:0_0_20rem]">
-            <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:var(--purple)]`}>{String(k + 1).padStart(2, '0')}</span>
             <b className="[font-weight:500] [font-size:max(2.2rem,18px)] [color:var(--ink-2)]">{t}</b>
             <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:#4a4f63]">{b}</span>
           </li>
