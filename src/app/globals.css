@@ -28,6 +28,14 @@
   .nav__logo .logo { width: 98px !important; }
 }
 
+/* Smallest phones (≤360px, e.g. iPhone SE 1st gen / 320): logo, header pill and gaps tighten so the menu button stays on screen. */
+@media (max-width: 360px) {
+  .nav { padding-inline: 10px !important; }
+  .nav__actions { gap: 3px !important; }
+  .nav__actions .btn__label { padding-inline: 8px !important; font-size: 14px !important; }
+  .nav__logo .logo { width: 74px !important; }
+}
+
 /* When the browser scrolls to an invalid or focused field, keep it clear of the fixed header. */
 input, select, textarea { scroll-margin-top: 120px; }
 
