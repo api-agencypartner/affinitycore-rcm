@@ -14,6 +14,7 @@ import { Link, go } from '../router';
 import { ease, vp } from '../motion';
 import { useMotionOff, isMotionOff } from '../motionPref';
 import { DECODER, ENGAGE, SPECIALTY_LENS, PROOF } from '../data/denials-v2';
+import type { EngageData } from '../data/service-v2/types';
 import { SPECIALTIES } from '../data/specialties';
 import { specialtyPhoto } from '../data/sp-photos';
 import { Form } from './ClaimXray';
@@ -143,8 +144,8 @@ export function DenialDecoder() {
 /* ================================================================== */
 /* Specialty lens                                                      */
 /* ================================================================== */
-export function SpecialtyLens() {
-  const d = SPECIALTY_LENS;
+export function SpecialtyLens({ copy }: { copy?: { eyebrow: string; lines: string[]; lead: string } }) {
+  const d = { ...SPECIALTY_LENS, ...(copy ?? {}) };
   const list = d.featured.map((slug) => SPECIALTIES.find((s) => s.slug === slug)).filter((s): s is NonNullable<typeof s> => !!s);
   const total = SPECIALTIES.length;
   const [i, setI] = useState(0);
@@ -225,8 +226,8 @@ export function SpecialtyLens() {
 /* ================================================================== */
 /* Engagement models + first 30 days                                   */
 /* ================================================================== */
-export function DenialEngage() {
-  const d = ENGAGE;
+export function DenialEngage({ data }: { data?: EngageData }) {
+  const d = (data ?? { ...ENGAGE, queue: { title: 'Denial queue', sort: 'By deadline', rows: QUEUE.map(([c, p, a, n]) => [c, `${p} · ${a}`, `${n}d left`] as [string, string, string]) } }) as EngageData;
   return (
     <section className={`dng ${SEC}`}>
       <div className="dng__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:end] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:2rem]">
@@ -248,7 +249,7 @@ export function DenialEngage() {
             </ul>
             <div className="[margin-top:auto] [padding-top:2.4rem]">{m.featured ? <Button light to={m.to}>{m.cta}</Button> : <Button>{m.cta}</Button>}</div>
             </div>
-            <div className="dng__art [position:relative] [align-self:end] [margin:0_-4rem_-4rem_0] [min-width:0] [@media(max-width:_1099px)]:[margin:0_-2.4rem_-2.8rem_0]" aria-hidden>{k === 0 ? <QueueArt /> : <ClaimArt />}</div>
+            <div className="dng__art [position:relative] [align-self:end] [margin:0_-4rem_-4rem_0] [min-width:0] [@media(max-width:_1099px)]:[margin:0_-2.4rem_-2.8rem_0]" aria-hidden>{k === 0 ? <QueueArt q={d.queue} /> : <ClaimArt />}</div>
           </motion.div>
         ))}
       </div>
@@ -273,11 +274,11 @@ export function DenialEngage() {
 /* ================================================================== */
 /* Proof band: three results, right above the testimonials             */
 /* ================================================================== */
-export function DenialProof() {
+export function DenialProof({ proof = PROOF }: { proof?: { stats: [string, string][]; note: string } }) {
   return (
     <section className={`dpr ${SEC}`} aria-label="Results">
       <div className="dpr__band [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [border-top:1px_solid_#ece8f8] [border-bottom:1px_solid_#ece8f8] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
-        {PROOF.stats.map(([v, l], k) => (
+        {proof.stats.map(([v, l], k) => (
           <motion.div key={v} className={`[display:flex] [flex-direction:column] [gap:1.2rem] [padding:4.8rem_4rem] [@media(max-width:_1099px)]:[padding:3.2rem_2rem] ${k ? '[border-left:1px_solid_#ece8f8] [@media(max-width:_767px)]:[border-left:0] [@media(max-width:_767px)]:[border-top:1px_solid_#ece8f8]' : ''}`}
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: k * 0.1 }}>
             <b className="[font-weight:500] [font-size:7.2rem] [line-height:1] [letter-spacing:-0.2rem] [color:var(--purple)] [@media(max-width:_1099px)]:[font-size:5.2rem]">{v}</b>
@@ -285,26 +286,26 @@ export function DenialProof() {
           </motion.div>
         ))}
       </div>
-      <p className="[margin-top:1.6rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{PROOF.note}</p>
+      <p className="[margin-top:1.6rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{proof.note}</p>
     </section>
   );
 }
 
 /* Static artifacts for the two engagement cards */
 const QUEUE: [string, string, string, number][] = [['CO-197', 'Aetna', '$1,240', 9], ['CO-50', 'BCBS', '$1,050', 16], ['CO-29', 'Cigna', '$310', 28], ['CO-97', 'UHC', '$210', 41]];
-function QueueArt() {
+function QueueArt({ q }: { q: EngageData['queue'] }) {
   return (
     <div className="dng__queue [border-radius:1.8rem_0_3.2rem_0] [background:#fff] [border:1px_solid_#ece8f8] [border-right:0] [border-bottom:0] [padding:2.4rem_2.4rem_2.8rem] [box-shadow:0_3rem_6rem_-3rem_rgba(57,28,160,.3)]">
       <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem]">
-        <b className="[font-weight:500] [font-size:max(1.6rem,14px)] [color:var(--ink-2)]">Denial queue</b>
-        <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#7a7e8e]`}>By deadline</span>
+        <b className="[font-weight:500] [font-size:max(1.6rem,14px)] [color:var(--ink-2)]">{q.title}</b>
+        <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#7a7e8e]`}>{q.sort}</span>
       </div>
       <ul className="[list-style:none] [margin-top:1.6rem] [display:flex] [flex-direction:column] [gap:0.8rem]">
-        {QUEUE.map(([c, payer, amt, days], k) => (
-          <li key={c} className={`[display:grid] [grid-template-columns:auto_minmax(0,_1fr)_auto] [align-items:center] [gap:1.2rem] [padding:1.2rem_1.4rem] [border-radius:1.2rem] ${k === 0 ? '[background:#f1ecff]' : '[background:#faf9ff]'}`}>
+        {q.rows.map(([c, label, right], k) => (
+          <li key={c + label} className={`[display:grid] [grid-template-columns:auto_minmax(0,_1fr)_auto] [align-items:center] [gap:1.2rem] [padding:1.2rem_1.4rem] [border-radius:1.2rem] ${k === 0 ? '[background:#f1ecff]' : '[background:#faf9ff]'}`}>
             <span className={`${MONO} [padding:0.4rem_0.8rem] [border-radius:0.6rem] [font-size:max(1.1rem,10px)] ${k === 0 ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:var(--ink-2)] [box-shadow:inset_0_0_0_1px_#e6e1f2]'}`}>{c}</span>
-            <span className="[min-width:0] [font-size:max(1.4rem,13px)] [color:var(--ink-2)] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{payer} · <b className="[font-weight:500]">{amt}</b></span>
-            <span className={`${MONO} [font-size:max(1.1rem,10px)] ${k === 0 ? '[color:var(--purple)]' : '[color:#7a7e8e]'}`}>{days}d left</span>
+            <span className="[min-width:0] [font-size:max(1.4rem,13px)] [color:var(--ink-2)] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{label}</span>
+            <span className={`${MONO} [font-size:max(1.1rem,10px)] ${k === 0 ? '[color:var(--purple)]' : '[color:#7a7e8e]'}`}>{right}</span>
           </li>
         ))}
       </ul>

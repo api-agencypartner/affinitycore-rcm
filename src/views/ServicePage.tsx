@@ -27,6 +27,9 @@ import { ClaimFocus } from '../components/ClaimFocus';
 import { DenialHeroAura, DenialHeroPomio } from '../components/DenialHeroes';
 import { DenialDecoder, SpecialtyLens, DenialEngage, DenialProof } from '../components/DenialFolds';
 import { DENIAL_SEO } from '../data/denials-v2';
+import { ServiceHeroV2, DocReader } from '../components/ServiceV2';
+import { getServiceV2, serviceV2Folds } from '../data/service-v2';
+import type { ServiceV2 } from '../data/service-v2/types';
 import { EhrWall } from '../components/CardiologyV2';
 import { Compare } from '../components/Compare';
 import { RCM_COMPARE } from '../data/compare';
@@ -421,9 +424,20 @@ export type ServicePageCopy = {
   /** Preview hero iteration that replaces the whole hero section. */ hero?: React.ReactNode;
   /** Denial preview layout (Dec 2026): reason-code decoder, specialty-page EHR + dark states folds, specialty lens and
       engagement models; no case studies, guide or mid-page CTA. */ denialsV2?: boolean;
+  /** v2 service template content (Dec 2026): same layout as denialsV2, with this service's signature fold and copy. */ v2?: ServiceV2;
 };
 
 export function ServicePage({ slug }: { slug: string }) {
+  const v = getServiceV2(slug);
+  if (v) {
+    const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
+    const source = `service:${slug}`;
+    const base = copy.faqs ?? searchFaqs({ name: s.name, kind: 'service', faqs: s.faqs });
+    const hero = slug === 'denial-management' ? <DenialHeroAura source={source} /> : <ServiceHeroV2 v={v} source={source} />;
+    /* JSON-LD is rendered on the server in app/services/[slug]/page.tsx */
+    return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero, v2: v, denialsV2: true,
+      title: v.seo.title, workTitle: v.seo.workTitle, faqs: [...v.seo.faqs, ...base] }} />;
+  }
   if (!COPY_V2_SERVICES.includes(slug)) return <ServicePageView s={getService(slug)} />;
   const { s, copy } = serviceV2(slug);
   return <ServicePageView s={s} copy={{ ...copy, source: undefined, jsonLd: undefined }} />;
@@ -448,13 +462,13 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       {c.denialsV2 ? (<>
         {c.hero}
         <ProblemWork s={s} workTitle={c.workTitle} staticStat={c.staticStat} intro={linkify([intro.body, intro.more], `/services/${s.slug}`).map((n, k) => <p key={k}>{n}</p>)} />
-        <DenialDecoder />
-        <DenialProof />
+        {!c.v2 || c.v2.slug === 'denial-management' ? <DenialDecoder /> : <DocReader d={c.v2.doc} />}
+        <DenialProof proof={c.v2?.proof} />
         <Testimonials />
-        <SpecialtyLens />
-        <EhrWall t={{ ehr: 'with our own logins, so appeals go out from your systems' }} />
-        <HomeCopyCtx.Provider value={{ statesLines: ['Denials worked', 'in all 50 states, under', 'every Medicare contractor.'] }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
-        <DenialEngage />
+        <SpecialtyLens copy={c.v2?.lens} />
+        <EhrWall t={{ ehr: serviceV2Folds(s.slug).ehr }} />
+        <HomeCopyCtx.Provider value={{ statesLines: [serviceV2Folds(s.slug).states, 'in all 50 states, under', 'every Medicare contractor.'] }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
+        <DenialEngage data={c.v2?.slug === 'denial-management' ? undefined : c.v2?.engage} />
         <Assessment formFirst calc={s.calc} source={source} included={c.included} />
         <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
         <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
