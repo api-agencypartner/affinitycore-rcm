@@ -318,7 +318,7 @@ const CODING: ServiceFull = {
   },
   stat: {
     value: 43.84, decimals: 2, prefix: '$',
-    label: 'is what providers spend, on average, fighting a single denied claim. Getting the code right the first time costs far less.',
+    label: 'is what hospitals and health systems spend, on average, fighting a single denied claim. Getting the code right the first time costs far less.',
     ...PREMIER,
   },
   calc: {
@@ -326,7 +326,7 @@ const CODING: ServiceFull = {
     fields: [
       { id: 'claims', label: 'Claims per month', min: 200, max: 6000, step: 100, value: 1200, fmt: 'n' },
       { id: 'rate', label: 'Denials caused by coding', min: 1, max: 15, step: 1, value: 5, fmt: '%' },
-      { id: 'cost', label: 'Cost to fight each one', min: 20, max: 120, step: 1, value: 44, fmt: '$' },
+      { id: 'cost', label: 'Cost to fight each one', min: 20, max: 120, step: 1, value: 25, fmt: '$' },
     ],
     compute: ({ claims, rate, cost }) => {
       const n = claims * (rate / 100);
@@ -336,7 +336,7 @@ const CODING: ServiceFull = {
         { label: 'Per year', value: n * cost * 12, fmt: '$' },
       ];
     },
-    note: 'Estimate. $43.84 is Premier’s average cost per denied claim. A coding review shows your real denial causes.',
+    note: 'Estimate. MGMA puts the average cost to rework a denied claim at $25.20. A coding review shows your real denial causes.',
   },
   how: { eyebrow: '/ How we code a visit', lines: ['One chart,', 'coded to what it supports.'] },
   doc: {
@@ -409,10 +409,10 @@ const BILLING: ServiceFull = {
       return [
         { label: 'Claims bounced a month', value: n, fmt: 'n' },
         { label: 'Revenue delayed', value: n * avg, fmt: '$', accent: true },
-        { label: 'Cost to fight them (~$44 each)', value: n * 43.84, fmt: '$' },
+        { label: 'Cost to rework them (~$25 each)', value: n * 25.2, fmt: '$' },
       ];
     },
-    note: 'Estimate. Premier found nearly 15% of private-payer claims are initially denied, at $43.84 on average to fight each one.',
+    note: 'Estimate. Premier’s hospital survey found nearly 15% of private-payer claims are initially denied. MGMA puts the cost to rework a denied claim at $25.20.',
   },
   how: { eyebrow: '/ How we send a claim', lines: ['One claim,', 'checked before it leaves.'] },
   doc: {
@@ -635,7 +635,7 @@ const RCM: ServiceFull = {
     compute: ({ exp, ncr }) => [
       { label: 'Uncollected each month', value: exp * (1 - ncr / 100), fmt: '$' },
       { label: 'Per year', value: exp * (1 - ncr / 100) * 12, fmt: '$', accent: true },
-      { label: 'Gained a year at 96%', value: Math.max(0, exp * (0.96 - ncr / 100) * 12), fmt: '$' },
+      { label: 'Gained a year at 95%', value: Math.max(0, exp * (0.95 - ncr / 100) * 12), fmt: '$' },
     ],
     note: 'Illustrative. Many practices aim for a net collection rate of 95% or more. Your assessment calculates yours from real data.',
   },
@@ -647,7 +647,7 @@ const RCM: ServiceFull = {
     rows: [
       { code: 'DAR', desc: 'Days in A/R', a: '52', b: '52', flag: '< 40', flagNote: 'Target', tone: 'neutral' },
       { code: 'FPY', desc: 'First-pass claim yield', a: '84%', b: '84%', flag: '> 95%', flagNote: 'Target', tone: 'neutral' },
-      { code: 'NCR', desc: 'Net collection rate', a: '91%', b: '91%', flag: '> 96%', flagNote: 'Target', tone: 'neutral' },
+      { code: 'NCR', desc: 'Net collection rate', a: '91%', b: '91%', flag: '> 95%', flagNote: 'Target', tone: 'neutral' },
     ],
   },
   steps: [
@@ -753,7 +753,7 @@ const AUDITS: ServiceFull = {
 
 /* ================================================================== */
 /* Peer-to-peer review support. Sources: AMA prior authorization physician survey (2024, 1,000 physicians);
-   KFF analysis of Medicare Advantage prior authorization, 2023 data (Jan 2025). */
+   KFF analysis of Medicare Advantage prior authorization, 2024 data (Jan 2026). */
 const AMA_P2P = 'https://www.ama-assn.org/practice-management/prior-authorization/fixing-prior-auth-give-doctors-true-peer-talk-stat';
 const P2P: ServiceFull = {
   ...SERVICES[9],
@@ -792,7 +792,7 @@ const P2P: ServiceFull = {
       { label: 'Lost each year at today’s rate', value: n * val * (1 - win / 100) * 12, fmt: '$', accent: true },
       { label: 'Each extra case won a month, per year', value: val * 12, fmt: '$' },
     ],
-    note: 'Estimate from your own numbers; we don’t assume a win rate. For context: KFF found Medicare Advantage plans fully or partly overturned 81.7% of the prior-authorization denials that were appealed in 2023, yet only 11.7% of denials were appealed.',
+    note: 'Estimate from your own numbers; we don’t assume a win rate. For context: KFF found only 11.5% of Medicare Advantage prior-authorization denials were appealed in 2024, yet more than eight in ten appeals overturned the denial, fully or in part.',
   },
   how: { eyebrow: '/ How we run a peer-to-peer', lines: ['One denial,', 'one prepared call.'] },
   doc: {
@@ -823,7 +823,7 @@ const P2P: ServiceFull = {
     ['Who has to be on the call?', 'Plans expect the ordering physician, or another clinician they accept, to speak. We handle everything around the call: requesting it, scheduling it, the case packet, the brief and the follow-up, so it takes about ten minutes of your physician’s time.'],
     ['What if the plan’s reviewer isn’t in our specialty?', 'Ask for one who is. In an AMA survey, only 16% of physicians said the plan’s “peer” often or always had the right qualifications. We request a same-specialty reviewer every time, and about half of states have laws on peer-to-peer appeals.'],
     ['How quickly do we have to ask?', 'Each plan sets its own window, and it can be short, so we log the deadline the day the letter arrives. If the window has closed, we move straight to the written appeal.'],
-    ['What happens if the denial is upheld?', 'The written appeal, or an expedited appeal when care is urgent, goes out with the same case packet before its deadline. Appeals often work: KFF found 81.7% of appealed Medicare Advantage prior-auth denials were fully or partly overturned in 2023.'],
+    ['What happens if the denial is upheld?', 'The written appeal, or an expedited appeal when care is urgent, goes out with the same case packet before its deadline. Appeals often work: KFF found more than eight in ten appealed Medicare Advantage prior-auth denials were fully or partly overturned in 2024.'],
     ['How long does each step take?', 'We request the peer-to-peer the same business day the letter arrives. The case packet and physician brief are ready within one business day, or within four hours when care is urgent. If the denial is upheld, the appeal goes out well before its deadline, usually within three business days.'],
     ['How is it priced, and what access do you need?', `It’s included when we run your prior authorizations or denials, and available on its own, priced per case, for practices that keep billing in-house. Setup takes about a week: a BAA, access to your EHR (read-only), payer portals and denial letters, and a short call with your physicians. ${CONFIRM}`],
   ],

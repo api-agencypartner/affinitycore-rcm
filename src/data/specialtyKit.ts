@@ -23,7 +23,7 @@ export const STAT = {
   kffAppealed: { value: 11.7, decimals: 1, suffix: '%', label: 'of Medicare Advantage prior auth denials were ever appealed, even though most appeals win.', ...KFF } as Stat,
   kffDenied: { value: 3.2, decimals: 1, suffix: 'M', label: 'prior authorization requests were denied, fully or in part, by Medicare Advantage plans in a single year.', ...KFF } as Stat,
   premierFirst: { value: 15, prefix: '~', suffix: '%', label: 'of claims sent to private payers are denied on first submission.', ...PREMIER } as Stat,
-  premierCost: { value: 43.84, decimals: 2, prefix: '$', label: 'is what providers spend, on average, fighting a single denied claim.', ...PREMIER } as Stat,
+  premierCost: { value: 43.84, decimals: 2, prefix: '$', label: 'is what hospitals and health systems spend, on average, fighting a single denied claim.', ...PREMIER } as Stat,
   premierPaid: { value: 54.3, decimals: 1, suffix: '%', label: 'of initially denied claims are eventually paid, but only after someone works the denial.', ...PREMIER } as Stat,
   premierSpend: { value: 19.7, decimals: 1, prefix: '$', suffix: 'B', label: 'a year is what providers spend fighting claim denials, much of it on claims that are eventually paid.', ...PREMIER } as Stat,
   cert: { value: 7.66, decimals: 2, suffix: '%', label: 'of Medicare fee-for-service payments in 2024 were improper, most often because the documentation didn’t support what was billed.', ...CERT } as Stat,

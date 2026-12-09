@@ -43,3 +43,6 @@ Data in `src/data/service-v2/why.ts`.
 - "Your specialist is reachable during your business hours" and "the team covers when someone is out". Confirm.
 - Comparison column "Common in outsourced billing" describes typical patterns, not a named company. Confirm the client is comfortable with that framing.
 - "How you pay: tied to what we recover, or included in full billing". Same pricing confirmation as the engagement cards.
+
+## Calculators
+- Credentialing calculator: default "Days waiting on enrollment" is 90 days (`src/data/services.ts`). Confirm a typical enrollment time with the client.

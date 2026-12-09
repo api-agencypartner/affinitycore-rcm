@@ -16,11 +16,11 @@ import type { Calc, Fmt } from '../data/services';
    1. Denied revenue never recovered / year =
         monthly collections × 12 × (denial rate − 5% benchmark) × 50% never reworked
    2. Cash tied up in slow A/R (one-time) =
-        daily collections × (days in A/R − 30-day target)
+        daily collections × (days in A/R − 40-day target; AAFP/HFMA: 30–40 days)
    ------------------------------------------------------------------ */
 const BENCH_DENIAL = 5;
 const NEVER_REWORKED = 0.5;
-const TARGET_AR = 30;
+const TARGET_AR = 40;
 
 const money = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : `$${Math.round(n / 1000).toLocaleString('en-US')}k`);
 
