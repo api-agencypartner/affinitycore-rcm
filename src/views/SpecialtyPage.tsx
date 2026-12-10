@@ -49,6 +49,8 @@ const SP_POS: Record<string, string> = {
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
 import { useMotionOff } from '../motionPref';
+import { COPY_FINAL } from '../data/copy-final';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 /* ================= Hero: claims coded on the beat ================= */
 const BEAT_W = 120;
@@ -359,10 +361,10 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
     return base.map(([q, a]) => [swap(q), swap(a)]);
   }, [s, c.faqSwap, c.faqs]);
   useEffect(() => {
-    document.title = c.title ?? `${s.seoTitle} · AffinityCore`;
+    document.title = finalTitle(c.title ?? `${s.seoTitle} · AffinityCore`);
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', s.seoDescription);
+    m.setAttribute('content', finalDesc(s.seoDescription));
     if (c.jsonLd === false) return;
     setJsonLd(pageJsonLd({ name: `${s.name} Billing Services`, description: s.seoDescription, path: c.path ?? `/specialties/${s.slug}`, crumb: ['Specialties', '/specialties'], faqs }));
     return () => setJsonLd(null);
@@ -374,11 +376,11 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
       <IntroBlock d={{ ...specialtyIntro(s), ...c.intro }} aside={<SpecialtyCodes s={s} />} />
       {tpl ? (<>
         <SpecializedServices name={label} t={tpl} ctaRight={proof} />
-        <OurSolution name={label} t={tpl} />
+        <OurSolution name={label} t={tpl} heading={COPY_FINAL.specialties[s.slug]?.process} />
         {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
-        {proof && <GainsList name={lowerName(s.name)} />}
-        <EhrWall t={tpl} />
-        <HomeCopyCtx.Provider value={{ statesLines: proof ? statesHeading(label) : [`${label} billing in all 50 states,`, 'under every Medicare contractor.'] }}><StatesFold pills dark wide={proof} /></HomeCopyCtx.Provider>
+        {proof && <GainsList name={lowerName(s.name)} heading={COPY_FINAL.specialties[s.slug]?.gains} />}
+        <EhrWall t={tpl} heading={COPY_FINAL.specialties[s.slug]?.ehr} />
+        <HomeCopyCtx.Provider value={{ statesLines: proof ? statesHeading(label) : [`${label} billing in all 50 states,`, 'under every Medicare contractor.'], statesP: COPY_FINAL.specialties[s.slug]?.statesP }}><StatesFold pills dark wide={proof} /></HomeCopyCtx.Provider>
         <Assessment monthly={monthly} specialty={s.name} source={c.source ?? `specialty:${s.slug}`} />
       </>) : (<>
       <Handle s={s} lines={c.handleLines} />

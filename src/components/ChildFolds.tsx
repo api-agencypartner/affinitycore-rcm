@@ -9,6 +9,7 @@ import type { SpecialtyFull } from '../data/specialties';
 import { ARTICLES, type Article } from '../data/insights';
 import { Card } from '../views/Blog';
 import { Platforms } from '../sections/Platforms';
+import { twoLines } from '../data/copy-final';
 
 /* ================================================================== */
 /* What's included: the whole cycle, written for this specialty       */
@@ -164,13 +165,13 @@ const STEPS: { when: string; title: string; body: string; you: string; icon: JSX
   { when: 'Day 30', title: 'First report', body: 'Your first monthly report: denial rate, days in A/R and clean claim rate against the baseline, and what we fixed.', you: 'A 30-minute review call', icon: <BarChart3 /> },
 ];
 
-export function Switching({ what }: { what: string }) {
+export function Switching({ what, title }: { what: string; title?: string }) {
   return (
     <section className="swt container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem]">
       <div className="swt__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:end] [&>div:first-child]:[display:flex] [&>div:first-child]:[flex-direction:column] [&>div:first-child]:[gap:1.6rem] [@media(max-width:_1024px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1024px)]:[gap:2rem]">
         <div>
           <Eyebrow>/ What switching takes</Eyebrow>
-          <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Live in 30 days,', 'with no gap in cash flow.']} stagger={0.04} />
+          <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={title ? twoLines(title, 25) : ['Live in 30 days,', 'with no gap in cash flow.']} stagger={0.04} />
         </div>
         <Reveal as="p" className="swt__intro [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#5b5f72] [max-width:56rem] [margin-bottom:-0.4rem]">{`Moving ${what} to a new team is the part practices worry about most. Here’s exactly what happens, and how little it asks of your staff.`}</Reveal>
       </div>

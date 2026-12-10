@@ -7,12 +7,13 @@ import { FAQ } from '../sections/Closing';
 import { ROLES, TEAMS, LADDER, PERKS, HIRING, CAREER_FAQS, type Role } from '../data/careers';
 import { ease, vp } from '../motion';
 import { CareersHero } from '../components/CareersHero';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 const setMeta = () => {
-  document.title = 'Careers in Medical Billing & RCM · AffinityCore';
+  document.title = finalTitle('Careers in Medical Billing & RCM · AffinityCore');
   let m = document.querySelector('meta[name="description"]');
   if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-  m.setAttribute('content', 'Open roles in medical billing, coding, A/R, denials and credentialing at AffinityCore, a U.S.-based revenue cycle team in Plano, Texas.');
+  m.setAttribute('content', finalDesc('Open roles in medical billing, coding, A/R, denials and credentialing at AffinityCore, a U.S.-based revenue cycle team in Plano, Texas.'));
 };
 
 /* ---------- Hero: a day of wins on the team ---------- */

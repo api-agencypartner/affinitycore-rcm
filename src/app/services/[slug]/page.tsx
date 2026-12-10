@@ -4,10 +4,11 @@ import { COPY_V2_SERVICES, serviceV2 } from '../../../data/copy-v2/services';
 import { getServiceV2 } from '../../../data/service-v2';
 import { searchFaqs, pageJsonLd } from '../../../data/seo';
 import { ServicePage } from '../../../views/ServicePage';
+import { withSeoFinal } from '../../../data/seo-final';
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.slug })); }
-export async function generateMetadata({ params }: P): Promise<Metadata> {
+async function baseMetadata({ params }: P): Promise<Metadata> {
   const slug = (await params).slug;
   const v = getServiceV2(slug);
   if (v) return { title: { absolute: v.seo.title }, description: v.seo.description, alternates: { canonical: `/services/${slug}/` } };
@@ -36,4 +37,9 @@ export default async function Page({ params }: P) {
       <ServicePage slug={slug} />
     </>
   );
+}
+
+export async function generateMetadata(props: P): Promise<Metadata> {
+  const slug = (await props.params).slug;
+  return withSeoFinal(`/services/${slug}/`, await baseMetadata(props));
 }

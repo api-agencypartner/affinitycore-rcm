@@ -19,6 +19,7 @@ import fluted from '../assets/fluted-frost.jpg';
 import { useMotionOff } from '../motionPref';
 import { specialtyPhoto } from '../data/sp-photos';
 import { SpecialtyWall } from '../components/SpecialtyWall';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 const CONFIRM = '';
 const ruleShort = (id: RuleId) => RULES.find((r) => r.id === id)!.short;
@@ -298,10 +299,10 @@ const FAQS = [
 /** v2 (now the default): specialty photo wall in the hero, photo on card hover. */
 export function SpecialtiesHub({ v2 = true }: { v2?: boolean } = {}) {
   useEffect(() => {
-    document.title = 'Medical Billing by Specialty · AffinityCore';
+    document.title = finalTitle('Medical Billing by Specialty · AffinityCore');
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', `Specialty-specific medical billing and coding for ${SPECIALTIES.length} specialties, from cardiology and anesthesia to mental health and wound care.`);
+    m.setAttribute('content', finalDesc(`Specialty-specific medical billing and coding for ${SPECIALTIES.length} specialties, from cardiology and anesthesia to mental health and wound care.`));
   }, []);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">

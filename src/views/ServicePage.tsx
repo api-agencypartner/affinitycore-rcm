@@ -39,6 +39,8 @@ import { Testimonials } from '../sections/Testimonials';
 import { StatesFold } from '../sections/StatesFold';
 import { HomeCopyCtx } from '../copyContext';
 import { isMotionOff, useMotionOff } from '../motionPref';
+import { COPY_FINAL } from '../data/copy-final';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 const PHOTOS = { h1, h2, h3, doc: docPhoto };
 const fmt = (v: number, f: Fmt) => f === '$' ? `$${Math.round(v).toLocaleString('en-US')}` : f === '%' ? `${v}%` : f === 'd' ? `${v} days` : Math.round(v).toLocaleString('en-US');
@@ -452,10 +454,10 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
   const intro = { ...serviceIntro(s), ...c.intro };
   const source = c.source ?? `service:${s.slug}`;
   useEffect(() => {
-    document.title = c.title ?? `${s.seoTitle} · AffinityCore`;
+    document.title = finalTitle(c.title ?? `${s.seoTitle} · AffinityCore`);
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', s.seoDescription);
+    m.setAttribute('content', finalDesc(s.seoDescription));
     if (c.jsonLd === false) return;
     setJsonLd(pageJsonLd({ name: s.name, description: s.seoDescription, path: `/services/${s.slug}`, crumb: ['Services', '/services'], faqs }));
     return () => setJsonLd(null);
@@ -471,7 +473,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
         <Testimonials />
         <SpecialtyLens copy={c.v2?.lens} />
         <EhrWall t={{ ehr: serviceV2Folds(s.slug).ehr }} />
-        <HomeCopyCtx.Provider value={{ statesLines: [serviceV2Folds(s.slug).states, 'in all 50 states, under', 'every Medicare contractor.'] }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
+        <HomeCopyCtx.Provider value={{ statesLines: [serviceV2Folds(s.slug).states, 'in all 50 states, under', 'every Medicare contractor.'], statesP: COPY_FINAL.services[s.slug]?.statesP }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
         <DenialEngage data={c.v2?.slug === 'denial-management' ? undefined : c.v2?.engage} />
         <Assessment formFirst calc={s.calc} source={source} included={c.included} />
         <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />

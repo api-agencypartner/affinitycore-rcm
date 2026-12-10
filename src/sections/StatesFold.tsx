@@ -27,7 +27,7 @@ export function StatesFold({ pills = false, dark = false, wide = false }: { pill
           <Eyebrow>/ States we serve</Eyebrow>
           <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={hc.statesLines ?? ['Billing in all 50 states,', 'by people who know each one.']} stagger={0.04} />
           <Reveal as="p" className="stf__p [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:58rem]">
-            Every state has its own Medicare contractor, Medicaid plans and prompt-pay deadline. We bill practices across the U.S. from our Plano, Texas office, in your time zone, with each state’s rules built into the work.
+            {hc.statesP ?? 'Every state has its own Medicare contractor, Medicaid plans and prompt-pay deadline. We bill practices across the U.S. from our Plano, Texas office, in your time zone, with each state’s rules built into the work.'}
           </Reveal>
           {pills ? (
             <ul className={`stf__pills [display:flex] [flex-wrap:wrap] ${wide ? '[gap:0.8rem]' : '[gap:1rem]'} [@media(max-width:_640px)]:[gap:8px] [margin-top:1.2rem]`} aria-label="Featured states">

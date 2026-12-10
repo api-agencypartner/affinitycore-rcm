@@ -21,6 +21,7 @@ import { MACS, MAC_OF, REGION_OF } from '../data/states-all';
 import { MAC_LOGO } from '../data/macLogos';
 
 import { ease, vp } from '../motion';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 /** Cards shown per step on small screens (0 = no limit on desktop). */
 function useStep() {
@@ -194,10 +195,10 @@ const FAQS = [
 
 export function StatesHub() {
   useEffect(() => {
-    document.title = 'Medical Billing Services in All 50 States · AffinityCore';
+    document.title = finalTitle('Medical Billing Services in All 50 States · AffinityCore');
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', 'Medical billing and revenue cycle management in all 50 states. Find your state’s Medicare contractor, Medicaid program and prompt-pay rules, and get a free revenue review.');
+    m.setAttribute('content', finalDesc('Medical billing and revenue cycle management in all 50 states. Find your state’s Medicare contractor, Medicaid program and prompt-pay rules, and get a free revenue review.'));
   }, []);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">

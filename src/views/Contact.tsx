@@ -12,6 +12,7 @@ import { ease, vp } from '../motion';
 import fluted from '../assets/fluted-frost.jpg';
 // Envato, licensed to project "Affinity Core Website"
 import teamPhoto from '../assets/sp/contact.webp';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 /**
  * Contact page. The form posts to GoHighLevel at launch (embed/webhook still needed from the client);
@@ -145,10 +146,10 @@ export const CONTACT_FAQS = [
 
 export function ContactPage() {
   useEffect(() => {
-    document.title = 'Contact AffinityCore · Medical Billing in Plano, TX';
+    document.title = finalTitle('Contact AffinityCore · Medical Billing in Plano, TX');
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', 'Talk to a medical billing specialist at AffinityCore. Call 214-851-2698, email info@affinitycorebillers.com, or request a call back.');
+    m.setAttribute('content', finalDesc('Talk to a medical billing specialist at AffinityCore. Call 214-851-2698, email info@affinitycorebillers.com, or request a call back.'));
   }, []);
   return (
     <main className="page page--tail [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem] [padding-bottom:14rem] [@media(max-width:_1099px)]:[padding-bottom:8rem]">

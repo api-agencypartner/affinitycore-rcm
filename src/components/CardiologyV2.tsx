@@ -31,6 +31,7 @@ import tebra from '../assets/ehr-tebra.svg';
 import veradigm from '../assets/ehr-veradigm.svg';
 import drchrono from '../assets/ehr-drchrono.svg';
 import gehc from '../assets/ehr-gehealthcare.svg';
+import { twoLines } from '../data/copy-final';
 
 type Img = string | { src: string };
 const src = (i: Img) => (typeof i === 'string' ? i : i.src);
@@ -118,7 +119,7 @@ function Step({ s, i }: { s: { t: string; d: string; art: string[] }; i: number 
 }
 
 
-export function SolutionJourney({ name, t }: Props) {
+export function SolutionJourney({ name, t, heading }: Props & { heading?: string }) {
   const steps = t.steps.map(([d, art, title], i) => ({ t: title ?? STEP_TITLES[i], d, art }));
   const ref = useRef<HTMLOListElement>(null);
   const off = useMotionOff();
@@ -131,7 +132,7 @@ export function SolutionJourney({ name, t }: Props) {
       <div className="cvj__grid [display:grid] [grid-template-columns:minmax(0,_0.9fr)_minmax(0,_1.1fr)] [gap:8rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
         <div className="cvj__side [align-self:start] [@media(min-width:_1100px)]:[position:sticky] [@media(min-width:_1100px)]:[top:14rem] [display:flex] [flex-direction:column] [gap:2rem]">
           <Eyebrow>/ Our process</Eyebrow>
-          <SplitWords className={H2} lines={[`Our ${lower(name)} billing`, 'and coding process.']} stagger={0.04} />
+          <SplitWords className={H2} lines={heading ? twoLines(heading, 26) : [`Our ${lower(name)} billing`, 'and coding process.']} stagger={0.04} />
           <p className={`${LEAD} [max-width:46rem]`}>One U.S.-based team runs the whole cycle inside your EHR. Scroll the path one {lower(name)} claim takes, from the eligibility check to the monthly report.</p>
           <p className={`${MONO} [color:#8b88a0]`}>Chips show an illustrative claim</p>
           <dl className="[display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:1.6rem] [padding-top:2.4rem] [border-top:1px_solid_#ebe6fb] [&_dt]:[font-size:max(1.4rem,14px)] [&_dt]:[color:#646776] [&_dt]:[line-height:1.4] [&_dd]:[font-size:3.6rem] [&_dd]:[font-weight:500] [&_dd]:[letter-spacing:-0.08rem] [&_dd]:[color:var(--ink-2)] [&_dd]:[line-height:1.1] [&_dd]:[margin-bottom:0.6rem] [@media(max-width:_640px)]:[&_dd]:[font-size:2.8rem] [&_div]:[display:flex] [&_div]:[flex-direction:column-reverse]">
@@ -165,14 +166,14 @@ const ACCESS: [string, string][] = [
   ['Out through your clearinghouse', 'Claims, auths and appeals go out on the rails you already pay for.'],
 ];
 
-export function EhrFlow({ t }: { t: Pick<SpecialtyTemplate, 'ehr'> }) {
+export function EhrFlow({ t, heading }: { t: Pick<SpecialtyTemplate, 'ehr'>; heading?: string }) {
   const off = useMotionOff();
   return (
     <section className={`cve ${SEC}`} id="ehr">
       <div className="cve__grid [display:grid] [grid-template-columns:minmax(0,_0.8fr)_minmax(0,_1.2fr)] [gap:7.2rem] [align-items:center] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
         <div className="[display:flex] [flex-direction:column] [gap:1.6rem]">
           <Eyebrow>/ EHR and EMR systems</Eyebrow>
-          <SplitWords className={H2} lines={['Works inside the EHR', 'your team already uses.']} stagger={0.04} />
+          <SplitWords className={H2} lines={heading ? twoLines(heading, 24) : ['Works inside the EHR', 'your team already uses.']} stagger={0.04} />
           <p className={`${LEAD} [max-width:50rem]`}>No new software for your staff. We bill from your EHR and practice management system, {t.ehr}.</p>
           <ol className="[margin-top:1.6rem] [border-top:1px_solid_#ece8fa]">
             {ACCESS.map(([t, d], i) => (

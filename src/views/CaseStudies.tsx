@@ -11,14 +11,15 @@ import { SERVICES } from '../data/services';
 import { ease, vp } from '../motion';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 const svc = (slug: string) => SERVICES.find((s) => s.slug === slug);
 const fmtM = (k: MetricKey, v: number) => `${Math.round(v)}${METRICS.find((m) => m.key === k)!.unit}`;
 const setMeta = (title: string, desc: string) => {
-  document.title = `${title} · AffinityCore`;
+  document.title = finalTitle(`${title} · AffinityCore`);
   let m = document.querySelector('meta[name="description"]');
   if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-  m.setAttribute('content', desc);
+  m.setAttribute('content', finalDesc(desc));
 };
 
 /* ================= Overview hero: slope chart, before → day 90 ================= */

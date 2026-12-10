@@ -131,7 +131,7 @@ const DENIAL: ServiceFull = {
     { title: 'Stop it happening again', body: 'Each root cause turns into a rule for the front desk, coders or scrubber, and shows up on your monthly report so you can see repeat denials fall.', line: 1, note: 'New scrubber rule: 93000 + E/M → check mod 25', stamp: 'RULE ADDED' },
   ],
   ticket: {
-    intro: 'No add-on fees for appeals or follow-up. If it’s a denial, it’s in scope.', code: 'WO-DM-0001',
+    intro: 'Every denial worked to a result, and each root cause fixed at the source.', code: 'WO-DM-0001',
     scope: ['Denial queue worked daily', 'Corrected claims and resubmissions', 'Written appeals with clinical support', 'Payer follow-up to resolution', 'Root-cause fixes fed upstream', 'Monthly denial trend report'],
     reporting: 'Monthly · denial rate, top reasons, dollars recovered', owner: 'Dedicated denial specialist', turnaround: CONFIRM,
   },
@@ -208,7 +208,7 @@ const CREDENTIALING: ServiceFull = {
     { title: 'Keep it current', body: 'Revalidations, re-attestations and expiring documents sit on a calendar, so a lapsed credential never turns into a denial.', line: 1, note: 'Next CAQH attestation in 120 days', stamp: 'ON CALENDAR', fix: { row: 1, b: 'Approved' } },
   ],
   ticket: {
-    intro: 'From the first application to every revalidation after it.', code: 'WO-CR-0001',
+    intro: 'In-network before the first visit, and current after that.', code: 'WO-CR-0001',
     scope: ['CAQH profile built and maintained', 'Medicare, Medicaid and commercial enrollment', 'Application follow-up until approval', 'Effective dates loaded in your billing system', 'Revalidation and expiry calendar', 'Status report for every provider'],
     reporting: 'Every two weeks · status by provider and payer', owner: 'Dedicated credentialing specialist', turnaround: CONFIRM,
   },
@@ -281,7 +281,7 @@ const CHARGE: ServiceFull = {
     { title: 'Reconcile and report lag', body: 'A daily check compares scheduled visits with charges entered, and charge lag is reported by provider.', line: 1, note: 'Charge lag 0.6 days · target under 1', stamp: 'RECONCILED' },
   ],
   ticket: {
-    intro: 'Every encounter entered and reconciled the same day.', code: 'WO-CE-0001',
+    intro: 'Each visit has a charge, and the charge is complete.', code: 'WO-CE-0001',
     scope: ['Daily charge entry from superbills and EHR', 'Encounter-to-charge reconciliation', 'Units, modifiers and NDC checks', 'Missing-charge follow-up with providers', 'Same-day release to billing', 'Charge lag report by provider'],
     reporting: 'Weekly · charge lag and missing charges found', owner: 'Dedicated charge entry team', turnaround: CONFIRM,
   },
@@ -357,7 +357,7 @@ const CODING: ServiceFull = {
     { title: 'Feed it back to providers', body: 'Patterns become short, specific feedback for each provider, so the next note can be coded without a query.', line: 0, note: 'Tip sent: document MDM elements or total time', stamp: 'AUDIT-READY' },
   ],
   ticket: {
-    intro: 'Certified coding, checked before it costs you.', code: 'WO-MC-0001',
+    intro: 'Accurate codes, backed by the note, each time.', code: 'WO-MC-0001',
     scope: ['CPT, ICD-10-CM and HCPCS coding', 'E/M leveling to current MDM guidelines', 'NCCI edit and modifier checks', 'Provider queries when notes are unclear', 'Specialty-trained coders', 'Monthly coding accuracy report'],
     reporting: 'Monthly · accuracy, denials by code, provider feedback', owner: 'Certified coder (CPC or CCS)', turnaround: CONFIRM,
   },
@@ -433,7 +433,7 @@ const BILLING: ServiceFull = {
     { title: 'Track to adjudication', body: 'Claims with no response are followed up before they age, and rejections are corrected within a day.', line: 2, note: 'Day 14 · adjudicated, remit expected', stamp: 'ACCEPTED' },
   ],
   ticket: {
-    intro: 'Scrubbed, submitted and tracked, every day.', code: 'WO-MB-0001',
+    intro: 'Fewer denials, faster payment, every month.', code: 'WO-MB-0001',
     scope: ['Eligibility re-verification before submission', 'Payer-specific claim scrubbing', 'Same-day electronic submission', 'Clearinghouse rejection fixes', 'Claim status follow-up', 'Monthly clean-claim and first-pass report'],
     reporting: 'Monthly · clean-claim rate, first-pass yield, rejections', owner: 'Dedicated billing specialist', turnaround: CONFIRM,
   },
@@ -509,7 +509,7 @@ const POSTING: ServiceFull = {
     { title: 'Recover the difference', body: 'Underpayments are appealed or reprocessed, and each payer’s pattern is reported so you can raise it at contract renewal.', line: 2, note: 'Reprocessed · +$55.20 posted', stamp: 'RECOVERED', fix: { row: 2, b: '$412.00' } },
   ],
   ticket: {
-    intro: 'Posted, balanced and checked against your contracts.', code: 'WO-PP-0001',
+    intro: 'Each payment posted, balanced and checked, each day.', code: 'WO-PP-0001',
     scope: ['ERA auto-posting with exception handling', 'Manual EOB and lockbox posting', 'Daily deposit reconciliation', 'Contract variance (underpayment) checks', 'Denials routed with reason codes', 'Patient payment and refund posting'],
     reporting: 'Weekly · posted vs deposited, underpayments by payer', owner: 'Dedicated payment poster', turnaround: CONFIRM,
   },
@@ -586,7 +586,7 @@ const AR: ServiceFull = {
     { title: 'Stop the backlog coming back', body: 'Aging reasons are reported by payer and cause, and fed back to billing and denial management.', line: 1, note: '90+ balance down week over week', stamp: 'ON TRACK', fix: { row: 1, b: '$0 · paid' } },
   ],
   ticket: {
-    intro: 'Aged claims worked until they pay or close.', code: 'WO-AR-0001',
+    intro: 'Every open claim, chased to paid or closed.', code: 'WO-AR-0001',
     scope: ['Backlog review and prioritization', 'Payer calls, portals and resubmissions', 'Appeals inside filing limits', 'Coordination-of-benefits fixes', 'Write-off recommendations with reasons', 'Weekly aging and recovery report'],
     reporting: 'Weekly · aging buckets, collected, closed', owner: 'Dedicated A/R specialist', turnaround: CONFIRM,
   },
@@ -658,7 +658,7 @@ const RCM: ServiceFull = {
     { title: 'One number per problem', body: 'A monthly report shows each KPI against target, what moved it and what we’re doing next, reviewed with you on a call.', line: 2, note: 'Sample figures · your report uses your data', stamp: 'ON TARGET', fix: { row: 2, b: '95%' } },
   ],
   ticket: {
-    intro: 'Everything from eligibility to the last payment.', code: 'WO-RCM-0001',
+    intro: 'One team, one report, every stage of your cycle.', code: 'WO-RCM-0001',
     scope: ['Eligibility and benefits verification', 'Credentialing and enrollment', 'Charge entry and certified coding', 'Claim scrubbing and submission', 'Payment posting and reconciliation', 'Denial management and A/R follow-up', 'Monthly KPI report and review call'],
     reporting: 'Monthly · KPIs vs target, actions taken', owner: 'Account manager + specialist team', turnaround: CONFIRM,
   },
@@ -813,7 +813,7 @@ const P2P: ServiceFull = {
     { title: 'Close the loop', body: 'We log the outcome. If the denial is upheld, the written or expedited appeal goes out before its deadline, and the gap that caused it becomes a line on your prior-auth checklist.', line: 1, note: 'Approved on the call · auth number posted', stamp: 'APPROVED' },
   ],
   ticket: {
-    intro: 'Your physician makes the call. We do everything around it.', code: 'WO-P2P-0001',
+    intro: 'Your physician takes the call; we prepare everything else.', code: 'WO-P2P-0001',
     scope: ['Denial and pend letters logged the same day', 'Peer-to-peer booked inside the payer’s window', 'Case packet: summary, chart evidence, guideline', 'One-page physician brief', 'Same-specialty reviewer requested', 'Written or expedited appeal if upheld', 'Outcomes tracked by payer and service'],
     reporting: 'Monthly · requests, approvals, upheld, appealed, dollars', owner: 'Prior auth and appeals specialist', turnaround: 'Call requested same business day · packet and brief within 1 business day (urgent cases within 4 hours)',
   },

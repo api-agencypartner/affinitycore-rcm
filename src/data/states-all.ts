@@ -8,6 +8,7 @@
  */
 import type { StatePage } from './states';
 import { US_STATES } from './usMap';
+import { an } from './article';
 
 type Mac = { name: string; j: string };
 export const MACS: Record<string, Mac> = {
@@ -117,7 +118,7 @@ export const MORE_STATES: StatePage[] = ROWS.map(([name, abbr, macKey, mcd, mcdC
       [`Do you work with ${name} practices?`, `Yes. We’re a U.S.-based team that works inside your EHR and payer portals on ${tzName}, with a dedicated contact for your account.`],
       [`Which Medicare contractor handles ${name}?`, `${macFull}. We follow its local coverage determinations and use its portal for claim status, reopenings and appeals.`],
       [`Do you bill ${mcd}?`, `Yes. We confirm eligibility and the responsible plan before the visit, follow that plan’s authorization and timely-filing rules, and work every Medicaid denial.`],
-      [`What happens when a ${name} payer pays late?`, `We track every claim against ${name}’s prompt-pay deadline for state-regulated plans and follow up the day it passes, requesting interest where the law allows it.`],
+      [`What happens when ${an(name)} ${name} payer pays late?`, `We track every claim against ${name}’s prompt-pay deadline for state-regulated plans and follow up the day it passes, requesting interest where the law allows it.`],
       [`Which ${name} cities do you serve?`, `Practices statewide, including ${list(cities)}. Everything runs remotely inside your systems, so location inside ${name} doesn’t change the service.`],
     ],
     tz, tzName,

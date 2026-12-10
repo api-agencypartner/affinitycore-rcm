@@ -7,7 +7,7 @@ export type WhyFold = { eyebrow: string; lines: string[]; lead: string; reasons:
 
 export const WHY_SPECIALTY: WhyFold = {
   eyebrow: '/ Why AffinityCore',
-  lines: ['Specialty billing, done by people', 'who know your specialty.'],
+  lines: ['Specialty medical billing,', 'by experts who know your field.'],
   lead: 'A generalist can send any claim. The money is lost in the rules only your specialty has: time units, global periods, drug units, split billing. That is the work we are built around.',
   reasons: [
     ['UserCheck', 'Coders who know your specialty', 'Certified coders are assigned by specialty, not pulled from a shared pool.'],

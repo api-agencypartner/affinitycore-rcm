@@ -4,6 +4,7 @@
  * Strapi: specialty.leak and specialty.claim.
  */
 import type { LeakFold, ClaimFold, ClaimSide } from './specialties';
+import { An } from './article';
 
 const NOTE = 'Illustrative month. Expected revenue and leak rates are typical ranges, not a client’s numbers. Your free assessment measures your own.';
 const SRC = { label: 'For context: about 15% of claims to private payers are denied on first submission (Premier, 2024)', href: 'https://premierinc.com/newsroom/blog/trend-alert-private-payers-retain-profits-by-refusing-or-delaying-legitimate-medical-claims' };
@@ -11,7 +12,7 @@ const UNWORKED: L = ['Denials never worked', 'Denied lines left to age past the 
 
 type L = [label: string, cause: string, pct: number, fix: string];
 const leak = (name: string, intro: string, perProvider: number, unit: [string, string], sizes: [number, number, number], leaks: L[]): LeakFold => ({
-  eyebrow: '/ Where the money goes', lines: [`A ${name} month,`, 'leak by leak.'], intro, perProvider, unit, sizes,
+  eyebrow: '/ Where the money goes', lines: [`${An(name)} ${name} month,`, 'leak by leak.'], intro, perProvider, unit, sizes,
   leaks: leaks.map(([label, cause, pct, fix]) => ({ label, cause, pct, fix })), note: NOTE, source: SRC,
 });
 

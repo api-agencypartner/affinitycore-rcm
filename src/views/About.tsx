@@ -26,6 +26,7 @@ import { isMotionOff, useMotionOff } from '../motionPref';
 import flutedPurple from '../assets/fluted-purple.jpg';
 import teamPhoto from '../assets/about-team.webp';
 import hipaa from '../assets/hipaa-badge.png';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 const CONFIRM = '';
 
@@ -359,11 +360,11 @@ const FAQS = [
 
 export function AboutPage() {
   useEffect(() => {
-    document.title = 'About Us · AffinityCore';
+    document.title = finalTitle('About Us · AffinityCore');
     const desc = 'AffinityCore is a U.S.-based medical billing and revenue cycle team in Plano, Texas: certified coders, billers and denial specialists working inside your systems.';
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', desc);
+    m.setAttribute('content', finalDesc(desc));
     setJsonLd(pageJsonLd({ name: 'About AffinityCore', description: desc, path: '/about', crumb: ['About', '/about'], faqs: FAQS }));
     return () => setJsonLd(null);
   }, []);

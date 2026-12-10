@@ -27,6 +27,9 @@ import { macLogoFor } from '../data/macLogos';
 import { getSpecialtyLite } from '../data/specialties';
 import { SERVICES } from '../data/services';
 import { setJsonLd, pageJsonLd } from '../data/seo';
+import { an } from '../data/article';
+import { COPY_FINAL, twoLines } from '../data/copy-final';
+import { finalDesc, finalTitle } from '../data/seo-final';
 
 const REGION: Record<string, string> = { texas: 'Texas|Dallas|Houston|Austin', florida: 'Florida|Miami|Tampa|Orlando', california: 'California|Los Angeles|San Diego' };
 
@@ -108,12 +111,13 @@ function Specialties({ s }: { s: State }) {
 }
 
 function Services({ s }: { s: State }) {
+  const fin = COPY_FINAL.states[s.slug] ?? {};
   return (
     <section className="stp-sv container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:12rem] [@media(max-width:_1099px)]:[padding-top:8rem]">
       <div className="stp-sv__panel [display:grid] [grid-template-columns:minmax(0,_0.85fr)_minmax(0,_1.15fr)] [gap:6.4rem] [padding:7.2rem] [border-radius:4rem] [background:linear-gradient(150deg,_#7a55ff_0%,_var(--purple)_45%,_#5430e6_100%)] [color:#fff] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem] [@media(max-width:_1099px)]:[padding:5.6rem_4rem] [@media(max-width:_767px)]:[padding:4.8rem_2.4rem] [@media(max-width:_767px)]:[border-radius:3.2rem]">
         <div className="stp-sv__head [display:flex] [flex-direction:column] [align-items:flex-start] [gap:2rem] [position:sticky] [top:12rem] [align-self:start] [&_h2]:[color:#fff] [&_p]:[font-size:max(1.8rem,16px)] [&_p]:[line-height:1.6] [&_p]:[color:rgba(255,_255,_255,_0.82)] [@media(max-width:_1099px)]:[position:static]">
           <Eyebrow className="eyebrow--light [color:#fff]! [.process\_\_panel_&]:[color:var(--purple)]! [.stp-sv\_\_head_&]:[color:rgba(255,_255,_255,_0.82)]! [.se\_\_panel_&]:[color:var(--ink)]!">/ Services</Eyebrow>
-          <h2 className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]">One team for the whole cycle, or just the part you need.</h2>
+          <h2 className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]">{fin.cycle ?? 'One team for the whole cycle, or just the part you need.'}</h2>
           <p>{`Most ${s.name} practices start with full revenue cycle management. Others hand us one stubborn piece, like denials, aged A/R or credentialing, and add more later.`}</p>
           <Button>Get a free revenue assessment</Button>
         </div>
@@ -135,6 +139,7 @@ function Services({ s }: { s: State }) {
 
 /** Local coverage: who answers, when, and where. Live clock in the state's own time zone. */
 function Coverage({ s }: { s: State }) {
+  const fin = COPY_FINAL.states[s.slug] ?? {};
   // Clock starts after hydration: server HTML can't know the visitor's time
   const [now, setNow] = useState(() => new Date('2026-01-05T15:00:00Z'));
   const [ready, setReady] = useState(false);
@@ -147,7 +152,7 @@ function Coverage({ s }: { s: State }) {
     <section className="stp-cov container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:12rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6.4rem] [align-items:center] [@media(max-width:_1099px)]:[padding-top:8rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem]">
       <div className="stp-cov__copy [display:flex] [flex-direction:column] [gap:1.6rem] [min-width:0]">
         <Eyebrow>{`/ Local to ${s.name}`}</Eyebrow>
-        <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['A billing team that', 'keeps your hours.']} stagger={0.04} />
+        <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={fin.hours ? twoLines(fin.hours, 20) : ['A billing team that', 'keeps your hours.']} stagger={0.04} />
         <Reveal as="p" className="stp-cov__p [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:58rem]">{s.local}</Reveal>
         <div className="stp-cov__cities [margin-top:1.6rem] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.3rem,13px)] [&_small]:[letter-spacing:0.04em] [&_small]:[text-transform:uppercase] [&_small]:[color:#636673] [&_ul]:[display:flex] [&_ul]:[flex-wrap:wrap] [&_ul]:[gap:0.8rem] [&_ul]:[margin-top:1.2rem] [&_li]:[display:inline-flex] [&_li]:[align-items:center] [&_li]:[gap:0.6rem] [&_li]:[padding:0.9rem_1.4rem] [&_li]:[border-radius:3rem] [&_li]:[background:#f6f3ff] [&_li]:[border:1px_solid_#ece6ff] [&_li]:[font-size:max(1.5rem,14px)] [&_li]:[color:var(--ink-2)] [&_li_svg]:[color:var(--purple)]">
           <small>{`Practices we serve across ${s.name}`}</small>
@@ -190,12 +195,13 @@ function OtherStates({ s }: { s: State }) {
 
 export function StatePage({ slug }: { slug: string }) {
   const s = getState(slug)!;
+  const fin = COPY_FINAL.states[s.slug] ?? {};
   const faqs = useMemo(() => s.faqs, [s]);
   useEffect(() => {
-    document.title = `${s.seoTitle} · AffinityCore`;
+    document.title = finalTitle(`${s.seoTitle} · AffinityCore`);
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', s.seoDescription);
+    m.setAttribute('content', finalDesc(s.seoDescription));
     setJsonLd(pageJsonLd({ name: `Medical Billing Services in ${s.name}`, description: s.seoDescription, path: `/states/${s.slug}`, crumb: ['States', '/states'], faqs }));
     return () => setJsonLd(null);
   }, [s, faqs]);
@@ -207,10 +213,10 @@ export function StatePage({ slug }: { slug: string }) {
       <Specialties s={s} />
       <Services s={s} />
       <Coverage s={s} />
-      <MidCta title={`Billing for a ${s.name} practice? Let’s look at your numbers.`} body={`We’ll review a month of your claims against ${s.name} payer rules and show you the dollars, line by line. Free, no contract.`} />
+      <MidCta title={`Billing for ${an(s.name)} ${s.name} practice? Let’s look at your numbers.`} body={`We’ll review a month of your claims against ${s.name} payer rules and show you the dollars, line by line. Free, no contract.`} />
       <Proof region={REGION[s.slug]} />
       <Testimonials />
-      <Switching what={`a ${s.name} practice’s billing`} />
+      <Switching what={`${an(s.name)} ${s.name} practice’s billing`} title={fin.live} />
       <OtherStates s={s} />
       <PageGuide g={stateGuide(s)} />
       <Assessment source={`state:${s.slug}`} />

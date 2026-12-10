@@ -46,3 +46,9 @@ Data in `src/data/service-v2/why.ts`.
 
 ## Calculators
 - Credentialing calculator: default "Days waiting on enrollment" is 90 days (`src/data/services.ts`). Confirm a typical enrollment time with the client.
+
+## SEO copy (marketing doc, Dec 2026)
+- "Up to 30% more [specialty] revenue" headings on 69 specialty pages: keep a source for the 30% figure on file.
+- Alaska and Hawaii "billing team on your hours" headings: confirm the team covers Alaska and Hawaii hours.
+- Blog posts and case studies are not in the marketing doc: ask for their titles and meta descriptions.
+- Home page: the doc's "Peer-to-peer prep inside your current EHR" was not applied (wrong topic for the home Platforms fold).

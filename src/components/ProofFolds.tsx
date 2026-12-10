@@ -8,6 +8,7 @@ import { ease, vp } from '../motion';
 import { GAINS, BAND_NOTES } from '../data/proof';
 import { ABOUT_STATS } from '../sections/About';
 import { Check } from 'lucide-react';
+import { twoLines } from '../data/copy-final';
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
@@ -52,7 +53,7 @@ function Meter({ n, total, pct, className = '' }: { n: number; total: number; pc
   );
 }
 
-export function GainsList({ name }: { name: string }) {
+export function GainsList({ name, heading }: { name: string; heading?: string }) {
   const rail = useRef<HTMLDivElement>(null);
   const total = GAINS.lines.length;
   const [active, setActive] = useState(0);
@@ -85,7 +86,7 @@ export function GainsList({ name }: { name: string }) {
       <div className="pf-gain__left">
         <div className="pf-gain__head [display:flex] [flex-direction:column] [gap:2rem] [@media(min-width:_1100px)]:[position:sticky] [@media(min-width:_1100px)]:[top:12rem]">
           <Eyebrow>/ What changes when we bill</Eyebrow>
-          <SplitWords as="h2" className={H2} lines={[`Up to ${GAINS.pct}% more collected.`, 'No one added to payroll.']} bold={[`${GAINS.pct}%`]} />
+          <SplitWords as="h2" className={H2} lines={heading ? twoLines(heading, 23) : [`Up to ${GAINS.pct}% more collected.`, 'No one added to payroll.']} bold={[`${GAINS.pct}%`]} />
           <Reveal as="p" className={`${LEAD} [max-width:52rem]`}>We can boost your {name} collections by up to {GAINS.pct}% without adding a single person to your payroll. Scroll through the steps: each one is another way we bring money in.</Reveal>
           <Meter n={n} total={total} pct={pct} className="[margin-top:1.2rem] [@media(max-width:_1099px)]:[display:none]!" />
         </div>
