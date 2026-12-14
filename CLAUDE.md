@@ -156,6 +156,7 @@ Skip links, visible focus ring (3px purple, white on dark), fields get a purple 
 - **Add an animation**: use tokens from `motion.ts`, gate on `useMotionOff()`, pause off screen, test at 1920, 1440, 1100, iPad (820/1180), 390 phone.
 - **Add a specialty**: one `NewSpecialty` entry in `src/data/sp-new/<group>.ts` (registered in `sp-new/index.ts`), a hero widget in `SpecialtyWidgets2.tsx` (`SIGNATURE_NEW`), a photo in `src/assets/sp/<slug>.webp` imported in `sp-new/photos.ts`. Full steps, Envato licensing and the group plan: `docs/SPECIALTIES-EXPANSION.md`. Parent/child: set `parent` on the child; list children in the parent's `tpl.related` with `relatedLines`.
 - **Add a page**: `src/app/<route>/page.tsx` with metadata → view in `src/views/` → add to Nav groups (`sections/Nav.tsx`) and footer (`sections/Closing.tsx`) if it should be linked.
+- **Review as a Claude artifact** (the designer reviews live artifacts, not PNG screenshots): build with `NEXT_PUBLIC_BASE='' npm run build`, copy `out/` aside, then `python3 scripts/artifact-preview.py <copy> <dest> https://api-agencypartner.github.io/affinitycore-rcm <page-a>,<page-b>` and publish `<dest>` with the artifact tool. It renames `_next` to `nx` (artifact paths can't start with `_`), makes asset paths relative, and sends links to unpacked pages to the live site. Rebuild normally afterwards.
 - **Before pushing**: `npm run build` passes, check the pages you touched on desktop and phone, no console errors, no new horizontal scroll.
 
 ## 10. Open items (Nov 2026)
