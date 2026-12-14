@@ -7,7 +7,6 @@
  *  PszRail      – sticky "On this page" list + a billing-lead card, beside the chapters (desktop only)
  *  PszFamiliar  – symptom checklist; three ticks open a CTA
  *  PszChanges   – sticky photo + problem → fix pairs with a stat each
- *  PszServices  – warm neutral panel, service cards, a cut-out breaking the panel top
  *  PszSwitch    – 30/60/90 steps on a line that fills as you scroll
  *  PszVideoCta  – reception loop behind a white card (stops for reduced motion / Pause animations)
  *  PszProof     – phone with the monthly report beside the case and its numbers
@@ -114,8 +113,8 @@ export function PszSizes({ p }: { p: PracticeSize }) {
 /* Sticky rail                                                         */
 /* ------------------------------------------------------------------ */
 export const CHAPTERS: [string, string][] = [
-  ['familiar', 'Sound familiar?'], ['changes', 'What changes at your size'], ['services', 'Services'], ['switch', 'How the switch works'],
-  ['proof', 'Results'], ['guide', 'The guide'], ['pricing', 'Pricing'], ['faq', 'FAQs'],
+  ['familiar', 'Sound familiar?'], ['changes', 'What changes at your size'], ['switch', 'How the switch works'],
+  ['proof', 'Results'], ['guide', 'The guide'], ['services', 'Services'], ['pricing', 'Pricing'], ['faq', 'FAQs'],
 ];
 
 export function PszRail() {
@@ -235,47 +234,6 @@ export function PszChanges({ p }: { p: PracticeSize }) {
             </motion.li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Services                                                            */
-/* ------------------------------------------------------------------ */
-export function PszServices({ p }: { p: PracticeSize }) {
-  const off = useMotionOff();
-  return (
-    <section id="services" className="psz-svc [scroll-margin-top:10rem] [margin-top:14rem] [@media(max-width:_1099px)]:[margin-top:8rem]" aria-labelledby="psz-svc-t">
-      <div className={`psz-svc__panel [position:relative] [isolation:isolate] [border-radius:3.2rem] [padding:6.4rem_5.6rem] [overflow:visible] ${SOFT} [@media(max-width:_1099px)]:[padding:4rem_2.4rem] [@media(max-width:_1099px)]:[border-radius:2.4rem]`}>
-        <div className="[position:relative] [z-index:1] [display:flex] [flex-direction:column] [gap:1.6rem] [max-width:64rem]">
-          <Eyebrow>/ What we take off your plate</Eyebrow>
-          <div id="psz-svc-t"><SplitWords className={H2S} lines={p.services.lines} /></div>
-          <p className={LEAD}>{p.services.lead}</p>
-        </div>
-        <div className="[position:relative] [margin-top:4.8rem]">
-        <ul className="psz-svc__grid [position:relative] [z-index:1] [list-style:none] [padding:0] [margin:0] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem] [@media(max-width:_1399px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
-          {p.services.core.map((s, i) => {
-            const Icon = (icons as Record<string, LucideIcon>)[s.icon] ?? Check;
-            return (
-              <motion.li key={s.title} initial={off ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.7, ease: ease.out, delay: i * 0.05 }}>
-                <Link to={`/services/${s.slug}`} className="psz-svc__card [height:100%] [display:flex] [flex-direction:column] [gap:1rem] [padding:2.6rem] [border-radius:2rem] [background:#fff] [color:var(--ink-2)] [transition:box-shadow_0.4s,_transform_0.4s] [&:hover]:[box-shadow:0_2rem_4rem_-2.4rem_rgba(25,_37,_51,_0.3)] [&:hover]:[transform:translateY(-0.3rem)]">
-                  <span className="[display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] [background:#f1edff] [color:var(--purple)]" aria-hidden><Icon size={21} strokeWidth={1.7} /></span>
-                  <b className="[margin-top:0.6rem] [font-weight:500] [font-size:max(2rem,17px)] [line-height:1.25]">{s.title}</b>
-                  <span className="[font-size:max(1.6rem,15px)] [line-height:1.5] [color:#5b5f72]">{s.body}</span>
-                  <span className="[margin-top:auto] [padding-top:0.8rem] [display:inline-flex] [align-items:center] [gap:0.4rem] [font-size:max(1.5rem,14px)] [font-weight:500] [color:var(--purple)]">Learn more <ArrowUpRight size={15} /></span>
-                </Link>
-              </motion.li>
-            );
-          })}
-        </ul>
-        </div>
-        <div className="[position:relative] [z-index:1] [margin-top:2.4rem] [display:flex] [flex-wrap:wrap] [align-items:center] [gap:1rem]">
-          <span className={`${MONO} [color:#6b6f7c] [margin-right:0.6rem]`}>Add when you need it</span>
-          {p.services.addOns.map(([slug, t]) => (
-            <Link key={slug} to={`/services/${slug}`} className="[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.9rem_1.6rem] [border-radius:999px] [background:#fff] [border:1px_solid_#e4e1ea] [font-size:max(1.5rem,14px)] [color:var(--ink-2)] [transition:border-color_0.3s] [&:hover]:[border-color:var(--purple)]"><Plus size={14} aria-hidden /> {t}</Link>
-          ))}
-        </div>
       </div>
     </section>
   );

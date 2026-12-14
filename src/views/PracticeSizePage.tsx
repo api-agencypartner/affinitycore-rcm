@@ -1,11 +1,17 @@
 'use client';
 /**
  * Practice-size page (/small-practices/, /private-practices/, /large-practices/).
- * Fold order: Hero → In short + sizes → [rail | Sound familiar? → What changes → Services → Switch → Video CTA → Results → Guide]
- * → In-house vs AffinityCore + pricing → Testimonials → Assessment → FAQ → CTA.
+ * Fold order: Hero (signature widget per size) → In short → [rail | Sound familiar? → What changes → Switch → Video CTA → Results → Guide]
+ * → Services panel (state pages) → RCM by specialty (service pages) → EHR wall (specialty pages) → In-house vs AffinityCore + pricing
+ * → Testimonials → States we serve → Assessment → FAQ → CTA.
  */
 import { useEffect } from 'react';
-import { PszHero, PszSizes, PszRail, PszFamiliar, PszChanges, PszServices, PszSwitch, PszVideoCta, PszProof, PszGuide } from '../components/PracticeSize';
+import { PszHero, PszSizes, PszRail, PszFamiliar, PszChanges, PszSwitch, PszVideoCta, PszProof, PszGuide } from '../components/PracticeSize';
+import { ServicesPanel } from '../components/ServicesPanel';
+import { SpecialtyLens } from '../components/DenialFolds';
+import { EhrFlow } from '../components/CardiologyV2';
+import { StatesFold } from '../sections/StatesFold';
+import { SERVICES } from '../data/services';
 import { Compare } from '../components/Compare';
 import { Testimonials } from '../sections/Testimonials';
 import { Assessment } from '../sections/Assessment';
@@ -42,15 +48,21 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
         <div className="psz-body__main [min-width:0]">
           <PszFamiliar p={p} />
           <PszChanges p={p} />
-          <PszServices p={p} />
           <PszSwitch p={p} />
           <PszVideoCta p={p} />
           <PszProof p={p} />
           <PszGuide p={p} />
         </div>
       </div>
+      {/* Shared folds from the service, specialty and state pages */}
+      <ServicesPanel id="services" heading={p.services.lines.join(' ')} lead={p.services.lead}
+        items={[...p.services.core.map((c) => ({ slug: c.slug, name: c.title, line: c.body })),
+          ...p.services.addOns.map(([slug, name]) => ({ slug, name, line: SERVICES.find((x) => x.slug === slug)?.line ?? '' }))]} />
+      <SpecialtyLens copy={{ eyebrow: '/ RCM by specialty', lines: ['Every specialty’s revenue', 'cycle is its own.'], lead: 'Procedures, payer mix and patient balances change by specialty. Pick yours to see where its revenue leaks.' }} />
+      <EhrFlow t={{ ehr: 'with our own logins and a full audit trail' }} />
       <div id="pricing" className="[scroll-margin-top:6rem]"><Compare d={p.compare} /></div>
       <Testimonials />
+      <StatesFold />
       <Assessment monthly={p.monthly} source={`practice-size:${p.slug}`} />
       <FAQ items={p.faqs} lines={p.faqLines} />
       <CTA eyebrow={p.cta.eyebrow} lines={p.cta.lines} />
