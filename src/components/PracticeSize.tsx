@@ -50,7 +50,7 @@ const IMG: Record<string, Img> = {
   'phone-small': phoneSmall, 'phone-private': phonePrivate, 'phone-large': phoneLarge,
 };
 const img = (k: string) => src(IMG[k]);
-const SIZE_IMG: Record<string, { src: string; pos: string }> = { small: { src: 'small-hero', pos: '74% 40%' }, private: { src: 'private-hero', pos: '58% 30%' }, large: { src: 'large-hero', pos: '50% 30%' } };
+const SIZE_IMG: Record<string, { src: string; pos: string }> = { small: { src: 'small-hero', pos: '78% 12%' }, private: { src: 'private-hero', pos: '60% 40%' }, large: { src: 'large-hero', pos: '66% 40%' } };
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';

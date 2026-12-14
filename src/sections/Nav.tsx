@@ -132,9 +132,9 @@ function StatesMenu() {
 
 function InsightsMenu() {
   const sizes = [
-    { href: u('/medical-billing-for-small-practices'), pos: '74% 40%', img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
-    { href: u('/private-practice-billing-services'), pos: '58% 30%', img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
-    { href: u('/medical-billing-for-large-practices'), pos: '50% 30%', img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
+    { href: u('/medical-billing-for-small-practices'), pos: '78% 12%', img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
+    { href: u('/private-practice-billing-services'), pos: '60% 40%', img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
+    { href: u('/medical-billing-for-large-practices'), pos: '66% 40%', img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
   ];
   const res = [
     { href: u('/case-studies'), icon: <BarChart3 />, title: 'Case Studies', body: 'Before-and-after numbers from practices that switched.' },

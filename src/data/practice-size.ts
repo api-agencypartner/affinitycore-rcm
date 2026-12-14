@@ -52,7 +52,7 @@ export const SIZES: PracticeSize[] = [
       lines: ['Your billing shouldn’t', 'depend on one person.'],
       bold: ['one', 'person.'],
       lead: 'We run claims, denials and payment follow-up for practices with 1 to 5 providers, so a sick day, a vacation or a resignation never stops your cash flow.',
-      img: 'small-hero', alt: 'Office manager at the front desk of a small medical practice that outsources medical billing', pos: '72% 40%',
+      img: 'small-hero', alt: 'Office manager on the phone at her desk in a small medical practice that outsources medical billing', pos: '80% 8%',
       stats: [['24h', 'claims out after the visit'], ['97%', 'clean-claim rate'], ['29 days', 'average days in A/R']],
     },
     summary: 'AffinityCore provides medical billing services for small practices and solo providers with 1 to 5 providers. A U.S.-based team submits claims within 24 hours, works every denial, posts payments and follows up on unpaid claims. You keep your EHR and your staff, get one monthly report, and pay a share of what we collect.',
@@ -72,7 +72,7 @@ export const SIZES: PracticeSize[] = [
     changes: {
       lines: ['Why small practices struggle', 'with in-house billing.'],
       lead: 'A small practice runs on the same billing rules as a 50-provider group, with a fraction of the people. Three things hurt most.',
-      img: 'small-reception', alt: 'Reception desk of a small clinic with a doctor at the computer',
+      img: 'small-reception', alt: 'Receptionist taking a call at the front desk of a small clinic',
       pairs: [
         { problem: 'One biller is a single point of failure. A week off means a week of claims that don’t go out, and a resignation can set you back months.', fix: 'A team covers your account. Your billing lead knows your practice, and two more billers know it too, so nothing waits for one person.', stat: ['3', 'people on every account'] },
         { problem: 'Every denial hits harder. When a $180 visit is denied, a small practice feels it in payroll, but there’s rarely time to appeal.', fix: 'Every denial is worked within 48 hours, and we fix the cause upstream so the same denial doesn’t come back next month.', stat: ['48h', 'to work a denial'] },
@@ -179,7 +179,7 @@ export const SIZES: PracticeSize[] = [
       lines: ['Stay independent.', 'Get paid like a large group.'],
       bold: ['large', 'group.'],
       lead: 'For physician-owned practices that want group-level collections without giving up control: a named billing lead, every claim visible, and no long contract.',
-      img: 'private-hero', alt: 'Physician who owns her practice, standing at her desk', pos: '60% 30%',
+      img: 'private-hero', alt: 'Physician who owns his practice reviewing a patient chart at his desk', pos: '62% 40%',
       stats: [['96%', 'first-pass claims'], ['31 days', 'average days in A/R'], ['60 days', 'notice to leave, any time']],
     },
     summary: 'AffinityCore provides private practice billing services and revenue cycle management for independent, physician-owned practices, usually 3 to 15 providers. You get a named billing lead, read access to every claim, a monthly owner report and payer follow-up that larger groups have in-house, without a long contract or a change of EHR.',
@@ -199,7 +199,7 @@ export const SIZES: PracticeSize[] = [
     changes: {
       lines: ['What owners worry about', 'and what we do about it.'],
       lead: 'Owning a practice means every dollar is yours, and so is every problem. These are the three we hear most.',
-      img: 'private-owner', alt: 'Physician owner at her desk in her private office',
+      img: 'private-owner', alt: 'Physician owner at her desk by the window in her private office',
       pairs: [
         { problem: 'Losing control. Handing billing to an outside company can feel like handing over the business. Many owners have been burned by a vendor they couldn’t see into.', fix: 'You see everything. Read access to every claim, a named lead you can call, and a monthly owner report you can check in five minutes.', stat: ['100%', 'of claims visible to you'] },
         { problem: 'Getting paid less than the groups. Larger groups have staff who chase underpayments and know each payer’s rules. Independent practices often don’t.', fix: 'Every payment is checked against your contracted rate. Underpayments are flagged and appealed, and you see what was recovered each month.', stat: ['$7.9K', 'recovered per month, on average'] },
@@ -305,7 +305,7 @@ export const SIZES: PracticeSize[] = [
       lines: ['Add billing capacity', 'without adding headcount.'],
       bold: ['without', 'adding', 'headcount.'],
       lead: 'For multi-location and multi-specialty groups with 20 or more providers: a team that works alongside yours, reporting by site and provider, and month-end without the backlog.',
-      img: 'large-hero', alt: 'Physician leadership team meeting around a table', pos: '50% 35%',
+      img: 'large-hero', alt: 'Physician leadership team meeting around a table by the window', pos: '64% 40%',
       stats: [['42', 'providers on our largest account'], ['4.1%', 'denial rate across sites'], ['34 days', 'average days in A/R']],
     },
     summary: 'AffinityCore provides medical billing and revenue cycle management for large group practices, multi-specialty groups and multi-location practices with 20 or more providers. We add capacity to your billing team, take over the parts you choose, and report A/R, denials and collections by location, provider and payer each week.',
@@ -325,7 +325,7 @@ export const SIZES: PracticeSize[] = [
     changes: {
       lines: ['Multi-location and multi-specialty', 'billing, without the gaps.'],
       lead: 'Growth adds providers, payers and locations faster than it adds billing staff. These are the three gaps we fill.',
-      img: 'large-meeting', alt: 'Clinical and administrative team meeting at a group practice',
+      img: 'large-meeting', alt: 'Clinical team meeting with a laptop at a multi-specialty group practice',
       pairs: [
         { problem: 'Capacity. Volume spikes at month-end, new providers join and staff leave. Hiring and training billers takes months you don’t have.', fix: 'We add trained billers to your team within weeks. Scale up at month-end or for a new site, scale down when you don’t need us.', stat: ['3 wks', 'to add capacity'] },
         { problem: 'Consistency across sites. Every location picks up its own habits, and payer rules drift between teams. Problems hide in the averages.', fix: 'One playbook for every site, with A/R, denials and collections reported by location, provider and payer, every week.', stat: ['Weekly', 'A/R by site and provider'] },
