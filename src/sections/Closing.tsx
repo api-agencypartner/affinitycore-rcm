@@ -1,7 +1,7 @@
 import { u } from '../router';
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView } from 'motion/react';
-import { Plus, Phone, Mail, MapPin, Check } from 'lucide-react';
+import { Plus, Phone, Mail, MapPin, Check, ArrowRight } from 'lucide-react';
 import { subscribe } from '../data/lead';
 import { Arrow, Button, Eyebrow, Logo, Reveal, SplitWords } from '../components/ui';
 import { ease, vp } from '../motion';
@@ -165,8 +165,8 @@ export function Footer() {
             <motion.div key={h} className={`foot__col foot__col--${h.toLowerCase()}`} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}>
               <motion.p className="foot__h [font-size:max(1.8rem,16px)] [color:#9d97b3] [margin-bottom:1.2rem] [@media(max-width:_767px)]:[.foot\_\_col--services_&]:[column-span:all] [@media(max-width:_767px)]:[.foot\_\_col--company_&]:[column-span:all]" variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>{h}</motion.p>
               {links.map((l) => (
-                <motion.a key={l} href={footHref(l)} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: ease.out } } }}
-                  whileHover={{ x: 6, color: '#b9a5ff' }}>{l}</motion.a>
+                <motion.a key={l} href={footHref(l)} className={l.startsWith('View all') ? 'foot__all [margin-top:0.8rem] [color:#b9a5ff] [font-weight:500]' : undefined} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: ease.out } } }}
+                  whileHover={{ x: 6, color: l.startsWith('View all') ? '#d6ccff' : '#b9a5ff' }}>{l.startsWith('View all') ? <>View all <span className="[white-space:nowrap]">{l.slice(9)}<ArrowRight aria-hidden="true" className="[display:inline] [width:1.8rem] [height:1.8rem] [margin-left:0.6rem] [vertical-align:-0.25rem]" /></span></> : l}</motion.a>
               ))}
             </motion.div>
           ))}

@@ -116,7 +116,7 @@ function StatesMenu() {
           <motion.li key={s.slug} variants={itemV}>
             <a href={u(`/states/${s.slug}`)} className="dd__state [display:grid] [grid-template-columns:4.8rem_minmax(0,_1fr)_2rem] [gap:1.4rem] [align-items:center] [padding:1.2rem_1.4rem_1.2rem_1.2rem] [border-radius:1.6rem] [color:var(--ink-2)] [transition:background_0.3s] [&:hover]:[background:#f7f5ff] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(1.9rem,16px)] [&_small]:[display:block] [&_small]:[font-size:max(1.4rem,14px)] [&_small]:[color:#6b6f7c]" onClick={() => closeAll()}>
               <StateFlag abbr={s.abbr} className="dd__flag [width:5.4rem] [transition:box-shadow_0.3s] [.dd\_\_state:hover_&]:[box-shadow:0_0_0_2px_var(--purple)]" />
-              <span><b>{s.name}</b><small>{s.chips[0][1]} · {s.chips[1][1]}</small></span>
+              <span><b>{s.name}</b></span>
               <ArrowRight className="dd__state-go [width:1.8rem] [height:1.8rem] [color:var(--purple)] [opacity:0] [transition:opacity_0.3s,_transform_0.3s] [.dd\_\_state:hover_&]:[opacity:1] [.dd\_\_state:hover_&]:[transform:translateX(0.3rem)]" />
             </a>
           </motion.li>
