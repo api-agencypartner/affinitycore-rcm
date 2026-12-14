@@ -19,7 +19,7 @@ let closeAll = () => {};
 import { ease } from '../motion';
 import { useDialogFocus } from '../components/A11y';
 import cutSmall from '../assets/ps/small-hero.webp';
-import cutPrivate from '../assets/ps/private-hero.webp';
+import cutPrivate from '../assets/ps/private-owner.webp';
 import cutLarge from '../assets/ps/large-hero.webp';
 
 const Chevron = () => (
@@ -43,8 +43,8 @@ const SERVICES: [ReactNode, string, string][] = [
   [<PhoneCall />, 'Peer-to-Peer Review', 'Denials prepped for the physician call'],
 ];
 
-type Menu = 'services' | 'specialties' | 'states' | 'insights' | null;
-const ORDER = { services: 0, specialties: 1, states: 2, insights: 3 } as const;
+type Menu = 'services' | 'specialties' | 'states' | 'help' | 'insights' | null;
+const ORDER = { services: 0, specialties: 1, states: 2, help: 3, insights: 4 } as const;
 
 const list = {
   hidden: {},
@@ -130,19 +130,15 @@ function StatesMenu() {
   );
 }
 
-function InsightsMenu() {
+/** Who we help: the three practice-size pages as photo cards. */
+function HelpMenu() {
   const sizes = [
     { href: u('/medical-billing-for-small-practices'), pos: '78% 12%', img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
-    { href: u('/private-practice-billing-services'), pos: '60% 40%', img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
+    { href: u('/private-practice-billing-services'), pos: '72% 40%', img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
     { href: u('/medical-billing-for-large-practices'), pos: '66% 40%', img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
   ];
-  const res = [
-    { href: u('/case-studies'), icon: <BarChart3 />, title: 'Case Studies', body: 'Before-and-after numbers from practices that switched.' },
-    { href: u('/blog'), icon: <BookOpen />, title: 'Blog', body: 'Plain-English guides on denials, coding and getting paid.' },
-    { href: u('/about'), icon: <Users />, title: 'About us', body: 'Who we are and the team that runs your billing.' },
-  ];
   return (
-    <motion.div className="dd__insights [display:grid] [gap:2.4rem] [padding:2.4rem] [grid-template-columns:minmax(0,_1fr)_30rem] [width:112rem]" variants={list} initial="hidden" animate="show">
+    <motion.div className="dd__help [padding:2.4rem] [width:96rem]" variants={list} initial="hidden" animate="show">
       <div className="dd__sizes [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem]">
         {sizes.map((c) => (
           <motion.a key={c.title} href={c.href} variants={itemV} onClick={() => closeAll()} className="dd__size [display:flex] [flex-direction:column] [gap:0.6rem] [padding:1rem_1rem_2rem] [border-radius:1.8rem] [color:var(--ink-2)] [transition:background_0.3s] [&:hover]:[background:#f7f5ff]">
@@ -152,15 +148,28 @@ function InsightsMenu() {
           </motion.a>
         ))}
       </div>
-      <div className="dd__res [display:flex] [flex-direction:column] [gap:0.4rem] [padding-left:2.4rem] [border-left:1px_solid_#ece8fa]">
-        <p className="[font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [letter-spacing:0.08em] [text-transform:uppercase] [color:#8a8fa0] [margin:0.4rem_0_0.8rem_1.2rem]">Resources</p>
-        {res.map((c) => (
-          <motion.a key={c.title} href={c.href} variants={itemV} onClick={() => closeAll()} className="dd__insight [display:flex] [gap:1.2rem] [align-items:flex-start] [padding:1.2rem] [border-radius:1.4rem] [color:var(--ink-2)] [transition:background_0.3s] [&:hover]:[background:#f7f5ff]">
-            <span className="dd__icon dd__icon--sm [background:#f1edff] [color:var(--purple)] [display:grid] [place-items:center] [flex-shrink:0] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [transition:background_0.3s,_color_0.3s] [&_svg]:[width:1.9rem] [&_svg]:[height:1.9rem] [&_svg]:[stroke-width:1.7] [.dd\_\_insight:hover_&]:[background:var(--purple)] [.dd\_\_insight:hover_&]:[color:#fff]">{c.icon}</span>
-            <span className="[display:flex] [flex-direction:column] [gap:0.2rem]"><b className="[font-weight:500] [font-size:max(1.7rem,15px)]">{c.title}</b><span className="[font-size:max(1.4rem,13px)] [line-height:1.45] [color:#6b6f7c]">{c.body}</span></span>
-          </motion.a>
-        ))}
-      </div>
+    </motion.div>
+  );
+}
+
+
+function InsightsMenu() {
+  const cards = [
+    { href: u('/case-studies'), icon: <BarChart3 />, kicker: 'Proof', title: 'Case Studies', body: 'Before-and-after numbers from practices that switched to AffinityCore.' },
+    { href: u('/blog'), icon: <BookOpen />, kicker: 'Learn', title: 'Blog', body: 'Plain-English guides on denials, coding updates and getting paid faster.' },
+    { href: u('/about'), icon: <Users />, kicker: 'Company', title: 'About us', body: 'Who we are, how we work, and the team that will run your billing.' },
+  ];
+  return (
+    <motion.div className="dd__insights [display:grid] [gap:1.2rem] [padding:2.4rem] [grid-template-columns:repeat(3,_1fr)] [width:96rem]" variants={list} initial="hidden" animate="show">
+      {cards.map((c) => (
+        <motion.a key={c.title} href={c.href} className="dd__insight [display:flex] [flex-direction:column] [gap:1rem] [padding:2.4rem] [border-radius:1.8rem] [background:#f7f5ff] [color:var(--ink-2)] [transition:background_0.3s] [&_b]:[font-weight:500] [&_b]:[font-size:2.4rem] [&>span:nth-of-type(3)]:[font-size:max(1.6rem,15px)] [&>span:nth-of-type(3)]:[line-height:1.5] [&>span:nth-of-type(3)]:[color:#5b5f72] [&:hover]:[background:#efeaff]" variants={itemV} onClick={() => closeAll()}>
+          <span className="dd__icon [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] [background:#f1edff] [color:var(--purple)] [display:grid] [place-items:center] [flex-shrink:0] [transition:background_0.3s,_color_0.3s] [&_svg]:[width:2.2rem] [&_svg]:[height:2.2rem] [&_svg]:[stroke-width:1.7] [.dd\_\_svc:hover_&]:[background:var(--purple)] [.dd\_\_svc:hover_&]:[color:#fff] [.dd\_\_spec:hover_&]:[background:var(--purple)] [.dd\_\_spec:hover_&]:[color:#fff] [.dd\_\_insight_&]:[margin-bottom:0.8rem] [.dd\_\_insight:hover_&]:[background:var(--purple)] [.dd\_\_insight:hover_&]:[color:#fff]">{c.icon}</span>
+          <span className="dd__feature-kicker [font-family:var(--f-mono)] [font-size:max(1.3rem,13px)] [letter-spacing:0.08em] [text-transform:uppercase] [opacity:0.8] [.dd\_\_insight_&]:[color:var(--purple)]">{c.kicker}</span>
+          <b>{c.title}</b>
+          <span>{c.body}</span>
+          <span className="dd__feature-link [margin-top:auto] [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:600] [font-size:max(1.7rem,15px)] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.dd\_\_feature:hover_&_svg]:[transform:translateX(0.6rem)] [.dd\_\_insight_&]:[color:var(--purple)] [.dd\_\_insight_&]:[margin-top:0.8rem]">Explore <ArrowRight /></span>
+        </motion.a>
+      ))}
     </motion.div>
   );
 }
@@ -179,7 +188,8 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
     { id: 'services', label: 'Services', all: [u('/services'), `View all ${SVC_DATA.length} services`], links: SVC_DATA.map((x) => [u(`/services/${x.slug}`), x.name]) },
     { id: 'specialties', label: 'Specialties', all: [u('/specialties'), `View all ${SP_ALL.length} specialties`], links: SP_ALL.filter((x) => x.page && !x.parent).map((x) => [u(`/specialties/${x.slug}`), x.name]) },
     ...(SHOW_STATES ? [{ id: 'states', label: 'States', all: [u('/states'), 'All 50 states'] as [string, string], links: STATE_TOP.map((x) => [u(`/states/${x.slug}`), x.name] as [string, string]) }] : []),
-    { id: 'company', label: 'Who we help', links: [[u('/medical-billing-for-small-practices'), 'Small practices'], [u('/private-practice-billing-services'), 'Private practices'], [u('/medical-billing-for-large-practices'), 'Large practices & groups'], [u('/case-studies'), 'Case Studies'], [u('/blog'), 'Blog'], [u('/about'), 'About us'], [u('/careers'), 'Careers'], [u('/contact'), 'Contact']] },
+    { id: 'help', label: 'Who we help', links: [[u('/medical-billing-for-small-practices'), 'Small practices'], [u('/private-practice-billing-services'), 'Private practices'], [u('/medical-billing-for-large-practices'), 'Large practices & groups']] },
+    { id: 'company', label: 'Insights & company', links: [[u('/case-studies'), 'Case Studies'], [u('/blog'), 'Blog'], [u('/about'), 'About us'], [u('/careers'), 'Careers'], [u('/contact'), 'Contact']] },
   ];
   useEffect(() => {
     const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
@@ -282,12 +292,12 @@ export function Nav({ show }: { show: boolean }) {
         initial="hidden" animate={show ? 'show' : 'hidden'}
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.55 } } }}>
         <motion.a href={u("/")} variants={item} className="nav__logo [display:inline-flex] [align-items:center] [gap:1.4rem]" aria-label="AffinityCore Billers, home" onMouseEnter={() => scheduleClose()}><Logo /></motion.a>
-        <ul className="nav__links [margin-left:6.4rem] [margin-right:auto] [display:flex] [gap:3.2rem] [font-size:max(2rem,16px)] [letter-spacing:-0.01rem] [&_svg]:[width:2.4rem] [&_svg]:[height:2.4rem] [@media(max-width:_1440px)]:[margin-left:4rem] [@media(max-width:_1440px)]:[gap:2.4rem] [@media(max-width:_1099px)]:[display:none]">
-          {(SHOW_STATES ? (['services', 'specialties', 'states', 'insights'] as const) : (['services', 'specialties', 'insights'] as const)).map((m) => (
+        <ul className="nav__links [margin-left:6.4rem] [margin-right:auto] [display:flex] [gap:3.2rem] [font-size:max(2rem,16px)] [letter-spacing:-0.01rem] [&_svg]:[width:2.4rem] [&_svg]:[height:2.4rem] [@media(max-width:_1440px)]:[margin-left:4rem] [@media(max-width:_1440px)]:[gap:2.4rem] [@media(max-width:_1279px)]:[margin-left:2.4rem] [@media(max-width:_1279px)]:[gap:2rem] [@media(max-width:_1099px)]:[display:none]">
+          {(SHOW_STATES ? (['services', 'specialties', 'states', 'help', 'insights'] as const) : (['services', 'specialties', 'help', 'insights'] as const)).map((m) => (
             <motion.li key={m} variants={item}>
               <button ref={(el) => { trigRefs.current[m] = el; }} className={String.raw`nav__trigger [display:flex] [align-items:center] [gap:0.8rem] [line-height:6rem] [color:#000] [position:relative] [font-size:max(2rem,16px)] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[left:0] [&::after]:[right:3.2rem] [&::after]:[bottom:1.2rem] [&::after]:[height:1px] [&::after]:[background:currentColor] [&::after]:[transform:scaleX(0)] [&::after]:[transform-origin:right] [&::after]:[transition:transform_0.5s_cubic-bezier(.16,_1,_.3,_1)] [a&::after]:[right:0] [&:hover::after]:[transform:scaleX(1)] [&:hover::after]:[transform-origin:left] [&.is-open::after]:[transform:scaleX(1)] [&.is-open::after]:[transform-origin:left] [&.is-open]:[color:var(--purple)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:4px]! [&:focus-visible]:[border-radius:0.6rem] ${open === m ? 'is-open' : ''}`} aria-expanded={open === m} aria-haspopup="true"
                 onPointerDown={(e) => { touchMode.current = e.pointerType !== 'mouse'; touchTap.current = touchMode.current ? (open === m ? 'open' : 'closed') : null; }} onMouseEnter={() => openMenu(m)} onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(m); setTimeout(() => ddRef.current?.querySelector<HTMLElement>('a, button')?.focus(), 60); } }} onClick={() => { if (touchTap.current === 'closed') { touchTap.current = null; setOpen(m); return; } touchTap.current = null; if (m === 'services' || m === 'specialties' || m === 'states') { go(`/${m}`); setOpen(null); } else setOpen(open === m ? null : m); }}>
-                {m === 'services' ? 'Services' : m === 'specialties' ? 'Specialties' : m === 'states' ? <><UsFlag className="nav__flag [width:1.9rem] [margin-right:-0.3rem] [.mm\_\_lab_&]:[margin-right:0.6rem]" />States</> : 'Who we help'}
+                {m === 'services' ? 'Services' : m === 'specialties' ? 'Specialties' : m === 'states' ? <><UsFlag className="nav__flag [width:1.9rem] [margin-right:-0.3rem] [.mm\_\_lab_&]:[margin-right:0.6rem]" />States</> : m === 'help' ? 'Who we help' : 'Insights'}
                 <motion.span animate={{ rotate: open === m ? 180 : 0 }} transition={{ duration: 0.4, ease: ease.out }} style={{ display: 'grid' }}><Chevron /></motion.span>
               </button>
             </motion.li>
@@ -300,7 +310,7 @@ export function Nav({ show }: { show: boolean }) {
             <motion.svg variants={{ ring: { rotate: [0, -14, 12, -8, 0], transition: { duration: 0.6 } } }} width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 16.5v2.6a1.8 1.8 0 0 1-2 1.8A17.8 17.8 0 0 1 3.1 5 1.8 1.8 0 0 1 4.9 3h2.6c.9 0 1.6.6 1.8 1.5l.5 2.2c.1.6-.1 1.3-.6 1.7L7.9 9.6a14.4 14.4 0 0 0 6.5 6.5l1.2-1.3c.4-.5 1.1-.7 1.7-.6l2.2.5c.9.2 1.5.9 1.5 1.8Z" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></motion.svg>
             <span className="nav__phone-n [@media(max-width:_1440px)]:[display:none]">214-851-2698</span>
           </motion.a>
-          <motion.div variants={item} className="nav__cta"><Button to="/contact"><span className="nav__cta-full [@media(max-width:_1099px)]:[display:none]">Get a free revenue assessment</span><span className="nav__cta-short [display:none] [@media(max-width:_1099px)]:[display:inline]">Free assessment</span></Button></motion.div>
+          <motion.div variants={item} className="nav__cta"><Button to="/contact"><span className="nav__cta-full [@media(max-width:_1279px)]:[display:none]">Get a free revenue assessment</span><span className="nav__cta-short [display:none] [@media(max-width:_1279px)]:[display:inline]">Free assessment</span></Button></motion.div>
           <motion.button variants={item} type="button" className="nav__burger [display:none] [width:4.8rem] [height:4.8rem] [border-radius:50%] [border:1px_solid_var(--lav-border,_#e6dfff)] [background:#fff] [color:var(--ink-2)] [place-items:center] [cursor:pointer] [&_svg]:[width:2.2rem] [&_svg]:[height:2.2rem] [@media(max-width:_1099px)]:[display:grid]" aria-label="Open menu" aria-expanded={mob} onClick={() => setMob(true)}><MenuIcon /></motion.button>
         </div>
       </motion.nav>
@@ -319,7 +329,7 @@ export function Nav({ show }: { show: boolean }) {
                 <motion.div key={open} layout="position" custom={dir}
                   initial={{ opacity: 0, x: dir * 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -40 }}
                   transition={{ duration: 0.45, ease: ease.out }}>
-                  {open === 'services' ? <ServicesMenu /> : open === 'specialties' ? <SpecialtiesMenu /> : open === 'states' ? <StatesMenu /> : <InsightsMenu />}
+                  {open === 'services' ? <ServicesMenu /> : open === 'specialties' ? <SpecialtiesMenu /> : open === 'states' ? <StatesMenu /> : open === 'help' ? <HelpMenu /> : <InsightsMenu />}
                 </motion.div>
               </AnimatePresence>
             </motion.div>
