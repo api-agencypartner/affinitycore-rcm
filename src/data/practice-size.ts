@@ -179,7 +179,7 @@ export const SIZES: PracticeSize[] = [
       lines: ['Stay independent.', 'Get paid like a large group.'],
       bold: ['large', 'group.'],
       lead: 'For physician-owned practices that want group-level collections without giving up control: a named billing lead, every claim visible, and no long contract.',
-      img: 'private-hero', alt: 'Physician who owns his practice reviewing a patient chart at his desk', pos: '62% 40%',
+      img: 'private-hero', alt: 'Physician who owns her practice at her desk by the window', pos: '62% 40%',
       stats: [['96%', 'first-pass claims'], ['31 days', 'average days in A/R'], ['60 days', 'notice to leave, any time']],
     },
     summary: 'AffinityCore provides private practice billing services and revenue cycle management for independent, physician-owned practices, usually 3 to 15 providers. You get a named billing lead, read access to every claim, a monthly owner report and payer follow-up that larger groups have in-house, without a long contract or a change of EHR.',

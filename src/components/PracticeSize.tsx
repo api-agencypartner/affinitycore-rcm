@@ -1,8 +1,8 @@
 'use client';
 /**
  * Practice-size page folds (/small-practices/, /private-practices/, /large-practices/). BEM block prefix: psz.
- *  PszHero      – home-hero layout (copy + capture left, media right); the media is a fan of the three size photos,
- *                 this page's in front with a live paid notice, the other two as links that spread on scroll
+ *  PszHero      – home-hero layout (copy + capture left, media right); the media is a signature widget per size
+ *                 (SmallWeek / PrivateKeys / LargeNetwork in PracticeSizeHeroes.tsx)
  *  PszSizes     – "In short" answer
  *  PszRail      – sticky "On this page" list + a billing-lead card, beside the chapters (desktop only)
  *  PszFamiliar  – symptom checklist; three ticks open a CTA
@@ -15,7 +15,8 @@
  * Content: data/practice-size.ts. Images: assets/ps/.
  */
 import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
+import { motion, useScroll, useSpring } from 'motion/react';
+import { SmallWeek, PrivateKeys, LargeNetwork } from './PracticeSizeHeroes';
 import { icons, ArrowRight, Check, Plus, Phone, ArrowUpRight, type LucideIcon } from 'lucide-react';
 import { Button, Eyebrow, Reveal, SplitWords } from './ui';
 import { HeroCapture } from './HeroCapture';
@@ -64,14 +65,9 @@ const SOFT = '[background:var(--soft-grain),_var(--soft-bg)]';
 /* ------------------------------------------------------------------ */
 export function PszHero({ p }: { p: PracticeSize }) {
   const off = useMotionOff();
-  const ref = useRef<HTMLElement>(null);
-  // Scroll: the side cards fan further out and fade, the current card settles forward (same useScroll pattern as the home hero)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const spread = useTransform(scrollYProgress, [0, 0.6], [0, 1]);
-  const others = SIZES.filter((s) => s.slug !== p.slug);
   const rise = (d: number) => ({ initial: off ? false : { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: ease.out, delay: d } });
   return (
-    <section ref={ref} className="psz-fan [--media:min(70rem,_calc(100svh_-_18rem))] [position:relative] [overflow-x:clip] [display:grid] [grid-template-columns:minmax(0,_1fr)_var(--media)] [gap:6rem] [align-items:center] [padding:10.8rem_var(--gutter)_2.4rem] [@media(min-width:_1100px)]:[min-height:100svh] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[--media:min(calc(100vw_-_4rem),_56rem)] [@media(max-width:_1099px)]:[padding:12rem_2rem_0] [@media(max-width:_1099px)]:[gap:4.8rem]">
+    <section className="psz-fan [--media:min(70rem,_calc(100svh_-_18rem))] [position:relative] [overflow-x:clip] [display:grid] [grid-template-columns:minmax(0,_1fr)_var(--media)] [gap:6rem] [align-items:center] [padding:10.8rem_var(--gutter)_2.4rem] [@media(min-width:_1100px)]:[min-height:100svh] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[--media:min(calc(100vw_-_4rem),_56rem)] [@media(max-width:_1099px)]:[padding:12rem_2rem_0] [@media(max-width:_1099px)]:[gap:4.8rem]">
       <div className="psz-fan__copy [display:flex] [flex-direction:column] [align-items:flex-start] [gap:2.4rem] [&>div:has(>.hcap)]:[align-self:stretch] [&>div:has(>.hcap)]:[max-width:640px]">
         <motion.h1 className={`${MONO} [font-size:max(1.5rem,14px)] [font-weight:500] [color:var(--purple)] [&::before]:[content:'/_']`} {...rise(0.1)}>{p.hero.h1}</motion.h1>
         <SplitWords as="p" animateNow delay={0.2} stagger={0.06} lines={p.hero.lines} bold={p.hero.bold}
@@ -88,66 +84,13 @@ export function PszHero({ p }: { p: PracticeSize }) {
         </ul>
       </div>
 
-      {/* The three practice sizes as a fan of photos: this page's card in front, the other two behind it as links */}
-      <div className="psz-fan__stage [position:relative] [width:var(--media)] [aspect-ratio:1_/_1.08] [@media(max-width:_1099px)]:[aspect-ratio:1_/_0.95] [@media(max-width:_1099px)]:[justify-self:center]" role="list" aria-label="Practice sizes">
-        {others.map((s, i) => {
-          const side = i === 0 ? -1 : 1;
-          return <FanCard key={s.slug} s={s} side={side} spread={spread} off={off} />;
-        })}
-        <motion.figure role="listitem" className="psz-fan__front [position:absolute] [left:18%] [top:4%] [width:64%] [height:88%] [margin:0] [border-radius:2.4rem] [overflow:hidden] [z-index:3] [box-shadow:0_4rem_10rem_rgba(40,_20,_120,_0.22)] [isolation:isolate] [@media(max-width:_640px)]:[left:16%] [@media(max-width:_640px)]:[width:68%]"
-          initial={off ? false : { opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.25 }}>
-          <img src={img(SIZE_IMG[p.slug].src)} alt={p.hero.alt} fetchPriority="high" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [z-index:-2]" style={{ objectPosition: SIZE_IMG[p.slug].pos }} />
-          <span className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(180deg,_rgba(14,_13,_24,_0)_50%,_rgba(14,_13,_24,_0.78)_100%)]" aria-hidden />
-          <FanPaid off={off} />
-          <figcaption className="[position:absolute] [left:2.4rem] [right:2.4rem] [bottom:2.4rem] [color:#fff] [display:flex] [flex-direction:column] [gap:0.4rem]">
-            <span className={`${MONO} [color:#cdbfff]`}>You’re here</span>
-            <b className="[font-weight:500] [font-size:2.8rem] [line-height:1.1] [letter-spacing:-0.06rem] [@media(max-width:_640px)]:[font-size:2.2rem]">{p.name}</b>
-            <span className="[font-size:max(1.5rem,14px)] [color:rgba(255,_255,_255,_0.8)]">{p.navLine}</span>
-          </figcaption>
-        </motion.figure>
+      {/* Signature media for this practice size (components/PracticeSizeHeroes.tsx) */}
+      <div className="psz-fan__stage [position:relative] [width:var(--media)] [aspect-ratio:1_/_1.02] [margin-bottom:3.2rem] [@media(max-width:_1099px)]:[justify-self:center] [@media(max-width:_640px)]:[aspect-ratio:1_/_1.25] [@media(max-width:_1099px)]:[&:has(.psw)]:[aspect-ratio:auto]">
+        {p.slug === 'small' && <SmallWeek alt={p.hero.alt} />}
+        {p.slug === 'private' && <PrivateKeys alt={p.hero.alt} />}
+        {p.slug === 'large' && <LargeNetwork alt={p.hero.alt} />}
       </div>
     </section>
-  );
-}
-
-/** A side card of the fan: tilted behind the current card, lifts on hover, links to that size's page. */
-function FanCard({ s, side, spread, off }: { s: PracticeSize; side: number; spread: MotionValue<number>; off: boolean }) {
-  const x = useTransform(spread, [0, 1], ['0%', `${side * 14}%`]);
-  const rotate = useTransform(spread, [0, 1], [side * 7, side * 12]);
-  const opacity = useTransform(spread, [0, 1], [1, 0.35]);
-  return (
-    <motion.div role="listitem" className="psz-fan__side [position:absolute] [top:12%] [width:50%] [height:72%] [z-index:1]"
-      style={{ left: side < 0 ? '0%' : '50%', x: off ? 0 : x, rotate: off ? side * 7 : rotate, opacity: off ? 1 : opacity, transformOrigin: side < 0 ? '90% 100%' : '10% 100%' }}
-      initial={off ? false : { opacity: 0, rotate: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, ease: ease.out, delay: 0.45 }}>
-      <Link to={s.path} aria-label={`${s.name}: see how we help`} className="psz-fan__link [position:relative] [display:block] [width:100%] [height:100%] [border-radius:2.4rem] [overflow:hidden] [isolation:isolate] [box-shadow:0_2rem_6rem_rgba(40,_20,_120,_0.16)] [transition:transform_0.6s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-1.6rem)] [&:focus-visible]:[transform:translateY(-1.6rem)]">
-        <img src={img(SIZE_IMG[s.slug].src)} alt="" loading="lazy" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [z-index:-2] [filter:saturate(0.85)]" style={{ objectPosition: SIZE_IMG[s.slug].pos }} />
-        <span className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(180deg,_rgba(14,_13,_24,_0.1)_0%,_rgba(14,_13,_24,_0.7)_100%)]" aria-hidden />
-        <span className={`psz-fan__tag [position:absolute] [bottom:2rem] ${side < 0 ? '[left:1.6rem]' : '[right:1.6rem]'} [display:inline-flex] [align-items:center] [gap:0.4rem] [padding:0.6rem_1.2rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.92)] [color:var(--ink-2)] [font-weight:500] [font-size:max(1.4rem,13px)] [white-space:nowrap]`}>
-          {s.name.split(' ')[0]} <ArrowRight size={14} />
-        </span>
-      </Link>
-    </motion.div>
-  );
-}
-
-/** Small live notice on the front card: a claim moves to paid (illustrative). Stops on reduced motion / Pause animations. */
-function FanPaid({ off }: { off: boolean }) {
-  const ITEMS: [string, string][] = [['Claim paid', '$184.00 · office visit'], ['Denial overturned', '$612.40 · appeal won'], ['Claim paid', '$96.00 · follow-up']];
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (off) return;
-    const t = window.setInterval(() => { if (document.visibilityState === 'visible') setI((n) => (n + 1) % ITEMS.length); }, 4200);
-    return () => window.clearInterval(t);
-  }, [off]);
-  return (
-    <motion.div key={i} aria-hidden className="psz-fan__paid [position:absolute] [top:2rem] [left:2rem] [display:flex] [align-items:center] [gap:1.2rem] [padding:1rem_1.6rem_1rem_1rem] [border-radius:1.6rem] [background:rgba(255,_255,_255,_0.94)] [box-shadow:0_1.6rem_4rem_rgba(14,_13,_24,_0.2)]"
-      initial={off ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: ease.out, delay: i === 0 && !off ? 1.2 : 0 }}>
-      <span className="[width:3.6rem] [height:3.6rem] [border-radius:1rem] [background:var(--purple)] [color:#fff] [display:grid] [place-items:center]"><Check size={18} /></span>
-      <span className="[display:flex] [flex-direction:column] [line-height:1.3]">
-        <b className="[font-weight:600] [font-size:max(1.5rem,14px)] [color:var(--ink-2)]">{ITEMS[i][0]}</b>
-        <span className="[font-size:max(1.3rem,12px)] [color:#6b6f7c] [font-variant-numeric:tabular-nums]">{ITEMS[i][1]}</span>
-      </span>
-    </motion.div>
   );
 }
 
