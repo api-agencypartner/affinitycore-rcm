@@ -58,7 +58,7 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
       <ServicesPanel id="services" heading={p.services.lines.join(' ')} lead={p.services.lead}
         items={[...p.services.core.map((c) => ({ slug: c.slug, name: c.title, line: c.body })),
           ...p.services.addOns.map(([slug, name]) => ({ slug, name, line: SERVICES.find((x) => x.slug === slug)?.line ?? '' }))]} />
-      <SpecialtyLens copy={{ eyebrow: '/ RCM by specialty', lines: ['Every specialty’s revenue', 'cycle is its own.'], lead: 'Procedures, payer mix and patient balances change by specialty. Pick yours to see where its revenue leaks.' }} />
+      <SpecialtyLens copy={{ eyebrow: '/ Specialties we bill', lines: p.specialties.lines, lead: p.specialties.lead }} featured={p.specialties.featured} />
       <EhrFlow t={{ ehr: 'with our own logins and a full audit trail' }} />
       <div id="pricing" className="[scroll-margin-top:6rem]"><Compare d={p.compare} /></div>
       <Testimonials />

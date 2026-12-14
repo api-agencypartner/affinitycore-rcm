@@ -143,8 +143,8 @@ export function DenialDecoder() {
 /* ================================================================== */
 /* Specialty lens                                                      */
 /* ================================================================== */
-export function SpecialtyLens({ copy }: { copy?: { eyebrow: string; lines: string[]; lead: string } }) {
-  const d = { ...SPECIALTY_LENS, ...(copy ?? {}) };
+export function SpecialtyLens({ copy, featured }: { copy?: { eyebrow: string; lines: string[]; lead: string }; featured?: string[] }) {
+  const d = { ...SPECIALTY_LENS, ...(copy ?? {}), ...(featured ? { featured } : {}) };
   const list = d.featured.map((slug) => SPECIALTIES.find((s) => s.slug === slug)).filter((s): s is NonNullable<typeof s> => !!s);
   const total = SPECIALTIES.length;
   const [i, setI] = useState(0);

@@ -22,6 +22,8 @@ export type PracticeSize = {
   symptoms: { lines: string[]; lead: string; items: string[]; hit: string };
   changes: { lines: string[]; lead: string; img: string; alt: string; pairs: PsPair[] };
   services: { lines: string[]; lead: string; cut: string; core: PsService[]; addOns: [string, string][] };
+  /** The specialty lens: the eight specialties most practices of this size are (slugs from SPECIALTIES) */
+  specialties: { lines: string[]; lead: string; featured: string[] };
   midCta: { title: string; body: string };
   switch: { lines: string[]; lead: string; steps: PsStep[] };
   proof: { lines: string[]; name: string; kind: string; story: string; metrics: [string, string][]; quote: string; who: string; img: string; alt: string };
@@ -88,10 +90,14 @@ export const SIZES: PracticeSize[] = [
         { icon: 'FileCode2', slug: 'medical-coding', title: 'Certified coding', body: 'CPC-certified coders match codes to the note, so you’re paid for the work you did.' },
         { icon: 'RotateCcw', slug: 'denial-management', title: 'Denials worked to paid', body: 'Appeals written, resubmitted and tracked until the claim pays or closes.' },
         { icon: 'Receipt', slug: 'payment-posting', title: 'Payments posted daily', body: 'Every remittance matched line by line, underpayments flagged the same day.' },
-        { icon: 'Hourglass', slug: 'ar-recovery', title: 'A/R follow-up', body: 'Claims older than 30 days chased by phone and portal until they move.' },
         { icon: 'UserRoundCheck', slug: 'credentialing', title: 'Credentialing', body: 'New providers enrolled with your payers, revalidations tracked on a calendar.' },
       ],
-      addOns: [['medical-billing-audits', 'Billing audit'], ['charge-entry', 'Charge entry'], ['peer-to-peer-review', 'Peer-to-peer prep']],
+      addOns: [['ar-recovery', 'Old A/R cleanup']],
+    },
+    specialties: {
+      lines: ['The specialties small', 'practices bill most.'],
+      lead: 'Most practices with 1 to 5 providers are primary care, therapy or a single-specialty office. Pick yours to see what we watch for on its claims.',
+      featured: ['primary-care-billing', 'family-practice-medical-billing', 'pediatrics', 'mental-health', 'physical-therapy-billing', 'chiropractic-billing', 'podiatry', 'dermatology'],
     },
     midCta: { title: 'See what your last month should have paid.', body: 'Send us 30 days of claims. Within a week you get a line-by-line review of what was missed, denied or underpaid. Free, no contract.' },
     switch: {
@@ -217,8 +223,14 @@ export const SIZES: PracticeSize[] = [
         { icon: 'RotateCcw', slug: 'denial-management', title: 'Denials and appeals', body: 'Worked within 48 hours, root cause fixed upstream.' },
         { icon: 'UserRoundCheck', slug: 'credentialing', title: 'Credentialing', body: 'New providers in-network faster, revalidations never missed.' },
         { icon: 'FileSearch', slug: 'medical-billing-audits', title: 'Billing audits', body: 'An outside look at coding and collections, once a year or before a big decision.' },
+        { icon: 'Hourglass', slug: 'ar-recovery', title: 'A/R recovery', body: 'Aged and forgotten claims chased until they pay or close.' },
       ],
-      addOns: [['ar-recovery', 'A/R recovery'], ['peer-to-peer-review', 'Peer-to-peer prep'], ['charge-entry', 'Charge entry']],
+      addOns: [['peer-to-peer-review', 'Peer-to-peer prep']],
+    },
+    specialties: {
+      lines: ['Private practice billing', 'for specialists.'],
+      lead: 'Most physician-owned practices are single-specialty, with procedures, prior auths and modifiers that groups have whole teams for. Pick yours to see where its revenue leaks.',
+      featured: ['cardiology', 'gastroenterology', 'orthopedics', 'dermatology', 'ophthalmology', 'pain-management', 'urology', 'allergy-and-immunology'],
     },
     midCta: { title: 'Find out what your payers are really paying you.', body: 'Send us 30 days of remittances. We’ll check every line against your contracted rates and show you the gaps. Free, and the report is yours to keep.' },
     switch: {
@@ -343,8 +355,17 @@ export const SIZES: PracticeSize[] = [
         { icon: 'UserRoundCheck', slug: 'credentialing', title: 'Multi-state credentialing', body: 'Enrollment and revalidation for every provider, every payer, every state.' },
         { icon: 'FileCode2', slug: 'medical-coding', title: 'Coding across specialties', body: 'Certified coders for each specialty, with audit feedback to providers.' },
         { icon: 'BarChart3', slug: 'medical-billing-audits', title: 'Audits and reporting', body: 'Weekly KPIs by location, provider and payer, plus periodic audits.' },
+        { icon: 'Send', slug: 'medical-billing', title: 'Claims at volume', body: 'Thousands of claims a week scrubbed against each payer’s rules, every site on one queue.' },
+        { icon: 'Receipt', slug: 'payment-posting', title: 'Payment posting', body: 'Remittances from every site matched line by line, underpayments flagged.' },
+        { icon: 'ClipboardList', slug: 'charge-entry', title: 'Charge entry', body: 'Charges from every location entered within 24 hours, so nothing waits in a tray.' },
+        { icon: 'MessagesSquare', slug: 'peer-to-peer-review', title: 'Peer-to-peer prep', body: 'Medical-necessity denials prepped for the physician call, then appealed if upheld.' },
       ],
-      addOns: [['payment-posting', 'Payment posting'], ['charge-entry', 'Charge entry'], ['peer-to-peer-review', 'Peer-to-peer prep']],
+      addOns: [],
+    },
+    specialties: {
+      lines: ['Multi-specialty billing,', 'one team for every service line.'],
+      lead: 'Large groups bill several specialties at once, often with surgery centers and hospital-based services. Pick a service line to see what we watch for.',
+      featured: ['orthopedics', 'cardiology', 'oncology', 'radiology', 'anesthesia', 'ambulatory-surgery-centers', 'general-surgery-billing', 'urgent-care'],
     },
     midCta: { title: 'See your A/R site by site.', body: 'Send us an A/R aging export. We’ll break it down by location, payer and provider and show you where the money is stuck. Free, within a week.' },
     switch: {
