@@ -50,7 +50,7 @@ const IMG: Record<string, Img> = {
   'phone-small': phoneSmall, 'phone-private': phonePrivate, 'phone-large': phoneLarge,
 };
 const img = (k: string) => src(IMG[k]);
-const SIZE_CUT: Record<string, string> = { small: 'cut-small', private: 'cut-private', large: 'cut-large' };
+const SIZE_IMG: Record<string, { src: string; pos: string }> = { small: { src: 'small-hero', pos: '74% 40%' }, private: { src: 'private-hero', pos: '58% 30%' }, large: { src: 'large-hero', pos: '50% 30%' } };
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem]';
 const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
@@ -66,32 +66,33 @@ export function PszHero({ p }: { p: PracticeSize }) {
   const off = useMotionOff();
   const rise = (d: number) => ({ initial: off ? false : { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: ease.out, delay: d } });
   return (
-    <section className="psz-hero [padding:max(10.4rem,_11svh)_var(--gutter)_0] [@media(max-width:_1099px)]:[padding:9.6rem_2rem_0]">
-      <div className="psz-hero__panel [position:relative] [border-radius:3.2rem] [overflow:hidden] [isolation:isolate] [height:min(88svh,_96rem)] [min-height:66rem] [background:#e9e8e4] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[border-radius:2.4rem] [@media(max-width:_1099px)]:[background:transparent] [@media(max-width:_1099px)]:[overflow:visible]">
+    <section className="psz-hero [padding:max(10.4rem,_11svh)_var(--gutter)_0] [@media(max-width:_1099px)]:[padding:9.6rem_1.2rem_0]">
+      <div className="psz-hero__panel [position:relative] [border-radius:3.2rem] [overflow:hidden] [isolation:isolate] [height:min(88svh,_96rem)] [min-height:68rem] [background:#16151d] [display:flex] [align-items:flex-end] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:stretch] [@media(max-width:_1099px)]:[border-radius:2.4rem]">
         <motion.img src={img(p.hero.img)} alt={p.hero.alt} fetchPriority="high"
-          className="psz-hero__img [position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [z-index:-1] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[aspect-ratio:4_/_3] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[border-radius:2.4rem] [@media(max-width:_640px)]:[aspect-ratio:1_/_1]"
+          className="psz-hero__img [position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [z-index:-2] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[height:44rem] [@media(max-width:_640px)]:[height:30rem]"
           style={{ objectPosition: p.hero.pos }}
-          initial={off ? false : { scale: 1.06 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease: ease.out }} />
-        {/* soft light from the copy corner so the card sits on the photo, not on top of it */}
-        <span className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(20deg,_rgba(255,_255,_255,_0.5)_0%,_rgba(255,_255,_255,_0)_45%)] [@media(max-width:_1099px)]:[display:none]" aria-hidden />
+          initial={off ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: ease.out }} />
+        {/* cinematic scrim: dark from the copy side, a soft floor for the stats */}
+        <span className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(90deg,_rgba(14,_13,_24,_0.86)_0%,_rgba(14,_13,_24,_0.6)_34%,_rgba(14,_13,_24,_0.08)_64%,_rgba(14,_13,_24,_0)_100%),_linear-gradient(0deg,_rgba(14,_13,_24,_0.55)_0%,_rgba(14,_13,_24,_0)_32%)] [@media(max-width:_1099px)]:[bottom:auto] [@media(max-width:_1099px)]:[height:44rem] [@media(max-width:_1099px)]:[background:linear-gradient(180deg,_rgba(22,_21,_29,_0)_55%,_#16151d_100%)] [@media(max-width:_640px)]:[height:30rem]" aria-hidden />
 
-        <div className="psz-hero__card [position:absolute] [left:3.2rem] [bottom:3.2rem] [z-index:2] [width:min(80rem,_calc(100%_-_6.4rem))] [padding:4.8rem_4.8rem_4rem] [border-radius:2.4rem] [background:rgba(255,_255,_255,_0.92)] [box-shadow:0_3rem_8rem_-3rem_rgba(25,_37,_51,_0.28)] [display:flex] [flex-direction:column] [gap:2rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[width:min(72rem,_calc(100%_-_6.4rem))] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[padding:3.6rem] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[left:auto] [@media(max-width:_1099px)]:[bottom:auto] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[padding:3.2rem_0_0] [@media(max-width:_1099px)]:[background:none] [@media(max-width:_1099px)]:[box-shadow:none]">
-          <motion.h1 className={`${MONO} [font-size:max(1.4rem,13px)] [font-weight:500] [color:var(--purple)] [&::before]:[content:'/_']`} {...rise(0.2)}>{p.hero.h1}</motion.h1>
-          <SplitWords as="p" animateNow delay={0.3} lines={p.hero.lines} bold={p.hero.bold}
-            className="page-title [font-weight:500] [font-size:5.2rem] [line-height:1.06] [letter-spacing:-0.16rem] [color:var(--ink-3)] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:4.4rem] [@media(max-width:_1099px)]:[font-size:4.8rem] [@media(max-width:_640px)]:[font-size:3.6rem] [@media(max-width:_640px)]:[letter-spacing:-0.1rem]" />
-          <motion.p className={`${LEAD} [max-width:58rem]`} {...rise(0.6)}>{p.hero.lead}</motion.p>
-          <motion.div {...rise(0.75)}><HeroCapture source={`practice-size:${p.slug}`} /></motion.div>
+        <div className="psz-hero__row [width:100%] [display:flex] [align-items:flex-end] [justify-content:space-between] [gap:4rem] [padding:6.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[padding:4.8rem] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:stretch] [@media(max-width:_1099px)]:[padding:0.8rem_2.4rem_3.2rem]">
+          <div className="psz-hero__copy [max-width:76rem] [display:flex] [flex-direction:column] [gap:2.2rem] [color:#fff] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[max-width:66rem]">
+            <motion.h1 className={`${MONO} [font-size:max(1.4rem,13px)] [font-weight:500] [color:#cdbfff] [&::before]:[content:'/_']`} {...rise(0.2)}>{p.hero.h1}</motion.h1>
+            <SplitWords as="p" animateNow delay={0.3} lines={p.hero.lines}
+              className="page-title psz-hero__title [font-weight:500] [font-size:7.2rem] [line-height:1.02] [letter-spacing:-0.24rem] [color:#fff] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:5.6rem] [@media(max-width:_1099px)]:[font-size:4.8rem] [@media(max-width:_640px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[letter-spacing:-0.1rem]" />
+            <motion.p className="[font-size:max(1.9rem,16px)] [line-height:1.6] [color:rgba(255,_255,_255,_0.82)] [max-width:58rem]" {...rise(0.6)}>{p.hero.lead}</motion.p>
+            <motion.div className="[margin-top:0.8rem]" {...rise(0.75)}><HeroCapture source={`practice-size:${p.slug}`} /></motion.div>
+          </div>
+          <ul className="psz-hero__stats [list-style:none] [margin:0] [padding:0] [display:flex] [gap:0] [color:#fff] [flex:none] [@media(min-width:_1100px)_and_(max-width:_1399px)]:[display:none] [@media(max-width:_1099px)]:[border-top:1px_solid_rgba(255,_255,_255,_0.22)] [@media(max-width:_1099px)]:[padding-top:2rem]">
+            {p.hero.stats.map(([v, l], i) => (
+              <motion.li key={l} className="psz-hero__stat [display:flex] [flex-direction:column] [gap:0.4rem] [padding-inline:3.2rem] [border-left:1px_solid_rgba(255,_255,_255,_0.24)] [first:border-left:0] [first:padding-left:0] [width:max-content] [max-width:20rem] [@media(max-width:_1099px)]:[flex:1] [@media(max-width:_1099px)]:[padding-inline:1.6rem]"
+                initial={off ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 + i * 0.12 }}>
+                <b className="[white-space:nowrap] [font-weight:500] [font-size:4.4rem] [line-height:1] [letter-spacing:-0.12rem] [font-variant-numeric:tabular-nums] [@media(max-width:_640px)]:[font-size:2.8rem]">{v}</b>
+                <span className="[font-size:max(1.4rem,13px)] [line-height:1.35] [color:rgba(255,_255,_255,_0.72)]">{l}</span>
+              </motion.li>
+            ))}
+          </ul>
         </div>
-
-        <ul className="psz-hero__stats [position:absolute] [right:3.2rem] [bottom:3.2rem] [z-index:2] [display:flex] [flex-direction:column] [gap:1rem] [width:26rem] [@media(min-width:_1100px)_and_(max-width:_1399px)]:[display:none] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[right:auto] [@media(max-width:_1099px)]:[bottom:auto] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[display:grid] [@media(max-width:_1099px)]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_480px)]:[grid-template-columns:minmax(0,_1fr)]">
-          {p.hero.stats.map(([v, l], i) => (
-            <motion.li key={l} className="psz-hero__stat [display:flex] [flex-direction:column] [gap:0.2rem] [padding:1.6rem_2rem] [border-radius:1.8rem] [background:rgba(255,_255,_255,_0.9)] [box-shadow:0_1.6rem_4rem_-2rem_rgba(25,_37,_51,_0.3)] [@media(max-width:_1099px)]:[background:var(--panel)] [@media(max-width:_1099px)]:[box-shadow:none]"
-              initial={off ? false : { opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 + i * 0.12 }}>
-              <b className="[font-weight:600] [font-size:3.2rem] [line-height:1.1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [@media(max-width:_640px)]:[font-size:2.6rem]">{v}</b>
-              <span className="[font-size:max(1.5rem,14px)] [color:#5b5f72] [line-height:1.35]">{l}</span>
-            </motion.li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -115,12 +116,13 @@ export function PszSizes({ p }: { p: PracticeSize }) {
           return (
             <motion.div key={s.slug} role="listitem" initial={off ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.08 }}>
               <Link to={s.path} aria-current={here ? 'page' : undefined}
-                className={`psz-size [position:relative] [display:flex] [flex-direction:column] [gap:0.8rem] [height:34rem] [padding:3.2rem_3.2rem_0] [border-radius:2.4rem] [overflow:hidden] [isolation:isolate] [color:var(--ink-2)] [transition:box-shadow_0.4s,_transform_0.4s] [&:hover]:[box-shadow:0_2.4rem_5rem_-2.8rem_rgba(25,_37,_51,_0.35)] [@media(max-width:_1099px)]:[height:26rem] ${here ? '[background:linear-gradient(180deg,_#f3f0ff,_#e8e2ff)] [box-shadow:inset_0_0_0_2px_var(--purple)]' : WARM}`}>
-                <span className={`${MONO} [position:relative] [z-index:2] ${here ? '[color:var(--purple)]' : '[color:#8a8fa0]'}`}>{here ? 'You’re here' : `0${i + 1}`}</span>
-                <b className="[position:relative] [z-index:2] [font-weight:500] [font-size:3rem] [line-height:1.1] [letter-spacing:-0.06rem] [max-width:24rem] [@media(max-width:_640px)]:[font-size:2.6rem]">{s.name}</b>
-                <span className="[position:relative] [z-index:2] [font-size:max(1.6rem,15px)] [line-height:1.5] [color:#5b5f72] [max-width:24rem] [@media(max-width:_640px)]:[max-width:17rem]">{s.navLine}</span>
-                {!here && <span className="[position:relative] [z-index:2] [margin-top:auto] [margin-bottom:3rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:600] [font-size:max(1.6rem,15px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.psz-size:hover_&_svg]:[transform:translateX(0.5rem)]">See how we help <ArrowRight size={17} /></span>}
-                <img src={img(SIZE_CUT[s.slug])} alt="" loading="lazy" className={`psz-size__cut [position:absolute] [right:0] [bottom:0] [z-index:1] [width:auto] ${s.slug === 'small' ? '[height:58%] [max-width:66%]' : '[height:86%] [max-width:58%]'} [object-fit:contain] [object-position:right_bottom] [transition:transform_0.6s_cubic-bezier(.16,1,.3,1)] [.psz-size:hover_&]:[transform:translateY(-0.8rem)]`} />
+                className={`psz-size [position:relative] [display:flex] [flex-direction:column] [justify-content:flex-end] [gap:0.6rem] [height:46rem] [padding:3.2rem] [border-radius:2.4rem] [overflow:hidden] [isolation:isolate] [color:#fff] [@media(max-width:_1099px)]:[height:34rem] [@media(max-width:_640px)]:[padding:2.4rem] ${here ? '[outline:3px_solid_var(--purple)] [outline-offset:0.5rem]' : ''}`}>
+                <img src={img(SIZE_IMG[s.slug].src)} alt="" loading="lazy" className="psz-size__img [position:absolute] [inset:0] [z-index:-2] [width:100%] [height:100%] [object-fit:cover] [transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [.psz-size:hover_&]:[transform:scale(1.04)]" style={{ objectPosition: SIZE_IMG[s.slug].pos }} />
+                <span className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(180deg,_rgba(14,_13,_24,_0)_25%,_rgba(14,_13,_24,_0.55)_55%,_rgba(14,_13,_24,_0.92)_100%)]" aria-hidden />
+                <span className={`${MONO} [color:#cdbfff]`}>{here ? 'You’re here' : `0${i + 1}`}</span>
+                <b className="[font-weight:500] [font-size:3.2rem] [line-height:1.1] [letter-spacing:-0.06rem] [@media(max-width:_640px)]:[font-size:2.6rem]">{s.name}</b>
+                <span className="[font-size:max(1.6rem,15px)] [line-height:1.5] [color:rgba(255,_255,_255,_0.8)] [max-width:34rem]">{s.navLine}</span>
+                {!here && <span className="[margin-top:0.6rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.6rem,15px)] [color:#fff] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.psz-size:hover_&_svg]:[transform:translateX(0.5rem)]">See how we help <ArrowRight size={17} /></span>}
               </Link>
             </motion.div>
           );
@@ -166,10 +168,7 @@ export function PszRail() {
           ))}
         </ol>
       </nav>
-      <div className="psz-rail__card [border-radius:2rem] [overflow:hidden] [border:1px_solid_#ece9e3] [background:#fff]">
-        <div className={`[position:relative] [height:15rem] [overflow:hidden] ${WARM}`}>
-          <img src={img('cut-lead')} alt="" loading="lazy" className="[position:absolute] [left:50%] [bottom:-3rem] [translate:-50%_0] [height:105%] [width:auto] [max-width:none]" />
-        </div>
+      <div className="psz-rail__card [border-radius:2rem] [overflow:hidden] [background:var(--panel)]">
         <div className="[display:flex] [flex-direction:column] [gap:0.8rem] [padding:1.8rem_2rem_2rem]">
           <b className="[font-weight:500] [font-size:max(1.9rem,16px)] [line-height:1.2] [color:var(--ink-2)]">Talk to a billing lead</b>
           <span className="[font-size:max(1.4rem,13px)] [line-height:1.45] [color:#5b5f72]">A real person, in your time zone.</span>
@@ -239,9 +238,9 @@ export function PszChanges({ p }: { p: PracticeSize }) {
         </div>
         <ol className="psz-chg__pairs [list-style:none] [padding:0] [margin:0] [display:flex] [flex-direction:column] [gap:1.6rem]">
           {p.changes.pairs.map((pr, i) => (
-            <motion.li key={i} className="psz-pair [border-radius:2.4rem] [border:1px_solid_#ece8f4] [background:#fff] [overflow:hidden]"
+            <motion.li key={i} className="psz-pair [border-top:1px_solid_#e6e3ec] [padding-top:0.8rem]"
               initial={off ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.06 }}>
-              <div className="[display:grid] [grid-template-columns:minmax(0,_1fr)_16rem] [gap:2rem] [padding:2.8rem_3.2rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[padding:2.4rem]">
+              <div className="[display:grid] [grid-template-columns:minmax(0,_1fr)_16rem] [gap:2rem] [padding:2.4rem_3.2rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[padding:2.4rem_0]">
                 <div className="[display:flex] [flex-direction:column] [gap:0.8rem]">
                   <span className={`${MONO} [color:#8a8fa0]`}>0{i + 1} · The problem</span>
                   <p className="[font-size:max(1.7rem,15px)] [line-height:1.55] [color:#5b5f72]">{pr.problem}</p>
@@ -251,7 +250,7 @@ export function PszChanges({ p }: { p: PracticeSize }) {
                   <span className="[margin-top:0.6rem] [font-size:max(1.4rem,13px)] [line-height:1.35] [color:#6b6f7c]">{pr.stat[1]}</span>
                 </div>
               </div>
-              <div className="[display:flex] [gap:1.4rem] [align-items:flex-start] [padding:2.4rem_3.2rem] [background:var(--panel)] [border-top:1px_solid_#ece8f4] [@media(max-width:_640px)]:[padding:2rem_2.4rem]">
+              <div className="[display:flex] [gap:1.4rem] [align-items:flex-start] [margin:0_3.2rem_2.8rem] [padding:2rem_2.4rem] [border-radius:1.6rem] [background:var(--panel)] [@media(max-width:_640px)]:[margin:0_0_2.4rem]">
                 <span className="[flex:none] [display:grid] [place-items:center] [width:2.8rem] [height:2.8rem] [border-radius:50%] [background:var(--purple)] [color:#fff] [margin-top:0.1rem]" aria-hidden><Check size={15} strokeWidth={3} /></span>
                 <p className="[font-size:max(1.7rem,15px)] [line-height:1.55] [color:var(--ink-2)] [font-weight:500]"><span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0_0_0_0)]">What we do: </span>{pr.fix}</p>
               </div>
@@ -278,7 +277,6 @@ export function PszServices({ p }: { p: PracticeSize }) {
           <p className={LEAD}>{p.services.lead}</p>
         </div>
         <div className="[position:relative] [margin-top:4.8rem]">
-        <img src={img(p.services.cut)} alt="" loading="lazy" className="psz-svc__cut [position:absolute] [right:3rem] [bottom:calc(100%_-_6rem)] [height:40rem] [width:auto] [max-width:40%] [object-fit:contain] [object-position:right_bottom] [z-index:0] [pointer-events:none] [@media(max-width:_1399px)]:[display:none]" />
         <ul className="psz-svc__grid [position:relative] [z-index:1] [list-style:none] [padding:0] [margin:0] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem] [@media(max-width:_1399px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
           {p.services.core.map((s, i) => {
             const Icon = (icons as Record<string, LucideIcon>)[s.icon] ?? Check;

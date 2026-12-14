@@ -18,9 +18,9 @@ import { u, go } from '../router';
 let closeAll = () => {};
 import { ease } from '../motion';
 import { useDialogFocus } from '../components/A11y';
-import cutSmall from '../assets/ps/cut-small.webp';
-import cutPrivate from '../assets/ps/cut-private.webp';
-import cutLarge from '../assets/ps/cut-large.webp';
+import cutSmall from '../assets/ps/small-hero.webp';
+import cutPrivate from '../assets/ps/private-hero.webp';
+import cutLarge from '../assets/ps/large-hero.webp';
 
 const Chevron = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden><path d="m8 10 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -132,9 +132,9 @@ function StatesMenu() {
 
 function InsightsMenu() {
   const sizes = [
-    { href: u('/medical-billing-for-small-practices'), wide: true, img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
-    { href: u('/private-practice-billing-services'), wide: false, img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
-    { href: u('/medical-billing-for-large-practices'), wide: false, img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
+    { href: u('/medical-billing-for-small-practices'), pos: '74% 40%', img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
+    { href: u('/private-practice-billing-services'), pos: '58% 30%', img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
+    { href: u('/medical-billing-for-large-practices'), pos: '50% 30%', img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
   ];
   const res = [
     { href: u('/case-studies'), icon: <BarChart3 />, title: 'Case Studies', body: 'Before-and-after numbers from practices that switched.' },
@@ -145,11 +145,10 @@ function InsightsMenu() {
     <motion.div className="dd__insights [display:grid] [gap:2.4rem] [padding:2.4rem] [grid-template-columns:minmax(0,_1fr)_30rem] [width:112rem]" variants={list} initial="hidden" animate="show">
       <div className="dd__sizes [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem]">
         {sizes.map((c) => (
-          <motion.a key={c.title} href={c.href} variants={itemV} onClick={() => closeAll()} className="dd__size [position:relative] [display:flex] [flex-direction:column] [gap:0.6rem] [min-height:30rem] [padding:2.2rem_2.2rem_0] [border-radius:1.8rem] [background:linear-gradient(180deg,_#f6f5f2,_#ecebe6)] [color:var(--ink-2)] [overflow:hidden] [isolation:isolate] [&:hover]:[background:linear-gradient(180deg,_#f3f1ff,_#e9e4ff)] [transition:background_0.3s]">
-            <b className="[position:relative] [z-index:2] [font-weight:500] [font-size:2.2rem] [line-height:1.15] [max-width:16rem]">{c.title}</b>
-            <span className="[position:relative] [z-index:2] [font-size:max(1.4rem,13px)] [line-height:1.45] [color:#5b5f72] [max-width:15rem]">{c.body}</span>
-            <span className="[position:relative] [z-index:2] [margin-top:auto] [margin-bottom:2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:600] [font-size:max(1.5rem,14px)] [color:var(--purple)] [&_svg]:[width:1.6rem] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.dd\_\_size:hover_&_svg]:[transform:translateX(0.5rem)]">Explore <ArrowRight /></span>
-            <img src={c.img} alt="" className={`[position:absolute] [right:-1rem] [bottom:0] [z-index:1] [width:auto] ${c.wide ? '[height:52%] [max-width:86%]' : '[height:82%] [max-width:62%]'} [object-fit:contain] [object-position:right_bottom] [transition:transform_0.6s_cubic-bezier(.16,1,.3,1)] [.dd\_\_size:hover_&]:[transform:translateY(-0.6rem)]`} loading="lazy" />
+          <motion.a key={c.title} href={c.href} variants={itemV} onClick={() => closeAll()} className="dd__size [display:flex] [flex-direction:column] [gap:0.6rem] [padding:1rem_1rem_2rem] [border-radius:1.8rem] [color:var(--ink-2)] [transition:background_0.3s] [&:hover]:[background:#f7f5ff]">
+            <span className="[display:block] [height:15rem] [border-radius:1.2rem] [overflow:hidden] [margin-bottom:0.8rem]"><img src={c.img} alt="" loading="lazy" className="[width:100%] [height:100%] [object-fit:cover] [transition:transform_0.8s_cubic-bezier(.16,1,.3,1)] [.dd\_\_size:hover_&]:[transform:scale(1.05)]" style={{ objectPosition: c.pos }} /></span>
+            <b className="[padding-inline:0.6rem] [font-weight:500] [font-size:max(2rem,17px)] [line-height:1.2]">{c.title}</b>
+            <span className="[padding-inline:0.6rem] [font-size:max(1.4rem,13px)] [line-height:1.45] [color:#5b5f72]">{c.body}</span>
           </motion.a>
         ))}
       </div>
