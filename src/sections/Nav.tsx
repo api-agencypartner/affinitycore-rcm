@@ -10,8 +10,10 @@ import { SERVICES as SVC_DATA } from '../data/services';
 import { SPECIALTIES as SP_ALL } from '../data/specialties';
 import { SearchButton } from '../components/Search';
 import { StateFlag } from '../components/StateFlag';
-import { STATES as STATE_DATA, FEATURED as STATE_FEATURED, SHOW_STATES } from '../data/states';
-const STATE_TOP = STATE_FEATURED.map((slug) => STATE_DATA.find((x) => x.slug === slug)!);
+import { STATES as STATE_DATA, SHOW_STATES } from '../data/states';
+/** States menu: the 10 largest markets, in this order (Dec 2026). */
+const NAV_STATES = ['california', 'texas', 'florida', 'new-york', 'pennsylvania', 'illinois', 'ohio', 'georgia', 'north-carolina', 'michigan'];
+const STATE_TOP = NAV_STATES.map((slug) => STATE_DATA.find((x) => x.slug === slug)!);
 import { u, go } from '../router';
 
 // lets menu links close the panel after navigating
