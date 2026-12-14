@@ -18,6 +18,9 @@ import { u, go } from '../router';
 let closeAll = () => {};
 import { ease } from '../motion';
 import { useDialogFocus } from '../components/A11y';
+import cutSmall from '../assets/ps/cut-small.webp';
+import cutPrivate from '../assets/ps/cut-private.webp';
+import cutLarge from '../assets/ps/cut-large.webp';
 
 const Chevron = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden><path d="m8 10 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -128,22 +131,37 @@ function StatesMenu() {
 }
 
 function InsightsMenu() {
-  const cards = [
-    { href: u('/case-studies'), icon: <BarChart3 />, kicker: 'Proof', title: 'Case Studies', body: 'Before-and-after numbers from practices that switched to AffinityCore.' },
-    { href: u('/blog'), icon: <BookOpen />, kicker: 'Learn', title: 'Blog', body: 'Plain-English guides on denials, coding updates and getting paid faster.' },
-    { href: u('/about'), icon: <Users />, kicker: 'Company', title: 'About us', body: 'Who we are, how we work, and the team that will run your billing.' },
+  const sizes = [
+    { href: u('/small-practices'), wide: true, img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
+    { href: u('/private-practices'), wide: false, img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
+    { href: u('/large-practices'), wide: false, img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
+  ];
+  const res = [
+    { href: u('/case-studies'), icon: <BarChart3 />, title: 'Case Studies', body: 'Before-and-after numbers from practices that switched.' },
+    { href: u('/blog'), icon: <BookOpen />, title: 'Blog', body: 'Plain-English guides on denials, coding and getting paid.' },
+    { href: u('/about'), icon: <Users />, title: 'About us', body: 'Who we are and the team that runs your billing.' },
   ];
   return (
-    <motion.div className="dd__insights [display:grid] [gap:1.2rem] [padding:2.4rem] [grid-template-columns:repeat(3,_1fr)] [width:96rem]" variants={list} initial="hidden" animate="show">
-      {cards.map((c) => (
-        <motion.a key={c.title} href={c.href} className="dd__insight [display:flex] [flex-direction:column] [gap:1rem] [padding:2.4rem] [border-radius:1.8rem] [background:#f7f5ff] [color:var(--ink-2)] [transition:background_0.3s] [&_b]:[font-weight:500] [&_b]:[font-size:2.4rem] [&>span:nth-of-type(3)]:[font-size:max(1.6rem,15px)] [&>span:nth-of-type(3)]:[line-height:1.5] [&>span:nth-of-type(3)]:[color:#5b5f72] [&:hover]:[background:#efeaff]" variants={itemV} onClick={() => closeAll()}>
-          <span className="dd__icon [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] [background:#f1edff] [color:var(--purple)] [display:grid] [place-items:center] [flex-shrink:0] [transition:background_0.3s,_color_0.3s] [&_svg]:[width:2.2rem] [&_svg]:[height:2.2rem] [&_svg]:[stroke-width:1.7] [.dd\_\_svc:hover_&]:[background:var(--purple)] [.dd\_\_svc:hover_&]:[color:#fff] [.dd\_\_spec:hover_&]:[background:var(--purple)] [.dd\_\_spec:hover_&]:[color:#fff] [.dd\_\_insight_&]:[margin-bottom:0.8rem] [.dd\_\_insight:hover_&]:[background:var(--purple)] [.dd\_\_insight:hover_&]:[color:#fff]">{c.icon}</span>
-          <span className="dd__feature-kicker [font-family:var(--f-mono)] [font-size:max(1.3rem,13px)] [letter-spacing:0.08em] [text-transform:uppercase] [opacity:0.8] [.dd\_\_insight_&]:[color:var(--purple)]">{c.kicker}</span>
-          <b>{c.title}</b>
-          <span>{c.body}</span>
-          <span className="dd__feature-link [margin-top:auto] [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:600] [font-size:max(1.7rem,15px)] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.dd\_\_feature:hover_&_svg]:[transform:translateX(0.6rem)] [.dd\_\_insight_&]:[color:var(--purple)] [.dd\_\_insight_&]:[margin-top:0.8rem]">Explore <ArrowRight /></span>
-        </motion.a>
-      ))}
+    <motion.div className="dd__insights [display:grid] [gap:2.4rem] [padding:2.4rem] [grid-template-columns:minmax(0,_1fr)_30rem] [width:112rem]" variants={list} initial="hidden" animate="show">
+      <div className="dd__sizes [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem]">
+        {sizes.map((c) => (
+          <motion.a key={c.title} href={c.href} variants={itemV} onClick={() => closeAll()} className="dd__size [position:relative] [display:flex] [flex-direction:column] [gap:0.6rem] [min-height:30rem] [padding:2.2rem_2.2rem_0] [border-radius:1.8rem] [background:linear-gradient(180deg,_#f6f5f2,_#ecebe6)] [color:var(--ink-2)] [overflow:hidden] [isolation:isolate] [&:hover]:[background:linear-gradient(180deg,_#f3f1ff,_#e9e4ff)] [transition:background_0.3s]">
+            <b className="[position:relative] [z-index:2] [font-weight:500] [font-size:2.2rem] [line-height:1.15] [max-width:16rem]">{c.title}</b>
+            <span className="[position:relative] [z-index:2] [font-size:max(1.4rem,13px)] [line-height:1.45] [color:#5b5f72] [max-width:15rem]">{c.body}</span>
+            <span className="[position:relative] [z-index:2] [margin-top:auto] [margin-bottom:2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:600] [font-size:max(1.5rem,14px)] [color:var(--purple)] [&_svg]:[width:1.6rem] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.dd\_\_size:hover_&_svg]:[transform:translateX(0.5rem)]">Explore <ArrowRight /></span>
+            <img src={c.img} alt="" className={`[position:absolute] [right:-1rem] [bottom:0] [z-index:1] [width:auto] ${c.wide ? '[height:52%] [max-width:86%]' : '[height:82%] [max-width:62%]'} [object-fit:contain] [object-position:right_bottom] [transition:transform_0.6s_cubic-bezier(.16,1,.3,1)] [.dd\_\_size:hover_&]:[transform:translateY(-0.6rem)]`} loading="lazy" />
+          </motion.a>
+        ))}
+      </div>
+      <div className="dd__res [display:flex] [flex-direction:column] [gap:0.4rem] [padding-left:2.4rem] [border-left:1px_solid_#ece8fa]">
+        <p className="[font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [letter-spacing:0.08em] [text-transform:uppercase] [color:#8a8fa0] [margin:0.4rem_0_0.8rem_1.2rem]">Resources</p>
+        {res.map((c) => (
+          <motion.a key={c.title} href={c.href} variants={itemV} onClick={() => closeAll()} className="dd__insight [display:flex] [gap:1.2rem] [align-items:flex-start] [padding:1.2rem] [border-radius:1.4rem] [color:var(--ink-2)] [transition:background_0.3s] [&:hover]:[background:#f7f5ff]">
+            <span className="dd__icon dd__icon--sm [background:#f1edff] [color:var(--purple)] [display:grid] [place-items:center] [flex-shrink:0] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [transition:background_0.3s,_color_0.3s] [&_svg]:[width:1.9rem] [&_svg]:[height:1.9rem] [&_svg]:[stroke-width:1.7] [.dd\_\_insight:hover_&]:[background:var(--purple)] [.dd\_\_insight:hover_&]:[color:#fff]">{c.icon}</span>
+            <span className="[display:flex] [flex-direction:column] [gap:0.2rem]"><b className="[font-weight:500] [font-size:max(1.7rem,15px)]">{c.title}</b><span className="[font-size:max(1.4rem,13px)] [line-height:1.45] [color:#6b6f7c]">{c.body}</span></span>
+          </motion.a>
+        ))}
+      </div>
     </motion.div>
   );
 }
@@ -162,7 +180,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
     { id: 'services', label: 'Services', all: [u('/services'), `View all ${SVC_DATA.length} services`], links: SVC_DATA.map((x) => [u(`/services/${x.slug}`), x.name]) },
     { id: 'specialties', label: 'Specialties', all: [u('/specialties'), `View all ${SP_ALL.length} specialties`], links: SP_ALL.filter((x) => x.page && !x.parent).map((x) => [u(`/specialties/${x.slug}`), x.name]) },
     ...(SHOW_STATES ? [{ id: 'states', label: 'States', all: [u('/states'), 'All 50 states'] as [string, string], links: STATE_TOP.map((x) => [u(`/states/${x.slug}`), x.name] as [string, string]) }] : []),
-    { id: 'company', label: 'Insights & company', links: [[u('/case-studies'), 'Case Studies'], [u('/blog'), 'Blog'], [u('/about'), 'About us'], [u('/careers'), 'Careers'], [u('/contact'), 'Contact']] },
+    { id: 'company', label: 'Who we help', links: [[u('/small-practices'), 'Small practices'], [u('/private-practices'), 'Private practices'], [u('/large-practices'), 'Large practices & groups'], [u('/case-studies'), 'Case Studies'], [u('/blog'), 'Blog'], [u('/about'), 'About us'], [u('/careers'), 'Careers'], [u('/contact'), 'Contact']] },
   ];
   useEffect(() => {
     const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
@@ -270,7 +288,7 @@ export function Nav({ show }: { show: boolean }) {
             <motion.li key={m} variants={item}>
               <button ref={(el) => { trigRefs.current[m] = el; }} className={String.raw`nav__trigger [display:flex] [align-items:center] [gap:0.8rem] [line-height:6rem] [color:#000] [position:relative] [font-size:max(2rem,16px)] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[left:0] [&::after]:[right:3.2rem] [&::after]:[bottom:1.2rem] [&::after]:[height:1px] [&::after]:[background:currentColor] [&::after]:[transform:scaleX(0)] [&::after]:[transform-origin:right] [&::after]:[transition:transform_0.5s_cubic-bezier(.16,_1,_.3,_1)] [a&::after]:[right:0] [&:hover::after]:[transform:scaleX(1)] [&:hover::after]:[transform-origin:left] [&.is-open::after]:[transform:scaleX(1)] [&.is-open::after]:[transform-origin:left] [&.is-open]:[color:var(--purple)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:4px]! [&:focus-visible]:[border-radius:0.6rem] ${open === m ? 'is-open' : ''}`} aria-expanded={open === m} aria-haspopup="true"
                 onPointerDown={(e) => { touchMode.current = e.pointerType !== 'mouse'; touchTap.current = touchMode.current ? (open === m ? 'open' : 'closed') : null; }} onMouseEnter={() => openMenu(m)} onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(m); setTimeout(() => ddRef.current?.querySelector<HTMLElement>('a, button')?.focus(), 60); } }} onClick={() => { if (touchTap.current === 'closed') { touchTap.current = null; setOpen(m); return; } touchTap.current = null; if (m === 'services' || m === 'specialties' || m === 'states') { go(`/${m}`); setOpen(null); } else setOpen(open === m ? null : m); }}>
-                {m === 'services' ? 'Services' : m === 'specialties' ? 'Specialties' : m === 'states' ? <><UsFlag className="nav__flag [width:1.9rem] [margin-right:-0.3rem] [.mm\_\_lab_&]:[margin-right:0.6rem]" />States</> : 'Insights'}
+                {m === 'services' ? 'Services' : m === 'specialties' ? 'Specialties' : m === 'states' ? <><UsFlag className="nav__flag [width:1.9rem] [margin-right:-0.3rem] [.mm\_\_lab_&]:[margin-right:0.6rem]" />States</> : 'Who we help'}
                 <motion.span animate={{ rotate: open === m ? 180 : 0 }} transition={{ duration: 0.4, ease: ease.out }} style={{ display: 'grid' }}><Chevron /></motion.span>
               </button>
             </motion.li>

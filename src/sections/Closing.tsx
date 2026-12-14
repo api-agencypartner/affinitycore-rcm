@@ -116,7 +116,7 @@ export function CTA({ eyebrow = '/ Ready when you are', lines = ['Your focus: be
 // [left, top, width] — tops from Figma; bars run past the bottom edge and are clipped
 const BARS: [number, number, number][] = [[55, 296, 259], [313, 240, 259], [572, 149, 258], [830, 1, 258], [1088, 149, 258], [1346, 240, 259], [1605, 296, 259]];
 const COLS = [
-  ['Company', ['About Us', 'Careers', 'Case Studies', 'Blog', 'Contact']],
+  ['Company', ['Small Practices', 'Private Practices', 'Large Practices', 'About Us', 'Careers', 'Case Studies', 'Blog', 'Contact']],
   /* five links per column, then a View all link to the hub */
   ['Services', ['Revenue Cycle Management', 'Medical Billing', 'Medical Coding', 'Denial Management', 'Credentialing', 'View all services']],
   ['Specialties', ['Internal Medicine', 'Cardiology', 'Mental Health', 'Orthopedics', 'Radiology', 'View all specialties']],
@@ -132,7 +132,7 @@ const FOOT_LINKS: Record<string, string> = {
   'Internal Medicine': u('/specialties/internal-medicine'), 'Cardiology': u('/specialties/cardiology'), 'Mental Health': u('/specialties/mental-health'),
   'Urgent Care': u('/specialties/urgent-care'), 'Orthopedics': u('/specialties/orthopedics'), 'Radiology': u('/specialties/radiology'),
   'FAQs': '#faq', 'Case Studies': u('/case-studies'), 'Blog': u('/blog'), 'Contact': u('/contact'), 'Free assessment': u('/contact'),
-  'About Us': u('/about'), 'Careers': u('/careers'),
+  'About Us': u('/about'), 'Small Practices': u('/small-practices'), 'Private Practices': u('/private-practices'), 'Large Practices': u('/large-practices'), 'Careers': u('/careers'),
   'Texas': u('/states/texas'), 'Florida': u('/states/florida'), 'California': u('/states/california'), 'New York': u('/states/new-york'), 'Pennsylvania': u('/states/pennsylvania'), 'Illinois': u('/states/illinois'),
 };
 const footHref = (l: string) => FOOT_LINKS[l] ?? '#';
