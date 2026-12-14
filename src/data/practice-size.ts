@@ -17,7 +17,7 @@ export type PracticeSize = {
   name: string; // menu + switcher label
   navLine: string;
   seo: { title: string; description: string };
-  hero: { eyebrow: string; lines: string[]; bold: string[]; lead: string; img: string; alt: string; pos: string; stats: [string, string][] };
+  hero: { h1: string; eyebrow: string; lines: string[]; bold: string[]; lead: string; img: string; alt: string; pos: string; stats: [string, string][] };
   summary: string;
   symptoms: { lines: string[]; lead: string; items: string[]; hit: string };
   changes: { lines: string[]; lead: string; img: string; alt: string; pairs: PsPair[] };
@@ -39,22 +39,23 @@ export const SIZES: PracticeSize[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: 'small',
-    path: '/small-practices/',
+    path: '/medical-billing-for-small-practices/',
     name: 'Small practices',
     navLine: '1–5 providers. Billing that keeps going when one person is out.',
     seo: {
-      title: 'Medical Billing for Small Practices | AffinityCore',
-      description: 'Medical billing for practices with 1 to 5 providers: claims, denials and follow-up handled by a U.S.-based team, priced as a share of what we collect.',
+      title: 'Medical Billing Services for Small Practices | AffinityCore',
+      description: 'Medical billing services for small practices and solo providers: claims out in 24 hours, denials and A/R follow-up handled, priced as a share of collections.',
     },
     hero: {
+      h1: 'Medical billing services for small practices',
       eyebrow: '/ Small practices',
       lines: ['Your billing shouldn’t', 'depend on one person.'],
       bold: ['one', 'person.'],
       lead: 'We run claims, denials and payment follow-up for practices with 1 to 5 providers, so a sick day, a vacation or a resignation never stops your cash flow.',
-      img: 'small-hero', alt: 'Office manager at the front desk of a small medical practice', pos: '72% 40%',
+      img: 'small-hero', alt: 'Office manager at the front desk of a small medical practice that outsources medical billing', pos: '72% 40%',
       stats: [['24h', 'claims out after the visit'], ['97%', 'clean-claim rate'], ['29 days', 'average days in A/R']],
     },
-    summary: 'AffinityCore handles medical billing for small practices with 1 to 5 providers. A U.S.-based team submits claims within 24 hours, works every denial, posts payments and follows up on unpaid claims. You keep your EHR and your staff, get one monthly report, and pay a share of what we collect.',
+    summary: 'AffinityCore provides medical billing services for small practices and solo providers with 1 to 5 providers. A U.S.-based team submits claims within 24 hours, works every denial, posts payments and follows up on unpaid claims. You keep your EHR and your staff, get one monthly report, and pay a share of what we collect.',
     symptoms: {
       lines: ['Sound familiar?'],
       lead: 'Tick what’s true for your practice this month. Most small practices we talk to tick three or more.',
@@ -69,7 +70,7 @@ export const SIZES: PracticeSize[] = [
       hit: 'That’s what we fix first. Send us a month of claims and we’ll show you every line we’d change.',
     },
     changes: {
-      lines: ['What’s different', 'at your size.'],
+      lines: ['Why small practices struggle', 'with in-house billing.'],
       lead: 'A small practice runs on the same billing rules as a 50-provider group, with a fraction of the people. Three things hurt most.',
       img: 'small-reception', alt: 'Reception desk of a small clinic with a doctor at the computer',
       pairs: [
@@ -79,8 +80,8 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     services: {
-      lines: ['Everything a small practice', 'needs, nothing it doesn’t.'],
-      lead: 'Start with the full cycle or just the parts that hurt. Most small practices begin with billing and denials, then hand over the rest once they see the first month.',
+      lines: ['What our medical billing services', 'for small practices include.'],
+      lead: 'Eligibility checks, coding, claim submission, denial management, A/R follow-up, payment posting and credentialing. Start with the full cycle or just the parts that hurt. Most small practices begin with billing and denials, then hand over the rest once they see the first month.',
       cut: 'cut-small',
       core: [
         { icon: 'Send', slug: 'medical-billing', title: 'Claims out in 24 hours', body: 'Every visit scrubbed against payer rules and submitted the next business day.' },
@@ -94,7 +95,7 @@ export const SIZES: PracticeSize[] = [
     },
     midCta: { title: 'See what your last month should have paid.', body: 'Send us 30 days of claims. Within a week you get a line-by-line review of what was missed, denied or underpaid. Free, no contract.' },
     switch: {
-      lines: ['Switching takes', 'about 30 days.'],
+      lines: ['Switching billing companies', 'takes about 30 days.'],
       lead: 'You don’t stop seeing patients and you don’t change your EHR. We work in your system with our own logins.',
       steps: [
         { when: 'Week 1', title: 'We look at last month', body: 'We review 30 days of claims, your payer mix and your open A/R, then agree the targets we’ll report against.', out: 'Claims review delivered' },
@@ -104,7 +105,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     proof: {
-      lines: ['A three-provider clinic,', 'four months in.'],
+      lines: ['Results small practices get', 'with outsourced billing.'],
       name: 'Northside Family Clinic', kind: 'Family medicine · 3 providers · Texas',
       story: 'Their office manager was billing between check-ins. Claims went out twice a week and denials were mostly written off. We took over in March. By July claims went out daily, the denial backlog was cleared and A/R had dropped below 30 days.',
       metrics: [['−18', 'days in A/R'], ['+14%', 'monthly collections'], ['$31K', 'recovered from old A/R']],
@@ -112,8 +113,8 @@ export const SIZES: PracticeSize[] = [
       img: 'phone-small', alt: 'Monthly billing report for a small clinic on a phone',
     },
     compare: {
-      eyebrow: '/ A part-time biller or AffinityCore',
-      lines: ['One biller in-house', 'or a team with us.'],
+      eyebrow: '/ In-house vs outsourced medical billing',
+      lines: ['In-house or outsourced billing', 'for a small practice.'],
       lead: 'Both can work. The difference shows the week your biller is out, a payer changes a rule, or A/R starts to age.',
       sideA: 'One biller in-house', sideB: 'With AffinityCore',
       rows: [
@@ -130,7 +131,7 @@ export const SIZES: PracticeSize[] = [
       },
     },
     guide: {
-      lines: ['How to choose a billing', 'partner for a small practice.'],
+      lines: ['How to choose a medical billing', 'company for a small practice.'],
       lead: 'A short guide for owners and office managers who are weighing in-house billing against outsourcing. Read it whether or not you choose us.',
       sections: [
         { h: 'When outsourcing makes sense', p: ['If one person does billing as part of another job, if claims go out less than daily, or if more than 1 in 10 claims comes back denied, an outside team will usually pay for itself. The tipping point for most practices is the first time a biller leaves and nobody else knows the payer portals.'], more: ['Outsourcing is less likely to pay off if you already have a dedicated, experienced biller, a denial rate under 5% and days in A/R under 35. In that case, an audit is a better first step than a switch.'] },
@@ -142,16 +143,20 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     faqs: [
+      ['What do medical billing services for small practices include?', 'Eligibility verification, coding and charge capture, claim submission within 24 hours, denial management, A/R follow-up, payment posting, patient balance billing, credentialing and a monthly report. You can hand over the full revenue cycle or start with one part.'],
+      ['Is outsourcing medical billing worth it for a small practice?', 'Usually, if one person does billing alongside other work, claims go out less than daily, or more than 1 in 10 claims is denied. Outsourcing replaces a $57,000–$68,000 salary with a share of collections, and adds a team that covers denials and A/R. If you already have a dedicated biller and strong numbers, start with an audit instead.'],
       ['How small is too small for AffinityCore?', 'We work with solo providers and practices up to 5 providers. If you see patients and bill insurance, we can help. Most of our small-practice clients bill between 200 and 1,500 claims a month.'],
-      ['How much does medical billing cost for a small practice?', 'We charge a share of what we collect, typically 4–7% for small practices, depending on your specialty, volume and the services you hand over. There’s no setup fee. You get a written quote after the free claims review.'],
+      ['How much does medical billing cost for a small practice?', 'Most medical billing companies charge 4–9% of collections for small practices. We charge a share of net collections, not gross charges, typically 4–7% for small practices, depending on your specialty, volume and the services you hand over. There’s no setup fee. You get a written quote after the free claims review.'],
       ['Do I have to change my EHR or practice management system?', 'No. We work inside the system you already use, including athenahealth, eClinicalWorks, AdvancedMD, Tebra, DrChrono and NextGen, with our own logins.'],
       ['How long does it take to switch?', 'About 30 days. We review your claims in week 1, set up access in week 2, and take over new claims from week 3. Your old A/R is worked from week 4.'],
       ['What happens to claims my current biller left behind?', 'We work the backlog oldest and largest first, including claims your previous biller didn’t finish, as long as they’re still within the payer’s filing limit.'],
       ['Who will I talk to?', 'One billing lead who knows your practice, backed by two more billers on your account. You’ll have their direct email and phone number, in your time zone.'],
+      ['Will our cash flow dip while we switch?', 'It shouldn’t. We take over new claims from week 3 and work your existing A/R in parallel, so payments keep coming in while old claims are recovered.'],
+      ['Do you work with small practices in any specialty?', 'Yes. We bill for family medicine, primary care, internal medicine, behavioral health, pain management, physical therapy, urgent care and more than 60 other specialties, each with its own payer rules.'],
       ['Is my patient data safe?', 'Yes. We’re HIPAA compliant, sign a business associate agreement with every client, and access your systems only with named, audited logins.'],
       ['Can I start with just denials or A/R?', 'Yes. Many small practices start with denial management or old A/R, then hand over full billing once they see the results.'],
     ],
-    faqLines: ['Questions small practices', 'ask before switching.'],
+    faqLines: ['Medical billing for', 'small practices: FAQs.'],
     cta: { eyebrow: '/ Ready when you are', lines: ['Keep seeing patients.', 'We’ll keep the claims moving.'] },
     monthly: 60000,
   },
@@ -161,14 +166,15 @@ export const SIZES: PracticeSize[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: 'private',
-    path: '/private-practices/',
+    path: '/private-practice-billing-services/',
     name: 'Private practices',
     navLine: 'Independent and physician-owned. Stay in control, get paid like a group.',
     seo: {
-      title: 'Medical Billing for Private Practices | AffinityCore',
-      description: 'Billing and revenue cycle management for independent, physician-owned practices: a named billing lead, every claim visible, no long contract.',
+      title: 'Private Practice Billing Services | AffinityCore',
+      description: 'Private practice billing services for independent physicians: a named billing lead, every claim visible, underpayments recovered and no long contract.',
     },
     hero: {
+      h1: 'Private practice billing services',
       eyebrow: '/ Private practices',
       lines: ['Stay independent.', 'Get paid like a large group.'],
       bold: ['large', 'group.'],
@@ -176,7 +182,7 @@ export const SIZES: PracticeSize[] = [
       img: 'private-hero', alt: 'Physician who owns her practice, standing at her desk', pos: '60% 30%',
       stats: [['96%', 'first-pass claims'], ['31 days', 'average days in A/R'], ['60 days', 'notice to leave, any time']],
     },
-    summary: 'AffinityCore runs billing and revenue cycle management for independent, physician-owned practices, usually 3 to 15 providers. You get a named billing lead, read access to every claim, a monthly owner report and payer follow-up that larger groups have in-house, without a long contract or a change of EHR.',
+    summary: 'AffinityCore provides private practice billing services and revenue cycle management for independent, physician-owned practices, usually 3 to 15 providers. You get a named billing lead, read access to every claim, a monthly owner report and payer follow-up that larger groups have in-house, without a long contract or a change of EHR.',
     symptoms: {
       lines: ['Sound familiar?'],
       lead: 'Tick what’s true for your practice. If you tick three or more, you’re leaving money on the table.',
@@ -201,8 +207,8 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     services: {
-      lines: ['The full revenue cycle,', 'run for an owner.'],
-      lead: 'Hand over the full cycle or the parts you choose. Either way, you keep the reports, the data and the final say.',
+      lines: ['Medical billing for private', 'practices, run for an owner.'],
+      lead: 'Private practice medical billing covers coding, claims, payment posting, denials, A/R and credentialing. Hand over the full cycle or the parts you choose. Either way, you keep the reports, the data and the final say.',
       cut: 'cut-tablet',
       core: [
         { icon: 'Workflow', slug: 'revenue-cycle-management', title: 'Full revenue cycle', body: 'Eligibility to final payment, run by one accountable team.' },
@@ -216,7 +222,7 @@ export const SIZES: PracticeSize[] = [
     },
     midCta: { title: 'Find out what your payers are really paying you.', body: 'Send us 30 days of remittances. We’ll check every line against your contracted rates and show you the gaps. Free, and the report is yours to keep.' },
     switch: {
-      lines: ['A switch you stay', 'in charge of.'],
+      lines: ['Switching billing companies', 'without losing control.'],
       lead: 'You approve each step. Your staff keep their jobs and we take the billing off their plate.',
       steps: [
         { when: 'Week 1', title: 'Review and targets', body: 'We review 30 days of claims and remittances, then agree the targets for A/R, denials and collections with you.', out: 'Targets signed off' },
@@ -226,7 +232,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     proof: {
-      lines: ['An eight-provider practice', 'that chose to stay independent.'],
+      lines: ['An independent practice', 'that chose to stay that way.'],
       name: 'Lakeview Internal Medicine', kind: 'Internal medicine · 8 providers · Illinois',
       story: 'Lakeview had an offer from a hospital system on the table. Before deciding, the owners wanted to see what their practice could earn with the back office running properly. Six months later collections were up 11%, underpayments were being recovered every month, and they turned the offer down.',
       metrics: [['+11%', 'collections in 6 months'], ['$95K', 'underpayments recovered in year one'], ['31 days', 'in A/R, down from 46']],
@@ -235,7 +241,7 @@ export const SIZES: PracticeSize[] = [
     },
     compare: {
       eyebrow: '/ In-house, a big vendor or AffinityCore',
-      lines: ['Run it yourself', 'or run it with us.'],
+      lines: ['In-house or outsourced billing', 'for a private practice.'],
       lead: 'Owners usually compare three options: keep billing in-house, hand it to a large vendor, or work with a partner they can see into.',
       sideA: 'In-house or a big vendor', sideB: 'With AffinityCore',
       rows: [
@@ -252,8 +258,8 @@ export const SIZES: PracticeSize[] = [
       },
     },
     guide: {
-      lines: ['A guide to outsourcing billing', 'without losing control.'],
-      lead: 'For physician-owners deciding whether to keep billing in-house, hire a large vendor or work with a partner. Written to be useful whichever you choose.',
+      lines: ['How to outsource private practice', 'billing without losing control.'],
+      lead: 'For physician-owners deciding whether to keep medical billing in-house, hire a large vendor or outsource to a private practice billing company. Written to be useful whichever you choose.',
       sections: [
         { h: 'Why independent practices get paid less', p: ['Large groups negotiate harder, but they also collect harder: they have staff who check every payment against the contract and appeal the gaps. Most independent practices don’t, so underpayments of 2–5% go unnoticed for years.'], more: ['Before you renegotiate payer contracts, check whether you’re being paid what your current contracts already say. It’s the fastest money most practices can find.'] },
         { h: 'What control really means', p: ['Control isn’t doing the work yourself. It’s seeing it. You should be able to open any claim, see its status, and get an answer from a named person within a day. If a vendor can’t offer that, you don’t have control, whatever the contract says.'] },
@@ -265,8 +271,10 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     faqs: [
+      ['What do private practice billing services include?', 'Eligibility checks, coding, claim submission, payment posting with underpayment checks, denial management, A/R follow-up, patient billing and credentialing, plus a monthly owner report. You choose the full revenue cycle or just the parts you want to hand over.'],
+      ['Is your fee based on gross charges or net collections?', 'Net collections. We’re paid a share of what actually comes in, so our fee rises and falls with your revenue.'],
       ['Will I lose control of my billing?', 'No. You keep read access to every claim, a named billing lead with a direct line, and a monthly owner report. Nothing changes in your EHR without your approval.'],
-      ['How much does billing cost for a private practice?', 'We charge a share of what we collect, typically 3.5–6% for private practices, depending on volume, specialty and scope. No setup fee. You get a written quote after the free review.'],
+      ['How much do private practice billing services cost?', 'Most billing companies charge 4–8% of collections for independent practices. We charge a share of net collections, typically 3.5–6% for private practices, depending on volume, specialty and scope. No setup fee. You get a written quote after the free review.'],
       ['Do you check payments against our contracted rates?', 'Yes. We load your contracted rates at setup and check every payment against them. Underpayments are flagged and appealed, and the totals appear in your monthly report.'],
       ['Is there a long-term contract?', 'No. Our agreements run month to month with 60 days’ notice. Your data stays in your EHR, and we hand everything back if you leave.'],
       ['What happens to our billing staff?', 'Most practices move billing staff to front-desk, scheduling or patient work. We can also work alongside an in-house biller if you want to keep one.'],
@@ -274,7 +282,7 @@ export const SIZES: PracticeSize[] = [
       ['Can you help us get credentialed with new payers?', 'Yes. Credentialing and enrollment are part of the full revenue cycle, and available on their own.'],
       ['Is my data safe?', 'Yes. We’re HIPAA compliant, sign a BAA with every client, and use named, audited logins.'],
     ],
-    faqLines: ['Questions owners ask', 'before they switch.'],
+    faqLines: ['Private practice billing', 'services: FAQs.'],
     cta: { eyebrow: '/ Ready when you are', lines: ['Your practice, your call.', 'We’ll run the billing.'] },
     monthly: 180000,
   },
@@ -284,14 +292,15 @@ export const SIZES: PracticeSize[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: 'large',
-    path: '/large-practices/',
+    path: '/medical-billing-for-large-practices/',
     name: 'Large practices and groups',
     navLine: 'Multi-site and multi-specialty. Add capacity without adding headcount.',
     seo: {
-      title: 'Revenue Cycle Management for Large Practices & Groups | AffinityCore',
-      description: 'RCM for multi-location and multi-specialty groups: extra billing capacity, A/R by location and provider, and a team that works alongside yours.',
+      title: 'Billing & RCM for Large Group Practices | AffinityCore',
+      description: 'Medical billing and revenue cycle management for large group practices and multi-specialty, multi-location groups: co-sourcing, A/R by site and provider.',
     },
     hero: {
+      h1: 'Medical billing and RCM for large group practices',
       eyebrow: '/ Large practices and groups',
       lines: ['Add billing capacity', 'without adding headcount.'],
       bold: ['without', 'adding', 'headcount.'],
@@ -299,7 +308,7 @@ export const SIZES: PracticeSize[] = [
       img: 'large-hero', alt: 'Physician leadership team meeting around a table', pos: '50% 35%',
       stats: [['42', 'providers on our largest account'], ['4.1%', 'denial rate across sites'], ['34 days', 'average days in A/R']],
     },
-    summary: 'AffinityCore provides revenue cycle management for large practices and medical groups with 20 or more providers across one or more locations. We add capacity to your billing team, take over the parts you choose, and report A/R, denials and collections by location, provider and payer each week.',
+    summary: 'AffinityCore provides medical billing and revenue cycle management for large group practices, multi-specialty groups and multi-location practices with 20 or more providers. We add capacity to your billing team, take over the parts you choose, and report A/R, denials and collections by location, provider and payer each week.',
     symptoms: {
       lines: ['Sound familiar?'],
       lead: 'Tick what’s true for your group. Three or more usually means the team is at capacity.',
@@ -314,7 +323,7 @@ export const SIZES: PracticeSize[] = [
       hit: 'That’s a capacity problem, not a people problem. Let’s look at it site by site.',
     },
     changes: {
-      lines: ['What changes when', 'you run many sites.'],
+      lines: ['Multi-location and multi-specialty', 'billing, without the gaps.'],
       lead: 'Growth adds providers, payers and locations faster than it adds billing staff. These are the three gaps we fill.',
       img: 'large-meeting', alt: 'Clinical and administrative team meeting at a group practice',
       pairs: [
@@ -324,7 +333,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     services: {
-      lines: ['Full outsourcing', 'or co-sourcing.'],
+      lines: ['Group practice billing:', 'full outsourcing or co-sourcing.'],
       lead: 'Hand over the full revenue cycle, or keep your team and add ours where you’re stretched. Most groups start with A/R and denials, then grow from there.',
       cut: 'cut-large',
       core: [
@@ -349,7 +358,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     proof: {
-      lines: ['Six locations,', 'one view of A/R.'],
+      lines: ['A multi-specialty group,', 'six locations, one view of A/R.'],
       name: 'Summit Medical Group', kind: 'Multi-specialty · 6 locations · 42 providers',
       story: 'Summit’s in-house team was losing ground at month-end, and one location’s A/R had aged without anyone noticing. We started with aged A/R and denials at two sites, then rolled out to all six. Within a year A/R was down 12 days and month-end closed on time.',
       metrics: [['−12', 'days in A/R across sites'], ['$640K', 'recovered from aged A/R'], ['4.1%', 'denial rate, down from 9.3%']],
@@ -357,8 +366,8 @@ export const SIZES: PracticeSize[] = [
       img: 'phone-large', alt: 'Weekly A/R report by location on a phone',
     },
     compare: {
-      eyebrow: '/ Hiring more or adding AffinityCore',
-      lines: ['Hire more billers', 'or add our team.'],
+      eyebrow: '/ Hiring more or outsourcing',
+      lines: ['Hire more billers or', 'outsource group billing.'],
       lead: 'When volume outgrows the team, groups either hire and train more staff or add a partner. Here’s how they compare.',
       sideA: 'Hiring in-house', sideB: 'Adding AffinityCore',
       rows: [
@@ -375,8 +384,8 @@ export const SIZES: PracticeSize[] = [
       },
     },
     guide: {
-      lines: ['How groups decide what', 'to outsource, and what to keep.'],
-      lead: 'For practice administrators, CFOs and revenue cycle directors planning their next 12 months.',
+      lines: ['Revenue cycle management for', 'large groups: what to outsource.'],
+      lead: 'For practice administrators, CFOs and revenue cycle directors choosing medical billing services for a large practice or multi-specialty group over the next 12 months.',
       sections: [
         { h: 'Full outsourcing or co-sourcing', p: ['Full outsourcing hands the whole cycle to one partner. Co-sourcing keeps your team and adds capacity where it’s stretched, usually aged A/R, denials or credentialing. Most groups with an experienced in-house team start with co-sourcing.'], more: ['Co-sourcing works best with one shared playbook and one set of KPIs. If your partner reports different numbers from your own team, you’ll spend more time reconciling than improving.'] },
         { h: 'What to measure, by site', p: ['Group averages hide problems. Track days in A/R, denial rate, clean-claim rate and net collection rate by location, by provider and by payer. A single site with A/R over 45 days can cost more than every other site’s denials combined.'] },
@@ -389,6 +398,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     faqs: [
+      ['What does revenue cycle management for large group practices include?', 'Eligibility and prior authorization, coding across specialties, claim submission, payment posting, denial management, A/R recovery, multi-state credentialing and weekly reporting by location, provider and payer, as full outsourcing or co-sourcing alongside your team.'],
       ['Do you work with groups that already have a billing team?', 'Yes. Most large groups use us for co-sourcing: our billers work alongside yours, in your systems, on the work you choose, such as aged A/R, denials or credentialing.'],
       ['Can you report by location and provider?', 'Yes. Weekly reports show A/R, denials, clean-claim rate and collections by location, provider and payer, against the targets agreed in the assessment.'],
       ['How fast can you add capacity?', 'Usually about three weeks from signed agreement to our billers working claims, including BAA, security review and access.'],
@@ -396,9 +406,10 @@ export const SIZES: PracticeSize[] = [
       ['Which EHRs do you work in?', 'Epic, athenahealth, eClinicalWorks, NextGen, ModMed, Greenway, Oracle Health, MEDITECH and others. We work in your system with named logins.'],
       ['Can you handle credentialing across many states?', 'Yes. We manage enrollment and revalidation for every provider, payer and state on one calendar, with a weekly status report.'],
       ['How do you handle security and HIPAA?', 'We’re HIPAA compliant, sign a BAA with every client, use named and audited logins, and complete your security review before access is granted.'],
+      ['Do you support multi-specialty groups?', 'Yes. Coders and billers are matched to each specialty in your group, with specialty-specific payer edits, modifiers and documentation checks, and one set of KPIs across all service lines.'],
       ['Can we start with a pilot?', 'Yes. Most groups start with one site or one workstream for 90 days, with agreed targets and weekly reporting, before rolling out further.'],
     ],
-    faqLines: ['Questions groups ask', 'before they add a partner.'],
+    faqLines: ['Billing for large group', 'practices: FAQs.'],
     cta: { eyebrow: '/ Ready when you are', lines: ['Close month-end on time.', 'We’ll add the capacity.'] },
     monthly: 900000,
   },

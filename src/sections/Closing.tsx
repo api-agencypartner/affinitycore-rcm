@@ -132,7 +132,7 @@ const FOOT_LINKS: Record<string, string> = {
   'Internal Medicine': u('/specialties/internal-medicine'), 'Cardiology': u('/specialties/cardiology'), 'Mental Health': u('/specialties/mental-health'),
   'Urgent Care': u('/specialties/urgent-care'), 'Orthopedics': u('/specialties/orthopedics'), 'Radiology': u('/specialties/radiology'),
   'FAQs': '#faq', 'Case Studies': u('/case-studies'), 'Blog': u('/blog'), 'Contact': u('/contact'), 'Free assessment': u('/contact'),
-  'About Us': u('/about'), 'Small Practices': u('/small-practices'), 'Private Practices': u('/private-practices'), 'Large Practices': u('/large-practices'), 'Careers': u('/careers'),
+  'About Us': u('/about'), 'Small Practices': u('/medical-billing-for-small-practices'), 'Private Practices': u('/private-practice-billing-services'), 'Large Practices': u('/medical-billing-for-large-practices'), 'Careers': u('/careers'),
   'Texas': u('/states/texas'), 'Florida': u('/states/florida'), 'California': u('/states/california'), 'New York': u('/states/new-york'), 'Pennsylvania': u('/states/pennsylvania'), 'Illinois': u('/states/illinois'),
 };
 const footHref = (l: string) => FOOT_LINKS[l] ?? '#';

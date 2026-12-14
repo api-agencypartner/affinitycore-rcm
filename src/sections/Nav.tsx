@@ -132,9 +132,9 @@ function StatesMenu() {
 
 function InsightsMenu() {
   const sizes = [
-    { href: u('/small-practices'), wide: true, img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
-    { href: u('/private-practices'), wide: false, img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
-    { href: u('/large-practices'), wide: false, img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
+    { href: u('/medical-billing-for-small-practices'), wide: true, img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
+    { href: u('/private-practice-billing-services'), wide: false, img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
+    { href: u('/medical-billing-for-large-practices'), wide: false, img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
   ];
   const res = [
     { href: u('/case-studies'), icon: <BarChart3 />, title: 'Case Studies', body: 'Before-and-after numbers from practices that switched.' },
@@ -180,7 +180,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
     { id: 'services', label: 'Services', all: [u('/services'), `View all ${SVC_DATA.length} services`], links: SVC_DATA.map((x) => [u(`/services/${x.slug}`), x.name]) },
     { id: 'specialties', label: 'Specialties', all: [u('/specialties'), `View all ${SP_ALL.length} specialties`], links: SP_ALL.filter((x) => x.page && !x.parent).map((x) => [u(`/specialties/${x.slug}`), x.name]) },
     ...(SHOW_STATES ? [{ id: 'states', label: 'States', all: [u('/states'), 'All 50 states'] as [string, string], links: STATE_TOP.map((x) => [u(`/states/${x.slug}`), x.name] as [string, string]) }] : []),
-    { id: 'company', label: 'Who we help', links: [[u('/small-practices'), 'Small practices'], [u('/private-practices'), 'Private practices'], [u('/large-practices'), 'Large practices & groups'], [u('/case-studies'), 'Case Studies'], [u('/blog'), 'Blog'], [u('/about'), 'About us'], [u('/careers'), 'Careers'], [u('/contact'), 'Contact']] },
+    { id: 'company', label: 'Who we help', links: [[u('/medical-billing-for-small-practices'), 'Small practices'], [u('/private-practice-billing-services'), 'Private practices'], [u('/medical-billing-for-large-practices'), 'Large practices & groups'], [u('/case-studies'), 'Case Studies'], [u('/blog'), 'Blog'], [u('/about'), 'About us'], [u('/careers'), 'Careers'], [u('/contact'), 'Contact']] },
   ];
   useEffect(() => {
     const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';

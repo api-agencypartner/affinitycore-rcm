@@ -1,6 +1,6 @@
 # Practice-size pages (Dec 2026)
 
-Routes: `/small-practices/`, `/private-practices/`, `/large-practices/` (no parent page). Linked from the
+Routes: `/medical-billing-for-small-practices/`, `/private-practice-billing-services/`, `/medical-billing-for-large-practices/` (no parent page). Linked from the
 "Who we help" nav menu (was "Insights") and the footer Company column.
 
 - View: `src/views/PracticeSizePage.tsx`. Folds: `src/components/PracticeSize.tsx` (BEM prefix `psz`).

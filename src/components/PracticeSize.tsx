@@ -76,8 +76,8 @@ export function PszHero({ p }: { p: PracticeSize }) {
         <span className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(20deg,_rgba(255,_255,_255,_0.5)_0%,_rgba(255,_255,_255,_0)_45%)] [@media(max-width:_1099px)]:[display:none]" aria-hidden />
 
         <div className="psz-hero__card [position:absolute] [left:3.2rem] [bottom:3.2rem] [z-index:2] [width:min(80rem,_calc(100%_-_6.4rem))] [padding:4.8rem_4.8rem_4rem] [border-radius:2.4rem] [background:rgba(255,_255,_255,_0.92)] [box-shadow:0_3rem_8rem_-3rem_rgba(25,_37,_51,_0.28)] [display:flex] [flex-direction:column] [gap:2rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[width:min(72rem,_calc(100%_-_6.4rem))] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[padding:3.6rem] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[left:auto] [@media(max-width:_1099px)]:[bottom:auto] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[padding:3.2rem_0_0] [@media(max-width:_1099px)]:[background:none] [@media(max-width:_1099px)]:[box-shadow:none]">
-          <motion.p className={`${MONO} [font-size:max(1.4rem,13px)] [color:var(--purple)]`} {...rise(0.2)}>{p.hero.eyebrow}</motion.p>
-          <SplitWords as="h1" animateNow delay={0.3} lines={p.hero.lines} bold={p.hero.bold}
+          <motion.h1 className={`${MONO} [font-size:max(1.4rem,13px)] [font-weight:500] [color:var(--purple)] [&::before]:[content:'/_']`} {...rise(0.2)}>{p.hero.h1}</motion.h1>
+          <SplitWords as="p" animateNow delay={0.3} lines={p.hero.lines} bold={p.hero.bold}
             className="page-title [font-weight:500] [font-size:5.2rem] [line-height:1.06] [letter-spacing:-0.16rem] [color:var(--ink-3)] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:4.4rem] [@media(max-width:_1099px)]:[font-size:4.8rem] [@media(max-width:_640px)]:[font-size:3.6rem] [@media(max-width:_640px)]:[letter-spacing:-0.1rem]" />
           <motion.p className={`${LEAD} [max-width:58rem]`} {...rise(0.6)}>{p.hero.lead}</motion.p>
           <motion.div {...rise(0.75)}><HeroCapture source={`practice-size:${p.slug}`} /></motion.div>
