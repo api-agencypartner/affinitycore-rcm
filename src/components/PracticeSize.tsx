@@ -38,7 +38,6 @@ import phonePrivate from '../assets/ps/phone-private.webp';
 import phoneLarge from '../assets/ps/phone-large.webp';
 import loop from '../assets/ps/reception-loop.mp4';
 import poster from '../assets/ps/reception-poster.webp';
-import grain from '../assets/ps/paper-grain.webp';
 import clipboard from '../assets/ps/clipboard.webp';
 
 type Img = string | { src: string };
@@ -57,7 +56,7 @@ const H2 = 'h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter
 const H2S = 'h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
 const LEAD = '[font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]';
 const MONO = '[font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [letter-spacing:0.06em] [text-transform:uppercase]';
-const WARM = '[background:linear-gradient(180deg,_#f7f6f3,_#efeee9)]';
+const SOFT = '[background:var(--soft-grain),_var(--soft-bg)]';
 
 /* ------------------------------------------------------------------ */
 /* Hero                                                                */
@@ -269,8 +268,7 @@ export function PszServices({ p }: { p: PracticeSize }) {
   const off = useMotionOff();
   return (
     <section id="services" className="psz-svc [scroll-margin-top:10rem] [margin-top:14rem] [@media(max-width:_1099px)]:[margin-top:8rem]" aria-labelledby="psz-svc-t">
-      <div className={`psz-svc__panel [position:relative] [isolation:isolate] [border-radius:3.2rem] [padding:6.4rem_5.6rem] [overflow:visible] ${WARM} [@media(max-width:_1099px)]:[padding:4rem_2.4rem] [@media(max-width:_1099px)]:[border-radius:2.4rem]`}>
-        <span className="[position:absolute] [inset:0] [z-index:-1] [border-radius:inherit] [opacity:0.35] [mix-blend-mode:multiply] [background-size:cover] [background-repeat:no-repeat] [background-position:center]" style={{ backgroundImage: `url(${src(grain)})` }} aria-hidden />
+      <div className={`psz-svc__panel [position:relative] [isolation:isolate] [border-radius:3.2rem] [padding:6.4rem_5.6rem] [overflow:visible] ${SOFT} [@media(max-width:_1099px)]:[padding:4rem_2.4rem] [@media(max-width:_1099px)]:[border-radius:2.4rem]`}>
         <div className="[position:relative] [z-index:1] [display:flex] [flex-direction:column] [gap:1.6rem] [max-width:64rem]">
           <Eyebrow>/ What we take off your plate</Eyebrow>
           <div id="psz-svc-t"><SplitWords className={H2S} lines={p.services.lines} /></div>
