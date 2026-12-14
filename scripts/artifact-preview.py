@@ -16,7 +16,7 @@ pub = {d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, d)) and not
 def text(p): return open(os.path.join(SRC, p), encoding='utf-8').read()
 # find media and public files referenced by the pages and the kept JS/CSS
 blob = ''.join(text(p) for p in files if p.endswith(('.js', '.css'))) + ''.join(text(f'{p}/index.html') for p in PAGES)
-media = set(re.findall(r'_next/static/media/[\w.\-]+', blob))
+media = {'_next/' + m for m in re.findall(r'(static/media/[\w.\-]+)', blob)}
 publics = {m for m in re.findall(r'/((?:%s)/[\w./\-]+\.(?:svg|png|webp|jpg|ico|mp4))' % '|'.join(map(re.escape, pub)), blob)}
 for f in ['favicon.ico', 'icon.svg', 'apple-touch-icon.png']:
     if os.path.exists(os.path.join(SRC, f)): publics.add(f)
