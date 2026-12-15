@@ -1,13 +1,13 @@
 'use client';
 /**
  * Practice-size page (/small-practices/, /private-practices/, /large-practices/).
- * Fold order: Hero (signature widget per size) → In short → Built for + sourced figures → Sound familiar? → What changes → [large: As you grow] → Switch → Video CTA → Results → Sample report → Guide
+ * Fold order: Hero (signature widget per size) → In short → Built for + sourced figures → Sound familiar? → What changes → [large: As you grow] → Switch → Video CTA → Guide
  * → Services panel (state pages) → RCM by specialty (service pages) → EHR wall (specialty pages) → In-house vs AffinityCore + pricing → Security and terms
  * → Testimonials → States we serve → Assessment → FAQ → CTA.
  */
 import { useEffect } from 'react';
-import { PszHero, PszSizes, PszFamiliar, PszChanges, PszSwitch, PszVideoCta, PszProof, PszGuide } from '../components/PracticeSize';
-import { PszFacts, PszReport, PszTerms, PszGroup } from '../components/PracticeSizeFolds';
+import { PszHero, PszSizes, PszFamiliar, PszChanges, PszSwitch, PszVideoCta, PszGuide } from '../components/PracticeSize';
+import { PszFacts, PszTerms, PszGroup } from '../components/PracticeSizeFolds';
 import { ServicesPanel } from '../components/ServicesPanel';
 import { SpecialtyLens } from '../components/DenialFolds';
 import { EhrFlow } from '../components/CardiologyV2';
@@ -18,6 +18,8 @@ import { Testimonials } from '../sections/Testimonials';
 import { Assessment } from '../sections/Assessment';
 import { CTA, FAQ } from '../sections/Closing';
 import { getSize, type SizeSlug } from '../data/practice-size';
+import { ARTICLE } from '../data/practice-size-content';
+import { PscGroup } from '../components/PracticeSizeContent';
 import { setJsonLd } from '../data/seo';
 import { finalDesc, finalTitle } from '../data/seo-final';
 
@@ -40,6 +42,42 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
     return () => setJsonLd(null);
   }, [p]);
 
+  const a = ARTICLE[p.slug];
+  const services = (
+    <ServicesPanel id="services" heading={p.services.lines.join(' ')} lead={p.services.lead}
+      items={[...p.services.core.map((c) => ({ slug: c.slug, name: c.title, line: c.body })),
+        ...p.services.addOns.map(([slug, name]) => ({ slug, name, line: SERVICES.find((x) => x.slug === slug)?.line ?? '' }))]} />
+  );
+  const lens = <SpecialtyLens copy={{ eyebrow: '/ Specialties we bill', lines: p.specialties.lines, lead: p.specialties.lead }} featured={p.specialties.featured} />;
+  const ehr = <EhrFlow t={{ ehr: 'with our own logins and a full audit trail' }} />;
+  const closing = (
+    <>
+      <Testimonials />
+      <StatesFold />
+      <Assessment monthly={p.monthly} source={`practice-size:${p.slug}`} />
+      <FAQ items={p.faqs} lines={p.faqLines} />
+      <CTA eyebrow={p.cta.eyebrow} lines={p.cta.lines} />
+    </>
+  );
+
+  /* Content-led layout (small practices, Dec 2026): long-form sections between the shared folds. */
+  if (a) return (
+    <>
+      <PszHero p={p} />
+      <PszSizes p={p} />
+      <PszFacts p={p} />
+      <PscGroup a={a} g={a.groups.problems} />
+      {services}
+      <PscGroup a={a} g={a.groups.process} />
+      {lens}
+      {ehr}
+      <PscGroup a={a} g={a.groups.cost} />
+      <PszTerms p={p} />
+      <PscGroup a={a} g={a.groups.guide} />
+      {closing}
+    </>
+  );
+
   return (
     <>
       <PszHero p={p} />
@@ -52,8 +90,6 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
           <PszGroup p={p} />
           <PszSwitch p={p} />
           <PszVideoCta p={p} />
-          <PszProof p={p} />
-          <PszReport p={p} />
           <PszGuide p={p} />
         </div>
       </div>

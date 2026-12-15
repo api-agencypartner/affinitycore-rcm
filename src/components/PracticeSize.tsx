@@ -102,9 +102,9 @@ export function PszHero({ p }: { p: PracticeSize }) {
 export function PszSizes({ p }: { p: PracticeSize }) {
   const off = useMotionOff();
   return (
-    <section className={`psz-sizes ${SEC} [padding-top:10rem]! [@media(max-width:_1099px)]:[padding-top:6.4rem]!`} aria-label="In short">
+    <section className={`psz-sizes ${SEC} [padding-top:10rem]! [@media(max-width:_1099px)]:[padding-top:6.4rem]!`} aria-label="About">
       <div className="psz-sizes__short [display:grid] [grid-template-columns:24rem_minmax(0,_1fr)] [gap:2.4rem_4.8rem] [align-items:start] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
-        <p className={`${MONO} [color:var(--purple)] [padding-top:1rem]`}>/ In short</p>
+        <p className={`${MONO} [color:var(--purple)] [padding-top:1rem]`}>/ About</p>
         <Reveal as="p" className="psz-sizes__answer [font-weight:500] [font-size:3.2rem] [line-height:1.35] [letter-spacing:-0.06rem] [color:var(--ink-2)] [max-width:120rem] [text-wrap:pretty] [@media(max-width:_1099px)]:[font-size:2.4rem] [@media(max-width:_640px)]:[font-size:2rem]">{p.summary}</Reveal>
       </div>
 

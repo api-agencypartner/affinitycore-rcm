@@ -35,8 +35,8 @@ export function PszFacts({ p }: { p: PracticeSize }) {
         <p className={`${MONO} [color:var(--purple)]`}>/ Built for</p>
         <ul className="psz-facts__for [list-style:none] [margin:0] [padding:0] [display:flex] [flex-wrap:wrap] [gap:0.8rem]">
           {p.builtFor.map((b) => (
-            <li key={b} className="[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.8rem_1.4rem] [border-radius:999px] [border:1px_solid_var(--lav-border)] [background:#fff] [font-size:max(1.5rem,14px)] [color:var(--ink-2)]">
-              <Check size={14} strokeWidth={2.6} className="[color:var(--purple)]" aria-hidden />{b}
+            <li key={b} className="[display:inline-flex] [align-items:center] [padding:0.8rem_1.6rem] [border-radius:999px] [background:#f1edff] [border:1px_solid_#e0d7ff] [font-size:max(1.5rem,14px)] [font-weight:500] [color:var(--purple)]">
+              {b}
             </li>
           ))}
         </ul>
@@ -188,31 +188,15 @@ export function PszReport({ p }: { p: PracticeSize }) {
 /* Data protection (the vault) + contract terms                        */
 /* ------------------------------------------------------------------ */
 const PROTECT_ICONS = [ShieldCheck, Lock, ScrollText, GraduationCap, Scale];
-/* Sample access-log lines (illustrative): who opened what, inside the practice's own systems */
-const LOG: [string, string, string][] = [
-  ['09:12', 'M. Lopez, billing lead', 'Opened claim 48213 in your EHR'],
-  ['09:14', 'M. Lopez, billing lead', 'Sent claim 48213 through your clearinghouse'],
-  ['09:31', 'P. Shah, coder', 'Reviewed note for visit 77410'],
-  ['09:47', 'J. Carter, A/R specialist', 'Called payer about claim 46902'],
-  ['10:05', 'J. Carter, A/R specialist', 'Posted payment for claim 46902'],
-  ['10:22', 'P. Shah, coder', 'Added modifier 25 with note reference'],
-];
 /* Diagram points in % of the stage */
 const N = { team: [11, 50], gate: [31, 50], ehr: [50, 26], ch: [66, 56], bank: [50, 82], payer: [90, 56] } as const;
 const path = (a: readonly number[], b: readonly number[]) => `M ${a[0]} ${a[1]} C ${(a[0] + b[0]) / 2} ${a[1]} ${(a[0] + b[0]) / 2} ${b[1]} ${b[0]} ${b[1]}`;
 
-function Vault() {
+function Vault({ protect }: { protect: [string, string][] }) {
   const off = useMotionOff();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const [open, setOpen] = useState(true);
-  const [n, setN] = useState(3);
-  const run = inView && !off && open;
-  useEffect(() => {
-    if (!run) return;
-    const t = window.setInterval(() => setN((k) => k + 1), 2400);
-    return () => window.clearInterval(t);
-  }, [run]);
   /* Dots move in a pixel-true SVG so they stay round (the line SVG stretches to the stage). */
   const stage = useRef<HTMLDivElement>(null);
   const [sz, setSz] = useState<[number, number] | null>(null);
@@ -224,7 +208,6 @@ function Vault() {
     return () => ro.disconnect();
   }, []);
   const px = (p: readonly number[]) => (sz ? [(p[0] * sz[0]) / 100, (p[1] * sz[1]) / 100] : p);
-  const rows = Array.from({ length: Math.min(n, 4) }, (_, i) => LOG[(n - 1 - i) % LOG.length]);
   const flows: [string, readonly number[], readonly number[], boolean][] = [
     ['in', N.team, N.gate, true], ['in2', N.gate, N.ehr, true], ['claim', N.ehr, N.ch, false], ['edi', N.ch, N.payer, false], ['pay', N.payer, N.bank, false],
   ];
@@ -278,39 +261,30 @@ function Vault() {
         <span className="[position:absolute] [translate:-50%_0] [white-space:nowrap] [font-size:max(1.2rem,11px)] [font-weight:500] [color:#fff] [padding:0.3rem_0.9rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.16)] [border:1px_solid_rgba(255,_255,_255,_0.38)] [backdrop-filter:blur(8px)]" style={{ left: `${N.gate[0]}%`, top: `calc(${N.gate[1]}% + 4rem)` }}>{open ? 'Named login' : 'Access off'}</span>
       </div>
 
-      {/* The log + the switch */}
-      <div className="psz-vault__side [display:flex] [flex-direction:column] [gap:2rem] [padding:3.2rem] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_1099px)]:[border-left:0] [@media(max-width:_1099px)]:[border-top:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
-        <div className="[display:flex] [justify-content:space-between] [align-items:center] [gap:1.2rem]">
-          <h3 className="[font-weight:500] [font-size:max(2.2rem,18px)] [color:var(--ink-2)]">Access log</h3>
-          <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">
-            <i className="[width:0.8rem] [height:0.8rem] [border-radius:50%]" style={{ background: open ? 'var(--purple)' : '#c8c4d4' }} aria-hidden />{open ? 'Live sample' : 'Paused'}
-          </span>
-        </div>
-        <ul className="[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column] [min-height:28rem] [border-radius:1.6rem] [border:1px_solid_var(--lav-border)] [overflow:hidden] [align-self:stretch] [@media(min-width:_1100px)]:[min-height:0] [@media(min-width:_1100px)]:[height:28rem]">
-          <AnimatePresence initial={false} mode="popLayout">
-            {!open && (
-              <motion.li key="revoked" layout className="[padding:1.4rem_1.6rem] [background:var(--ink-2)] [color:#fff]"
-                initial={off ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: ease.out }}>
-                <b className="[display:block] [font-weight:500] [font-size:max(1.5rem,14px)]">Access switched off by your practice</b>
-                <span className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.75)]">Every AffinityCore login ends at once. Your data never moved.</span>
+      {/* What protects the data + the switch */}
+      <div className="psz-vault__side [display:flex] [flex-direction:column] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_1099px)]:[border-left:0] [@media(max-width:_1099px)]:[border-top:1px_solid_var(--lav-border)]">
+        <ul className="psz-vault__protect [list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column]">
+          {protect.map(([h, b], i) => {
+            const Ico = PROTECT_ICONS[i % PROTECT_ICONS.length];
+            return (
+              <motion.li key={h} className="[display:grid] [grid-template-columns:3.6rem_minmax(0,_1fr)] [gap:1.6rem] [align-items:start] [padding:2.2rem_3.2rem] [&+&]:[border-top:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2rem]"
+                initial={off ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.6, ease: ease.out, delay: i * 0.05 }}>
+                <span className="[display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [background:#f1edff] [color:var(--purple)]" aria-hidden><Ico size={18} strokeWidth={1.8} /></span>
+                <span><b className="[display:block] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]">{h}</b>
+                <span className="[display:block] [margin-top:0.3rem] [font-size:max(1.4rem,13px)] [line-height:1.5] [color:#4a4f63]">{b}</span></span>
               </motion.li>
-            )}
-            {rows.map(([t, who, what], i) => (
-              <motion.li key={`${n}-${i}-${t}`} layout className="[display:grid] [grid-template-columns:5.2rem_minmax(0,_1fr)] [gap:1.2rem] [padding:1.4rem_1.6rem] [background:#fff] [&+&]:[border-top:1px_solid_var(--lav-border)]"
-                initial={off ? false : { opacity: 0, y: -10 }} animate={{ opacity: open ? 1 : 0.5, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: ease.out }}>
-                <span className="[font-size:max(1.3rem,12px)] [color:#6b6f7c] [font-variant-numeric:tabular-nums]">{t}</span>
-                <span><b className="[display:block] [font-weight:500] [font-size:max(1.4rem,13px)] [color:var(--ink-2)]">{what}</b><span className="[display:block] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">{who}</span></span>
-              </motion.li>
-            ))}
-          </AnimatePresence>
+            );
+          })}
         </ul>
+        <div className="[margin-top:auto] [padding:2rem_3.2rem_3.2rem] [@media(max-width:_640px)]:[padding:0_2rem_2rem]">
         <button type="button" role="switch" aria-checked={open} onClick={() => setOpen((o) => !o)}
-          className="[margin-top:auto] [display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [padding:1.6rem_1.8rem] [border-radius:1.6rem] [border:1px_solid_var(--lav-border)] [background:var(--panel)] [cursor:pointer] [font:inherit] [text-align:left] [&:hover]:[border-color:#c9bdfb]">
+          className="[width:100%] [display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [padding:1.6rem_1.8rem] [border-radius:1.6rem] [border:1px_solid_var(--lav-border)] [background:var(--panel)] [cursor:pointer] [font:inherit] [text-align:left] [&:hover]:[border-color:#c9bdfb]">
           <span><b className="[display:block] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)]">{open ? 'Switch off our access' : 'Switch access back on'}</b><span className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">You can do this from your EHR at any time.</span></span>
           <span className={`[position:relative] [flex:none] [width:5.2rem] [height:3rem] [border-radius:999px] [transition:background_0.3s] ${open ? '[background:var(--purple)]' : '[background:#d7d3e3]'}`} aria-hidden>
             <motion.i className="[position:absolute] [top:0.3rem] [width:2.4rem] [height:2.4rem] [border-radius:50%] [background:#fff]" animate={{ left: open ? '2.5rem' : '0.3rem' }} transition={{ duration: off ? 0 : 0.3, ease: ease.out }} />
           </span>
         </button>
+        </div>
       </div>
     </div>
   );
@@ -327,21 +301,7 @@ export function PszTerms({ p }: { p: PracticeSize }) {
         <p className={LEAD}>{t.lead}</p>
       </div>
       <div className="psz-terms__box [margin-top:4.8rem] [border-radius:2.4rem] [border:1px_solid_var(--lav-border)] [overflow:hidden] [background:#fff]">
-      <Vault />
-      {/* the protections, as short lines under the diagram */}
-      <ul className="psz-terms__protect [list-style:none] [margin:0] [padding:0] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1px] [background:var(--lav-border)] [border-top:1px_solid_var(--lav-border)] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
-        {t.protect.map(([h, b], i) => {
-          const Ico = PROTECT_ICONS[i % PROTECT_ICONS.length];
-          return (
-            <motion.li key={h} className="[padding:2.8rem_2.4rem] [background:#fff]"
-              initial={off ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.7, ease: ease.out, delay: i * 0.05 }}>
-              <span className="[display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [background:#f1edff] [color:var(--purple)]" aria-hidden><Ico size={18} strokeWidth={1.8} /></span>
-              <b className="[display:block] [margin-top:1.4rem] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]">{h}</b>
-              <span className="[display:block] [margin-top:0.4rem] [font-size:max(1.4rem,13px)] [line-height:1.5] [color:#4a4f63]">{b}</span>
-            </motion.li>
-          );
-        })}
-      </ul>
+      <Vault protect={t.protect} />
       </div>
       {/* The contract, as a signed document */}
       <div className="psz-terms__doc [margin-top:2rem] [position:relative] [padding:4rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
