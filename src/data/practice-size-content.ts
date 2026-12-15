@@ -96,7 +96,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
       },
       /* ------------------------------------------------------------ */
       process: {
-        aside: { img: 'coder-desk', alt: 'Medical coder reviewing a claim at her workstation', caption: 'Certified coders read the note before the claim goes out.', button: 'Talk to a billing lead' },
+        aside: { img: 'claim-form', alt: 'Health insurance claim form being filled in beside a stethoscope', caption: 'Every claim checked step by step, from eligibility to payment.', button: 'Talk to a billing lead' },
         sections: [
           {
             id: 'process',
