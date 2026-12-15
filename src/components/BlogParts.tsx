@@ -56,8 +56,8 @@ function Compare({ b }: { b: Extract<Block, { t: 'compare' }> }) {
         <caption className="[caption-side:top] [text-align:left] [padding:2rem_2.4rem] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [border-bottom:1px_solid_#ece8f7] [background:var(--panel)]">{b.caption}</caption>
         <thead>
           <tr>{b.head.map((h, i) => (
-            <th key={i} scope="col" className={`[text-align:left] [padding:1.6rem_2rem] [font-weight:600] [font-size:max(1.5rem,14px)] [vertical-align:bottom] ${b.best && i === b.best ? `${GRAD} [color:#fff]` : '[color:var(--ink-2)]'}`}>
-              {h}{b.best && i === b.best && <span className="[display:block] [margin-top:0.4rem] [font-weight:500] [font-size:max(1.2rem,12px)] [opacity:0.85]">Most common</span>}
+            <th key={i} scope="col" className={`[text-align:left] [padding:1.6rem_2rem] [font-weight:600] [font-size:max(1.5rem,14px)] [vertical-align:bottom] ${!!b.best && i === b.best ? `${GRAD} [color:#fff]` : '[color:var(--ink-2)]'}`}>
+              {h}{!!b.best && i === b.best && <span className="[display:block] [margin-top:0.4rem] [font-weight:500] [font-size:max(1.2rem,12px)] [opacity:0.85]">Most common</span>}
             </th>
           ))}</tr>
         </thead>
@@ -66,7 +66,7 @@ function Compare({ b }: { b: Extract<Block, { t: 'compare' }> }) {
             <tr key={r[0]} className="[border-top:1px_solid_#ece8f7]">
               {r.map((c, i) => i === 0
                 ? <th key={i} scope="row" className="[text-align:left] [vertical-align:top] [padding:1.6rem_2rem] [font-weight:500] [color:var(--ink-2)] [width:24%]">{c}</th>
-                : <td key={i} className={`[vertical-align:top] [padding:1.6rem_2rem] ${b.best && i === b.best ? '[background:#f6f2ff] [color:var(--ink-2)]' : '[color:#4a4f63]'}`}><Cell v={c} /></td>)}
+                : <td key={i} className={`[vertical-align:top] [padding:1.6rem_2rem] ${!!b.best && i === b.best ? '[background:#f6f2ff] [color:var(--ink-2)]' : '[color:#4a4f63]'}`}><Cell v={c} /></td>)}
             </tr>
           ))}
         </tbody>

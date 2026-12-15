@@ -199,7 +199,7 @@ export const NEW_FULL: Article[] = [
           'Then change one thing at a time, such as an eligibility step or a documentation template, and watch the next month’s rate for that reason.',
         ] },
       { t: 'h2', id: 'appeal', text: 'Correct, appeal or write off?' },
-      { t: 'compare', caption: 'Choosing what to do with a denied claim', best: 0,
+      { t: 'compare', caption: 'Choosing what to do with a denied claim', 
         head: ['', 'Corrected claim', 'Appeal', 'Write-off'],
         rows: [
           ['Use when', 'The claim had a data or coding error', 'The claim was right and the payer disagrees', 'The balance can’t be recovered or billed to the patient'],
