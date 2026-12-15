@@ -206,7 +206,7 @@ export const SIZES: PracticeSize[] = [
     changes: {
       lines: ['What owners worry about', 'and what we do about it.'],
       lead: 'Owning a practice means every dollar is yours, and so is every problem. These are the three we hear most.',
-      img: 'private-owner', alt: 'Physician owner at her desk by the window in her private office',
+      img: 'private-hero', alt: 'Physician owner at her desk by the window in her private office',
       pairs: [
         { problem: 'Losing control. Handing billing to an outside company can feel like handing over the business. Many owners have been burned by a vendor they couldn’t see into.', fix: 'You see everything. Read access to every claim, a named lead you can call, and a monthly owner report you can check in five minutes.', stat: ['100%', 'of claims visible to you'] },
         { problem: 'Getting paid less than the groups. Larger groups have staff who chase underpayments and know each payer’s rules. Independent practices often don’t.', fix: 'Every payment is checked against your contracted rate. Underpayments are flagged and appealed, and you see what was recovered each month.', stat: ['$7.9K', 'recovered per month, on average'] },

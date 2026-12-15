@@ -5,7 +5,7 @@
  * Below: "How pricing works" as three facts and a quote button. Content: data/compare.ts.
  */
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Minus } from 'lucide-react';
+import { Check, Minus } from 'lucide-react';
 import { useState } from 'react';
 import { Button, Eyebrow, SplitWords } from './ui';
 import { ease, vp } from '../motion';
@@ -39,7 +39,6 @@ export function Compare({ d }: { d: typeof RCM_COMPARE }) {
             <span className="[display:grid] [place-items:center] [width:2.6rem] [height:2.6rem] [border-radius:50%] [background:var(--purple)] [color:#fff]" aria-hidden><Check size={13} strokeWidth={3} /></span>{d.sideB}
           </div>
         </div>
-        <span className="cmpr__arrow [position:absolute] [left:50%] [top:3.7rem] [translate:-50%_-50%] [display:grid] [place-items:center] [width:3.8rem] [height:3.8rem] [border-radius:50%] [background:var(--ink-2)] [color:#fff] [@media(max-width:_640px)]:[top:3rem] [@media(max-width:_640px)]:[width:3rem] [@media(max-width:_640px)]:[height:3rem]" aria-hidden><ArrowRight size={16} /></span>
         {d.rows.map((r, i) => {
           const on = hot === i;
           return (
