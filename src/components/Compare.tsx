@@ -1,6 +1,6 @@
 'use client';
 /**
- * Compare – in-house billing vs AffinityCore, two columns side by side (after Ploy's comparison table),
+ * Compare – in-house billing vs AffinityCore Billers, two columns side by side (after Ploy's comparison table),
  * with an arrow chip between the column heads. Hovering or focusing a row lifts both sides of it.
  * Below: "How pricing works" as three facts and a quote button. Content: data/compare.ts.
  */

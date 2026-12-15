@@ -1,7 +1,7 @@
 /**
  * State pages (Strapi later: collection "States"). Built for local SEO and PPC landing traffic:
  * every page names the state's own Medicare contractor, Medicaid program and prompt-pay law.
- * Regulatory facts are sourced (links below); anything about AffinityCore's own coverage is marked.
+ * Regulatory facts are sourced (links below); anything about AffinityCore Billers' own coverage is marked.
  */
 export type StateFact = { k: string; title: string; body: string; src?: { label: string; href: string } };
 export type StatePage = {

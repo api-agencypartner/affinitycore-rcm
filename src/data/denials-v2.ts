@@ -91,10 +91,10 @@ export const PROOF = {
 
 /* ---------- Answer-first FAQs (AEO/GEO), placed before the service FAQs. Sources in comments. ---------- */
 export const DENIAL_SEO = {
-  title: 'Denial Management Services for Practices | AffinityCore',
+  title: 'Denial Management Services for Practices | AffinityCore Billers',
   description: 'Outsourced denial management for U.S. medical practices: every denied claim worked by reason code, appealed before the payer deadline and fixed at the root cause.',
   h1: 'Denial management services',
-  opening: 'AffinityCore’s denial management services get denied insurance claims paid. U.S.-based specialists read every reason code, correct and resubmit or appeal before the payer’s deadline, and fix the root cause so the same denial doesn’t come back.',
+  opening: 'AffinityCore Billers’ denial management services get denied insurance claims paid. U.S.-based specialists read every reason code, correct and resubmit or appeal before the payer’s deadline, and fix the root cause so the same denial doesn’t come back.',
   workTitle: 'What our denial management services include.',
   faqs: [
     ['What is denial management in medical billing?',

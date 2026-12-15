@@ -177,7 +177,7 @@ function ByContractor() {
           </div>
         ))}
       </div>
-      <p className="stmac__src [margin-top:2rem] [font-size:max(1.4rem,14px)] [color:#636673] [&_a]:[color:inherit] [&_a]:[text-decoration:underline]">Source: <a href="https://www.cms.gov/files/document/macs-state-pdf" target="_blank" rel="noopener noreferrer">CMS, Medicare Administrative Contractors by state</a>. Contractor names and logos belong to their owners and are shown for identification only; AffinityCore is not affiliated with them.</p>
+      <p className="stmac__src [margin-top:2rem] [font-size:max(1.4rem,14px)] [color:#636673] [&_a]:[color:inherit] [&_a]:[text-decoration:underline]">Source: <a href="https://www.cms.gov/files/document/macs-state-pdf" target="_blank" rel="noopener noreferrer">CMS, Medicare Administrative Contractors by state</a>. Contractor names and logos belong to their owners and are shown for identification only; AffinityCore Billers is not affiliated with them.</p>
     </section>
   );
 }
@@ -189,13 +189,13 @@ const FAQS = [
   ['Do you really bill in all 50 states?', 'Yes. Billing and coding run inside your EHR and payer portals, so we can work any state. What changes by state is the payer rulebook: the Medicare contractor, the Medicaid program and the prompt-pay law, and each state page covers those.'],
   ['Why does the state matter for medical billing?', 'Medicare Part B claims go to a regional contractor with its own coverage rules, Medicaid is run by each state with its own plans and authorization lists, and commercial payment deadlines are set by state law. Billing that ignores those differences gets more denials and slower payments.'],
   ['Do you work in my time zone?', 'Yes. Your account is handled on your local time, from Eastern to Hawaii time, so questions get answered the same business day.'],
-  ['Where is AffinityCore based?', 'Our office is in Plano, Texas. Our billers and coders are U.S.-based and work remotely inside your systems wherever your practice is.'],
+  ['Where is AffinityCore Billers based?', 'Our office is in Plano, Texas. Our billers and coders are U.S.-based and work remotely inside your systems wherever your practice is.'],
   ['Can you bill for a group with locations in several states?', 'Yes. Each location’s claims go out under the rules of its own state and Medicare jurisdiction, and you get one report across all of them.'],
 ];
 
 export function StatesHub() {
   useEffect(() => {
-    document.title = finalTitle('Medical Billing Services in All 50 States · AffinityCore');
+    document.title = finalTitle('Medical Billing Services in All 50 States · AffinityCore Billers');
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', finalDesc('Medical billing and revenue cycle management in all 50 states. Find your state’s Medicare contractor, Medicaid program and prompt-pay rules, and get a free revenue review.'));

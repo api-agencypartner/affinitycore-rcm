@@ -241,7 +241,7 @@ function Vault() {
     <div ref={ref} className="psz-vault [display:grid] [grid-template-columns:minmax(0,_1.45fr)_minmax(0,_1fr)] [background:#fff] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
       {/* The diagram */}
       <div ref={stage} className="psz-vault__stage [position:relative] [min-height:46rem] [isolation:isolate] [overflow:hidden] [background:linear-gradient(140deg,_#8a6bff_0%,_#6a41f9_45%,_#4a26d8_100%)] [@media(max-width:_640px)]:[min-height:34rem]" role="img"
-        aria-label={`Diagram: your EHR, clearinghouse and bank account sit inside your practice’s systems. AffinityCore’s team reaches them only through a named login${open ? '' : ', which is switched off right now'}. Claims go out to payers through your clearinghouse, and payments go straight to your bank account.`}>
+        aria-label={`Diagram: your EHR, clearinghouse and bank account sit inside your practice’s systems. AffinityCore Billers’ team reaches them only through a named login${open ? '' : ', which is switched off right now'}. Claims go out to payers through your clearinghouse, and payments go straight to your bank account.`}>
         <img src={flutedPurple} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:screen] [opacity:0.32] [transform:scaleX(-1)]" />
         <img src={grainLav} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:overlay] [opacity:0.35]" />
         <span aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [background:radial-gradient(40%_50%_at_55%_45%,_rgba(255,_255,_255,_0.18),_transparent_70%)]" />
@@ -265,7 +265,7 @@ function Vault() {
             )))}
           </svg>
         )}
-        <Node at={N.team} title="AffinityCore team" sub="U.S.-based, trained yearly" dim={!open} />
+        <Node at={N.team} title="AffinityCore Billers team" sub="U.S.-based, trained yearly" dim={!open} />
         <Node at={N.ehr} title="Your EHR" sub="Patient data stays here" />
         <Node at={N.ch} title="Your clearinghouse" sub="Claims go out here" />
         <Node at={N.bank} title="Your bank account" sub="Payments land here" />
@@ -292,7 +292,7 @@ function Vault() {
               <motion.li key="revoked" layout className="[padding:1.4rem_1.6rem] [background:var(--ink-2)] [color:#fff]"
                 initial={off ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: ease.out }}>
                 <b className="[display:block] [font-weight:500] [font-size:max(1.5rem,14px)]">Access switched off by your practice</b>
-                <span className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.75)]">Every AffinityCore login ends at once. Your data never moved.</span>
+                <span className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.75)]">Every AffinityCore Billers login ends at once. Your data never moved.</span>
               </motion.li>
             )}
             {rows.map(([t, who, what], i) => (

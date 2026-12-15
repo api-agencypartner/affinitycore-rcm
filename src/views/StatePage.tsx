@@ -181,7 +181,7 @@ export function StatePage({ slug }: { slug: string }) {
   const fin = COPY_FINAL.states[s.slug] ?? {};
   const faqs = useMemo(() => s.faqs, [s]);
   useEffect(() => {
-    document.title = finalTitle(`${s.seoTitle} · AffinityCore`);
+    document.title = finalTitle(`${s.seoTitle} · AffinityCore Billers`);
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', finalDesc(s.seoDescription));

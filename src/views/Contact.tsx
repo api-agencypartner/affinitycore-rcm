@@ -104,7 +104,7 @@ function WhoAnswers() {
   return (
     <section className="wa container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:8rem] [align-items:center] [padding-top:16rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:4rem] [@media(max-width:_1099px)]:[padding-top:10rem]">
       <motion.div className="wa__photo [position:relative] [aspect-ratio:5_/_4] [border-radius:2.4rem] [overflow:hidden] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[object-position:62%_40%]" initial={{ clipPath: 'inset(12% 12% 12% 12% round 2.4rem)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 2.4rem)' }} viewport={vp} transition={{ duration: 1.3, ease: ease.curtain }}>
-        <img src={teamPhoto} alt="AffinityCore billing specialist on a call with a practice" loading="lazy" />
+        <img src={teamPhoto} alt="AffinityCore Billers billing specialist on a call with a practice" loading="lazy" />
         <motion.span className="hero-chip wa__chip [display:flex] [align-items:center] [gap:1.2rem] [padding:2.4rem] [border-radius:1.4rem] [background:rgba(248,_246,_255,_0.8)] [backdrop-filter:blur(1.2rem)] [color:var(--navy)] [white-space:nowrap] [z-index:4] [&_strong]:[display:block] [&_strong]:[font-weight:500] [&_strong]:[font-size:2.4rem] [&_strong]:[line-height:2.2rem] [&_strong]:[margin-bottom:0.8rem] [&_small]:[display:block] [&_small]:[font-size:max(1.4rem,14px)] [&_small]:[line-height:1.8rem] [position:absolute] [left:2.4rem] [bottom:2.4rem]" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: 0.6 }}>
           <span><strong>30+ people</strong><small>U.S.-based billing team</small></span>
         </motion.span>
@@ -146,10 +146,10 @@ export const CONTACT_FAQS = [
 
 export function ContactPage() {
   useEffect(() => {
-    document.title = finalTitle('Contact AffinityCore · Medical Billing in Plano, TX');
+    document.title = finalTitle('Contact AffinityCore Billers · Medical Billing in Plano, TX');
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-    m.setAttribute('content', finalDesc('Talk to a medical billing specialist at AffinityCore. Call 214-851-2698, email info@affinitycorebillers.com, or request a call back.'));
+    m.setAttribute('content', finalDesc('Talk to a medical billing specialist at AffinityCore Billers. Call 214-851-2698, email info@affinitycorebillers.com, or request a call back.'));
   }, []);
   return (
     <main className="page page--tail [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem] [padding-bottom:14rem] [@media(max-width:_1099px)]:[padding-bottom:8rem]">

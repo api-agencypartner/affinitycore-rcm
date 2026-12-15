@@ -1,12 +1,12 @@
 /**
- * “Why AffinityCore for specialty billing” fold on /specialties.
+ * “Why AffinityCore Billers for specialty billing” fold on /specialties.
  * Four reasons the billing is specialty-specific. WHY_STATES is the same fold on /states.
  */
 
 export type WhyFold = { eyebrow: string; lines: string[]; lead: string; reasons: [string, string, string][] };
 
 export const WHY_SPECIALTY: WhyFold = {
-  eyebrow: '/ Why AffinityCore',
+  eyebrow: '/ Why AffinityCore Billers',
   lines: ['Specialty medical billing,', 'by experts who know your field.'],
   lead: 'A generalist can send any claim. The money is lost in the rules only your specialty has: time units, global periods, drug units, split billing. That is the work we are built around.',
   reasons: [
@@ -19,7 +19,7 @@ export const WHY_SPECIALTY: WhyFold = {
 
 /** The same fold on /states: why billing across states needs people who know each state. */
 export const WHY_STATES: WhyFold = {
-  eyebrow: '/ Why AffinityCore',
+  eyebrow: '/ Why AffinityCore Billers',
   lines: ['Every state bills differently.', 'We know the difference.'],
   lead: 'Each state has its own Medicare contractor, Medicaid plans and prompt-pay deadline. A biller who knows one state loses money in the next. We work all 50 from one team.',
   reasons: [

@@ -1,7 +1,7 @@
 /**
  * Practice-size pages (Dec 2026): /small-practices/, /private-practices/, /large-practices/.
  * One template (views/PracticeSizePage.tsx), three readers. About 2,000 words each.
- * Numbers marked "dummy" in docs/PRACTICE-SIZE-JOB.md are placeholders until AffinityCore sends real figures.
+ * Numbers marked "dummy" in docs/PRACTICE-SIZE-JOB.md are placeholders until AffinityCore Billers sends real figures.
  * Images: src/assets/ps/ (Envato, licensed to "Affinity Core Website"), lightly graded, no purple wash.
  */
 import type { CompareRow } from './compare';
@@ -55,7 +55,7 @@ export const SIZES: PracticeSize[] = [
     name: 'Small practices',
     navLine: '1–5 providers. Billing that keeps going when one person is out.',
     seo: {
-      title: 'Medical Billing Services for Small Practices | AffinityCore',
+      title: 'Medical Billing Services for Small Practices | AffinityCore Billers',
       description: 'Medical billing services for small practices and solo providers: claims out in 24 hours, denials and A/R follow-up handled, priced as a share of collections.',
     },
     hero: {
@@ -67,7 +67,7 @@ export const SIZES: PracticeSize[] = [
       img: 'small-hero', alt: 'Office manager on the phone at her desk in a small medical practice that outsources medical billing', pos: '80% 8%',
       stats: [['24h', 'claims out after the visit'], ['97%', 'clean-claim rate'], ['29 days', 'average days in A/R']],
     },
-    summary: 'AffinityCore provides medical billing services for small practices and solo providers with 1 to 5 providers. A U.S.-based team submits claims within 24 hours, works every denial, posts payments and follows up on unpaid claims. You keep your EHR and your staff, get one monthly report, and pay a share of what we collect.',
+    summary: 'AffinityCore Billers provides medical billing services for small practices and solo providers with 1 to 5 providers. A U.S.-based team submits claims within 24 hours, works every denial, posts payments and follows up on unpaid claims. You keep your EHR and your staff, get one monthly report, and pay a share of what we collect.',
     symptoms: {
       lines: ['Sound familiar?'],
       lead: 'Tick what’s true for your practice this month. Most small practices we talk to tick three or more.',
@@ -134,7 +134,7 @@ export const SIZES: PracticeSize[] = [
       eyebrow: '/ In-house vs outsourced medical billing',
       lines: ['In-house or outsourced billing', 'for a small practice.'],
       lead: 'Both can work. The difference shows the week your biller is out, a payer changes a rule, or A/R starts to age.',
-      sideA: 'One biller in-house', sideB: 'With AffinityCore',
+      sideA: 'One biller in-house', sideB: 'With AffinityCore Billers',
       rows: [
         { topic: 'Who does the work', inHouse: 'One person, usually also on phones and check-in.', us: 'A billing lead plus two backups who know your account.' },
         { topic: 'When they’re out', inHouse: 'Claims wait until they’re back.', us: 'Nothing waits. Claims still go out within 24 hours.' },
@@ -192,7 +192,7 @@ export const SIZES: PracticeSize[] = [
     faqs: [
       ['What do medical billing services for small practices include?', 'Eligibility verification, coding and charge capture, claim submission within 24 hours, denial management, A/R follow-up, payment posting, patient balance billing, credentialing and a monthly report. You can hand over the full revenue cycle or start with one part.'],
       ['Is outsourcing medical billing worth it for a small practice?', 'Usually, if one person does billing alongside other work, claims go out less than daily, or more than 1 in 10 claims is denied. Outsourcing replaces a $57,000–$68,000 salary with a share of collections, and adds a team that covers denials and A/R. If you already have a dedicated biller and strong numbers, start with an audit instead.'],
-      ['How small is too small for AffinityCore?', 'We work with solo providers and practices up to 5 providers. If you see patients and bill insurance, we can help. Most of our small-practice clients bill between 200 and 1,500 claims a month.'],
+      ['How small is too small for AffinityCore Billers?', 'We work with solo providers and practices up to 5 providers. If you see patients and bill insurance, we can help. Most of our small-practice clients bill between 200 and 1,500 claims a month.'],
       ['How much does medical billing cost for a small practice?', 'Most medical billing companies charge 4–9% of collections for small practices. We charge a share of net collections, not gross charges, typically 4–7% for small practices, depending on your specialty, volume and the services you hand over. There’s no setup fee. You get a written quote after the free claims review.'],
       ['Do I have to change my EHR or practice management system?', 'No. We work inside the system you already use, including athenahealth, eClinicalWorks, AdvancedMD, Tebra, DrChrono and NextGen, with our own logins.'],
       ['How long does it take to switch?', 'About 30 days. We review your claims in week 1, set up access in week 2, and take over new claims from week 3. Your old A/R is worked from week 4.'],
@@ -219,7 +219,7 @@ export const SIZES: PracticeSize[] = [
     name: 'Private practices',
     navLine: 'Independent and physician-owned. Stay in control, get paid like a group.',
     seo: {
-      title: 'Private Practice Billing Services | AffinityCore',
+      title: 'Private Practice Billing Services | AffinityCore Billers',
       description: 'Private practice billing services for independent physicians: a named billing lead, every claim visible, underpayments recovered and no long contract.',
     },
     hero: {
@@ -231,7 +231,7 @@ export const SIZES: PracticeSize[] = [
       img: 'private-hero', alt: 'Physician who owns her practice at her desk by the window', pos: '62% 40%',
       stats: [['96%', 'first-pass claims'], ['31 days', 'average days in A/R'], ['60 days', 'notice to leave, any time']],
     },
-    summary: 'AffinityCore provides private practice billing services and revenue cycle management for independent, physician-owned practices, usually 3 to 15 providers. You get a named billing lead, read access to every claim, a monthly owner report and payer follow-up that larger groups have in-house, without a long contract or a change of EHR.',
+    summary: 'AffinityCore Billers provides private practice billing services and revenue cycle management for independent, physician-owned practices, usually 3 to 15 providers. You get a named billing lead, read access to every claim, a monthly owner report and payer follow-up that larger groups have in-house, without a long contract or a change of EHR.',
     symptoms: {
       lines: ['Sound familiar?'],
       lead: 'Tick what’s true for your practice. If you tick three or more, you’re leaving money on the table.',
@@ -297,10 +297,10 @@ export const SIZES: PracticeSize[] = [
       img: 'phone-private', alt: 'Owner report for a private practice on a phone',
     },
     compare: {
-      eyebrow: '/ In-house, a big vendor or AffinityCore',
+      eyebrow: '/ In-house, a big vendor or AffinityCore Billers',
       lines: ['In-house or outsourced billing', 'for a private practice.'],
       lead: 'Owners usually compare three options: keep billing in-house, hand it to a large vendor, or work with a partner they can see into.',
-      sideA: 'In-house or a big vendor', sideB: 'With AffinityCore',
+      sideA: 'In-house or a big vendor', sideB: 'With AffinityCore Billers',
       rows: [
         { topic: 'Who you talk to', inHouse: 'Your staff, or a ticket queue at a large vendor.', us: 'A named billing lead with a direct line.' },
         { topic: 'What you can see', inHouse: 'Whatever the system prints, or a quarterly summary.', us: 'Read access to every claim, plus a monthly owner report.' },
@@ -386,7 +386,7 @@ export const SIZES: PracticeSize[] = [
     name: 'Large practices and groups',
     navLine: 'Multi-site and multi-specialty. Add capacity without adding headcount.',
     seo: {
-      title: 'Billing & RCM for Large Group Practices | AffinityCore',
+      title: 'Billing & RCM for Large Group Practices | AffinityCore Billers',
       description: 'Medical billing and revenue cycle management for large group practices and multi-specialty, multi-location groups: co-sourcing, A/R by site and provider.',
     },
     hero: {
@@ -398,7 +398,7 @@ export const SIZES: PracticeSize[] = [
       img: 'large-hero', alt: 'Physician leadership team meeting around a table by the window', pos: '64% 40%',
       stats: [['42', 'providers on our largest account'], ['4.1%', 'denial rate across sites'], ['34 days', 'average days in A/R']],
     },
-    summary: 'AffinityCore provides medical billing and revenue cycle management for large group practices, multi-specialty groups and multi-location practices with 20 or more providers. We add capacity to your billing team, take over the parts you choose, and report A/R, denials and collections by location, provider and payer each week.',
+    summary: 'AffinityCore Billers provides medical billing and revenue cycle management for large group practices, multi-specialty groups and multi-location practices with 20 or more providers. We add capacity to your billing team, take over the parts you choose, and report A/R, denials and collections by location, provider and payer each week.',
     symptoms: {
       lines: ['Sound familiar?'],
       lead: 'Tick what’s true for your group. Three or more usually means the team is at capacity.',
@@ -469,7 +469,7 @@ export const SIZES: PracticeSize[] = [
       eyebrow: '/ Hiring more or outsourcing',
       lines: ['Hire more billers or', 'outsource group billing.'],
       lead: 'When volume outgrows the team, groups either hire and train more staff or add a partner. Here’s how they compare.',
-      sideA: 'Hiring in-house', sideB: 'Adding AffinityCore',
+      sideA: 'Hiring in-house', sideB: 'Adding AffinityCore Billers',
       rows: [
         { topic: 'Time to capacity', inHouse: 'Two to four months to hire and train.', us: 'About three weeks, already trained.' },
         { topic: 'Turnover', inHouse: 'Every resignation restarts training.', us: 'Our problem, not yours. Coverage is guaranteed.' },

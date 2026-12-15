@@ -55,7 +55,7 @@ const FAQ_SWAP: Record<number, [string | null, string | null]> = {
 const faqs = liveFaqs.map(([q, a], i) => [FAQ_SWAP[i]?.[0] ?? q, FAQ_SWAP[i]?.[1] ?? a]);
 
 const copy: ServicePageCopy = {
-  title: 'Medical Billing Services for U.S. Practices | AffinityCore', // 1
+  title: 'Medical Billing Services for U.S. Practices | AffinityCore Billers', // 1
   intro: {
     lead: 'Medical billing services for U.S. practices, run by one accountable team', // 17
     body: 'Hand us claim submission and we own it end to end: eligibility re-checks, payer-specific scrubbing, same-day filing and follow-up, all reported monthly in plain terms.', // 18

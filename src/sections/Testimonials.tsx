@@ -5,10 +5,10 @@ import { ease, vp } from '../motion';
 
 // Client testimonials as published on rcm.affinitycore.co (verbatim excerpts).
 const QUOTES = [
-  { title: 'Fewer denials', quote: 'With AffinityCore, we reduced claim denials and improved overall financial performance. Their precision and support have been invaluable to our practice.', name: 'Dr. James', role: 'Medical Director' },
-  { title: 'A smoother billing process', quote: 'AffinityCore’s Revenue Cycle Management expertise has streamlined our billing process and significantly improved collections. Their team feels like an extension of ours.', name: 'Emily', role: 'Practice Administrator' },
-  { title: 'Enhancing healthcare operations with precision', quote: 'AffinityCore has transformed the way we manage our healthcare services.', name: 'Robert T.', role: 'Chief Medical Officer' },
-  { title: 'A partner since 2020', quote: 'AffinityCore has been our trusted partner since 2020, providing scalable, cost-effective solutions with 24/7 global coverage. Their adaptability and ownership have freed us to focus on high-impact projects.', name: 'Joshua Arnaldo', role: 'Director, Global Data Operations' },
+  { title: 'Fewer denials', quote: 'With AffinityCore Billers, we reduced claim denials and improved overall financial performance. Their precision and support have been invaluable to our practice.', name: 'Dr. James', role: 'Medical Director' },
+  { title: 'A smoother billing process', quote: 'AffinityCore Billers’ Revenue Cycle Management expertise has streamlined our billing process and significantly improved collections. Their team feels like an extension of ours.', name: 'Emily', role: 'Practice Administrator' },
+  { title: 'Enhancing healthcare operations with precision', quote: 'AffinityCore Billers has transformed the way we manage our healthcare services.', name: 'Robert T.', role: 'Chief Medical Officer' },
+  { title: 'A partner since 2020', quote: 'AffinityCore Billers has been our trusted partner since 2020, providing scalable, cost-effective solutions with 24/7 global coverage. Their adaptability and ownership have freed us to focus on high-impact projects.', name: 'Joshua Arnaldo', role: 'Director, Global Data Operations' },
 ];
 const initials = (n: string) => n.replace(/^Dr\.\s*/, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const Star = () => <svg viewBox="0 0 20 20" aria-hidden><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" /></svg>;

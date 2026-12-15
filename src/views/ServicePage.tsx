@@ -428,7 +428,7 @@ export type ServicePageCopy = {
   /** Preview hero iteration that replaces the whole hero section. */ hero?: React.ReactNode;
   /** Denial preview layout (Dec 2026): reason-code decoder, specialty-page EHR + dark states folds, specialty lens and
       engagement models; no case studies, guide or mid-page CTA. */ denialsV2?: boolean;
-  /** Optional "Why AffinityCore" fold, placed before the testimonials. */ why?: React.ReactNode;
+  /** Optional "Why AffinityCore Billers" fold, placed before the testimonials. */ why?: React.ReactNode;
   /** v2 service template content (Dec 2026): same layout as denialsV2, with this service's signature fold and copy. */ v2?: ServiceV2;
 };
 
@@ -454,7 +454,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
   const intro = { ...serviceIntro(s), ...c.intro };
   const source = c.source ?? `service:${s.slug}`;
   useEffect(() => {
-    document.title = finalTitle(c.title ?? `${s.seoTitle} · AffinityCore`);
+    document.title = finalTitle(c.title ?? `${s.seoTitle} · AffinityCore Billers`);
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', finalDesc(s.seoDescription));
@@ -524,7 +524,7 @@ export function DenialHeroPage({ v }: { v: 'aura' | 'pomio' }) {
     title: DENIAL_SEO.title, workTitle: DENIAL_SEO.workTitle, faqs: [...DENIAL_SEO.faqs, ...base] }} />;
 }
 
-/** Denial-management duplicate for the "Why AffinityCore" fold test (Dec 2026, noindex): /services/denial-management-4/.
+/** Denial-management duplicate for the "Why AffinityCore Billers" fold test (Dec 2026, noindex): /services/denial-management-4/.
     Same page as the live one, with variation A (reasons) and variation B (comparison) after the testimonials. */
 export function DenialWhyPage() {
   const slug = 'denial-management';

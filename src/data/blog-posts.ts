@@ -1,7 +1,7 @@
 /**
  * Blog content added Dec 2026: author profiles, two long example posts that use every article component, and the
  * rest of the 36-card library (titles, hooks and cover scenes; marked "Coming soon" until written).
- * Authors are AffinityCore teams until the client names its writers and reviewers: swap in a person (photo,
+ * Authors are AffinityCore Billers teams until the client names its writers and reviewers: swap in a person (photo,
  * credentials, LinkedIn) per profile when they do. Third-party figures carry their source in the post.
  */
 import type { Article } from './insights';
@@ -21,7 +21,7 @@ export type Author = {
 
 export const AUTHORS: Author[] = [
   {
-    slug: 'billing-team', name: 'AffinityCore Billing Team', role: 'Revenue cycle specialists', img: 'billing',
+    slug: 'billing-team', name: 'Billing Team, AffinityCore Billers', role: 'Revenue cycle specialists', img: 'billing',
     short: 'The people who submit, post and follow up on claims every day.',
     credentials: 'Certified billing specialists',
     bio: [
@@ -31,7 +31,7 @@ export const AUTHORS: Author[] = [
     expertise: ['Claim submission', 'Payment posting', 'A/R follow-up', 'Billing costs', 'Practice operations'],
   },
   {
-    slug: 'coding-team', name: 'AffinityCore Coding Team', role: 'Certified medical coders', img: 'coding',
+    slug: 'coding-team', name: 'Coding Team, AffinityCore Billers', role: 'Certified medical coders', img: 'coding',
     short: 'CPC-certified coders who read the note before the claim goes out.',
     credentials: 'CPC-certified coders',
     bio: [
@@ -41,7 +41,7 @@ export const AUTHORS: Author[] = [
     expertise: ['ICD-10-CM', 'CPT and HCPCS', 'Modifiers', 'E/M coding', 'Coding audits'],
   },
   {
-    slug: 'denials-team', name: 'AffinityCore Denials & Compliance Team', role: 'Denial management and compliance', img: 'denials',
+    slug: 'denials-team', name: 'Denials & Compliance Team, AffinityCore Billers', role: 'Denial management and compliance', img: 'denials',
     short: 'Appeals, payer rules and the regulations that change how claims are paid.',
     credentials: 'Denial and appeals specialists',
     bio: [
@@ -62,7 +62,7 @@ export const NEW_FULL: Article[] = [
   {
     slug: 'medical-billing-cost', image: '/blog/covers/medical-billing-cost.webp', featureImage: '/blog/covers/medical-billing-cost-feature.webp',
     hook: ['What billing really', 'costs a practice.'], cover: { k: 'stat', from: '9%', to: '4%', label: 'Fee as a share of collections', bars: [9, 8, 7, 6, 5, 4] },
-    topic: 'Billing', authorId: 'billing-team', author: 'AffinityCore Billing Team', date: 'Dec 2026', iso: '2026-12-15', read: '12 min read',
+    topic: 'Billing', authorId: 'billing-team', author: 'Billing Team, AffinityCore Billers', date: 'Dec 2026', iso: '2026-12-15', read: '12 min read',
     title: 'How much does medical billing cost? A 2026 pricing guide for practices',
     dek: 'Percentage of collections, per claim or a flat fee: what each pricing model costs, what’s usually extra, and how to compare quotes on your own numbers.',
     body: [
@@ -111,7 +111,7 @@ export const NEW_FULL: Article[] = [
         ['Read the scope line by line', 'Use the list above. Anything not written into the scope is an extra, even if the salesperson said it was included.'],
         ['Look at the exit terms', 'Notice period, who owns the data and what happens to open claims if you leave.'],
       ] },
-      { t: 'quote', text: 'Compare the total, not the rate. A 4% quote with five extras can cost more than a 6% quote with none.', who: 'AffinityCore Billing Team' },
+      { t: 'quote', text: 'Compare the total, not the rate. A 4% quote with five extras can cost more than a 6% quote with none.', who: 'Billing Team, AffinityCore Billers' },
       { t: 'h2', id: 'red-flags', text: 'Red flags in a billing contract' },
       { t: 'cols', items: [
         ['Fees on gross charges', 'You pay on money that was billed but never collected.'],
@@ -138,7 +138,7 @@ export const NEW_FULL: Article[] = [
   {
     slug: 'claim-denial-rate', image: '/blog/covers/claim-denial-rate.webp',
     hook: ['Your denial rate,', 'and how to cut it.'], cover: { k: 'eob', code: '99214', desc: 'Office visit, est.', amt: '$0.00', reason: 'CO-16', stamp: 'Fixable' },
-    topic: 'Denials', authorId: 'denials-team', author: 'AffinityCore Denials & Compliance Team', date: 'Dec 2026', iso: '2026-12-12', read: '14 min read',
+    topic: 'Denials', authorId: 'denials-team', author: 'Denials & Compliance Team, AffinityCore Billers', date: 'Dec 2026', iso: '2026-12-12', read: '14 min read',
     title: 'Claim denial rates: what’s normal, what causes them, and how to bring yours down',
     dek: 'How to measure your denial rate the same way every month, the denial codes behind most lost revenue, and a calculator for what denials cost your practice.',
     body: [
@@ -207,7 +207,7 @@ export const NEW_FULL: Article[] = [
           ['Needs documentation', 'no', 'yes', 'no'],
           ['Deadline matters', 'yes', 'yes', 'no'],
         ] },
-      { t: 'quote', text: 'A denial is a message about your process. Read it, fix the step it points to, and the next hundred claims get paid.', who: 'AffinityCore Denials & Compliance Team' },
+      { t: 'quote', text: 'A denial is a message about your process. Read it, fix the step it points to, and the next hundred claims get paid.', who: 'Denials & Compliance Team, AffinityCore Billers' },
       { t: 'h2', id: 'faq', text: 'Frequently asked questions' },
       { t: 'faq', items: [
         ['What is a good claim denial rate?', 'There’s no official benchmark, and it varies by specialty and payer mix. In Experian Health’s State of Claims 2026 survey, 40% of providers said 10% or more of their claims are denied. Track your own rate monthly and aim to bring it down, payer by payer.'],
@@ -257,5 +257,5 @@ const SOON: Soon[] = [
   ['payer-contract-review', 'Practice management', 'Reviewing a payer contract before you sign', 'Fee schedules, timely filing, recoupment and termination: the clauses worth reading twice.', ['Read the contract', 'before you sign.'], { k: 'sticky', note: 'New payer contract.', sub: 'Fee schedule attached?' }, '8 min read'],
 ];
 export const NEW_SOON: Article[] = SOON.map(([slug, topic, title, dek, hook, cover, read]) => ({
-  slug, topic, title, dek, hook, cover, read, image: `/blog/covers/${slug}.webp`, date: 'Coming soon', author: 'AffinityCore',
+  slug, topic, title, dek, hook, cover, read, image: `/blog/covers/${slug}.webp`, date: 'Coming soon', author: 'AffinityCore Billers',
 }));

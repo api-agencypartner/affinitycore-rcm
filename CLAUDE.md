@@ -124,7 +124,7 @@ All copy lives in `src/data/`. Views only lay it out. Change words in data, not 
 
 **Copy voice.** Plain US English, specific and numeric, written to a practice owner: "We make sure you get paid", "Send us a month of claims. We'll show you every line we'd change." Short sentences, no hype words, curly quotes and apostrophes (’ “ ”), en dash for ranges. Unverified claims get `[Confirm with Affinity Core]` in data (hidden on the site) and a line in `docs/CONTENT-TO-CONFIRM.md`.
 
-**Spelling.** The brand is written **AffinityCore** (one word) in all visible copy, titles and JSON-LD; the United States is **U.S.** (“U.S.-based”, “across the U.S.”). Leave `en-US` locale strings, the `'US'` country code and ultrasound labels (“US abdomen”) alone. The hidden review marker stays `[Confirm with Affinity Core]` (code strips it by that exact text).
+**Spelling.** The brand is written **AffinityCore Billers** (Dec 16 2026; never “AffinityCore” alone or “Affinity Core”) in all visible copy, titles and JSON-LD; the legal entity “AffinityCore Consulting LLC” stays as is; the United States is **U.S.** (“U.S.-based”, “across the U.S.”). Leave `en-US` locale strings, the `'US'` country code and ultrasound labels (“US abdomen”) alone. The hidden review marker stays `[Confirm with Affinity Core]` (code strips it by that exact text).
 
 **Fixed facts.** Phone 214-851-2698 (footer also lists 214-851-2695). Email info@affinitycorebillers.com. US-based, "working in your time zone", 30+ team, HIPAA compliant (BAA with every client), $20B+ collections managed, 40+ years RCM. Plano, TX office (CT). 10 services, 50 states; the specialty count is computed from the data (`SPECIALTIES.length`), never hard-coded.
 

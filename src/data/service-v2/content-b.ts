@@ -61,10 +61,10 @@ export const CONTENT_B: Draft[] = [
   {
     slug: 'ar-recovery',
     seo: {
-      title: 'A/R Recovery & Insurance Follow-Up Services | AffinityCore',
+      title: 'A/R Recovery & Insurance Follow-Up Services | AffinityCore Billers',
       description: 'A/R recovery for U.S. practices: aged insurance claims worked by filing deadline and dollar value, followed up with every payer and collected or closed.',
       h1: 'A/R recovery services',
-      opening: 'AffinityCore’s A/R recovery services collect the money payers still owe you. U.S.-based specialists sort every open claim by filing deadline and dollar value, call and follow up with each payer, fix what’s holding the claim, and close each balance with a reason.',
+      opening: 'AffinityCore Billers’ A/R recovery services collect the money payers still owe you. U.S.-based specialists sort every open claim by filing deadline and dollar value, call and follow up with each payer, fix what’s holding the claim, and close each balance with a reason.',
       workTitle: 'What our A/R recovery services include.',
       faqs: [
         ['What is A/R recovery in medical billing?', 'A/R recovery is working the accounts receivable that insurers and patients still owe a practice: claims with no response, claims stuck in review, short payments and denials nobody appealed. It means checking each claim’s status, fixing what’s blocking it, and following up until it’s paid or closed with a documented reason.'],
@@ -122,10 +122,10 @@ export const CONTENT_B: Draft[] = [
   {
     slug: 'revenue-cycle-management',
     seo: {
-      title: 'Revenue Cycle Management Services for Practices | AffinityCore',
+      title: 'Revenue Cycle Management Services for Practices | AffinityCore Billers',
       description: 'End-to-end revenue cycle management for U.S. practices: eligibility, coding, billing, posting, denials and A/R run by one team, with monthly reporting.',
       h1: 'Revenue cycle management services',
-      opening: 'AffinityCore’s revenue cycle management services run every step from appointment to final payment. One U.S.-based team handles credentialing, eligibility, coding, charge entry, claims, posting, denials and A/R, and reports to you on every dollar each month.',
+      opening: 'AffinityCore Billers’ revenue cycle management services run every step from appointment to final payment. One U.S.-based team handles credentialing, eligibility, coding, charge entry, claims, posting, denials and A/R, and reports to you on every dollar each month.',
       workTitle: 'What our revenue cycle management services include.',
       faqs: [
         ['What is revenue cycle management in healthcare?', 'Revenue cycle management (RCM) is the full process of getting paid for patient care: verifying coverage before the visit, coding and billing the service, submitting claims, posting payments, working denials, following up on unpaid claims and billing patients. Outsourced RCM puts all of those steps with one accountable team.'],
@@ -183,10 +183,10 @@ export const CONTENT_B: Draft[] = [
   {
     slug: 'medical-billing-audits',
     seo: {
-      title: 'Medical Billing & Coding Audit Services | AffinityCore',
+      title: 'Medical Billing & Coding Audit Services | AffinityCore Billers',
       description: 'Medical billing and coding audits for U.S. practices: charts checked against documentation, findings ranked by risk and revenue, with a plan to fix each one.',
       h1: 'Medical billing audit services',
-      opening: 'AffinityCore’s medical billing audits show where your practice is losing money or taking on risk. Certified auditors compare a sample of claims to the documentation, rank every finding by dollars and compliance risk, and hand you a plan to fix each one.',
+      opening: 'AffinityCore Billers’ medical billing audits show where your practice is losing money or taking on risk. Certified auditors compare a sample of claims to the documentation, rank every finding by dollars and compliance risk, and hand you a plan to fix each one.',
       workTitle: 'What our medical billing audit services include.',
       faqs: [
         ['What is a medical billing audit?', 'A medical billing audit compares what a practice billed with what its documentation supports, for a sample of visits. It checks codes, modifiers, units, E/M levels and medical necessity, and it finds both undercoding (lost revenue) and overcoding (compliance risk).'],
@@ -244,10 +244,10 @@ export const CONTENT_B: Draft[] = [
   {
     slug: 'peer-to-peer-review',
     seo: {
-      title: 'Peer-to-Peer Review Support for Practices | AffinityCore',
+      title: 'Peer-to-Peer Review Support for Practices | AffinityCore Billers',
       description: 'Peer-to-peer review support for U.S. practices: prior auth denials prepared, scheduled and briefed so your physician can win the call with the payer’s reviewer.',
       h1: 'Peer-to-peer review services',
-      opening: 'AffinityCore’s peer-to-peer review services help your physicians overturn prior authorization and medical necessity denials. U.S.-based specialists request the call, build a one-page case brief against the payer’s own criteria, schedule it and follow through until the approval is on file.',
+      opening: 'AffinityCore Billers’ peer-to-peer review services help your physicians overturn prior authorization and medical necessity denials. U.S.-based specialists request the call, build a one-page case brief against the payer’s own criteria, schedule it and follow through until the approval is on file.',
       workTitle: 'What our peer-to-peer review services include.',
       faqs: [
         ['What is a peer-to-peer review?', 'A peer-to-peer review is a phone call between the treating physician and the payer’s medical director or physician reviewer, usually after a prior authorization or medical necessity denial. The treating physician explains why the service is needed, and the reviewer can reverse the decision on the call.'],
@@ -275,8 +275,8 @@ export const CONTENT_B: Draft[] = [
         tagLabel: 'Status',
         rows: [
           { cells: ['Day 0', 'Prior auth denied, not medically necessary', 'Payer'], tag: 'CO-50', kind: 'Denial', quote: 'The payer says the record doesn’t meet its criteria for an MRI.', fix: ['Read the stated reason and criteria', 'Check the payer’s peer-to-peer window', 'Request the call the same day'], route: ['Next', 'Call requested'], rel: ['Denial management', '/services/denial-management'] },
-          { cells: ['Day 0', 'Peer-to-peer requested', 'AffinityCore'], tag: 'Sent', kind: 'Request', quote: 'The call is requested inside the payer’s window, with a reference number.', fix: ['Call or use the payer portal', 'Record the reference number', 'Offer times that suit the physician'], route: ['Next', 'Scheduling'] },
-          { cells: ['Day 1', 'Case brief written', 'AffinityCore'], tag: 'Brief', kind: 'Preparation', quote: 'One page that matches the record to each line of the payer’s policy.', fix: ['Pull notes, imaging and therapy history', 'Quote the payer’s own criteria', 'List the three points to make'], route: ['Next', 'Physician review'] },
+          { cells: ['Day 0', 'Peer-to-peer requested', 'AffinityCore Billers'], tag: 'Sent', kind: 'Request', quote: 'The call is requested inside the payer’s window, with a reference number.', fix: ['Call or use the payer portal', 'Record the reference number', 'Offer times that suit the physician'], route: ['Next', 'Scheduling'] },
+          { cells: ['Day 1', 'Case brief written', 'AffinityCore Billers'], tag: 'Brief', kind: 'Preparation', quote: 'One page that matches the record to each line of the payer’s policy.', fix: ['Pull notes, imaging and therapy history', 'Quote the payer’s own criteria', 'List the three points to make'], route: ['Next', 'Physician review'] },
           { cells: ['Day 2', 'Call scheduled with medical director', 'Payer'], tag: 'Booked', kind: 'Scheduling', quote: 'A set time with the payer’s reviewer, on the physician’s calendar.', fix: ['Confirm the time and dial-in', 'Send the brief to the physician', 'Remind the morning of the call'], route: ['Next', 'The call'] },
           { cells: ['Day 3', 'Physician presents the case', 'Your physician'], tag: 'Call', kind: 'Peer-to-peer', quote: 'Fifteen minutes, physician to physician, built on the brief.', fix: ['Lead with what meets the criteria', 'Answer the reviewer’s concern directly', 'Ask for the decision on the call'], route: ['Next', 'Decision'] },
           { cells: ['Day 3', 'Denial reversed, auth on file', 'Payer'], tag: 'Approved', kind: 'Outcome', quote: 'The reviewer reversed the denial and issued the authorization.', fix: ['Get the auth number in writing', 'Add it to the order and the claim', 'Schedule the patient'], route: ['Result', 'Service covered'] },

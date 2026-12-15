@@ -24,7 +24,7 @@ import { setJsonLd } from '../data/seo';
 import { Search, X, ChevronDown } from 'lucide-react';
 
 const setMeta = (title: string, desc: string) => {
-  document.title = finalTitle(`${title} · AffinityCore`);
+  document.title = finalTitle(`${title} · AffinityCore Billers`);
   let m = document.querySelector('meta[name="description"]');
   if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
   m.setAttribute('content', finalDesc(desc));
@@ -113,7 +113,7 @@ export function Card({ a, k, still }: { a: Article; k: number; still?: boolean }
         <small className="bk__meta [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#636673]">{a.topic} · {a.read}</small>
         <h3>{a.title}</h3>
         <p>{a.dek}</p>
-        <span className="bk__by [display:flex] [align-items:center] [gap:1rem] [margin-top:0.4rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]"><AuthorAvatar au={authorOf(a)} size={2.8} />{authorOf(a).name.replace('AffinityCore ', '')}{on && <> · {a.date}</>}</span>
+        <span className="bk__by [display:flex] [align-items:center] [gap:1rem] [margin-top:0.4rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]"><AuthorAvatar au={authorOf(a)} size={2.8} />{authorOf(a).name.split(',')[0]}{on && <> · {a.date}</>}</span>
         {on && <span className="cs__more [margin-top:auto] [padding-top:1.2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.cs\_\_card:hover_&_svg]:[transform:translateX(0.5rem)]">Read article <ArrowRight size={18} /></span>}
         {!on && <span className="bk__soon [margin-top:auto] [padding-top:1.2rem] [display:inline-flex] [align-items:center] [gap:0.8rem] [font-family:var(--f-mono)] [font-size:max(1.3rem,13px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#636673]"><i aria-hidden className="[width:0.8rem] [height:0.8rem] [border-radius:50%] [background:#c9bcff]" />Coming soon</span>}
       </div>
@@ -280,7 +280,7 @@ export function ArticlePage({ slug }: { slug: string }) {
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'BlogPosting', headline: a.title, description: a.dek, ...(a.iso ? { datePublished: a.iso, dateModified: a.iso } : {}), image: a.image ? base + '/blog/og/' + a.slug + '.webp' : undefined,
-          author: { '@type': 'Organization', name: au.name, url: base + '/blog/author/' + au.slug + '/' }, publisher: { '@type': 'Organization', name: 'AffinityCore', url: base }, mainEntityOfPage: base + '/blog/' + a.slug + '/' },
+          author: { '@type': 'Organization', name: au.name, url: base + '/blog/author/' + au.slug + '/' }, publisher: { '@type': 'Organization', name: 'AffinityCore Billers', url: base }, mainEntityOfPage: base + '/blog/' + a.slug + '/' },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Blog', item: base + '/blog/' }, { '@type': 'ListItem', position: 2, name: a.title, item: base + '/blog/' + a.slug + '/' }] },
         ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) }] : []),
       ],
@@ -369,10 +369,10 @@ export function AuthorPage({ slug }: { slug: string }) {
   const posts = ARTICLES.filter((a) => authorOf(a).slug === au.slug);
   const published = posts.filter(live);
   const topics = [...new Set(posts.map((a) => a.topic))];
-  useEffect(() => setMeta(`${au.name}: articles and guides`, `${au.role}. ${au.short}`), [au]);
+  useEffect(() => setMeta(`${au.name.split(",")[0]}: articles and guides`, `${au.role}. ${au.short}`), [au]);
   useEffect(() => {
     const base = 'https://rcm.affinitycore.co';
-    setJsonLd({ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Organization', name: au.name, description: au.bio.join(' '), parentOrganization: { '@type': 'Organization', name: 'AffinityCore', url: base } }, url: `${base}/blog/author/${au.slug}/` });
+    setJsonLd({ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Organization', name: au.name, description: au.bio.join(' '), parentOrganization: { '@type': 'Organization', name: 'AffinityCore Billers', url: base } }, url: `${base}/blog/author/${au.slug}/` });
     return () => setJsonLd(null);
   }, [au]);
   return (
@@ -405,7 +405,7 @@ export function AuthorPage({ slug }: { slug: string }) {
       </section>
       <section className="bl container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:10rem] [@media(max-width:_1099px)]:[padding-top:7rem]">
         <div className="bl__head [display:flex] [flex-direction:column] [gap:1.2rem]"><Eyebrow>/ Articles</Eyebrow>
-          <h2 className="h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:3.4rem]">Written by the {au.name.replace('AffinityCore ', '')}.</h2>
+          <h2 className="h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:3.4rem]">Written by the {au.name.split(',')[0]}.</h2>
         </div>
         <div className="bl__grid [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
           {[...published, ...posts.filter((x) => !live(x))].map((a, k) => <Card key={a.slug} a={a} k={k} />)}

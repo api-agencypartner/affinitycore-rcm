@@ -1,5 +1,5 @@
 'use client';
-/* “Why AffinityCore” fold: heading, lead on the right and four reasons in a row. Specialties hub uses WHY_SPECIALTY (default),
+/* “Why AffinityCore Billers” fold: heading, lead on the right and four reasons in a row. Specialties hub uses WHY_SPECIALTY (default),
    the states hub passes WHY_STATES. */
 import { motion } from 'motion/react';
 import { UserCheck, ListChecks, MapPin, BarChart3, Landmark, ShieldCheck, Timer, Users, Check, type LucideIcon } from 'lucide-react';

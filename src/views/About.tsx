@@ -9,7 +9,7 @@ import { SPECIALTIES } from '../data/specialties';
  *  5. By the numbers
  *  6. Where we work: Plano office on a Texas outline, plus the sister-company note
  *  7. Careers band, FAQ, CTA
- * Anything about the company that needs AffinityCore's sign-off is marked.
+ * Anything about the company that needs AffinityCore Billers' sign-off is marked.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence, type MotionValue } from 'motion/react';
@@ -46,7 +46,7 @@ function Hero() {
       {/* soft lavender light instead of a grid */}
       <span className="[position:absolute] [inset:0] [z-index:-1] [background:radial-gradient(45%_55%_at_12%_18%,_rgba(138,_107,_255,_0.16),_transparent_70%),_radial-gradient(40%_50%_at_90%_26%,_rgba(106,_65,_249,_0.13),_transparent_70%),_radial-gradient(60%_45%_at_50%_100%,_rgba(138,_107,_255,_0.14),_transparent_75%),_linear-gradient(180deg,_#f6f3ff_0%,_#fbfaff_55%,_#fff_100%)]" aria-hidden />
       <div className="ab-hero__copy [position:relative] [z-index:4] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [gap:min(2.4rem,_2.4svh)] [max-width:120rem] [margin-inline:auto] [flex:none]">
-        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--purple)] [letter-spacing:0.04em]" {...rise(0.2)}>/ About AffinityCore</motion.p>
+        <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--purple)] [letter-spacing:0.04em]" {...rise(0.2)}>/ About AffinityCore Billers</motion.p>
         <SplitWords as="h1" className="page-title [font-weight:500] [font-size:min(8.4rem,_7.6svh)] [line-height:1.02] [letter-spacing:-0.28rem] [color:var(--ink-3)] [text-align:center] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:min(7.6rem,_7.4svh)] [@media(max-width:_1099px)]:[font-size:5.2rem] [@media(max-width:_640px)]:[font-size:4rem] [@media(max-width:_640px)]:[letter-spacing:-0.12rem]" animateNow delay={0.3} stagger={0.05} lines={['Trusted medical billing', 'company to boost RCM.']} bold={['boost', 'RCM.']} />
         <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:68rem]" {...rise(0.75)}>
           Your practice deserves more than billing support. It needs a partner focused on growth. We combine precision-driven workflows with advanced technology to optimize every step of your revenue cycle, from accurate coding to faster reimbursements.
@@ -86,7 +86,7 @@ function Hero() {
           <div className="[padding:1em_1.6em] [border-radius:0.8em] [background:var(--navy)] [color:#fff] [font-family:var(--f-mono)] [font-size:max(1.4em,_12px)] [letter-spacing:0.04em]">40+ YEARS IN REVENUE CYCLE</div>
         </motion.div>
         </div>
-        <motion.img src={teamPhoto} alt="The AffinityCore team" decoding="async"
+        <motion.img src={teamPhoto} alt="The AffinityCore Billers team" decoding="async"
           className="ab-hero__team [position:absolute] [z-index:2] [left:50%] [bottom:0] [width:min(84rem,_92%)] [height:auto] [max-width:none] [@media(min-width:_1100px)]:[height:97%] [@media(min-width:_1100px)]:[width:auto] [translate:-50%_0] [@media(max-width:_640px)]:[width:100%]"
           initial={off ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, ease: ease.out, delay: 0.85 }} />
 
@@ -125,10 +125,10 @@ function Manifesto() {
 /* ------------------------------------------------------------------ */
 /* 2b. Mission and vision: today → where we're headed                  */
 /* ------------------------------------------------------------------ */
-/* AffinityCore's own mission and vision statements (supplied by the client, Dec 2026). */
+/* AffinityCore Billers' own mission and vision statements (supplied by the client, Dec 2026). */
 const MISSION_VISION = [
   { k: 'Mission', tag: 'Today', t: 'Our mission is to deliver transformative healthcare solutions that combine innovation, data-driven insight and regulatory compliance, empowering organizations to achieve operational excellence and measurable impact.' },
-  { k: 'Vision', tag: 'Where we’re headed', t: 'AffinityCore envisions a world where healthcare organizations thrive on innovation, insight and compliance, setting new standards for operational excellence.' },
+  { k: 'Vision', tag: 'Where we’re headed', t: 'AffinityCore Billers envisions a world where healthcare organizations thrive on innovation, insight and compliance, setting new standards for operational excellence.' },
 ];
 
 function MissionVision() {
@@ -352,20 +352,20 @@ function Careers() {
 }
 
 const FAQS = [
-  ['Where is AffinityCore based?', 'Our office is in Plano, Texas, at 5830 Granite Pkwy. Our billing team is U.S.-based and works with practices across the country.'],
+  ['Where is AffinityCore Billers based?', 'Our office is in Plano, Texas, at 5830 Granite Pkwy. Our billing team is U.S.-based and works with practices across the country.'],
   ['Is your team in-house or outsourced?', `Your account is worked by our own U.S.-based team of billers, coders and A/R specialists, not passed to a third party. ${CONFIRM}`],
   ['Who will I actually talk to?', 'A named account lead who knows your practice, runs your monthly review and can pull in the coder or specialist working your claims.'],
-  ['How is AffinityCore related to Partner Interactive?', `We’re sister companies. Partner Interactive is a design and technology agency; AffinityCore focuses on revenue cycle management for medical practices. ${CONFIRM}`],
+  ['How is AffinityCore Billers related to Partner Interactive?', `We’re sister companies. Partner Interactive is a design and technology agency; AffinityCore Billers focuses on revenue cycle management for medical practices. ${CONFIRM}`],
 ];
 
 export function AboutPage() {
   useEffect(() => {
-    document.title = finalTitle('About Us · AffinityCore');
-    const desc = 'AffinityCore is a U.S.-based medical billing and revenue cycle team in Plano, Texas: certified coders, billers and denial specialists working inside your systems.';
+    document.title = finalTitle('About Us · AffinityCore Billers');
+    const desc = 'AffinityCore Billers is a U.S.-based medical billing and revenue cycle team in Plano, Texas: certified coders, billers and denial specialists working inside your systems.';
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', finalDesc(desc));
-    setJsonLd(pageJsonLd({ name: 'About AffinityCore', description: desc, path: '/about', crumb: ['About', '/about'], faqs: FAQS }));
+    setJsonLd(pageJsonLd({ name: 'About AffinityCore Billers', description: desc, path: '/about', crumb: ['About', '/about'], faqs: FAQS }));
     return () => setJsonLd(null);
   }, []);
   return (

@@ -4,9 +4,9 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rcm.affinitycore.co'),
-  title: { default: 'Medical Billing & Revenue Cycle Management · AffinityCore', template: '%s · AffinityCore' },
+  title: { default: 'Medical Billing & Revenue Cycle Management · AffinityCore Billers', template: '%s · AffinityCore Billers' },
   description: 'US-based certified coders, billers and A/R specialists who work inside your EHR to cut denials, speed up payments and give your staff their time back.',
-  openGraph: { siteName: 'AffinityCore RCM', type: 'website' },
+  openGraph: { siteName: 'AffinityCore Billers RCM', type: 'website' },
   icons: {
     icon: [{ url: `${process.env.NEXT_PUBLIC_BASE ?? ''}/icon.svg`, type: 'image/svg+xml' }, { url: `${process.env.NEXT_PUBLIC_BASE ?? ''}/favicon.ico`, sizes: '48x48' }],
     apple: `${process.env.NEXT_PUBLIC_BASE ?? ''}/apple-touch-icon.png`,

@@ -2,7 +2,7 @@
 /**
  * Archived Dec 15 2026 version of the practice-size page (preview, noindex). Practice-size page (/small-practices/, /private-practices/, /large-practices/).
  * Fold order: Hero (signature widget per size) → In short → Built for + sourced figures → Sound familiar? → What changes → [large: As you grow] → Switch → Video CTA → Results → Sample report → Guide
- * → Services panel (state pages) → RCM by specialty (service pages) → EHR wall (specialty pages) → In-house vs AffinityCore + pricing → Security and terms
+ * → Services panel (state pages) → RCM by specialty (service pages) → EHR wall (specialty pages) → In-house vs AffinityCore Billers + pricing → Security and terms
  * → Testimonials → States we serve → Assessment → FAQ → CTA.
  */
 import { useEffect } from 'react';
@@ -32,7 +32,7 @@ export function PracticeSizePageV1({ slug }: { slug: SizeSlug }) {
     setJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Service', name: p.hero.h1, description: p.summary, serviceType: 'Medical billing and revenue cycle management', provider: { '@type': 'Organization', name: 'AffinityCore', url: base }, areaServed: { '@type': 'Country', name: 'United States' }, audience: { '@type': 'BusinessAudience', name: p.name }, url: base + p.path },
+        { '@type': 'Service', name: p.hero.h1, description: p.summary, serviceType: 'Medical billing and revenue cycle management', provider: { '@type': 'Organization', name: 'AffinityCore Billers', url: base }, areaServed: { '@type': 'Country', name: 'United States' }, audience: { '@type': 'BusinessAudience', name: p.name }, url: base + p.path },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: base + '/' }, { '@type': 'ListItem', position: 2, name: p.name, item: base + p.path }] },
         { '@type': 'FAQPage', mainEntity: p.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ],

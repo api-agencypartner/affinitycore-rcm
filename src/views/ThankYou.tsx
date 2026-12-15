@@ -68,7 +68,7 @@ export function ThankYouPage() {
               <motion.path d="M38 62l15 15 30-34" fill="none" stroke="url(#tyg)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, ease: ease.out, delay: 1.2 }} />
             </svg>
             <motion.div className="ty-stamp" initial={{ scale: 2.6, opacity: 0, rotate: -24 }} animate={stamped ? { scale: 1, opacity: 1, rotate: -12 } : {}} transition={{ type: 'spring', stiffness: 520, damping: 22 }}>
-              <span>Received</span><small>AffinityCore · Plano, TX</small>
+              <span>Received</span><small>AffinityCore Billers · Plano, TX</small>
             </motion.div>
           </motion.div>
         </div>

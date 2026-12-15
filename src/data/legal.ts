@@ -105,7 +105,7 @@ export const TERMS: LegalDoc = {
       'If you send us information through the Site, such as inquiry details, suggestions, ideas, or feedback (“Submissions”), you confirm that you have the right to share it. You grant us a non-exclusive, worldwide, royalty-free, perpetual license to use Submissions to respond to you, operate and improve our business, and develop our services, without any obligation to you. Submissions that you intend to be confidential should not be sent through the Site; confidential information should be shared only under a signed non-disclosure or services agreement. Personal information in Submissions is handled according to our Privacy Policy.',
     ] },
     { h: 'Intellectual property', id: 'intellectual-property', body: [
-      'The Site and its content, including text, graphics, logos, designs, layout, and software, are owned by Company or its licensors and are protected by copyright, trademark, and other laws. The names “AffinityCore” and “AffinityCore Billers” and related logos are our trademarks. You may view and print Site content for your own internal, non-commercial business use. You may not copy, modify, distribute, republish, reverse engineer, or create derivative works from the Site or its content, or use our trademarks, without our prior written permission.',
+      'The Site and its content, including text, graphics, logos, designs, layout, and software, are owned by Company or its licensors and are protected by copyright, trademark, and other laws. The names “AffinityCore Billers” and “AffinityCore Billers” and related logos are our trademarks. You may view and print Site content for your own internal, non-commercial business use. You may not copy, modify, distribute, republish, reverse engineer, or create derivative works from the Site or its content, or use our trademarks, without our prior written permission.',
     ] },
     { h: 'Prohibited uses', id: 'prohibited-uses', body: [
       'You may use the Site only for lawful purposes and in accordance with these Terms. You agree not to:',
@@ -150,7 +150,7 @@ export const TERMS: LegalDoc = {
 export const ACCESSIBILITY: LegalDoc = {
   eyebrow: '/ Accessibility',
   title: 'Accessibility statement.',
-  intro: 'AffinityCore wants everyone, including people with disabilities, to be able to use this website. We work to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA, the standard referenced for websites under the Americans with Disabilities Act (ADA).',
+  intro: 'AffinityCore Billers wants everyone, including people with disabilities, to be able to use this website. We work to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA, the standard referenced for websites under the Americans with Disabilities Act (ADA).',
   updated: 'November 18, 2026',
   sections: [
     { h: 'Our standard', id: 'standard', body: [
@@ -166,7 +166,7 @@ export const ACCESSIBILITY: LegalDoc = {
     ] },
     { h: 'Tell us about a problem', id: 'feedback', body: [
       'If anything on this site is hard to use, or you need information in another format, please tell us and we’ll help.',
-      ['Email: info@affinitycorebillers.com', 'Phone: 214-851-2698', 'Mail: AffinityCore, 5830 Granite Pkwy, STE 100 - 219, Plano, TX 75024'],
+      ['Email: info@affinitycorebillers.com', 'Phone: 214-851-2698', 'Mail: AffinityCore Billers, 5830 Granite Pkwy, STE 100 - 219, Plano, TX 75024'],
       'Please include the page address and a short description of the problem. We aim to reply within five business days.',
     ] },
     { h: 'Assessment', id: 'assessment', body: [

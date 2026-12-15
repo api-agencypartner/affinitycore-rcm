@@ -10,10 +10,10 @@ import { CareersHero } from '../components/CareersHero';
 import { finalDesc, finalTitle } from '../data/seo-final';
 
 const setMeta = () => {
-  document.title = finalTitle('Careers in Medical Billing & RCM · AffinityCore');
+  document.title = finalTitle('Careers in Medical Billing & RCM · AffinityCore Billers');
   let m = document.querySelector('meta[name="description"]');
   if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
-  m.setAttribute('content', finalDesc('Open roles in medical billing, coding, A/R, denials and credentialing at AffinityCore, a U.S.-based revenue cycle team in Plano, Texas.'));
+  m.setAttribute('content', finalDesc('Open roles in medical billing, coding, A/R, denials and credentialing at AffinityCore Billers, a U.S.-based revenue cycle team in Plano, Texas.'));
 };
 
 /* ---------- Hero: a day of wins on the team ---------- */

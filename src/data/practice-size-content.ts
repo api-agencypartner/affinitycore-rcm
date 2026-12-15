@@ -111,7 +111,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
               phases: ['Before the visit', 'At the visit', 'After the visit', 'After the payer responds'],
               rows: [
                 { who: 'Your practice', cells: [['Book the patient', 'Collect insurance details'], ['Check in, collect copay', 'Document and sign the note'], [], []] },
-                { who: 'AffinityCore', us: true, cells: [['Verify eligibility', 'Request prior auth'], [], ['Code the visit', 'Scrub and submit in 24h'], ['Post payments', 'Work denials in 48h', 'Follow up unpaid claims']] },
+                { who: 'AffinityCore Billers', us: true, cells: [['Verify eligibility', 'Request prior auth'], [], ['Code the visit', 'Scrub and submit in 24h'], ['Post payments', 'Work denials in 48h', 'Follow up unpaid claims']] },
               ],
               caption: 'Your team keeps the work that needs the patient in the room. Everything after the signed note is ours.',
             },

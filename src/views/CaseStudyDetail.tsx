@@ -48,7 +48,7 @@ export function CaseStudyDetail({ c, d }: { c: Case; d: CaseDetail }) {
     setJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Article', headline: `${d.practice}: ${c.title}`, description: d.summary, author: { '@type': 'Organization', name: 'AffinityCore' }, url: `${base}/case-studies/${c.slug}/` },
+        { '@type': 'Article', headline: `${d.practice}: ${c.title}`, description: d.summary, author: { '@type': 'Organization', name: 'AffinityCore Billers' }, url: `${base}/case-studies/${c.slug}/` },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: base + '/' }, { '@type': 'ListItem', position: 2, name: 'Case studies', item: base + '/case-studies/' }, { '@type': 'ListItem', position: 3, name: c.specialty, item: `${base}/case-studies/${c.slug}/` }] },
         { '@type': 'FAQPage', mainEntity: d.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ],

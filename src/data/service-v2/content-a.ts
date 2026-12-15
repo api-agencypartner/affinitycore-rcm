@@ -21,10 +21,10 @@ export const CONTENT_A: Draft[] = [
   {
     slug: 'credentialing',
     seo: {
-      title: 'Medical Credentialing & Payer Enrollment Services | AffinityCore',
+      title: 'Medical Credentialing & Payer Enrollment Services | AffinityCore Billers',
       description: 'Provider credentialing and payer enrollment for U.S. practices: CAQH, PECOS, Medicaid and commercial plans, tracked to in-network and kept current.',
       h1: 'Credentialing and payer enrollment services',
-      opening: 'AffinityCore’s credentialing services get your providers in-network with every payer you bill. U.S.-based specialists build the CAQH profile, file each enrollment, follow up until the contract is signed, and keep every attestation and revalidation current.',
+      opening: 'AffinityCore Billers’ credentialing services get your providers in-network with every payer you bill. U.S.-based specialists build the CAQH profile, file each enrollment, follow up until the contract is signed, and keep every attestation and revalidation current.',
       workTitle: 'What our credentialing services include.',
       faqs: [
         ['What is the difference between credentialing and payer enrollment?', 'Credentialing is the payer checking a provider’s licenses, training, board certification and history. Enrollment is getting the provider loaded into that payer’s system with a contract and an effective date, so claims pay at in-network rates. You need both before the first claim goes out.'],
@@ -81,10 +81,10 @@ export const CONTENT_A: Draft[] = [
   {
     slug: 'charge-entry',
     seo: {
-      title: 'Medical Charge Entry Services for Practices | AffinityCore',
+      title: 'Medical Charge Entry Services for Practices | AffinityCore Billers',
       description: 'Charge entry for U.S. medical practices: every service on the superbill entered with the right codes, modifiers, units and diagnosis pointers within 24 hours.',
       h1: 'Medical charge entry services',
-      opening: 'AffinityCore’s charge entry services turn every visit into a clean claim line. U.S.-based specialists enter each service from the superbill with the right codes, modifiers, units and diagnosis links, and flag anything missing before the claim leaves.',
+      opening: 'AffinityCore Billers’ charge entry services turn every visit into a clean claim line. U.S.-based specialists enter each service from the superbill with the right codes, modifiers, units and diagnosis links, and flag anything missing before the claim leaves.',
       workTitle: 'What our charge entry services include.',
       faqs: [
         ['What is charge entry in medical billing?', 'Charge entry is entering each billable service from the encounter or superbill into the practice management system as a claim line: CPT or HCPCS code, modifiers, units, charge amount, place of service, and the diagnosis codes that support it. Errors here become denials later.'],
@@ -142,10 +142,10 @@ export const CONTENT_A: Draft[] = [
   {
     slug: 'medical-coding',
     seo: {
-      title: 'Medical Coding Services for Physician Practices | AffinityCore',
+      title: 'Medical Coding Services for Physician Practices | AffinityCore Billers',
       description: 'Certified medical coding for U.S. practices: CPT, HCPCS and ICD-10-CM assigned from the documentation, E/M levels by MDM or time, NCCI edits checked.',
       h1: 'Medical coding services',
-      opening: 'AffinityCore’s medical coding services assign the codes your documentation supports, no more and no less. Certified coders read every note, choose CPT, HCPCS and ICD-10-CM codes, set E/M levels by decision making or time, and check edits before the claim goes out.',
+      opening: 'AffinityCore Billers’ medical coding services assign the codes your documentation supports, no more and no less. Certified coders read every note, choose CPT, HCPCS and ICD-10-CM codes, set E/M levels by decision making or time, and check edits before the claim goes out.',
       workTitle: 'What our medical coding services include.',
       faqs: [
         ['What do medical coders do?', 'Medical coders read the provider’s documentation and translate it into standard codes: CPT and HCPCS for what was done, ICD-10-CM for why it was done, plus any modifiers. The codes drive what the payer pays, so they have to match the note exactly.'],
@@ -202,10 +202,10 @@ export const CONTENT_A: Draft[] = [
   {
     slug: 'medical-billing',
     seo: {
-      title: 'Medical Billing Services for Practices | AffinityCore',
+      title: 'Medical Billing Services for Practices | AffinityCore Billers',
       description: 'Outsourced medical billing for U.S. practices: claims scrubbed against payer rules, submitted daily, tracked to payment and filed inside every timely filing limit.',
       h1: 'Medical billing services',
-      opening: 'AffinityCore’s medical billing services get your claims out clean and paid. U.S.-based billers scrub every claim against payer rules, submit the same day, track each one to payment and keep every claim inside the payer’s filing limit.',
+      opening: 'AffinityCore Billers’ medical billing services get your claims out clean and paid. U.S.-based billers scrub every claim against payer rules, submit the same day, track each one to payment and keep every claim inside the payer’s filing limit.',
       workTitle: 'What our medical billing services include.',
       faqs: [
         ['What does a medical billing company do?', 'A medical billing company turns your coded visits into insurance claims, checks them against payer rules, submits them electronically, tracks them until they pay, posts the payments and works any denials. Many also bill patients for their share and report on collections.'],
@@ -263,10 +263,10 @@ export const CONTENT_A: Draft[] = [
   {
     slug: 'payment-posting',
     seo: {
-      title: 'Payment Posting Services in Medical Billing | AffinityCore',
+      title: 'Payment Posting Services in Medical Billing | AffinityCore Billers',
       description: 'Payment posting for U.S. practices: ERAs and EOBs posted line by line, adjustments coded, underpayments flagged against your fee schedule within 48 hours.',
       h1: 'Payment posting services',
-      opening: 'AffinityCore’s payment posting services match every payer remittance to the claim line it pays. U.S.-based posters read each ERA and EOB, post payments and adjustments by reason code, flag underpayments against your contract and route denials the same day.',
+      opening: 'AffinityCore Billers’ payment posting services match every payer remittance to the claim line it pays. U.S.-based posters read each ERA and EOB, post payments and adjustments by reason code, flag underpayments against your contract and route denials the same day.',
       workTitle: 'What our payment posting services include.',
       faqs: [
         ['What is payment posting in medical billing?', 'Payment posting is recording what each payer and patient paid against the claim lines they paid for, along with contractual adjustments, patient responsibility and any denial. Accurate posting is what makes A/R, patient statements and denial work trustworthy.'],

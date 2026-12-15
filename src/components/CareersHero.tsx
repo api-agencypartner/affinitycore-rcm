@@ -47,7 +47,7 @@ export function CareersHero({ openRoles }: { openRoles: number }) {
       <span aria-hidden className="[position:absolute] [inset:6rem_0_0] [z-index:-1] [background-image:radial-gradient(rgba(106,_65,_249,_0.18)_1px,_transparent_1.2px)] [background-size:2.4rem_2.4rem] [mask-image:radial-gradient(55%_60%_at_50%_45%,_#000,_transparent_75%)] [-webkit-mask-image:radial-gradient(55%_60%_at_50%_45%,_#000,_transparent_75%)]" />
 
       <motion.p className="[font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [text-transform:uppercase] [letter-spacing:0.02em] [color:var(--ink)]"
-        initial={off ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.1 }}>/ Careers at AffinityCore</motion.p>
+        initial={off ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.1 }}>/ Careers at AffinityCore Billers</motion.p>
 
       <h1 className="chf__h [margin-top:3.2rem] [font-weight:500] [font-size:11.2rem] [line-height:1.02] [letter-spacing:-0.4rem] [color:var(--ink-3)] [@media(max-width:_1599px)]:[font-size:10rem] [@media(max-width:_1099px)]:[font-size:7.6rem] [@media(max-width:_1099px)]:[letter-spacing:-0.24rem] [@media(max-width:_640px)]:[font-size:4.6rem] [@media(max-width:_640px)]:[letter-spacing:-0.14rem]">
         <span className="sr-only">Do the work that gets doctors paid.</span>

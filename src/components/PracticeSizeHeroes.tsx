@@ -2,7 +2,7 @@
 /**
  * Practice-size hero media: one signature widget per page, like the specialty heroes.
  *  SmallWeek     – /medical-billing-for-small-practices/: the week the biller was out. Photo of the front desk above a
- *                  Mon–Fri strip of claims sent; a toggle compares in-house billing (Wednesday empty, backlog) with AffinityCore.
+ *                  Mon–Fri strip of claims sent; a toggle compares in-house billing (Wednesday empty, backlog) with AffinityCore Billers.
  *  PrivateKeys   – /private-practice-billing-services/: you keep the keys. The owner in a rounded photo, an owner-report card
  *                  with a collections line you can scrub, and switches for what stays yours (they can't be turned off).
  *  LargeNetwork  – /medical-billing-for-large-practices/: one view across every site. The team photo with four sites wired
@@ -67,7 +67,7 @@ export function SmallWeek({ alt }: { alt: string }) {
         <div className="[display:flex] [justify-content:space-between] [align-items:center] [gap:1.2rem] [flex-wrap:wrap]">
           <b className="[font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)]">Claims sent this week</b>
           <div className="psw__toggle [display:flex] [padding:0.3rem] [border-radius:999px] [background:var(--panel)] [border:1px_solid_var(--lav-border)]" role="group" aria-label="Who bills">
-            {[['In-house', false], ['With AffinityCore', true]].map(([l, v]) => (
+            {[['In-house', false], ['With AffinityCore Billers', true]].map(([l, v]) => (
               <button key={String(l)} type="button" aria-pressed={us === v} onClick={() => setUs(v as boolean)}
                 className={`[border:0] [cursor:pointer] [border-radius:999px] [padding:0.7rem_1.2rem] [font:inherit] [font-size:max(1.3rem,12px)] [transition:background_0.4s,color_0.4s] ${us === v ? '[background:var(--purple)] [color:#fff]' : '[background:transparent] [color:#4a4f63]'}`}>{l as string}</button>
             ))}

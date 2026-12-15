@@ -1,6 +1,6 @@
 /**
  * Careers content (Strapi: collection "Job openings"). Roles are representative RCM positions for the
- * prototype; titles, locations and requirements to be confirmed by AffinityCore before launch.
+ * prototype; titles, locations and requirements to be confirmed by AffinityCore Billers before launch.
  */
 export type Team = 'Billing' | 'Coding' | 'A/R & Denials' | 'Credentialing' | 'Client Success';
 export const TEAMS: ('All' | Team)[] = ['All', 'Billing', 'Coding', 'A/R & Denials', 'Credentialing', 'Client Success'];

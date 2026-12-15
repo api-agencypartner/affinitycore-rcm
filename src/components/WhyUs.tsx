@@ -1,7 +1,7 @@
 /**
- * "Why AffinityCore" fold for service pages, two text-first layouts on the same data (src/data/service-v2/why.ts):
+ * "Why AffinityCore Billers" fold for service pages, two text-first layouts on the same data (src/data/service-v2/why.ts):
  * WhyReasons (A): sticky heading + facts on the left, six argued reasons on the right.
- * WhyCompare (B): AffinityCore vs common outsourced billing vs in-house, as a real <table> (cards on phones).
+ * WhyCompare (B): AffinityCore Billers vs common outsourced billing vs in-house, as a real <table> (cards on phones).
  * Under test on /services/denial-management-4/ (Dec 2026).
  */
 import { motion } from 'motion/react';

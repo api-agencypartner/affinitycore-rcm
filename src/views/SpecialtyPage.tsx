@@ -361,7 +361,7 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
     return base.map(([q, a]) => [swap(q), swap(a)]);
   }, [s, c.faqSwap, c.faqs]);
   useEffect(() => {
-    document.title = finalTitle(c.title ?? `${s.seoTitle} · AffinityCore`);
+    document.title = finalTitle(c.title ?? `${s.seoTitle} · AffinityCore Billers`);
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', finalDesc(s.seoDescription));

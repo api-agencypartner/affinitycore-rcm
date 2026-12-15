@@ -2,7 +2,7 @@
 import type { HomeCopy } from '../../copyContext';
 
 export const HOME_V2_META = {
-  title: 'Medical Billing Company & RCM Services | AffinityCore', // 1
+  title: 'Medical Billing Company & RCM Services | AffinityCore Billers', // 1
   description: 'A U.S. medical billing company and RCM team: certified coders, billers and A/R specialists who work in your EHR to cut denials and get you paid faster.', // 2
 };
 export const HOME_V2: HomeCopy = {
