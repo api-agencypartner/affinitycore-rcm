@@ -26,7 +26,7 @@ export type PracticeSize = {
   specialties: { lines: string[]; lead: string; featured: string[] };
   midCta: { title: string; body: string };
   switch: { lines: string[]; lead: string; steps: PsStep[] };
-  proof: { lines: string[]; name: string; kind: string; story: string; metrics: [string, string][]; quote: string; who: string; img: string; alt: string };
+  proof: { lines: string[]; name: string; kind: string; story: string; metrics: [string, string][]; timeline: [string, string][]; quote: string; who: string; img: string; alt: string };
   compare: { eyebrow: string; lines: string[]; lead: string; sideA: string; sideB: string; rows: CompareRow[]; pricing: { title: string; points: [string, string][]; cta: string } };
   guide: { lines: string[]; lead: string; sections: { h: string; p: string[]; more?: string[] }[] };
   faqs: string[][];
@@ -115,6 +115,7 @@ export const SIZES: PracticeSize[] = [
       name: 'Northside Family Clinic', kind: 'Family medicine · 3 providers · Texas',
       story: 'Their office manager was billing between check-ins. Claims went out twice a week and denials were mostly written off. We took over in March. By July claims went out daily, the denial backlog was cleared and A/R had dropped below 30 days.',
       metrics: [['−18', 'days in A/R'], ['+14%', 'monthly collections'], ['$31K', 'recovered from old A/R']],
+      timeline: [['Week 1', 'EHR access set up, every open claim and denial reviewed'], ['Month 1', 'Claims going out daily, clean-claim rate above 95%'], ['Months 2–3', 'Denial backlog appealed, old A/R worked down'], ['Month 5', 'A/R below 30 days, one-page report every month']],
       quote: 'I stopped staying late to do billing. The report tells me where we are in five minutes.', who: 'Office manager, Northside Family Clinic',
       img: 'phone-small', alt: 'Monthly billing report for a small clinic on a phone',
     },
@@ -248,6 +249,7 @@ export const SIZES: PracticeSize[] = [
       name: 'Lakeview Internal Medicine', kind: 'Internal medicine · 8 providers · Illinois',
       story: 'Lakeview had an offer from a hospital system on the table. Before deciding, the owners wanted to see what their practice could earn with the back office running properly. Six months later collections were up 11%, underpayments were being recovered every month, and they turned the offer down.',
       metrics: [['+11%', 'collections in 6 months'], ['$95K', 'underpayments recovered in year one'], ['31 days', 'in A/R, down from 46']],
+      timeline: [['Month 1', 'Fee schedules loaded, every payer checked against contract'], ['Month 2', 'Underpayments flagged and appealed every month'], ['Month 4', 'Owner report showing collections by provider and payer'], ['Month 6', 'Collections up 11%, offer from the hospital system declined']],
       quote: 'We get a report we actually understand, and a person who picks up the phone. We’re staying independent.', who: 'Managing partner, Lakeview Internal Medicine',
       img: 'phone-private', alt: 'Owner report for a private practice on a phone',
     },
@@ -383,6 +385,7 @@ export const SIZES: PracticeSize[] = [
       name: 'Summit Medical Group', kind: 'Multi-specialty · 6 locations · 42 providers',
       story: 'Summit’s in-house team was losing ground at month-end, and one location’s A/R had aged without anyone noticing. We started with aged A/R and denials at two sites, then rolled out to all six. Within a year A/R was down 12 days and month-end closed on time.',
       metrics: [['−12', 'days in A/R across sites'], ['$640K', 'recovered from aged A/R'], ['4.1%', 'denial rate, down from 9.3%']],
+      timeline: [['Quarter 1', 'Aged A/R and denials taken over at two sites'], ['Quarter 2', 'Rolled out to all six locations, one A/R view by site'], ['Quarter 3', 'Denial rate under 5%, month-end closing on time'], ['Year 1', 'A/R down 12 days, $640K recovered from aged claims']],
       quote: 'They work like part of our team. I see every site’s numbers on Monday morning instead of the end of the month.', who: 'Director of Revenue Cycle, Summit Medical Group',
       img: 'phone-large', alt: 'Weekly A/R report by location on a phone',
     },

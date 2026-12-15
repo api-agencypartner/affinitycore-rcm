@@ -20,7 +20,7 @@ import { icons, ArrowRight, Check, Plus, Phone, ArrowUpRight, type LucideIcon } 
 import { Button, Eyebrow, Reveal, SplitWords } from './ui';
 import { HeroCapture } from './HeroCapture';
 import { Link, u } from '../router';
-import { ease, vp } from '../motion';
+import { dur, ease, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
 import { SIZES, type PracticeSize } from '../data/practice-size';
 import smallHero from '../assets/ps/small-hero.webp';
@@ -175,8 +175,8 @@ export function PszFamiliar({ p }: { p: PracticeSize }) {
         {p.symptoms.items.map((it, i) => (
           <li key={it}>
             <button type="button" aria-pressed={t[i]} onClick={() => setT((v) => v.map((x, j) => (j === i ? !x : x)))}
-              className={`psz-fam__item [width:100%] [min-height:8.8rem] [display:flex] [align-items:flex-start] [gap:1.6rem] [padding:2.2rem_2.4rem] [border-radius:1.8rem] [text-align:left] [font-size:max(1.7rem,15px)] [line-height:1.45] [transition:background_0.3s,_border-color_0.3s,_color_0.3s] [border:1px_solid] ${t[i] ? '[background:var(--panel)] [border-color:var(--purple)] [color:var(--ink-2)]' : '[background:#fff] [border-color:#e8e5ef] [color:#4a4f63] [&:hover]:[border-color:#c9bdfb]'}`}>
-              <span className={`[flex:none] [display:grid] [place-items:center] [width:2.6rem] [height:2.6rem] [margin-top:0.1rem] [border-radius:0.8rem] [transition:background_0.3s] ${t[i] ? '[background:var(--purple)] [color:#fff]' : '[border:1.5px_solid_#cfcadb]'}`} aria-hidden>{t[i] && <Check size={15} strokeWidth={3} />}</span>
+              className={`psz-fam__item [width:100%] [min-height:8.8rem] [display:flex] [align-items:flex-start] [gap:1.6rem] [padding:2.2rem_2.4rem] [border-radius:1.8rem] [text-align:left] [font-size:max(1.7rem,15px)] [line-height:1.45] [transition:background_0.3s,_border-color_0.3s,_color_0.3s] [border-width:1px] [border-style:solid] ${t[i] ? '[background:var(--panel)] [border-color:#b9a5ff] [color:var(--ink-2)]' : '[background:#fff] [border-color:#eeebf4] [color:#4a4f63] [&:hover]:[border-color:#d6cbfd]'}`}>
+              <span className={`[flex:none] [display:grid] [place-items:center] [width:2.6rem] [height:2.6rem] [margin-top:0.1rem] [border-radius:0.8rem] [transition:background_0.3s] ${t[i] ? '[background:var(--purple)] [color:#fff]' : '[border:1.5px_solid_#dedaea]'}`} aria-hidden>{t[i] && <Check size={15} strokeWidth={3} />}</span>
               {it}
             </button>
           </li>
@@ -307,9 +307,9 @@ export function PszProof({ p }: { p: PracticeSize }) {
         <div id="psz-proof-t"><SplitWords className={H2S} lines={p.proof.lines} /></div>
       </div>
       <div className="psz-proof__grid [margin-top:4.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:2rem] [@media(max-width:_1399px)]:[grid-template-columns:minmax(0,_1fr)]">
-        <motion.div className="psz-proof__phone [border-radius:2.4rem] [overflow:hidden] [min-height:44rem] [@media(max-width:_1399px)]:[min-height:0] [@media(max-width:_1399px)]:[aspect-ratio:4_/_3]"
+        <motion.div className="psz-proof__phone [position:relative] [border-radius:2.4rem] [overflow:hidden] [min-height:44rem] [@media(max-width:_1399px)]:[min-height:0] [@media(max-width:_1399px)]:[aspect-ratio:4_/_3]"
           initial={off ? false : { opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={vp} transition={{ duration: 1, ease: ease.out }}>
-          <img src={img(p.proof.img)} alt={p.proof.alt} loading="lazy" className="[width:100%] [height:100%] [object-fit:cover]" />
+          <img src={img(p.proof.img)} alt={p.proof.alt} loading="lazy" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover]" />
         </motion.div>
         <div className="psz-proof__case [display:flex] [flex-direction:column] [gap:2.4rem] [padding:4rem] [border-radius:2.4rem] [background:var(--panel)] [@media(max-width:_640px)]:[padding:2.8rem_2.4rem]">
           <div>
@@ -325,6 +325,15 @@ export function PszProof({ p }: { p: PracticeSize }) {
               </li>
             ))}
           </ul>
+          <ol className="psz-proof__steps [list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column]" aria-label="How it went">
+            {p.proof.timeline.map(([when, what], i) => (
+              <motion.li key={when} className="psz-proof__step [display:grid] [grid-template-columns:12rem_minmax(0,_1fr)] [gap:1.6rem] [align-items:baseline] [padding:1.4rem_0] [border-bottom:1px_solid_#ebe7f5] [@media(max-width:_480px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_480px)]:[gap:0.2rem]"
+                initial={off ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: dur.md, ease: ease.out, delay: i * 0.08 }}>
+                <span className={`${MONO} [color:var(--purple)]`}>{when}</span>
+                <span className="[font-size:max(1.6rem,15px)] [line-height:1.5] [color:var(--ink-2)]">{what}</span>
+              </motion.li>
+            ))}
+          </ol>
           <figure className="[margin-top:auto] [padding-top:2.4rem] [border-top:1px_solid_#e4e0f2]">
             <blockquote className="[font-size:max(2rem,17px)] [line-height:1.45] [color:var(--ink-2)] [font-weight:500]">“{p.proof.quote}”</blockquote>
             <figcaption className="[margin-top:1rem] [font-size:max(1.5rem,14px)] [color:#6b6f7c]">{p.proof.who}</figcaption>
