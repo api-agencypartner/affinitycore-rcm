@@ -23,7 +23,6 @@ type Img = string | { src: string };
 const src = (i: Img) => (typeof i === 'string' ? i : i.src);
 const MONO = '[font-family:var(--f-mono)] [font-size:max(1.2rem,11px)] [letter-spacing:0.06em] [text-transform:uppercase]';
 const CARD = '[background:#fff] [border-radius:2rem] [box-shadow:0_2.4rem_6rem_rgba(40,_20,_120,_0.14)] [border:1px_solid_#efecf7]';
-const NOTE = `${MONO} [position:absolute] [right:0] [bottom:-3.2rem] [color:#8b8fa0] [font-size:max(1.1rem,11px)]!`;
 
 function useLive(ref: React.RefObject<HTMLElement | null>) {
   const off = useMotionOff();
@@ -96,7 +95,6 @@ export function SmallWeek({ alt }: { alt: string }) {
           <b className={`[font-weight:600] [white-space:nowrap] [font-variant-numeric:tabular-nums] ${us ? '[color:var(--purple)]' : '[color:var(--ink-2)]'}`}>{late} late</b>
         </div>
       </motion.div>
-      <span className={NOTE}>Illustrative week</span>
     </div>
   );
 }
@@ -163,7 +161,6 @@ export function PrivateKeys({ alt }: { alt: string }) {
           </li>
         ))}
       </motion.ul>
-      <span className={NOTE}>Illustrative numbers</span>
     </div>
   );
 }
@@ -171,11 +168,13 @@ export function PrivateKeys({ alt }: { alt: string }) {
 /* ------------------------------------------------------------------ */
 /* Large practices: one view across every site                         */
 /* ------------------------------------------------------------------ */
+/* Placed in the empty bands of the photo (window and ceiling at the top, the woman's back on the left) so no card or line crosses a face. */
+const HUB = { x: 50, y: 15 };
 const SITES = [
-  { n: 'North', ar: 29, den: '3.8%', x: 20, y: 18 },
-  { n: 'East', ar: 34, den: '4.6%', x: 80, y: 22 },
-  { n: 'Downtown', ar: 27, den: '3.2%', x: 79, y: 80 },
-  { n: 'West', ar: 38, den: '5.1%', x: 21, y: 78 },
+  { n: 'North', ar: 29, den: '3.8%', x: 15, y: 12 },
+  { n: 'East', ar: 34, den: '4.6%', x: 85, y: 12 },
+  { n: 'West', ar: 38, den: '5.1%', x: 15, y: 58 },
+  { n: 'Downtown', ar: 27, den: '3.2%', x: 17, y: 86 },
 ];
 export function LargeNetwork({ alt }: { alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -189,7 +188,7 @@ export function LargeNetwork({ alt }: { alt: string }) {
   }, [run, sel]);
   const cur = sel ?? auto;
   const s = SITES[cur];
-  const curve = (x: number, y: number) => `M ${x} ${y} Q ${(x + 50) / 2 + (y < 50 ? 6 : -6)} ${(y + 50) / 2 + (x < 50 ? -6 : 6)} 50 50`;
+  const curve = (x: number, y: number) => `M ${x} ${y} Q ${(x + HUB.x) / 2 + (x < HUB.x ? -4 : 4)} ${(y + HUB.y) / 2 - 8} ${HUB.x} ${HUB.y}`;
   return (
     <div ref={ref} className="psn [position:relative] [width:100%] [height:100%]" onMouseLeave={() => setSel(null)}>
       {/* the team, in a rounded rectangle like the other site heroes */}
@@ -213,7 +212,7 @@ export function LargeNetwork({ alt }: { alt: string }) {
       </svg>
 
       {/* the team at the centre: the selected site's numbers */}
-      <motion.div className={`psn__hub ${CARD} [position:absolute] [left:50%] [top:50%] [translate:-50%_-50%] [min-width:22rem] [padding:1.8rem_2.2rem] [text-align:center] [@media(max-width:_640px)]:[min-width:0] [@media(max-width:_640px)]:[padding:1.2rem_1.4rem] [@media(max-width:_640px)]:[white-space:nowrap]`}
+      <motion.div className={`psn__hub ${CARD} [position:absolute] [left:50%] [top:15%] [translate:-50%_-50%] [min-width:22rem] [padding:1.8rem_2.2rem] [text-align:center] [@media(max-width:_640px)]:[min-width:0] [@media(max-width:_640px)]:[top:25%] [@media(max-width:_640px)]:[padding:1.2rem_1.4rem] [@media(max-width:_640px)]:[white-space:nowrap]`}
         initial={off ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: ease.out, delay: 0.5 }}>
         <span className={`${MONO} [color:var(--purple)]`}>Your team</span>
         <AnimatePresence mode="wait">
@@ -227,15 +226,14 @@ export function LargeNetwork({ alt }: { alt: string }) {
       {/* the sites */}
       {SITES.map((t, i) => (
         <motion.button key={t.n} type="button" aria-pressed={i === cur} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} onClick={() => setSel(i)}
-          className={`psn__site [position:absolute] [translate:-50%_-50%] [display:flex] [flex-direction:column] [align-items:flex-start] [gap:0.2rem] [padding:1.2rem_1.6rem] [border-radius:1.6rem] [cursor:pointer] [font:inherit] [text-align:left] [transition:background_0.4s,color_0.4s,box-shadow_0.4s] ${i === cur ? '[background:var(--purple)] [color:#fff] [border:1px_solid_var(--purple)] [box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.35)]' : '[background:#fff] [color:var(--ink-2)] [border:1px_solid_#efecf7] [box-shadow:0_1.2rem_3rem_rgba(40,_20,_120,_0.1)]'}`}
+          className={`psn__site [position:absolute] [translate:-50%_-50%] [white-space:nowrap] [@media(max-width:_640px)]:[padding:0.8rem_1.1rem] [@media(max-width:_640px)]:[border-radius:1.2rem] [display:flex] [flex-direction:column] [align-items:flex-start] [gap:0.2rem] [padding:1.2rem_1.6rem] [border-radius:1.6rem] [cursor:pointer] [font:inherit] [text-align:left] [transition:background_0.4s,color_0.4s,box-shadow_0.4s] ${i === cur ? '[background:var(--purple)] [color:#fff] [border:1px_solid_var(--purple)] [box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.35)]' : '[background:#fff] [color:var(--ink-2)] [border:1px_solid_#efecf7] [box-shadow:0_1.2rem_3rem_rgba(40,_20,_120,_0.1)]'}`}
           style={{ left: `${t.x}%`, top: `${t.y}%` }}
           initial={off ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.9 + i * 0.1 }}>
-          <span className={`${MONO} ${i === cur ? '[color:#e4dcff]' : '[color:#6b6f7c]'}`}>Site</span>
+          <span className={`${MONO} [@media(max-width:_640px)]:[display:none] ${i === cur ? '[color:#e4dcff]' : '[color:#6b6f7c]'}`}>Site</span>
           <b className="[font-weight:500] [font-size:max(1.6rem,14px)] [display:flex] [align-items:center] [gap:0.4rem]">{t.n}<ArrowUpRight size={14} /></b>
           <span className="[font-size:max(1.3rem,12px)] [opacity:0.85] [font-variant-numeric:tabular-nums]">{t.ar}d A/R</span>
         </motion.button>
       ))}
-      <span className={NOTE}>Illustrative sites</span>
     </div>
   );
 }
