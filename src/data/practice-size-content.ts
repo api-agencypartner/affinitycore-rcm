@@ -96,7 +96,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
       },
       /* ------------------------------------------------------------ */
       process: {
-        aside: { img: 'cut-small', alt: 'Billing lead at AffinityCore', caption: 'Your billing lead knows your practice, and two more billers know your account.', button: 'Talk to a billing lead', cut: true },
+        aside: { img: 'coder-desk', alt: 'Medical coder reviewing a claim at her workstation', caption: 'Certified coders read the note before the claim goes out.', button: 'Talk to a billing lead' },
         sections: [
           {
             id: 'process',

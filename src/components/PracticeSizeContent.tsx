@@ -22,9 +22,10 @@ import flutedPurple from '../assets/fluted-purple.jpg';
 import cutSmall from '../assets/ps/cut-small.webp';
 import phoneSmall from '../assets/ps/phone-small.webp';
 import clipboard from '../assets/ps/clipboard.webp';
+import coderDesk from '../assets/case-coder-desk.jpg';
 
 const ICONS: Record<string, LucideIcon> = { UserRound, FileX2, ScrollText, Wallet, Send, RotateCcw, PiggyBank, Users, BarChart3, HeartPulse, ShieldCheck, ClipboardCheck, FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig };
-const PHOTOS: Record<string, string> = { 'small-reception': smallReception, 'private-owner': privateOwner, 'large-meeting': largeMeeting, 'cut-small': cutSmall, 'phone-small': phoneSmall, clipboard };
+const PHOTOS: Record<string, string> = { 'small-reception': smallReception, 'private-owner': privateOwner, 'large-meeting': largeMeeting, 'cut-small': cutSmall, 'phone-small': phoneSmall, clipboard, 'coder-desk': coderDesk };
 
 const H2 = 'h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
 const H3 = '[font-weight:500] [font-size:max(2.4rem,19px)] [line-height:1.25] [letter-spacing:-0.04rem] [color:var(--ink-2)] [text-wrap:balance]';
@@ -351,7 +352,7 @@ function ImageAside({ s: x }: { s: ArtAside }) {
       <img src={PHOTOS[x.img]} alt={x.alt} className="[display:block] [width:100%] [height:auto] [max-height:92%] [object-fit:contain] [object-position:bottom]" />
     </div>
   ) : (
-    <img src={PHOTOS[x.img]} alt={x.alt} className="psc__img [display:block] [width:100%] [height:100%] [object-fit:cover] [border-radius:3.2rem]" style={{ objectPosition: x.img === 'clipboard' ? '50% 0%' : '50% 40%' }} />
+    <img src={PHOTOS[x.img]} alt={x.alt} className="psc__img [display:block] [width:100%] [height:100%] [object-fit:cover] [border-radius:3.2rem]" style={{ objectPosition: x.img === 'clipboard' ? '50% 0%' : x.img === 'coder-desk' ? '72% 50%' : '50% 40%' }} />
   );
 }
 
