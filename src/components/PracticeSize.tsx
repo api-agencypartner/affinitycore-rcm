@@ -110,54 +110,6 @@ export function PszSizes({ p }: { p: PracticeSize }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Sticky rail                                                         */
-/* ------------------------------------------------------------------ */
-export const CHAPTERS: [string, string][] = [
-  ['familiar', 'Sound familiar?'], ['changes', 'What changes at your size'], ['switch', 'How the switch works'],
-  ['proof', 'Results'], ['guide', 'The guide'], ['services', 'Services'], ['pricing', 'Pricing'], ['faq', 'FAQs'],
-];
-
-export function PszRail() {
-  const [on, setOn] = useState('familiar');
-  useEffect(() => {
-    let raf = 0;
-    const pick = () => {
-      raf = 0;
-      const line = window.innerHeight * 0.35;
-      let cur = CHAPTERS[0][0];
-      for (const [id] of CHAPTERS) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) cur = id; }
-      setOn(cur);
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick); };
-    pick(); window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
-  }, []);
-  return (
-    <aside className="psz-rail [position:sticky] [top:12rem] [display:flex] [flex-direction:column] [gap:2.4rem] [@media(max-width:_1099px)]:[display:none]" aria-label="On this page">
-      <nav className="psz-rail__nav">
-        <p className={`${MONO} [color:#8a8fa0] [margin-bottom:1.2rem]`}>On this page</p>
-        <ol className="[list-style:none] [padding:0] [margin:0] [display:flex] [flex-direction:column] [border-left:1px_solid_#e4e0f2]">
-          {CHAPTERS.map(([id, label]) => (
-            <li key={id}>
-              <a href={`#${id}`} aria-current={on === id ? 'true' : undefined}
-                className={`psz-rail__link [display:block] [margin-left:-1px] [padding:0.7rem_0_0.7rem_1.6rem] [border-left:2px_solid_transparent] [font-size:max(1.5rem,14px)] [line-height:1.35] [transition:color_0.3s,_border-color_0.3s] [&:hover]:[color:var(--ink-2)] ${on === id ? '[color:var(--purple)]! [border-left-color:var(--purple)] [font-weight:500]' : '[color:#6b6f7c]'}`}>{label}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <div className="psz-rail__card [border-radius:2rem] [overflow:hidden] [background:var(--panel)]">
-        <div className="[display:flex] [flex-direction:column] [gap:0.8rem] [padding:1.8rem_2rem_2rem]">
-          <b className="[font-weight:500] [font-size:max(1.9rem,16px)] [line-height:1.2] [color:var(--ink-2)]">Talk to a billing lead</b>
-          <span className="[font-size:max(1.4rem,13px)] [line-height:1.45] [color:#5b5f72]">A real person, in your time zone.</span>
-          <a href="#assessment" className="psz-rail__go [margin-top:0.6rem] [align-self:flex-start] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:1rem_1.6rem] [border-radius:999px] [background:var(--purple)] [color:#fff] [font-weight:500] [font-size:max(1.4rem,13px)] [transition:background_0.3s] [&:hover]:[background:#5a33e6]">Free review <ArrowRight size={15} /></a>
-          <a href="tel:+12148512698" className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:max(1.4rem,13px)] [color:#4a4f63] [&:hover]:[color:var(--purple)]"><Phone size={14} aria-hidden /> 214-851-2698</a>
-        </div>
-      </div>
-    </aside>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Sound familiar? (checklist)                                         */
 /* ------------------------------------------------------------------ */
 export function PszFamiliar({ p }: { p: PracticeSize }) {

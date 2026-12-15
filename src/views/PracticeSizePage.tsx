@@ -6,7 +6,7 @@
  * → Testimonials → States we serve → Assessment → FAQ → CTA.
  */
 import { useEffect } from 'react';
-import { PszHero, PszSizes, PszRail, PszFamiliar, PszChanges, PszSwitch, PszVideoCta, PszProof, PszGuide } from '../components/PracticeSize';
+import { PszHero, PszSizes, PszFamiliar, PszChanges, PszSwitch, PszVideoCta, PszProof, PszGuide } from '../components/PracticeSize';
 import { ServicesPanel } from '../components/ServicesPanel';
 import { SpecialtyLens } from '../components/DenialFolds';
 import { EhrFlow } from '../components/CardiologyV2';
@@ -43,8 +43,7 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
     <>
       <PszHero p={p} />
       <PszSizes p={p} />
-      <div className="psz-body container [padding-inline:var(--gutter)] [padding-top:14rem] [display:grid] [grid-template-columns:24rem_minmax(0,_1fr)] [gap:6.4rem] [align-items:start] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[grid-template-columns:20rem_minmax(0,_1fr)] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:8rem]">
-        <PszRail />
+      <div className="psz-body container [padding-inline:var(--gutter)] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:8rem]">
         <div className="psz-body__main [min-width:0]">
           <PszFamiliar p={p} />
           <PszChanges p={p} />
