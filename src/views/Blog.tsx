@@ -98,7 +98,6 @@ function Cover({ a, big }: { a: Article; big?: boolean }) {
     <motion.div className={String.raw`bc [position:relative] [isolation:isolate] [overflow:hidden] [aspect-ratio:16_/_9] [border-radius:2.4rem_2.4rem_0_0] [display:flex] [padding:2.4rem] [background:radial-gradient(120%_90%_at_85%_10%,_#ede6ff_0%,_#f6f3ff_45%,_#fbfaff_100%)] [justify-content:center] [align-items:center] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background-image:radial-gradient(rgba(106,_65,_249,_0.12)_1px,_transparent_1.2px)]! [&::before]:[background-size:1.8rem_1.8rem]! [&::before]:[-webkit-mask-image:linear-gradient(180deg,_#000,_transparent_85%)] [&::before]:[mask-image:linear-gradient(180deg,_#000,_transparent_85%)] [&.bc--big.pa-art]:[flex-direction:column] [&.bc--big.pa-art]:[justify-content:center] [&.bc--big.pa-art]:[gap:1.8rem] [&.bc--big.pa-art]:[cursor:default] [&.bc--big.pa-art]:[min-height:56rem] [&.bc--big.pa-art]:[padding:8.4rem_2rem_6.4rem]! [@media(min-width:1024px)]:[&.bc--big.pa-art]:[min-height:60rem] [@media(min-width:1024px)]:[&.bc--big.pa-art]:[padding:9rem_3.2rem_6.8rem]! [&.bc--big.ba]:[position:relative] [&.bc--big.ba]:[overflow:hidden] [&.bc--big.ba]:[min-height:56rem] [&.bc--big.ba]:[background:var(--soft-grain),_var(--soft-bg)]! [&.bc--big.ba]:[cursor:pointer] [&.bc--big.ba]:[isolation:isolate] [@media(max-width:_1099px)]:[&.bc--big.ba]:[min-height:48rem] [@media(max-width:_640px)]:[&.bc--big.ba]:[min-height:40rem] ${big ? String.raw`bc--big [aspect-ratio:auto]! [height:100%] [min-height:34rem] [border-radius:3.2rem_0_0_3.2rem]! [padding:4rem]! [@media(max-width:_1099px)]:[min-height:22rem] [@media(max-width:_1099px)]:[border-radius:3.2rem_3.2rem_0_0]!` : ''} bc--split [padding:0]!`} initial="rest" animate="rest" whileHover="hover">
       {/* Background image (brand background + widget) with the editable topic, hook and logo on top; the animated scene is the fallback */}
       <SplitCover a={a} big={big} bg={a.image ? u(a.image) : undefined} />
-      {!live(a) && <span className="bc__soon [position:absolute] [right:2.4rem] [top:2.4rem] [padding:0.6rem_1.2rem] [border-radius:3rem] [background:rgba(20,_11,_48,_0.85)] [color:#fff] [font-size:max(1.2rem,12px)] [font-weight:600] [.bc--headline_&]:[z-index:2]">Coming soon</span>}
     </motion.div>
   );
 }
@@ -115,7 +114,6 @@ export function Card({ a, k, still }: { a: Article; k: number; still?: boolean }
         <p>{a.dek}</p>
         <span className="bk__by [display:flex] [align-items:center] [gap:1rem] [margin-top:0.4rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]"><AuthorAvatar au={authorOf(a)} size={2.8} />{authorOf(a).name.split(',')[0]}{on && <> · {a.date}</>}</span>
         {on && <span className="cs__more [margin-top:auto] [padding-top:1.2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.cs\_\_card:hover_&_svg]:[transform:translateX(0.5rem)]">Read article <ArrowRight size={18} /></span>}
-        {!on && <span className="bk__soon [margin-top:auto] [padding-top:1.2rem] [display:inline-flex] [align-items:center] [gap:0.8rem] [font-family:var(--f-mono)] [font-size:max(1.3rem,13px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#636673]"><i aria-hidden className="[width:0.8rem] [height:0.8rem] [border-radius:50%] [background:#c9bcff]" />Coming soon</span>}
       </div>
     </motion.article>
   );
@@ -146,12 +144,11 @@ function Pager({ page, pages, total, onPage }: { page: number; pages: number; to
 export function BlogHub() {
   const [t, setT] = useState<string>('All');
   const [q, setQ] = useState('');
-  const [who, setWho] = useState('all');
   const [page, setPage] = useState(1);
   const gridTop = useRef<HTMLDivElement>(null);
   const feat = ARTICLES[0];
   const needle = q.trim().toLowerCase();
-  const rest = ARTICLES.slice(1).filter((a) => (t === 'All' || a.topic === t) && (who === 'all' || authorOf(a).slug === who)
+  const rest = ARTICLES.slice(1).filter((a) => (t === 'All' || a.topic === t)
     && (!needle || `${a.title} ${a.dek} ${a.topic}`.toLowerCase().includes(needle)));
   const pages = Math.max(1, Math.ceil(rest.length / PER_PAGE));
   const cur = Math.min(page, pages);
@@ -198,25 +195,10 @@ export function BlogHub() {
               <Eyebrow>/ All articles</Eyebrow>
               <h2 className="h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:3.4rem]">Find what you need.</h2>
             </div>
-            <div className="bl__tools [display:flex] [flex-wrap:wrap] [gap:1.2rem] [@media(max-width:_640px)]:[width:100%]">
-              <label className="bl__search [position:relative] [display:flex] [align-items:center] [width:40rem] [@media(max-width:_640px)]:[width:100%]">
-                <span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0_0_0_0)]">Search articles</span>
-                <Search size={18} className="[position:absolute] [left:2rem] [color:#8a8d9c] [pointer-events:none]" aria-hidden />
-                <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search articles, codes, topics" className="[width:100%] [padding:1.5rem_4.8rem_1.5rem_5rem] [border-radius:999px] [border:1px_solid_#e3def5] [background:#fff] [font:inherit] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [outline:0] [&:focus]:[border-color:var(--purple)] [&:focus]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.15)] [&::-webkit-search-cancel-button]:[display:none]" />
-                {q && <button type="button" onClick={() => setQ('')} aria-label="Clear search" className="[position:absolute] [right:1.4rem] [display:grid] [place-items:center] [width:2.8rem] [height:2.8rem] [border-radius:50%] [border:0] [background:#f1edff] [color:var(--purple)] [cursor:pointer]"><X size={14} /></button>}
-              </label>
-              <label className="bl__who [position:relative] [@media(max-width:_640px)]:[width:100%]">
-                <span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0_0_0_0)]">Filter by author</span>
-                <select value={who} onChange={(e) => { setWho(e.target.value); setPage(1); }} className="[appearance:none] [width:100%] [padding:1.5rem_4.8rem_1.5rem_2.2rem] [border-radius:999px] [border:1px_solid_#e3def5] [background:#fff] [font:inherit] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [cursor:pointer] [outline:0] [&:focus]:[border-color:var(--purple)]">
-                  <option value="all">All authors</option>
-                  {AUTHORS.map((x) => <option key={x.slug} value={x.slug}>{x.name}</option>)}
-                </select>
-                <ChevronDown size={16} className="[position:absolute] [right:2rem] [top:50%] [translate:0_-50%] [color:var(--purple)] [pointer-events:none]" aria-hidden />
-              </label>
-            </div>
           </div>
+          <div className="bl__bar [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [@media(max-width:_1099px)]:[flex-direction:column-reverse] [@media(max-width:_1099px)]:[align-items:stretch]">
           <LayoutGroup>
-            <div className="need__chips bl__chips [display:flex] [flex-wrap:wrap] [gap:1.2rem] [margin-top:0]" role="tablist">
+            <div className="need__chips bl__chips [display:flex] [flex-wrap:wrap] [gap:1.2rem] [margin-top:0] [flex:1_1_auto] [min-width:0]" role="tablist">
               {TOPICS.map((x) => (
                 <button key={x} role="tab" aria-selected={t === x} onClickCapture={() => goPage(1)} className={String.raw`need__chip [position:relative] [padding:1.4rem_2.4rem] [border-radius:6rem] [border:1px_solid_#e3def5] [font-size:max(1.8rem,16px)] [color:var(--ink-2)] [isolation:isolate] [transition:color_0.35s_0.08s,_border-color_0.35s] [&>span:not(.need\_\_pill)]:[position:relative] [&>span:not(.need\_\_pill)]:[z-index:1] [&.is-on]:[color:#fff] [&.is-on]:[border-color:var(--purple)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[flex:0_0_auto] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[white-space:nowrap] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[font-size:max(1.6rem,15px)] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[padding:1.2rem_2rem] ${t === x ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''}`} onClick={() => setT(x)}>
                   {t === x && <motion.span layoutId="bl-pill" className="need__pill [position:absolute] [inset:-1px] [border-radius:6rem] [z-index:0] [background:var(--grad)]" transition={{ type: 'spring', stiffness: 260, damping: 32 }} />}
@@ -225,6 +207,13 @@ export function BlogHub() {
               ))}
             </div>
           </LayoutGroup>
+            <label className="bl__search [position:relative] [display:flex] [align-items:center] [flex:0_0_auto] [width:38rem] [@media(max-width:_1099px)]:[width:100%]">
+              <span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0_0_0_0)]">Search articles</span>
+              <Search size={18} className="[position:absolute] [left:2rem] [color:#8a8d9c] [pointer-events:none]" aria-hidden />
+              <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search articles" className="[width:100%] [padding:1.5rem_4.8rem_1.5rem_5rem] [border-radius:999px] [border:1px_solid_#e3def5] [background:#fff] [font:inherit] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [outline:0] [&:focus]:[border-color:var(--purple)] [&:focus]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.15)] [&::-webkit-search-cancel-button]:[display:none]" />
+              {q && <button type="button" onClick={() => setQ('')} aria-label="Clear search" className="[position:absolute] [right:1.4rem] [display:grid] [place-items:center] [width:2.8rem] [height:2.8rem] [border-radius:50%] [border:0] [background:#f1edff] [color:var(--purple)] [cursor:pointer]"><X size={14} /></button>}
+            </label>
+          </div>
         </div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={t + cur} className={String.raw`bl__grid [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.5, ease: ease.out } }} exit={{ opacity: 0, y: -6, transition: { duration: 0.2, ease: 'easeIn' } }}>
@@ -292,7 +281,7 @@ export function ArticlePage({ slug }: { slug: string }) {
     const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) setAct(e.target.id); }); }, { rootMargin: '-30% 0px -60% 0px' });
     els.forEach((e) => io.observe(e)); return () => io.disconnect();
   }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Published articles first, so related cards always lead somewhere; unpublished ones only fill gaps (and say 'Coming soon').
+  // Published articles first, so related cards always lead somewhere; unpublished ones only fill gaps.
   const more = [...ARTICLES.filter((x) => x.slug !== slug && live(x)), ...ARTICLES.filter((x) => x.slug !== slug && !live(x))].slice(0, 3);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
@@ -308,7 +297,7 @@ export function ArticlePage({ slug }: { slug: string }) {
             <AuthorAvatar au={au} size={5.2} />
             <span className="[display:flex] [flex-direction:column] [gap:0.2rem]">
               <b className="[font-weight:600] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]">{au.name}</b>
-              <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{a.date} · <Clock size={13} aria-hidden /> {a.read}</span>
+              <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{live(a) && <>{a.date} · </>}<Clock size={13} aria-hidden /> {a.read}</span>
             </span>
           </Link>
           <ShareBar a={a} />

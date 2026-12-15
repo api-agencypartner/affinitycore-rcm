@@ -185,7 +185,7 @@ function Figure({ f }: { f: ArtFigure }) {
           <div className="[display:grid] [grid-template-columns:20rem_minmax(0,_1fr)] [row-gap:1rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[row-gap:0.4rem]">
             <span className="[@media(max-width:_640px)]:[display:none]" />
             <div className="[position:relative] [display:grid] [grid-template-columns:repeat(13,_minmax(0,_1fr))] [font-size:max(1.2rem,11px)] [color:#6b6f7c] [padding-bottom:0.8rem] [border-bottom:1px_solid_var(--lav-border)]">
-              {Array.from({ length: f.weeks }, (_, i) => <span key={i} className="[text-align:center] [font-variant-numeric:tabular-nums]"><span className="[@media(max-width:_640px)]:[display:none]">W</span>{i + 1}</span>)}
+              {Array.from({ length: f.weeks }, (_, i) => <span key={i} className="[text-align:center] [font-variant-numeric:tabular-nums]"><span className={String.raw`[@media(max-width:_640px)]:[display:none] [.psc\_\_aside_&]:[display:none]`}>W</span>{i + 1}</span>)}
             </div>
             {f.bars.map((b, i) => (
               <div key={b.label} className="[display:contents]">

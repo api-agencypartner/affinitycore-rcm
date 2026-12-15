@@ -130,7 +130,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
       },
       /* ------------------------------------------------------------ */
       cost: {
-        aside: { img: 'phone-small', alt: 'Monthly billing report for a small clinic on a phone', caption: 'One report every month: days in A/R, denial rate and collections, each against its target.', button: 'Get my quote' },
+        aside: { img: 'phone-small', alt: 'Monthly billing report for a small clinic on a phone', caption: 'One report every month: days in A/R, denial rate and collections, each against its target.', button: 'Get my quote', figure: true },
         sections: [
           {
             id: 'switch',

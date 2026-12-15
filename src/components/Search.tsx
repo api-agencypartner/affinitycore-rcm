@@ -57,7 +57,7 @@ function buildIndex(): Entry[] {
     add('Specialty', `${s.name} billing`, s.watch, `/specialties/${s.slug}`, `${s.name} ${ALIASES[s.slug] ?? ''} ${codes} ${s.group}`);
   });
   CASES.forEach((c) => add('Case study', c.title, `${c.tag} · ${c.profile.find(([k]) => k === 'Location')?.[1] ?? ''}`, `/case-studies/${c.slug}`, `${c.specialty} ${c.challenge.join(' ')}`));
-  ARTICLES.forEach((a) => add('Article', a.title, a.body ? a.dek : `Coming soon · ${a.dek}`, a.body ? `/blog/${a.slug}` : '/blog', a.topic));
+  ARTICLES.forEach((a) => add('Article', a.title, a.dek, a.body ? `/blog/${a.slug}` : '/blog', a.topic));
   ROLES.forEach((r) => add('Job', r.title, `${r.team} · ${r.location} · ${r.type}`, '/careers', `${r.summary} ${r.level}`));
 
   const faqs = (list: string[][], to: string, where: string) => list.forEach(([q, a]) => add('FAQ', q, `${where} · ${a}`, to, a));
