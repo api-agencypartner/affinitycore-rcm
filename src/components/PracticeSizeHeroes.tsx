@@ -3,10 +3,10 @@
  * Practice-size hero media: one signature widget per page, like the specialty heroes.
  *  SmallWeek     – /medical-billing-for-small-practices/: the week the biller was out. Photo of the front desk above a
  *                  Mon–Fri strip of claims sent; a toggle compares in-house billing (Wednesday empty, backlog) with AffinityCore.
- *  PrivateKeys   – /private-practice-billing-services/: you keep the keys. The owner in an arch, an owner-report card
+ *  PrivateKeys   – /private-practice-billing-services/: you keep the keys. The owner in a rounded photo, an owner-report card
  *                  with a collections line you can scrub, and switches for what stays yours (they can't be turned off).
- *  LargeNetwork  – /medical-billing-for-large-practices/: one view across every site. The team in a ring, four sites wired
- *                  to it with claims moving along the lines; pick a site to read its numbers in the centre.
+ *  LargeNetwork  – /medical-billing-for-large-practices/: one view across every site. The team photo with four sites wired
+ *                  to a centre card with claims moving along the lines; pick a site to read its numbers there.
  * All numbers are illustrative. Every loop stops for reduced motion / Pause animations and when off screen.
  * BEM blocks: psw (small), psk (private), psn (large).
  */
@@ -116,21 +116,14 @@ export function PrivateKeys({ alt }: { alt: string }) {
   const path = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
   return (
     <div ref={ref} className="psk [position:relative] [width:100%] [height:100%]">
-      {/* the owner, framed in an arch */}
-      <motion.figure className="psk__arch [position:absolute] [left:0] [top:0] [width:64%] [height:100%] [margin:0] [overflow:hidden] [border-radius:999px_999px_2.4rem_2.4rem]"
+      {/* the owner, in a rounded rectangle like the other site heroes */}
+      <motion.figure className="psk__photo [position:absolute] [inset:0] [margin:0] [overflow:hidden] [border-radius:2.4rem]"
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
-        <img src={src(privateOwner)} alt={alt} fetchPriority="high" className="[width:100%] [height:100%] [object-fit:cover] [object-position:72%_40%]" />
+        <img src={src(privateOwner)} alt={alt} fetchPriority="high" className="[width:100%] [height:100%] [object-fit:cover] [object-position:100%_40%]" />
       </motion.figure>
-      {/* vector arcs echoing the arch */}
-      <svg viewBox="0 0 400 400" className="[position:absolute] [left:-4%] [top:-3%] [width:72%] [overflow:visible] [pointer-events:none]" aria-hidden>
-        {[0, 1].map((k) => (
-          <motion.path key={k} d={`M ${20 - k * 14} 400 V 200 A ${180 + k * 14} ${180 + k * 14} 0 0 1 ${380 + k * 14} 200 V 400`} fill="none" stroke="#8a6bff" strokeOpacity={0.5 - k * 0.25} strokeWidth="1.4"
-            initial={off ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.8, ease: ease.out, delay: 0.5 + k * 0.2 }} />
-        ))}
-      </svg>
 
       {/* owner report: scrub the months */}
-      <motion.div className={`psk__report ${CARD} [position:absolute] [right:0] [top:8%] [width:58%] [padding:2rem_2.2rem]`}
+      <motion.div className={`psk__report ${CARD} [position:absolute] [right:2.4rem] [top:2.4rem] [width:44%] [@media(max-width:_640px)]:[width:56%] [padding:2rem_2.2rem]`}
         initial={off ? false : { opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, ease: ease.out, delay: 0.5 }}>
         <span className={`${MONO} [color:var(--purple)]`}>Owner report · {MONTHS[m][0]}</span>
         <div className="[display:flex] [align-items:baseline] [gap:1rem] [margin-top:0.6rem]">
@@ -151,7 +144,7 @@ export function PrivateKeys({ alt }: { alt: string }) {
       </motion.div>
 
       {/* what stays yours: switches that can't be switched off */}
-      <motion.ul className={`psk__keys ${CARD} [position:absolute] [right:6%] [bottom:6%] [width:52%] [list-style:none] [margin:0] [padding:1.2rem_1.6rem]`}
+      <motion.ul className={`psk__keys ${CARD} [position:absolute] [left:2.4rem] [bottom:2.4rem] [width:50%] [list-style:none] [margin:0] [padding:1.2rem_1.6rem]`}
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: ease.out, delay: 0.7 }}>
         {KEEP.map((k, i) => (
           <li key={k} className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem] [padding:1rem_0] [border-top:1px_solid_#f1eef8] [first:border-top:0]">
@@ -179,10 +172,10 @@ export function PrivateKeys({ alt }: { alt: string }) {
 /* Large practices: one view across every site                         */
 /* ------------------------------------------------------------------ */
 const SITES = [
-  { n: 'North', ar: 29, den: '3.8%', x: 14, y: 16 },
-  { n: 'East', ar: 34, den: '4.6%', x: 86, y: 22 },
-  { n: 'Downtown', ar: 27, den: '3.2%', x: 84, y: 82 },
-  { n: 'West', ar: 38, den: '5.1%', x: 16, y: 80 },
+  { n: 'North', ar: 29, den: '3.8%', x: 20, y: 18 },
+  { n: 'East', ar: 34, den: '4.6%', x: 80, y: 22 },
+  { n: 'Downtown', ar: 27, den: '3.2%', x: 79, y: 80 },
+  { n: 'West', ar: 38, den: '5.1%', x: 21, y: 78 },
 ];
 export function LargeNetwork({ alt }: { alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -199,14 +192,19 @@ export function LargeNetwork({ alt }: { alt: string }) {
   const curve = (x: number, y: number) => `M ${x} ${y} Q ${(x + 50) / 2 + (y < 50 ? 6 : -6)} ${(y + 50) / 2 + (x < 50 ? -6 : 6)} 50 50`;
   return (
     <div ref={ref} className="psn [position:relative] [width:100%] [height:100%]" onMouseLeave={() => setSel(null)}>
+      {/* the team, in a rounded rectangle like the other site heroes */}
+      <motion.figure className="psn__photo [position:absolute] [inset:0] [margin:0] [border-radius:2.4rem] [overflow:hidden]"
+        initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
+        <img src={src(largeHero)} alt={alt} fetchPriority="high" className="[width:100%] [height:100%] [object-fit:cover] [object-position:64%_40%]" />
+        <span className="[position:absolute] [inset:0] [background:linear-gradient(180deg,_rgba(17,_22,_69,_0.35)_0%,_rgba(17,_22,_69,_0.15)_45%,_rgba(17,_22,_69,_0.55)_100%)]" aria-hidden />
+      </motion.figure>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible] [pointer-events:none]" aria-hidden>
-        {[34, 44].map((r, k) => <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="#e6dfff" strokeWidth="0.3" strokeDasharray={k ? '0.8 1.6' : undefined} vectorEffect="non-scaling-stroke" />)}
         {SITES.map((t, i) => (
           <g key={t.n}>
-            <motion.path d={curve(t.x, t.y)} fill="none" stroke={i === cur ? '#6a41f9' : '#b9a8ff'} strokeWidth={i === cur ? 2.2 : 1.4} vectorEffect="non-scaling-stroke"
+            <motion.path d={curve(t.x, t.y)} fill="none" stroke={i === cur ? '#fff' : 'rgba(255,255,255,0.5)'} strokeWidth={i === cur ? 2.2 : 1.4} vectorEffect="non-scaling-stroke"
               initial={off ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.6 + i * 0.12 }} />
             {run && [0, 1].map((k) => (
-              <circle key={k} r="1.3" fill={i === cur ? '#6a41f9' : '#8a6bff'}>
+              <circle key={k} r="1.3" fill={i === cur ? '#fff' : '#cdbfff'}>
                 <animateMotion dur={`${2.6 + i * 0.3}s`} begin={`${k * 1.3 + i * 0.2}s`} repeatCount="indefinite" path={curve(t.x, t.y)} />
               </circle>
             ))}
@@ -214,20 +212,17 @@ export function LargeNetwork({ alt }: { alt: string }) {
         ))}
       </svg>
 
-      {/* the team at the centre */}
-      <motion.figure className="psn__hub [position:absolute] [left:50%] [top:50%] [width:52%] [aspect-ratio:1] [margin:0] [translate:-50%_-50%] [border-radius:50%] [overflow:hidden] [box-shadow:0_0_0_1rem_#fff,_0_0_0_1.1rem_#e6dfff,_0_3rem_8rem_rgba(40,_20,_120,_0.2)]"
-        initial={off ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
-        <img src={src(largeHero)} alt={alt} fetchPriority="high" className="[width:100%] [height:100%] [object-fit:cover] [object-position:64%_40%]" />
-        <span className="[position:absolute] [inset:0] [background:linear-gradient(180deg,_rgba(14,_13,_24,_0)_45%,_rgba(14,_13,_24,_0.8)_100%)]" aria-hidden />
+      {/* the team at the centre: the selected site's numbers */}
+      <motion.div className={`psn__hub ${CARD} [position:absolute] [left:50%] [top:50%] [translate:-50%_-50%] [min-width:22rem] [padding:1.8rem_2.2rem] [text-align:center] [@media(max-width:_640px)]:[min-width:0] [@media(max-width:_640px)]:[padding:1.2rem_1.4rem] [@media(max-width:_640px)]:[white-space:nowrap]`}
+        initial={off ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: ease.out, delay: 0.5 }}>
+        <span className={`${MONO} [color:var(--purple)]`}>Your team</span>
         <AnimatePresence mode="wait">
-          <motion.div key={s.n} className="[position:absolute] [left:0] [right:0] [bottom:14%] [text-align:center] [color:#fff]"
-            initial={off ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: ease.out }} aria-live="off">
-            <span className={`${MONO} [color:#cdbfff]`}>{s.n}</span>
-            <b className="[display:block] [font-weight:500] [font-size:3.2rem] [line-height:1.1] [letter-spacing:-0.08rem] [font-variant-numeric:tabular-nums]">{s.ar} days</b>
-            <span className="[font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.8)]">in A/R · {s.den} denials</span>
+          <motion.div key={s.n} initial={off ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: ease.out }} aria-live="off">
+            <b className="[display:block] [margin-top:0.6rem] [font-weight:500] [font-size:3.2rem] [line-height:1.1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [@media(max-width:_640px)]:[font-size:2.6rem]">{s.ar} days</b>
+            <span className="[font-size:max(1.3rem,12px)] [color:#6b6f7c]">{s.n} · {s.den} denials</span>
           </motion.div>
         </AnimatePresence>
-      </motion.figure>
+      </motion.div>
 
       {/* the sites */}
       {SITES.map((t, i) => (

@@ -184,7 +184,7 @@ export function PszFamiliar({ p }: { p: PracticeSize }) {
       </ul>
       <div aria-live="polite" className="psz-fam__out [margin-top:1.6rem]">
         {n >= 3 ? (
-          <motion.div className="[display:flex] [flex-wrap:wrap] [align-items:center] [justify-content:space-between] [gap:2rem] [padding:2.4rem_2.8rem] [border-radius:2rem] [background:var(--ink-2)] [color:#fff]"
+          <motion.div className="[display:flex] [flex-wrap:wrap] [align-items:center] [justify-content:space-between] [gap:2rem] [padding:2.4rem_2.8rem] [border-radius:2rem] [background:linear-gradient(100deg,_#6a41f9,_#5230e0)] [color:#fff]"
             initial={off ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: ease.out }}>
             <p className="[font-size:max(1.8rem,16px)] [line-height:1.5] [max-width:64rem]"><b className="[font-weight:600]">{n} of 6.</b> {p.symptoms.hit}</p>
             <Button light>Get my free review</Button>

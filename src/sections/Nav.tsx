@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import {
   RefreshCw, Receipt, FileCheck2, ShieldAlert, Hourglass, BadgeCheck, UserCheck, ClipboardCheck, MessageSquareText, PhoneCall,
-  ArrowRight, BarChart3, BookOpen, Users, Menu as MenuIcon, X, Plus,
+  ArrowRight, BarChart3, BookOpen, Users, KeyRound, Building2, Menu as MenuIcon, X, Plus,
   Activity, Baby, Bandage, Bone, Brain, BrainCircuit, Droplet, Droplets, Eye, Flower2, Footprints, HeartPulse, Microscope, Pill, Radiation, Ribbon, Salad, ScanFace, Scissors, Siren, Stethoscope, Syringe, Venus,
 } from 'lucide-react';
 import { Button, Logo, UsFlag } from '../components/ui';
@@ -20,9 +20,6 @@ import { u, go } from '../router';
 let closeAll = () => {};
 import { ease } from '../motion';
 import { useDialogFocus } from '../components/A11y';
-import cutSmall from '../assets/ps/small-hero.webp';
-import cutPrivate from '../assets/ps/private-owner.webp';
-import cutLarge from '../assets/ps/large-hero.webp';
 
 const Chevron = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden><path d="m8 10 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -134,26 +131,13 @@ function StatesMenu() {
 
 /** Who we help: the three practice-size pages as photo cards. */
 function HelpMenu() {
-  const sizes = [
-    { href: u('/medical-billing-for-small-practices'), pos: '78% 12%', img: cutSmall, title: 'Small practices', body: '1–5 providers. Billing that keeps going when one person is out.' },
-    { href: u('/private-practice-billing-services'), pos: '72% 40%', img: cutPrivate, title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
-    { href: u('/medical-billing-for-large-practices'), pos: '66% 40%', img: cutLarge, title: 'Large practices & groups', body: 'Multi-site. Add capacity without adding headcount.' },
+  const cards = [
+    { href: u('/medical-billing-for-small-practices'), icon: <Stethoscope />, kicker: '1–5 providers', title: 'Small practices', body: 'Billing that keeps going when one person is out.' },
+    { href: u('/private-practice-billing-services'), icon: <KeyRound />, kicker: 'Physician-owned', title: 'Private practices', body: 'Independent and physician-owned. Stay in control.' },
+    { href: u('/medical-billing-for-large-practices'), icon: <Building2 />, kicker: 'Multi-site groups', title: 'Large practices & groups', body: 'Add capacity across every site without adding headcount.' },
   ];
-  return (
-    <motion.div className="dd__help [padding:2.4rem] [width:96rem]" variants={list} initial="hidden" animate="show">
-      <div className="dd__sizes [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem]">
-        {sizes.map((c) => (
-          <motion.a key={c.title} href={c.href} variants={itemV} onClick={() => closeAll()} className="dd__size [display:flex] [flex-direction:column] [gap:0.6rem] [padding:1rem_1rem_2rem] [border-radius:1.8rem] [color:var(--ink-2)] [transition:background_0.3s] [&:hover]:[background:#f7f5ff]">
-            <span className="[display:block] [height:15rem] [border-radius:1.2rem] [overflow:hidden] [margin-bottom:0.8rem]"><img src={c.img} alt="" loading="lazy" className="[width:100%] [height:100%] [object-fit:cover] [transition:transform_0.8s_cubic-bezier(.16,1,.3,1)] [.dd\_\_size:hover_&]:[transform:scale(1.05)]" style={{ objectPosition: c.pos }} /></span>
-            <b className="[padding-inline:0.6rem] [font-weight:500] [font-size:max(2rem,17px)] [line-height:1.2]">{c.title}</b>
-            <span className="[padding-inline:0.6rem] [font-size:max(1.4rem,13px)] [line-height:1.45] [color:#5b5f72]">{c.body}</span>
-          </motion.a>
-        ))}
-      </div>
-    </motion.div>
-  );
+  return <CardMenu block="dd__help" cards={cards} />;
 }
-
 
 function InsightsMenu() {
   const cards = [
@@ -161,8 +145,14 @@ function InsightsMenu() {
     { href: u('/blog'), icon: <BookOpen />, kicker: 'Learn', title: 'Blog', body: 'Plain-English guides on denials, coding updates and getting paid faster.' },
     { href: u('/about'), icon: <Users />, kicker: 'Company', title: 'About us', body: 'Who we are, how we work, and the team that will run your billing.' },
   ];
+  return <CardMenu block="dd__insights" cards={cards} />;
+}
+
+type MenuCard = { href: string; icon: ReactNode; kicker: string; title: string; body: string };
+/** Three icon cards (Who we help, Insights). */
+function CardMenu({ block, cards }: { block: string; cards: MenuCard[] }) {
   return (
-    <motion.div className="dd__insights [display:grid] [gap:1.2rem] [padding:2.4rem] [grid-template-columns:repeat(3,_1fr)] [width:96rem]" variants={list} initial="hidden" animate="show">
+    <motion.div className={`${block} [display:grid] [gap:1.2rem] [padding:2.4rem] [grid-template-columns:repeat(3,_1fr)] [width:96rem]`} variants={list} initial="hidden" animate="show">
       {cards.map((c) => (
         <motion.a key={c.title} href={c.href} className="dd__insight [display:flex] [flex-direction:column] [gap:1rem] [padding:2.4rem] [border-radius:1.8rem] [background:#f7f5ff] [color:var(--ink-2)] [transition:background_0.3s] [&_b]:[font-weight:500] [&_b]:[font-size:2.4rem] [&>span:nth-of-type(3)]:[font-size:max(1.6rem,15px)] [&>span:nth-of-type(3)]:[line-height:1.5] [&>span:nth-of-type(3)]:[color:#5b5f72] [&:hover]:[background:#efeaff]" variants={itemV} onClick={() => closeAll()}>
           <span className="dd__icon [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] [background:#f1edff] [color:var(--purple)] [display:grid] [place-items:center] [flex-shrink:0] [transition:background_0.3s,_color_0.3s] [&_svg]:[width:2.2rem] [&_svg]:[height:2.2rem] [&_svg]:[stroke-width:1.7] [.dd\_\_svc:hover_&]:[background:var(--purple)] [.dd\_\_svc:hover_&]:[color:#fff] [.dd\_\_spec:hover_&]:[background:var(--purple)] [.dd\_\_spec:hover_&]:[color:#fff] [.dd\_\_insight_&]:[margin-bottom:0.8rem] [.dd\_\_insight:hover_&]:[background:var(--purple)] [.dd\_\_insight:hover_&]:[color:#fff]">{c.icon}</span>
