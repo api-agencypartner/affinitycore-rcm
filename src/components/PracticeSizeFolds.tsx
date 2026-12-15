@@ -211,21 +211,34 @@ function Vault() {
     const t = window.setInterval(() => setN((k) => k + 1), 2400);
     return () => window.clearInterval(t);
   }, [run]);
+  /* Dots move in a pixel-true SVG so they stay round (the line SVG stretches to the stage). */
+  const stage = useRef<HTMLDivElement>(null);
+  const [sz, setSz] = useState<[number, number] | null>(null);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setSz([e.contentRect.width, e.contentRect.height]));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const px = (p: readonly number[]) => (sz ? [(p[0] * sz[0]) / 100, (p[1] * sz[1]) / 100] : p);
   const rows = Array.from({ length: Math.min(n, 4) }, (_, i) => LOG[(n - 1 - i) % LOG.length]);
   const flows: [string, readonly number[], readonly number[], boolean][] = [
     ['in', N.team, N.gate, true], ['in2', N.gate, N.ehr, true], ['claim', N.ehr, N.ch, false], ['edi', N.ch, N.payer, false], ['pay', N.payer, N.bank, false],
   ];
   const Node = ({ at, title, sub, dim, strong }: { at: readonly number[]; title: string; sub: string; dim?: boolean; strong?: boolean }) => (
     <div className={`psz-vault__node [position:absolute] [translate:-50%_-50%] [padding:1.2rem_1.6rem] [border-radius:1.4rem] [white-space:nowrap] [transition:opacity_0.4s,background_0.4s] [box-shadow:0_1.2rem_3rem_rgba(40,_20,_120,_0.1)] [@media(max-width:_640px)]:[padding:0.8rem_1rem] ${strong ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:var(--ink-2)] [border:1px_solid_var(--lav-border)]'}`}
-      style={{ left: `${at[0]}%`, top: `${at[1]}%`, opacity: dim ? 0.45 : 1 }}>
+      style={{ left: `${at[0]}%`, top: `${at[1]}%` }}>
+      <span className="[display:block] [transition:opacity_0.4s]" style={{ opacity: dim ? 0.45 : 1 }}>
       <b className="[display:block] [font-weight:500] [font-size:max(1.5rem,13px)]">{title}</b>
       <span className={`[display:block] [margin-top:0.2rem] [font-size:max(1.2rem,11px)] ${strong ? '[color:rgba(255,_255,_255,_0.8)]' : '[color:#6b6f7c]'} [@media(max-width:_640px)]:[display:none]`}>{sub}</span>
+      </span>
     </div>
   );
   return (
     <div ref={ref} className="psz-vault [display:grid] [grid-template-columns:minmax(0,_1.45fr)_minmax(0,_1fr)] [border-radius:2.4rem] [border:1px_solid_var(--lav-border)] [overflow:hidden] [background:#fff] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
       {/* The diagram */}
-      <div className="psz-vault__stage [position:relative] [min-height:46rem] [background:var(--panel)] [@media(max-width:_640px)]:[min-height:34rem]" role="img"
+      <div ref={stage} className="psz-vault__stage [position:relative] [min-height:46rem] [background:var(--panel)] [@media(max-width:_640px)]:[min-height:34rem]" role="img"
         aria-label={`Diagram: your EHR, clearinghouse and bank account sit inside your practice’s systems. AffinityCore’s team reaches them only through a named login${open ? '' : ', which is switched off right now'}. Claims go out to payers through your clearinghouse, and payments go straight to your bank account.`}>
         {/* the practice boundary */}
         <div className="[position:absolute] [left:31%] [right:20%] [top:9%] [bottom:9%] [border-radius:2.4rem] [border:2px_dashed_#c9bdfb] [background:rgba(255,_255,_255,_0.6)]" aria-hidden>
@@ -235,14 +248,18 @@ function Vault() {
           {flows.map(([k, a, b, gated]) => (
             <g key={k}>
               <path d={path(a, b)} fill="none" stroke={gated && !open ? '#d7d3e3' : '#8a6bff'} strokeWidth={1.6} strokeDasharray={k === 'edi' ? '4 4' : undefined} vectorEffect="non-scaling-stroke" />
-              {inView && !off && (!gated || open) && [0, 1].map((j) => (
-                <circle key={j} r="0.9" fill="#6a41f9">
-                  <animateMotion dur="2.8s" begin={`${j * 1.4}s`} repeatCount="indefinite" path={path(a, b)} />
-                </circle>
-              ))}
             </g>
           ))}
         </svg>
+        {sz && inView && !off && (
+          <svg viewBox={`0 0 ${sz[0]} ${sz[1]}`} className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible] [pointer-events:none]" aria-hidden>
+            {flows.filter(([, , , gated]) => !gated || open).map(([k, a, b]) => [0, 1].map((j) => (
+              <circle key={`${k}-${j}-${sz[0]}`} r="4.5" fill="#6a41f9" stroke="#fff" strokeWidth="1.5">
+                <animateMotion dur="2.8s" begin={`${j * 1.4}s`} repeatCount="indefinite" path={path(px(a), px(b))} />
+              </circle>
+            )))}
+          </svg>
+        )}
         <Node at={N.team} title="AffinityCore team" sub="U.S.-based, trained yearly" dim={!open} />
         <Node at={N.ehr} title="Your EHR" sub="Patient data stays here" />
         <Node at={N.ch} title="Your clearinghouse" sub="Claims go out here" />
