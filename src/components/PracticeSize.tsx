@@ -77,19 +77,16 @@ export function PszHero({ p }: { p: PracticeSize }) {
           className="page-title psz-fan__title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem] [@media(max-width:_640px)]:[font-size:3.8rem]" />
         <motion.p className={`${LEAD} [max-width:58rem]`} {...rise(0.5)}>{p.hero.lead}</motion.p>
         <motion.div {...rise(0.65)}><HeroCapture source={`practice-size:${p.slug}`} /></motion.div>
-        <ul className="psz-fan__stats [list-style:none] [margin:1.6rem_0_0] [padding:2.4rem_0_0] [display:flex] [border-top:1px_solid_var(--lav-border)] [align-self:stretch] [max-width:100rem] [@media(max-width:_640px)]:[flex-wrap:wrap] [@media(max-width:_640px)]:[row-gap:2rem]">
+        <ul className="psz-fan__stats [list-style:none] [margin:1.6rem_0_0] [padding:2.4rem_0_0] [display:flex] [border-top:1px_solid_var(--lav-border)] [align-self:stretch] [max-width:100rem] [@media(max-width:_1399px)]:[flex-wrap:wrap] [row-gap:2rem]">
           {p.hero.stats.map(([v, l], i) => (
-            <motion.li key={l} {...rise(0.8 + i * 0.1)} className="psz-fan__stat [flex:1] [min-width:0] [display:flex] [flex-direction:column] [gap:0.4rem] [padding-inline:2.4rem] [border-left:1px_solid_var(--lav-border)] [first:border-left:0] [first:padding-left:0] [@media(max-width:_640px)]:[padding-inline:1.2rem]">
+            <motion.li key={l} {...rise(0.8 + i * 0.1)} className="psz-fan__stat [flex:1_1_auto] [min-width:0] [@media(min-width:_1400px)]:[&_span]:[white-space:nowrap] [display:flex] [flex-direction:column] [gap:0.4rem] [padding-inline:2.4rem] [border-left:1px_solid_var(--lav-border)] [first:border-left:0] [first:padding-left:0] [@media(max-width:_640px)]:[padding-inline:1.2rem]">
               <b className="[white-space:nowrap] [font-weight:500] [font-size:3.6rem] [line-height:1] [letter-spacing:-0.1rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [@media(max-width:_640px)]:[font-size:2.6rem]">{v}</b>
               <span className="[font-size:max(1.4rem,13px)] [line-height:1.35] [color:#6b6f7c]">{l}</span>
             </motion.li>
           ))}
-          <motion.li {...rise(0.8 + p.hero.stats.length * 0.1)} className="psz-fan__hipaa [flex:1] [display:flex] [flex-direction:column] [gap:0.4rem] [padding-inline:2.4rem] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[flex-basis:100%] [@media(max-width:_640px)]:[border-left:0] [@media(max-width:_640px)]:[padding:2rem_0_0] [@media(max-width:_640px)]:[border-top:1px_solid_var(--lav-border)]">
-            <span className="[display:flex] [align-items:center] [gap:1rem] [height:3.6rem] [@media(max-width:_640px)]:[height:2.6rem]">
-              <img src={hipaa} alt="" className="[flex:none] [width:4.4rem] [height:4.4rem] [margin-block:-0.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7] [@media(max-width:_640px)]:[width:3.4rem] [@media(max-width:_640px)]:[height:3.4rem]" />
-              <b className="[white-space:nowrap] [font-weight:500] [font-size:3.6rem] [line-height:1] [letter-spacing:-0.1rem] [color:var(--ink-2)] [@media(max-width:_640px)]:[font-size:2.6rem]">HIPAA</b>
-            </span>
-            <span className="[font-size:max(1.4rem,13px)] [line-height:1.35] [color:#6b6f7c]">compliant, BAA signed</span>
+          <motion.li {...rise(0.8 + p.hero.stats.length * 0.1)} className="psz-fan__hipaa [flex:none] [display:flex] [align-items:center] [gap:1.4rem] [padding-inline:2.4rem] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_1399px)]:[flex-basis:100%] [@media(max-width:_1399px)]:[border-left:0] [@media(max-width:_1399px)]:[padding:2rem_0_0] [@media(max-width:_1399px)]:[border-top:1px_solid_var(--lav-border)]">
+            <img src={hipaa} alt="" className="[flex:none] [width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7,0_0.8rem_2.4rem_rgba(40,20,120,.08)] [@media(max-width:_640px)]:[width:5.6rem] [@media(max-width:_640px)]:[height:5.6rem]" />
+            <b className="[white-space:nowrap] [font-weight:500] [font-size:max(2.2rem,17px)] [line-height:1.15] [letter-spacing:-0.04rem] [color:var(--ink-2)]">HIPAA compliant</b>
           </motion.li>
         </ul>
       </div>
