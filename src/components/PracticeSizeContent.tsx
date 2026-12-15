@@ -9,12 +9,12 @@
 import { motion } from 'motion/react';
 import {
   UserRound, FileX2, ScrollText, Wallet, Send, RotateCcw, PiggyBank, Users, BarChart3, HeartPulse, ShieldCheck, ClipboardCheck,
-  FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig, Check, Phone, type LucideIcon,
+  FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig, Check, Phone, TrendingDown, TrendingUp, ArrowRight, type LucideIcon,
 } from 'lucide-react';
 import { Button, Eyebrow, SplitWords } from './ui';
 import { ease, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
-import type { ArtGroup, ArtSection, SizeArticle } from '../data/practice-size-content';
+import type { ArtFigure, ArtGroup, ArtSection, SizeArticle } from '../data/practice-size-content';
 import smallReception from '../assets/ps/small-reception.webp';
 import privateOwner from '../assets/ps/private-owner.webp';
 import largeMeeting from '../assets/ps/large-meeting.webp';
@@ -82,6 +82,166 @@ function PricingPanel({ a }: { a: SizeArticle }) {
   );
 }
 
+function CtaBand({ c, attached }: { c: NonNullable<ArtSection['cta']>; attached?: boolean }) {
+  return (
+    <aside className={`psc__cta [position:relative] [isolation:isolate] [overflow:hidden] [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [padding:3.2rem_3.6rem] ${attached ? '' : '[border-radius:2.4rem]'} ${GRAD} [color:#fff] [@media(max-width:_767px)]:[flex-direction:column] [@media(max-width:_767px)]:[align-items:flex-start] [@media(max-width:_640px)]:[padding:2.8rem_2.4rem]`} aria-label={c.title}>
+      <img src={flutedPurple} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:screen] [opacity:0.25]" />
+      <div className="[max-width:64rem]">
+        <p className="[font-weight:500] [font-size:max(2.6rem,20px)] [line-height:1.2] [letter-spacing:-0.05rem]">{c.title}</p>
+        <p className="[margin-top:0.8rem] [font-size:max(1.6rem,15px)] [line-height:1.55] [color:rgba(255,_255,_255,_0.86)]">{c.body}</p>
+      </div>
+      <Button light>{c.button}</Button>
+    </aside>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Diagrams that sit with the text                                     */
+/* ------------------------------------------------------------------ */
+const FIG = 'psc__fig [margin-top:4.8rem] [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.4rem_1.6rem]';
+const FIG_T = '[font-weight:500] [font-size:max(2rem,17px)] [line-height:1.3] [color:var(--ink-2)]';
+const CAP = '[margin-top:2.4rem] [font-size:max(1.4rem,13px)] [line-height:1.55] [color:#6b6f7c]';
+
+function Figure({ f }: { f: ArtFigure }) {
+  const off = useMotionOff();
+  if (f.kind === 'leak') {
+    const cells = Array.from({ length: f.total }, (_, i) => (i < f.total - f.denied ? 0 : i < f.total - f.lost ? 1 : 2));
+    const tone = ['[background:#d9cfff]', '[background:var(--purple-2)]', '[background:var(--ink-2)]'];
+    const nums = [f.total - f.denied, f.denied, f.lost];
+    return (
+      <figure className={FIG}>
+        <figcaption className={FIG_T}>{f.title}</figcaption>
+        <div className="[margin-top:2.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:4rem] [align-items:center] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
+          <div className="[display:grid] [grid-template-columns:repeat(10,_minmax(0,_1fr))] [gap:0.6rem] [max-width:44rem]" role="img" aria-label={`${nums[0]} of ${f.total} claims ${f.labels[0]}, ${f.denied} ${f.labels[1]}, ${f.lost} of those ${f.labels[2]}.`}>
+            {cells.map((c, i) => (
+              <motion.span key={i} className={`[aspect-ratio:1] [border-radius:0.5rem] ${tone[c]}`}
+                initial={off ? false : { opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={vp} transition={{ duration: 0.4, ease: ease.out, delay: c ? 0.6 + (i % 10) * 0.05 : (i / 100) * 0.5 }} />
+            ))}
+          </div>
+          <ul className="[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column]">
+            {f.labels.map((l, i) => (
+              <li key={l} className="[display:flex] [align-items:center] [gap:1.6rem] [padding:1.6rem_0] [&+&]:[border-top:1px_solid_var(--lav-border)]">
+                <i className={`[flex:none] [width:1.6rem] [height:1.6rem] [border-radius:0.4rem] ${tone[i]}`} aria-hidden />
+                <b className="[font-weight:500] [font-size:max(3.6rem,26px)] [line-height:1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [min-width:6.4rem]">{nums[i]}</b>
+                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">{l}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className={CAP}>{f.caption}</p>
+      </figure>
+    );
+  }
+  if (f.kind === 'lanes') {
+    const cell = (c: string[], us?: boolean) => (
+      <div className={`[display:flex] [flex-direction:column] [gap:0.6rem] [padding:1.2rem] [border-radius:1.4rem] [min-height:9rem] [@media(max-width:_767px)]:[min-height:0] ${c.length ? (us ? GRAD : '[background:#fff] [border:1px_solid_var(--lav-border)]') : '[border:1px_dashed_#e0d9f7] [@media(max-width:_767px)]:[display:none]'}`}>
+        {c.map((t) => <span key={t} className={`[font-size:max(1.4rem,14px)] [line-height:1.35] ${us ? '[color:#fff]' : '[color:#4a4f63]'}`}>{t}</span>)}
+      </div>
+    );
+    return (
+      <figure className={FIG}>
+        <figcaption className={FIG_T}>{f.title}</figcaption>
+        <div className="[margin-top:2.8rem] [display:grid] [grid-template-columns:16rem_repeat(4,_minmax(0,_1fr))] [gap:1rem] [@media(max-width:_767px)]:[display:none]">
+          <span />
+          {f.phases.map((ph, i) => (
+            <span key={ph} className="[display:flex] [align-items:center] [gap:0.8rem] [padding-bottom:1.2rem] [border-bottom:2px_solid_var(--purple)] [font-size:max(1.5rem,14px)] [font-weight:500] [color:var(--ink-2)]">
+              {ph}{i < f.phases.length - 1 && <ArrowRight size={14} className="[margin-left:auto] [color:var(--purple)]" aria-hidden />}
+            </span>
+          ))}
+          {f.rows.map((r) => (
+            <div key={r.who} className="[display:contents]">
+              <span className={`[display:flex] [align-items:center] [padding:1.2rem_0] [font-weight:500] [font-size:max(1.6rem,15px)] ${r.us ? '[color:var(--purple)]' : '[color:var(--ink-2)]'}`}>{r.who}</span>
+              {r.cells.map((c, j) => (
+                <motion.div key={j} initial={off ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.6, ease: ease.out, delay: j * 0.12 + (r.us ? 0.2 : 0) }}>{cell(c, r.us)}</motion.div>
+              ))}
+            </div>
+          ))}
+        </div>
+        {/* phone: one block per phase */}
+        <ol className="[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:none] [@media(max-width:_767px)]:[display:flex] [flex-direction:column] [gap:2rem]">
+          {f.phases.map((ph, j) => (
+            <li key={ph} className="[display:flex] [flex-direction:column] [gap:0.8rem]">
+              <span className="[font-weight:500] [font-size:16px] [color:var(--ink-2)] [padding-bottom:0.8rem] [border-bottom:2px_solid_var(--purple)]">{ph}</span>
+              {f.rows.filter((r) => r.cells[j].length).map((r) => (
+                <div key={r.who}><span className={`[display:block] [margin-bottom:0.4rem] [font-size:13px] [font-weight:500] ${r.us ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{r.who}</span>{cell(r.cells[j], r.us)}</div>
+              ))}
+            </li>
+          ))}
+        </ol>
+        <p className={CAP}>{f.caption}</p>
+      </figure>
+    );
+  }
+  if (f.kind === 'gantt') {
+    const pct = (w: number) => `${((w - 1) / f.weeks) * 100}%`;
+    return (
+      <figure className={FIG}>
+        <figcaption className={FIG_T}>{f.title}</figcaption>
+        <div className="[margin-top:2.8rem]">
+          <div className="[display:grid] [grid-template-columns:20rem_minmax(0,_1fr)] [row-gap:1rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[row-gap:0.4rem]">
+            <span className="[@media(max-width:_640px)]:[display:none]" />
+            <div className="[position:relative] [display:grid] [grid-template-columns:repeat(13,_minmax(0,_1fr))] [font-size:max(1.2rem,11px)] [color:#6b6f7c] [padding-bottom:0.8rem] [border-bottom:1px_solid_var(--lav-border)]">
+              {Array.from({ length: f.weeks }, (_, i) => <span key={i} className="[text-align:center] [font-variant-numeric:tabular-nums]"><span className="[@media(max-width:_640px)]:[display:none]">W</span>{i + 1}</span>)}
+            </div>
+            {f.bars.map((b, i) => (
+              <div key={b.label} className="[display:contents]">
+                <span className="[display:flex] [align-items:center] [font-size:max(1.5rem,14px)] [color:var(--ink-2)] [font-weight:500] [@media(max-width:_640px)]:[margin-top:1rem]">{b.label}</span>
+                <div className="[position:relative] [height:4.4rem] [background:repeating-linear-gradient(90deg,_transparent_0_calc(100%/13_-_1px),_#ece7fb_calc(100%/13_-_1px)_calc(100%/13))]">
+                  <motion.span className={`[position:absolute] [top:0.6rem] [bottom:0.6rem] [border-radius:999px] [transform-origin:left] ${b.soft ? '[background:repeating-linear-gradient(135deg,_#c7b8ff_0_0.8rem,_#d9cfff_0.8rem_1.6rem)]' : GRAD}`}
+                    style={{ left: pct(b.from), width: `${((b.to - b.from + 1) / f.weeks) * 100}%` }}
+                    initial={off ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={vp} transition={{ duration: 0.9, ease: ease.out, delay: 0.15 * i }} />
+                </div>
+              </div>
+            ))}
+            <span className="[display:flex] [align-items:center] [font-size:max(1.5rem,14px)] [color:#6b6f7c] [@media(max-width:_640px)]:[display:none]">Check-ins</span>
+            <p className="[display:none] [@media(max-width:_640px)]:[display:flex] [margin-top:1.2rem] [align-items:flex-start] [gap:0.8rem] [font-size:15px] [line-height:1.5] [color:var(--ink-2)]"><BarChart3 size={16} className="[flex:none] [margin-top:0.3rem] [color:var(--purple)]" aria-hidden />{f.marks.map((m) => `${m.label} (week ${m.at})`).join(', ')}</p>
+            <div className="[position:relative] [height:4.4rem] [@media(max-width:_640px)]:[display:none]">
+              {f.marks.map((m) => (
+                <span key={m.label} className="[position:absolute] [top:50%] [translate:-50%_-50%] [white-space:nowrap] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [border-radius:999px] [background:#fff] [border:1px_solid_#d9cfff] [font-size:max(1.3rem,11px)] [@media(max-width:_640px)]:[padding:0.4rem_0.7rem] [font-weight:500] [color:var(--purple)]"
+                  style={m.at >= f.weeks ? { right: 0, translate: '0 -50%' } : { left: `calc(${((m.at - 0.5) / f.weeks) * 100}%)` }}><BarChart3 size={13} aria-hidden />{m.label}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className={CAP}>{f.caption}</p>
+      </figure>
+    );
+  }
+  // score
+  return (
+    <figure className={FIG}>
+      <figcaption className={FIG_T}>{f.title}</figcaption>
+      <div className="[margin-top:2.4rem] [display:flex] [justify-content:space-between] [gap:1.6rem] [padding-bottom:1.2rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c] [@media(max-width:_640px)]:[display:none]">
+        <span className="[width:24rem]">Measure</span><span className="[flex:1]">{f.cols.join(' → ')}</span><span>Direction</span>
+      </div>
+      <div className="[display:flex] [flex-direction:column]">
+        {f.rows.map((r, i) => {
+          const pts = r.pts.map((v, j) => `${(j / (r.pts.length - 1)) * 100},${40 - v * 36}`).join(' ');
+          const D = r.dir === 'down' ? TrendingDown : TrendingUp;
+          return (
+            <div key={r.label} className="[display:grid] [grid-template-columns:24rem_minmax(0,_1fr)_auto] [gap:1.6rem_2.4rem] [align-items:center] [padding:1.6rem_0] [border-top:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)_auto]">
+              <b className="[font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]">{r.label}</b>
+              <motion.div className="[position:relative] [height:5.6rem] [@media(max-width:_640px)]:[grid-column:1/-1] [@media(max-width:_640px)]:[grid-row:2]"
+                initial={off ? false : { opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.12 }}>
+                <svg viewBox="0 0 100 44" preserveAspectRatio="none" className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible]" aria-hidden>
+                  <line x1="0" x2="100" y1="42" y2="42" stroke="#e6dfff" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                  <polyline points={pts} fill="none" stroke="#6a41f9" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {r.pts.map((v, j) => (
+                  <span key={j} className="[position:absolute] [width:1rem] [height:1rem] [translate:-50%_-50%] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)]"
+                    style={{ left: `${(j / (r.pts.length - 1)) * 100}%`, top: `${((40 - v * 36) / 44) * 100}%` }} aria-hidden />
+                ))}
+              </motion.div>
+              <span className="[justify-self:end] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:999px] [background:#f1edff] [color:var(--purple)] [font-weight:500] [font-size:max(1.4rem,13px)] [white-space:nowrap]"><D size={15} aria-hidden />{r.note}</span>
+            </div>
+          );
+        })}
+      </div>
+      <p className={CAP}>{f.caption}</p>
+    </figure>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* A section                                                           */
 /* ------------------------------------------------------------------ */
@@ -95,16 +255,17 @@ function Section({ s, first }: { s: ArtSection; first: boolean }) {
         <Eyebrow>{s.eyebrow}</Eyebrow>
         <div id={`psc-${s.id}`}><SplitWords className={H2} lines={s.lines} /></div>
       </div>
-      <div className="[margin-top:2.8rem] [display:flex] [flex-direction:column] [gap:1.6rem] [max-width:78rem]">
+      <div className="[margin-top:2.8rem] [display:flex] [flex-direction:column] [gap:1.6rem]">
         {s.intro.map((t, i) => <p key={i} className={P}>{t}</p>)}
       </div>
+      {s.figure && <Figure f={s.figure} />}
 
       {s.items && layout === 'stack' && (
         <div className="psc__stack [margin-top:4rem] [display:flex] [flex-direction:column] [border-top:1px_solid_var(--lav-border)]">
           {s.items.map((it, i) => (
             <motion.div key={it.h} {...fade(i)} className={`[display:grid] ${it.icon ? '[grid-template-columns:auto_minmax(0,_1fr)]' : '[grid-template-columns:minmax(0,_1fr)]'} [gap:2.4rem] [padding:3.2rem_0] [border-bottom:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[gap:1.6rem]`}>
               {it.icon && <Ico name={it.icon} />}
-              <div className="[max-width:78rem]">
+              <div>
                 <h3 className={H3}>{it.h}</h3>
                 {it.p.map((t, j) => <p key={j} className={`${P} [margin-top:1.2rem]`}>{t}</p>)}
               </div>
@@ -122,6 +283,7 @@ function Section({ s, first }: { s: ArtSection; first: boolean }) {
               {it.p.map((t, j) => <p key={j} className={`${P} [margin-top:1rem]`}>{t}</p>)}
             </motion.div>
           ))}
+          {s.cta && <div className="[grid-column:1/-1]"><CtaBand c={s.cta} attached /></div>}
         </div>
       )}
 
@@ -133,7 +295,7 @@ function Section({ s, first }: { s: ArtSection; first: boolean }) {
               <span className="[position:relative] [z-index:1] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [border:1px_solid_#d9cfff] [color:var(--purple)] [box-shadow:0_0_0_0.6rem_#fff]" aria-hidden>
                 {(() => { const I = it.icon ? ICONS[it.icon] : Check; return <I size={19} strokeWidth={1.8} />; })()}
               </span>
-              <div className="[max-width:78rem] [padding-top:0.6rem]">
+              <div className="[padding-top:0.6rem]">
                 <h3 className={H3}>{it.h}</h3>
                 {it.p.map((t, j) => <p key={j} className={`${P} [margin-top:1rem]`}>{t}</p>)}
               </div>
@@ -167,22 +329,13 @@ function Section({ s, first }: { s: ArtSection; first: boolean }) {
       )}
 
       {s.after?.map((it) => (
-        <div key={it.h} className="[margin-top:4.8rem] [max-width:78rem]">
+        <div key={it.h} className="[margin-top:4.8rem]">
           <h3 className={H3}>{it.h}</h3>
           {it.p.map((t, j) => <p key={j} className={`${P} [margin-top:1.2rem]`}>{t}</p>)}
         </div>
       ))}
 
-      {s.cta && (
-        <motion.aside {...fade()} className={`psc__cta [margin-top:4.8rem] [position:relative] [isolation:isolate] [overflow:hidden] [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [padding:3.2rem_3.6rem] [border-radius:2.4rem] ${GRAD} [color:#fff] [@media(max-width:_767px)]:[flex-direction:column] [@media(max-width:_767px)]:[align-items:flex-start] [@media(max-width:_640px)]:[padding:2.8rem_2.4rem]`} aria-label={s.cta.title}>
-          <img src={flutedPurple} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:screen] [opacity:0.25]" />
-          <div className="[max-width:56rem]">
-            <p className="[font-weight:500] [font-size:max(2.6rem,20px)] [line-height:1.2] [letter-spacing:-0.05rem]">{s.cta.title}</p>
-            <p className="[margin-top:0.8rem] [font-size:max(1.6rem,15px)] [line-height:1.55] [color:rgba(255,_255,_255,_0.86)]">{s.cta.body}</p>
-          </div>
-          <Button light>{s.cta.button}</Button>
-        </motion.aside>
-      )}
+      {s.cta && layout !== 'grid' && <div className="[margin-top:4.8rem]"><CtaBand c={s.cta} /></div>}
     </section>
   );
 }

@@ -8,7 +8,14 @@ import type { SizeSlug } from './practice-size';
 
 export type ArtItem = { icon?: string; h: string; p: string[] };
 export type ArtTable = { caption: string; head: [string, string, string]; rows: [string, string, string][] };
+export type ArtFigure =
+  | { kind: 'leak'; title: string; total: number; denied: number; lost: number; labels: [string, string, string]; caption: string }
+  | { kind: 'lanes'; title: string; phases: string[]; rows: { who: string; us?: boolean; cells: string[][] }[]; caption: string }
+  | { kind: 'gantt'; title: string; weeks: number; bars: { label: string; from: number; to: number; soft?: boolean }[]; marks: { at: number; label: string }[]; caption: string }
+  | { kind: 'score'; title: string; cols: string[]; rows: { label: string; dir: 'down' | 'up'; note: string; pts: number[] }[]; caption: string };
 export type ArtSection = {
+  /** A diagram shown after the intro */
+  figure?: ArtFigure;
   id: string;
   eyebrow: string;
   lines: string[];
@@ -50,6 +57,13 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
               'A practice with one to five providers bills under the same payer rules as a hospital-owned group of fifty. The codes are the same, the filing limits are the same and the denial reasons are the same. What’s different is the number of people who can keep up with them.',
               'In most small practices, billing belongs to one person who also answers phones, checks patients in and chases prior authorizations. When that works, it works. When that person is busy, out sick or leaves, claims stop moving and revenue quietly leaks. These are the four problems we see most often.',
             ],
+            figure: {
+              kind: 'leak',
+              title: 'Where 100 claims go when nobody has time for denials',
+              total: 100, denied: 10, lost: 7,
+              labels: ['paid the first time', 'denied', 'never resubmitted'],
+              caption: 'Illustration at a 10% denial rate, which 40% of providers meet or exceed (Experian Health, State of Claims 2026). About two in three denied claims are never resubmitted (Change Healthcare, Denials Index 2020).',
+            },
             layout: 'stack',
             items: [
               { icon: 'UserRound', h: 'One person holds the whole revenue cycle', p: ['When a single biller knows the payer portals, the passwords and which claims are still open, the practice depends on them every day. A week of vacation is a week of claims that don’t go out. A resignation can mean months of rebuilding, and the backlog ages while you hire.', 'Small practices rarely have a second person trained to step in, so the risk never goes away. It just waits for the next absence.'] },
@@ -74,7 +88,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
               { icon: 'BarChart3', h: 'Numbers you can read in five minutes', p: ['One report each month with days in A/R, denial rate, clean-claim rate and net collections, each against a target you agreed with us.'] },
               { icon: 'HeartPulse', h: 'More time for patients', p: ['Your staff stop chasing payers and go back to the work that needs them at the front desk. Fewer late nights spent on billing.'] },
             ],
-            cta: { title: 'See what your last month should have paid.', body: 'Send us 30 days of claims. Within a week you get a line-by-line review of what was missed, denied or underpaid. Free, no contract.', button: 'Get my free review' },
+            cta: { title: 'Find out what billing in-house really costs you.', body: 'Tell us your monthly collections and denial rate. We’ll show what an outside team would recover and what it would cost, in writing.', button: 'Get my free estimate' },
           },
         ],
       },
@@ -89,6 +103,16 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
             intro: [
               'Most denials start before a claim is ever sent: a missed eligibility check, an authorization that wasn’t on file, a code that doesn’t match the note. Our process checks each of those points in order, so claims are right the first time and the ones that come back are worked quickly.',
             ],
+            figure: {
+              kind: 'lanes',
+              title: 'Who does what, from booking to payment',
+              phases: ['Before the visit', 'At the visit', 'After the visit', 'After the payer responds'],
+              rows: [
+                { who: 'Your practice', cells: [['Book the patient', 'Collect insurance details'], ['Check in, collect copay', 'Document and sign the note'], [], []] },
+                { who: 'AffinityCore', us: true, cells: [['Verify eligibility', 'Request prior auth'], [], ['Code the visit', 'Scrub and submit in 24h'], ['Post payments', 'Work denials in 48h', 'Follow up unpaid claims']] },
+              ],
+              caption: 'Your team keeps the work that needs the patient in the room. Everything after the signed note is ours.',
+            },
             layout: 'steps',
             items: [
               { icon: 'ShieldCheck', h: 'Eligibility and benefits verification', p: ['Before the visit, we confirm active coverage, copays, deductibles and whether the provider is in network. Inactive or out-of-network plans are flagged to your front desk while the patient can still be told.'] },
@@ -137,6 +161,19 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
             intro: [
               'You don’t stop seeing patients and you don’t change your EHR. We work inside the systems you already use, with our own named logins, and take over in stages so payments keep coming in while we settle in.',
             ],
+            figure: {
+              kind: 'gantt',
+              title: 'The first 90 days, week by week',
+              weeks: 13,
+              bars: [
+                { label: 'Claims review', from: 1, to: 1 },
+                { label: 'Access and setup', from: 2, to: 2 },
+                { label: 'We send every new claim', from: 3, to: 13 },
+                { label: 'Old A/R worked down', from: 4, to: 13, soft: true },
+              ],
+              marks: [{ at: 4, label: 'Report 1' }, { at: 8, label: 'Report 2' }, { at: 13, label: 'Day 90 review' }],
+              caption: 'New claims and old A/R run side by side from week 4, so cash keeps coming in while the backlog is cleared.',
+            },
             layout: 'stack',
             items: [
               { icon: 'FileSearch', h: 'Week 1: we review last month', p: ['We look at 30 days of claims, your payer mix and your open A/R, then agree the targets we’ll report against: days in A/R, denial rate and net collection rate.'] },
@@ -160,6 +197,17 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
             intro: [
               'A short guide for owners and office managers weighing in-house billing against outsourcing. It’s worth reading whether or not you choose us.',
             ],
+            figure: {
+              kind: 'score',
+              title: 'Three numbers to agree before you start',
+              cols: ['Start', 'Day 30', 'Day 60', 'Day 90'],
+              rows: [
+                { label: 'Days in A/R', dir: 'down', note: 'should fall', pts: [1, 0.82, 0.62, 0.48] },
+                { label: 'Denial rate', dir: 'down', note: 'should fall', pts: [1, 0.78, 0.6, 0.45] },
+                { label: 'Net collection rate', dir: 'up', note: 'should rise', pts: [0.55, 0.68, 0.8, 0.9] },
+              ],
+              caption: 'Check the same three numbers at 30, 60 and 90 days. The direction matters more than any single month.',
+            },
             layout: 'stack',
             items: [
               { h: 'When outsourcing makes sense', p: ['If one person does billing as part of another job, if claims go out less than daily, or if more than one in ten claims comes back denied, an outside team will usually pay for itself. The tipping point for many practices is the first time a biller leaves and nobody else knows the payer portals.', 'Outsourcing is less likely to pay off if you already have a dedicated, experienced biller, a denial rate under 5% and days in A/R under 35. In that case, an audit is a better first step than a switch.'] },

@@ -66,11 +66,13 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
       <PszHero p={p} />
       <PszSizes p={p} />
       <PszFacts p={p} />
+      <div className="container [padding-inline:var(--gutter)] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:8rem]"><PszFamiliar p={p} /></div>
       <PscGroup a={a} g={a.groups.problems} />
       {services}
       <PscGroup a={a} g={a.groups.process} />
       {lens}
       {ehr}
+      <div className="container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem]"><PszVideoCta p={p} /></div>
       <PscGroup a={a} g={a.groups.cost} />
       <PszTerms p={p} />
       <PscGroup a={a} g={a.groups.guide} />
