@@ -75,7 +75,6 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
       <div className="container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem]"><PszVideoCta p={p} /></div>
       <PscGroup a={a} g={a.groups.cost} />
       <PszTerms p={p} />
-      <PscGroup a={a} g={a.groups.guide} />
       {closing}
     </>
   );

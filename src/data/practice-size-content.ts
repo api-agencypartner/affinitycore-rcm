@@ -133,30 +133,6 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
         aside: { img: 'phone-small', alt: 'Monthly billing report for a small clinic on a phone', caption: 'One report every month: days in A/R, denial rate and collections, each against its target.', button: 'Get my quote' },
         sections: [
           {
-            id: 'cost',
-            eyebrow: '/ In-house vs outsourced',
-            lines: ['In-house or outsourced billing:', 'what it costs a small practice.'],
-            intro: [
-              'Both can work. The difference shows up the week your biller is out, the month a payer changes a rule, or the quarter A/R starts to age. Here is how the two compare for a practice with one to five providers.',
-            ],
-            table: {
-              caption: 'In-house billing compared with AffinityCore for a small practice',
-              head: ['', 'One biller in-house', 'With AffinityCore'],
-              rows: [
-                ['Who does the work', 'One person, often also on phones and check-in', 'A billing lead plus two backups who know your account'],
-                ['When they’re out', 'Claims wait until they’re back', 'Claims still go out within 24 hours'],
-                ['Denials', 'Worked when there’s time, often written off', 'Every denial worked within 48 hours'],
-                ['Coding', 'Whoever has time, rarely audited', 'Certified coders with regular coding audits'],
-                ['Payer rule changes', 'Found out when claims are denied', 'Tracked and applied before claims go out'],
-                ['Your numbers', 'Ask someone to pull a report', 'One monthly report, every KPI against a target'],
-                ['Cost', 'A full salary plus benefits, software and training', 'A share of what we collect, no setup fee'],
-              ],
-            },
-            after: [
-              { h: 'How our pricing works', p: ['We charge a percentage of net collections, not gross charges, so our fee moves with what we actually bring in. For small practices it’s typically 4–7%, depending on your specialty, claim volume and which services you hand over. There’s no setup fee and no long contract: 60 days’ notice if you ever want to leave.', 'You get a written quote after the free claims review, based on your real numbers. Ask any billing company the same question: what would my total cost have been last month, including every fee? Compare that number, not the headline rate.'] },
-            ],
-          },
-          {
             id: 'switch',
             eyebrow: '/ Switching',
             lines: ['Switching billing companies', 'takes about 30 days.'],
