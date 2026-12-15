@@ -140,9 +140,27 @@ export type Block =
   | { t: 'callout'; title: string; text: string }
   | { t: 'stat'; value: string; text: string; source: string }
   | { t: 'timeline'; items: [string, string][] }
-  | { t: 'table'; head: string[]; rows: string[][] };
+  | { t: 'table'; head: string[]; rows: string[][]; caption?: string }
+  /* Dec 2026 blog components */
+  | { t: 'lead'; text: string }
+  | { t: 'h3'; text: string }
+  | { t: 'takeaways'; items: string[] }
+  /** comparison table: 'yes' / 'no' cells render as icons; `best` highlights one column (1-based, after the label column) */
+  | { t: 'compare'; caption: string; head: string[]; rows: string[][]; best?: number }
+  | { t: 'faq'; items: [string, string][] }
+  /** text beside a photo (img: key in the article image map) */
+  | { t: 'split'; img: string; alt: string; title?: string; text: string[]; side?: 'left' | 'right' }
+  | { t: 'quote'; text: string; who: string }
+  | { t: 'cols'; items: [string, string][] }
+  | { t: 'steps'; items: [string, string][] }
+  /** in-article CTA with a cut-out photo (person: 0–4) */
+  | { t: 'cta'; title: string; text: string; button: string; person: number }
+  | { t: 'infographic'; kind: 'flow'; title: string; steps: { label: string; note: string; hot?: boolean }[]; caption: string }
+  | { t: 'infographic'; kind: 'split'; title: string; left: { title: string; items: string[] }; right: { title: string; items: string[] }; caption: string }
+  | { t: 'calc'; kind: 'cost' | 'denial'; title: string; lead: string };
 
 import type { Cover } from '../components/BlogCover';
+import { NEW_FULL, NEW_SOON } from './blog-posts';
 export type Article = {
   /** cover background (16:9), e.g. '/blog/covers/<slug>.webp': brand background + widget only, no text. The topic chip, hook and logo
    *  are drawn on top from `topic` and `hook`, so they stay editable in the CMS. The share image with the hook baked in is /blog/og/<slug>.webp. */
@@ -155,11 +173,15 @@ export type Article = {
   hook?: [string, string];
   slug: string; topic: string; title: string; dek: string; date: string; read: string; author: string;
   body?: Block[]; sources?: [string, string][];
+  /** author profile slug (data/blog-posts.ts AUTHORS); falls back by topic */
+  authorId?: string;
+  /** ISO date for JSON-LD and sorting (published posts) */
+  iso?: string;
 };
 
-export const TOPICS = ['All', 'Prior auth', 'Coding', 'Denials', 'Credentialing', 'A/R'] as const;
+export const TOPICS = ['All', 'Billing', 'Denials', 'Coding', 'A/R', 'Prior auth', 'Credentialing', 'Compliance', 'Practice management'] as const;
 
-export const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
   {
     slug: 'cms-prior-authorization-rule-2026', image: '/blog/covers/cms-prior-authorization-rule-2026.webp', featureImage: '/blog/covers/cms-prior-authorization-rule-2026-feature.webp', hook: ['Prior auth now has a', '72‑hour clock.'], cover: { k: 'clock', n: 72, of: 72, unit: 'hours', label: 'Urgent prior auth decision' }, topic: 'Prior auth', date: 'Oct 2026', read: '6 min read', author: 'AffinityCore billing team',
     title: 'The 2026 prior authorization rule: what changed, and what your practice should do now',
@@ -239,4 +261,6 @@ export const ARTICLES: Article[] = [
   { slug: 'clean-claim-rate', image: '/blog/covers/clean-claim-rate.webp', hook: ['From 82% to', '96% clean claims.'], cover: { k: 'stat', from: '82%', to: '96%', label: 'Clean claim rate', bars: [82, 85, 88, 91, 94, 96] }, topic: 'A/R', date: 'Coming soon', read: '4 min read', author: 'AffinityCore', title: 'Your clean claim rate is the number to watch first', dek: 'How to measure it honestly, what good looks like, and the three fixes that move it fastest.' },
   { slug: 'telehealth-pos-codes', image: '/blog/covers/telehealth-pos-codes.webp', hook: ['Telehealth codes', 'payers accept.'], cover: { k: 'claim', code: '90837', mod: '95', box: 'POS 10', label: 'Patient at home, on video' }, topic: 'Coding', date: 'Coming soon', read: '4 min read', author: 'AffinityCore', title: 'Telehealth place-of-service codes: 02 vs 10', dek: 'Where the patient is decides the code, and some payers still want something different.' },
 ];
+/* Newest first: the two long example posts, the earlier live posts, then the rest (data/blog-posts.ts) */
+export const ARTICLES: Article[] = [...NEW_FULL, ...BASE_ARTICLES, ...NEW_SOON];
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
