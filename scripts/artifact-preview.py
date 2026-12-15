@@ -4,7 +4,7 @@ and every other internal link sent to the live site."""
 import os, re, shutil, sys, json
 SRC, DST, LIVE = sys.argv[1], sys.argv[2], sys.argv[3]
 PAGES = sys.argv[4].split(',')          # first page is also served as the root index.html
-SKIP_APP = re.compile(r'^_next/static/chunks/app/(?!layout|page-|_not-found|not-found|' + '|'.join(map(re.escape, PAGES)) + r')')
+SKIP_APP = re.compile(r'^_next/static/chunks/app/(?!layout|page-|_not-found|not-found|' + '|'.join(map(re.escape, PAGES + [p.split('/')[0] for p in PAGES])) + r')')
 shutil.rmtree(DST, ignore_errors=True)
 files = {}
 for root, _, fs in os.walk(os.path.join(SRC, '_next')):
@@ -13,6 +13,9 @@ for root, _, fs in os.walk(os.path.join(SRC, '_next')):
         if '/media/' in rel or SKIP_APP.match(rel): continue
         files[rel] = None
 pub = {d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, d)) and not d.startswith('_')} - set(PAGES)
+# public asset folders that sit inside a page folder (e.g. blog/covers next to blog/index.html)
+pub |= {f'{d}/{x}' for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, d)) and not d.startswith('_')
+        for x in os.listdir(os.path.join(SRC, d)) if os.path.isdir(os.path.join(SRC, d, x)) and not os.path.exists(os.path.join(SRC, d, x, 'index.html'))}
 def text(p): return open(os.path.join(SRC, p), encoding='utf-8').read()
 # find media and public files referenced by the pages and the kept JS/CSS
 blob = ''.join(text(p) for p in files if p.endswith(('.js', '.css'))) + ''.join(text(f'{p}/index.html') for p in PAGES)
