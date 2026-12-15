@@ -344,19 +344,14 @@ function Section({ s, first }: { s: ArtSection; first: boolean }) {
 }
 
 function ImageAside({ s: x }: { s: ArtAside }) {
-  return (
-    <figure className="psc__img [margin:0]">
-      {x.cut ? (
-        <div className="[position:relative] [isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [aspect-ratio:0.82] [display:flex] [align-items:flex-end] [justify-content:center] [background:linear-gradient(160deg,_#efe9ff,_#d9cdff)]">
-          <img src={flutedPurple} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [opacity:0.35] [mix-blend-mode:multiply]" />
-          <img src={PHOTOS[x.img]} alt={x.alt} className="[display:block] [width:100%] [height:auto]" />
-        </div>
-      ) : (
-        <img src={PHOTOS[x.img]} alt={x.alt} className="[display:block] [width:100%] [aspect-ratio:0.82] [object-fit:cover] [border-radius:2.4rem]" />
-      )}
-      <figcaption className="[margin-top:1.6rem] [font-size:max(1.6rem,15px)] [line-height:1.5] [color:#4a4f63]">{x.caption}</figcaption>
-      <div className="[margin-top:2rem]"><Button>{x.button}</Button></div>
-    </figure>
+  /* A large photo that stays in view beside the text, as in the earlier design (no caption or button) */
+  return x.cut ? (
+    <div className="psc__img [position:relative] [isolation:isolate] [overflow:hidden] [border-radius:3.2rem] [height:100%] [display:flex] [align-items:flex-end] [justify-content:center] [background:linear-gradient(160deg,_#efe9ff,_#d9cdff)]">
+      <img src={flutedPurple} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [opacity:0.35] [mix-blend-mode:multiply]" />
+      <img src={PHOTOS[x.img]} alt={x.alt} className="[display:block] [width:100%] [height:auto] [max-height:92%] [object-fit:contain] [object-position:bottom]" />
+    </div>
+  ) : (
+    <img src={PHOTOS[x.img]} alt={x.alt} className="psc__img [display:block] [width:100%] [height:100%] [object-fit:cover] [border-radius:3.2rem]" style={{ objectPosition: x.img === 'clipboard' ? '50% 0%' : '50% 40%' }} />
   );
 }
 
@@ -365,12 +360,12 @@ function ImageAside({ s: x }: { s: ArtAside }) {
 /* ------------------------------------------------------------------ */
 export function PscGroup({ a, g }: { a: SizeArticle; g: ArtGroup }) {
   return (
-    <div className="psc container [padding-inline:var(--gutter)] [padding-top:14rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_36rem] [gap:8rem] [align-items:start] [@media(min-width:_1100px)_and_(max-width:_1399px)]:[grid-template-columns:minmax(0,_1fr)_32rem] [@media(min-width:_1100px)_and_(max-width:_1399px)]:[gap:5.6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:8rem]">
+    <div className="psc container [padding-inline:var(--gutter)] [padding-top:14rem] [display:grid] [grid-template-columns:minmax(0,_0.82fr)_minmax(0,_1.18fr)] [gap:6.4rem] [align-items:start] [@media(max-width:_1399px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:8rem] [@media(max-width:_1099px)]:[gap:4rem]">
+      <div className="psc__aside [position:sticky] [top:12rem] [height:min(76rem,_calc(100vh_-_16rem))] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[top:0] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[aspect-ratio:4/3]">
+        <ImageAside s={g.aside} />
+      </div>
       <div className="psc__main [min-width:0]">
         {g.sections.map((s, i) => <Section key={s.id} s={s} first={i === 0} />)}
-      </div>
-      <div className="psc__aside [position:sticky] [top:12rem] [@media(max-width:_1099px)]:[display:none]">
-        <ImageAside s={g.aside} />
       </div>
     </div>
   );
