@@ -8,7 +8,7 @@
  * Content comes from data/sp-template*. Every fold has a static end state for reduced motion and the Pause animations control.
  */
 import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
-import { icons, ArrowRight, Check, Plus, ShieldCheck, Receipt, FileCode2, Send, RotateCcw, BarChart3, type LucideIcon } from 'lucide-react';
+import { icons, ArrowRight, Check, Plus, ShieldCheck, Receipt, FileCode2, Send, RotateCcw, BarChart3, KeyRound, type LucideIcon } from 'lucide-react';
 import { useRef } from 'react';
 import { STEP_TITLES, type SpecialtyTemplate } from '../data/sp-template';
 import { getSpecialtyLite } from '../data/specialties';
@@ -160,6 +160,7 @@ const EHRS: [Img, string, number][] = [
   [greenway, 'Greenway Health', 11], [modmed, 'ModMed', 12], [meditech, 'MEDITECH', 13], [advancedmd, 'AdvancedMD', 15], [curemd, 'CureMD', 11.5],
   [practicefusion, 'Practice Fusion', 16], [tebra, 'Tebra', 10], [veradigm, 'Veradigm', 13], [drchrono, 'DrChrono', 11], [gehc, 'GE HealthCare', 15],
 ];
+const ACCESS_ICONS: LucideIcon[] = [ShieldCheck, KeyRound, Send];
 const ACCESS: [string, string][] = [
   ['BAA signed first', 'A business associate agreement is in place before anyone logs in.'],
   ['Your logins, your rules', 'Role-based accounts in your EHR and PM system, which you can switch off at any time.'],
@@ -177,8 +178,8 @@ export function EhrFlow({ t, heading }: { t: Pick<SpecialtyTemplate, 'ehr'>; hea
           <p className={`${LEAD} [max-width:50rem]`}>No new software for your staff. We bill from your EHR and practice management system, {t.ehr}.</p>
           <ol className="[margin-top:1.6rem] [border-top:1px_solid_#ece8fa]">
             {ACCESS.map(([t, d], i) => (
-              <li key={t} className="[display:grid] [grid-template-columns:4rem_minmax(0,_1fr)] [gap:1.2rem] [padding:2rem_0] [border-bottom:1px_solid_#ece8fa]">
-                <span className="[font-family:var(--f-mono)] [font-size:max(1.4rem,13px)] [color:var(--purple)] [padding-top:0.3rem]">{String(i + 1).padStart(2, '0')}</span>
+              <li key={t} className="[display:grid] [grid-template-columns:3.6rem_minmax(0,_1fr)] [gap:1.6rem] [padding:2rem_0] [border-bottom:1px_solid_#ece8fa]">
+                <span className="[display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [background:#f1edff] [color:var(--purple)]" aria-hidden>{(() => { const Ico = ACCESS_ICONS[i]; return <Ico size={18} strokeWidth={1.8} />; })()}</span>
                 <div><b className="[display:block] [font-weight:500] [font-size:max(1.9rem,17px)] [color:var(--ink-2)]">{t}</b><span className="[display:block] [margin-top:0.4rem] [font-size:max(1.6rem,15px)] [line-height:1.55] [color:#4a4f63]">{d}</span></div>
               </li>
             ))}

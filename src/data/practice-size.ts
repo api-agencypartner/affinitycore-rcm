@@ -29,6 +29,16 @@ export type PracticeSize = {
   proof: { lines: string[]; name: string; kind: string; story: string; metrics: [string, string][]; timeline: [string, string][]; quote: string; who: string; img: string; alt: string };
   compare: { eyebrow: string; lines: string[]; lead: string; sideA: string; sideB: string; rows: CompareRow[]; pricing: { title: string; points: [string, string][]; cta: string } };
   guide: { lines: string[]; lead: string; sections: { h: string; p: string[]; more?: string[] }[] };
+  /** Who the page is for, shown under In short */
+  builtFor: string[];
+  /** Third-party figures with their source, shown under In short. Check each against its source before changing. */
+  facts: [string, string, string][];
+  /** Sample monthly report (illustrative numbers): the measures the AMA tells practices to get from their biller */
+  report: { lines: string[]; lead: string; name: string; speed: [string, number, number][]; aging: [string, number][]; denials: [string, number][]; reasons: [string, number][]; sites?: [string, number, string][] };
+  /** Data protection + contract terms */
+  terms: { lines: string[]; lead: string; protect: [string, string][]; terms: [string, string][] };
+  /** Large groups only: how the account grows with the group */
+  group?: { lines: string[]; lead: string; cases: { id: string; label: string; title: string; steps: [string, string][] }[]; governance: [string, string][] };
   faqs: string[][];
   faqLines: string[];
   cta: { eyebrow: string; lines: string[] };
@@ -108,6 +118,7 @@ export const SIZES: PracticeSize[] = [
         { when: 'Week 2', title: 'Access and setup', body: 'We sign a BAA, get logins to your EHR and clearinghouse, and set up the payer rules for your specialty.', out: 'BAA signed, access live' },
         { when: 'Week 3', title: 'We take over new claims', body: 'From this week every new visit is coded, scrubbed and sent by us. Your staff stop billing and go back to patients.', out: 'First claims submitted' },
         { when: 'Week 4+', title: 'Old A/R and the first report', body: 'We work the backlog, oldest and largest first, and send your first monthly report with every number against its target.', out: 'First monthly report' },
+        { when: 'Day 90', title: 'Steady state', body: 'Backlog cleared, denials under target and three monthly reports to compare against where you started.', out: 'Quarterly review call' },
       ],
     },
     proof: {
@@ -149,6 +160,35 @@ export const SIZES: PracticeSize[] = [
         { h: 'Patient balances, done kindly', p: ['Patient responsibility keeps growing with high-deductible plans, and small practices often bill it late or not at all. Clear statements, a simple way to pay online and a friendly reminder schedule collect more than collection agencies, and keep patients coming back.'], more: ['Ask whether patient statements, payment plans and patient calls are included in the price, or billed as extras. For many small practices they make up 10–20% of what’s collected.'] },
       ],
     },
+    builtFor: ['Solo providers', 'Part-time practices', '1–5 providers', 'New practices', 'Practices with one biller'],
+    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020'], ['$51,140', 'median pay for one medical records specialist, before benefits', 'U.S. Bureau of Labor Statistics, May 2025']],
+    report: {
+      lines: ['What your monthly report', 'shows you.'],
+      lead: 'One page, every month. These are the numbers the AMA tells practices to get from any billing company, so you can see if claims are moving without asking anyone to pull a report.',
+      name: 'Northside Family Clinic',
+      speed: [['Note closed → claim created', 0.6, 1], ['Claim created → sent', 0.4, 1], ['Sent → accepted by payer', 1.8, 3]],
+      aging: [['0–30', 64], ['31–60', 19], ['61–90', 9], ['91–180', 6], ['181+', 2]],
+      denials: [['Jun', 11.2], ['Jul', 9.1], ['Aug', 7.4], ['Sep', 6.0], ['Oct', 5.1], ['Nov', 4.3]],
+      reasons: [['Eligibility', 38], ['Missing info', 24], ['Coding', 21], ['Prior auth', 17]],
+    },
+    terms: {
+      lines: ['Your data and your money,', 'protected in writing.'],
+      lead: 'What we sign before we start, and what stays yours if you ever leave.',
+      protect: [
+        ['BAA before access', 'We sign a business associate agreement before anyone on our team logs in.'],
+        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins. Nothing is copied to spreadsheets or personal devices.'],
+        ['Every action logged', 'Role-based access you can switch off at any time, with an audit trail of who touched which claim.'],
+        ['Trained, U.S.-based team', 'HIPAA and security training every year, certified coders and regular coding audits.'],
+        ['Rules we track for you', 'NCCI edits, payer policy changes, the No Surprises Act and the CMS prior authorization rule.'],
+      ],
+      terms: [
+        ['Fee on what we collect', 'A share of net collections, not gross charges. If we don’t collect, we don’t earn.'],
+        ['No setup fee', 'Onboarding, payer setup and EDI enrollment are included.'],
+        ['Money goes to you', 'Payers and patients pay into your bank account. We never hold your funds.'],
+        ['Service levels in the contract', 'Claims out within 24 hours of a closed note, denials worked within 48 hours, a report every month.'],
+        ['Your data, on your terms', 'Your data stays in your EHR. If you leave, we hand back every open claim and note with 60 days’ notice.'],
+      ],
+    },
     faqs: [
       ['What do medical billing services for small practices include?', 'Eligibility verification, coding and charge capture, claim submission within 24 hours, denial management, A/R follow-up, payment posting, patient balance billing, credentialing and a monthly report. You can hand over the full revenue cycle or start with one part.'],
       ['Is outsourcing medical billing worth it for a small practice?', 'Usually, if one person does billing alongside other work, claims go out less than daily, or more than 1 in 10 claims is denied. Outsourcing replaces a $57,000–$68,000 salary with a share of collections, and adds a team that covers denials and A/R. If you already have a dedicated biller and strong numbers, start with an audit instead.'],
@@ -162,6 +202,8 @@ export const SIZES: PracticeSize[] = [
       ['Do you work with small practices in any specialty?', 'Yes. We bill for family medicine, primary care, internal medicine, behavioral health, pain management, physical therapy, urgent care and more than 60 other specialties, each with its own payer rules.'],
       ['Is my patient data safe?', 'Yes. We’re HIPAA compliant, sign a business associate agreement with every client, and access your systems only with named, audited logins.'],
       ['Can I start with just denials or A/R?', 'Yes. Many small practices start with denial management or old A/R, then hand over full billing once they see the results.'],
+      ['Who owns our data, and what happens if we leave?', 'You do. Your data stays in your EHR and practice management system. If you leave, give us 60 days’ notice and we hand back every open claim, note and report.'],
+      ['Do you handle patient statements and billing questions?', 'Yes. We send patient statements, set up payment plans you approve and answer patients’ billing calls under your practice name.'],
     ],
     faqLines: ['Medical billing for', 'small practices: FAQs.'],
     cta: { eyebrow: '/ Ready when you are', lines: ['Keep seeing patients.', 'We’ll keep the claims moving.'] },
@@ -242,6 +284,7 @@ export const SIZES: PracticeSize[] = [
         { when: 'Week 2', title: 'Access, BAA, payer rules', body: 'We sign a BAA, set up named logins in your EHR and load your contracted rates so underpayments are caught.', out: 'Contracted rates loaded' },
         { when: 'Week 3–4', title: 'We take over new claims', body: 'New visits are coded, scrubbed and sent by us. Your staff move to front-desk and patient work.', out: 'First claims submitted' },
         { when: 'Month 2+', title: 'Owner report every month', body: 'One report with every KPI against its target, plus a call with your billing lead to go through it.', out: 'Monthly owner call' },
+        { when: 'Day 90', title: 'Steady state', body: 'Old A/R worked down, denials under target and your first quarter of owner reports to compare.', out: 'Quarterly review' },
       ],
     },
     proof: {
@@ -284,6 +327,35 @@ export const SIZES: PracticeSize[] = [
         { h: 'Specialty rules matter', p: ['A cardiology practice and a dermatology practice bill very different codes, modifiers and prior authorizations. Ask any partner who on their team has billed your specialty before, and which of your payers they already work with every week.'] },
       ],
     },
+    builtFor: ['Physician-owned practices', 'Single-specialty groups', '3–15 providers', 'Practices weighing a hospital offer', 'Owners who want to see every claim'],
+    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['86%', 'of claim denials are potentially avoidable', 'Change Healthcare, Denials Index 2020'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020']],
+    report: {
+      lines: ['The owner report', 'you get every month.'],
+      lead: 'The same measures the AMA tells owners to ask any billing company for, on one page, with your billing lead on a call to go through it.',
+      name: 'Lakeview Internal Medicine',
+      speed: [['Note closed → claim created', 0.8, 1], ['Claim created → sent', 0.5, 1], ['Sent → accepted by payer', 2.0, 3]],
+      aging: [['0–30', 61], ['31–60', 21], ['61–90', 9], ['91–180', 7], ['181+', 2]],
+      denials: [['Jun', 9.8], ['Jul', 8.6], ['Aug', 7.1], ['Sep', 6.3], ['Oct', 5.4], ['Nov', 4.8]],
+      reasons: [['Underpaid vs contract', 31], ['Prior auth', 26], ['Coding', 23], ['Eligibility', 20]],
+    },
+    terms: {
+      lines: ['Stay in control,', 'in writing.'],
+      lead: 'Owners tell us the fear is losing control of the business. These are the protections and terms we put in the contract before we touch a claim.',
+      protect: [
+        ['BAA before access', 'We sign a business associate agreement before anyone on our team logs in.'],
+        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins. Nothing is copied to spreadsheets or personal devices.'],
+        ['Every action logged', 'Role-based access you can switch off at any time, with an audit trail of who touched which claim.'],
+        ['Trained, U.S.-based team', 'HIPAA and security training every year, certified coders and regular coding audits.'],
+        ['Rules we track for you', 'NCCI edits, payer policy changes, the No Surprises Act and the CMS prior authorization rule.'],
+      ],
+      terms: [
+        ['Fee on what we collect', 'A share of net collections, not gross charges. If we don’t collect, we don’t earn.'],
+        ['No setup fee', 'Onboarding, payer setup and EDI enrollment are included.'],
+        ['Money goes to you', 'Payers and patients pay into your bank account. We never hold your funds.'],
+        ['Service levels in the contract', 'Claims out within 24 hours of a closed note, denials worked within 48 hours, a report every month.'],
+        ['Your data, on your terms', 'Your data stays in your EHR. If you leave, we hand back every open claim and note with 60 days’ notice.'],
+      ],
+    },
     faqs: [
       ['What do private practice billing services include?', 'Eligibility checks, coding, claim submission, payment posting with underpayment checks, denial management, A/R follow-up, patient billing and credentialing, plus a monthly owner report. You choose the full revenue cycle or just the parts you want to hand over.'],
       ['Is your fee based on gross charges or net collections?', 'Net collections. We’re paid a share of what actually comes in, so our fee rises and falls with your revenue.'],
@@ -295,6 +367,10 @@ export const SIZES: PracticeSize[] = [
       ['Which specialties do you support?', 'Primary care, internal medicine, cardiology, orthopedics, dermatology, behavioral health and more than 60 other specialties, each with its own payer rules.'],
       ['Can you help us get credentialed with new payers?', 'Yes. Credentialing and enrollment are part of the full revenue cycle, and available on their own.'],
       ['Is my data safe?', 'Yes. We’re HIPAA compliant, sign a BAA with every client, and use named, audited logins.'],
+      ['Will cash flow dip while we switch?', 'It shouldn’t. Your current biller or team finishes the claims already in flight while we take over new visits, so there is no gap in what goes out. We work the old A/R in parallel.'],
+      ['What happens to old unpaid claims?', 'We work them as part of onboarding, oldest and largest first, and show you what was recovered in your first owner report.'],
+      ['Who owns our data, and what happens if we leave?', 'You do. Your data stays in your EHR. With 60 days’ notice we hand back every open claim, note and report.'],
+      ['Do payments go into our own bank account?', 'Yes. Payers and patients pay your practice directly. We never hold your funds.'],
     ],
     faqLines: ['Private practice billing', 'services: FAQs.'],
     cta: { eyebrow: '/ Ready when you are', lines: ['Your practice, your call.', 'We’ll run the billing.'] },
@@ -421,6 +497,51 @@ export const SIZES: PracticeSize[] = [
         { h: 'Reporting the board will read', p: ['Leadership needs a one-page view: collections against budget, A/R by site, denial trends and the three biggest issues with an owner and a date. Weekly detail for the revenue cycle team, a monthly page for the board.'] },
       ],
     },
+    builtFor: ['Multi-site groups', 'Multi-specialty groups', '20+ providers', 'MSOs and PE-backed platforms', 'Groups adding acquired practices'],
+    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['86%', 'of claim denials are potentially avoidable', 'Change Healthcare, Denials Index 2020'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020']],
+    report: {
+      lines: ['Every site, provider and payer,', 'in one weekly report.'],
+      lead: 'The measures your board and the AMA both ask for, by location, provider and payer, every week. Pick a view.',
+      name: 'Summit Medical Group',
+      speed: [['Note closed → claim created', 0.9, 1], ['Claim created → sent', 0.5, 1], ['Sent → accepted by payer', 2.2, 3]],
+      aging: [['0–30', 58], ['31–60', 22], ['61–90', 10], ['91–180', 7], ['181+', 3]],
+      denials: [['Jun', 9.3], ['Jul', 8.1], ['Aug', 6.8], ['Sep', 5.6], ['Oct', 4.7], ['Nov', 4.1]],
+      reasons: [['Prior auth', 33], ['Coding', 25], ['Eligibility', 22], ['Medical necessity', 20]],
+      sites: [['North', 29, '3.8%'], ['East', 34, '4.6%'], ['Downtown', 27, '3.2%'], ['West', 38, '5.1%']],
+    },
+    terms: {
+      lines: ['Security and terms', 'your compliance team will ask for.'],
+      lead: 'What we put in place before go-live across every location, and the terms in the contract.',
+      protect: [
+        ['One BAA for every site', 'One business associate agreement covers every location, signed before anyone logs in.'],
+        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins. Nothing is copied to spreadsheets or personal devices.'],
+        ['Every action logged, by site', 'Role-based access per location you can switch off at any time, with an audit trail of who touched which claim.'],
+        ['Trained, U.S.-based team', 'HIPAA and security training every year, certified coders and regular coding audits.'],
+        ['Rules we track for you', 'NCCI edits, payer policy changes, the No Surprises Act and the CMS prior authorization rule.'],
+      ],
+      terms: [
+        ['Fee on what we collect', 'A share of net collections, not gross charges. If we don’t collect, we don’t earn.'],
+        ['No setup fee', 'Onboarding, payer setup and EDI enrollment are included.'],
+        ['Money goes to you', 'Payers and patients pay into your bank account. We never hold your funds.'],
+        ['Service levels in the contract', 'Claims out within 24 hours of a closed note, denials worked within 48 hours, KPI reports every week.'],
+        ['Your data, on your terms', 'Your data stays in your EHR. If you leave, we hand back every open claim and note with 60 days’ notice.'],
+      ],
+    },
+    group: {
+      lines: ['Billing that grows', 'with the group.'],
+      lead: 'Groups add providers, open sites and buy practices. Pick what is happening next and see what we do.',
+      cases: [
+        { id: 'provider', label: 'Add a provider', title: 'A new provider starts in 60 days', steps: [['Day 1', 'Credentialing and payer enrollment started for every payer you bill'], ['Week 2', 'Provider set up in your EHR fee schedules and our coding team'], ['Start date', 'Claims billed from the first visit, tracked in the weekly report']] },
+        { id: 'site', label: 'Open a site', title: 'A new location opens next quarter', steps: [['Month 1', 'Site added to the BAA, logins and clearinghouse set up'], ['Month 2', 'Front-desk eligibility checks and payer rules loaded for the site'], ['Opening day', 'Site appears as its own line in your weekly report']] },
+        { id: 'acquire', label: 'Buy a practice', title: 'You close on a practice next month', steps: [['Before close', 'We review its A/R, denials and payer mix so you know what you are buying'], ['Days 1–30', 'Providers re-credentialed under your group, old A/R taken over'], ['Days 30–60', 'Practice billed and reported like every other site']] },
+      ],
+      governance: [
+        ['Named account manager', 'One person who owns your account and knows every site.'],
+        ['Specialty teams', 'Coders stay on their specialty. They are not rotated across service lines.'],
+        ['Monthly business review', 'KPIs by site, provider and payer with your revenue cycle lead.'],
+        ['Written escalation path', 'Who to call for what, and how fast they answer.'],
+      ],
+    },
     faqs: [
       ['What does revenue cycle management for large group practices include?', 'Eligibility and prior authorization, coding across specialties, claim submission, payment posting, denial management, A/R recovery, multi-state credentialing and weekly reporting by location, provider and payer, as full outsourcing or co-sourcing alongside your team.'],
       ['Do you work with groups that already have a billing team?', 'Yes. Most large groups use us for co-sourcing: our billers work alongside yours, in your systems, on the work you choose, such as aged A/R, denials or credentialing.'],
@@ -432,6 +553,10 @@ export const SIZES: PracticeSize[] = [
       ['How do you handle security and HIPAA?', 'We’re HIPAA compliant, sign a BAA with every client, use named and audited logins, and complete your security review before access is granted.'],
       ['Do you support multi-specialty groups?', 'Yes. Coders and billers are matched to each specialty in your group, with specialty-specific payer edits, modifiers and documentation checks, and one set of KPIs across all service lines.'],
       ['Can we start with a pilot?', 'Yes. Most groups start with one site or one workstream for 90 days, with agreed targets and weekly reporting, before rolling out further.'],
+      ['How do you handle a practice we acquire?', 'We assess its A/R and payer setup, credential its providers under your group and move it onto your reporting, usually within 30–60 days of close.'],
+      ['Can you work across different EHRs at different sites?', 'Yes. We work inside each site’s EHR with named logins and report every site in one view.'],
+      ['Who owns our data, and what happens if we leave?', 'You do. Data stays in your systems. With 60 days’ notice we hand back every open claim, note and report.'],
+      ['How is the account run?', 'A named account manager, a weekly KPI report, a monthly business review with your revenue cycle lead, and a written escalation path for anything urgent.'],
     ],
     faqLines: ['Billing for large group', 'practices: FAQs.'],
     cta: { eyebrow: '/ Ready when you are', lines: ['Close month-end on time.', 'We’ll add the capacity.'] },

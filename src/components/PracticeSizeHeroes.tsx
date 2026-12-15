@@ -168,13 +168,13 @@ export function PrivateKeys({ alt }: { alt: string }) {
 /* ------------------------------------------------------------------ */
 /* Large practices: one view across every site                         */
 /* ------------------------------------------------------------------ */
-/* Placed in the empty bands of the photo (window and ceiling at the top, the woman's back on the left) so no card or line crosses a face. */
-const HUB = { x: 50, y: 15 };
+/* The photo sits high in the frame (faces in the top half); the network lives in the bottom half, over the table. */
+const HUB = { x: 50, y: 71 };
 const SITES = [
-  { n: 'North', ar: 29, den: '3.8%', x: 15, y: 12 },
-  { n: 'East', ar: 34, den: '4.6%', x: 85, y: 12 },
-  { n: 'West', ar: 38, den: '5.1%', x: 15, y: 58 },
-  { n: 'Downtown', ar: 27, den: '3.2%', x: 17, y: 86 },
+  { n: 'North', ar: 29, den: '3.8%', x: 17, y: 56 },
+  { n: 'East', ar: 34, den: '4.6%', x: 83, y: 56 },
+  { n: 'West', ar: 38, den: '5.1%', x: 17, y: 88 },
+  { n: 'Downtown', ar: 27, den: '3.2%', x: 83, y: 88 },
 ];
 export function LargeNetwork({ alt }: { alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -188,14 +188,14 @@ export function LargeNetwork({ alt }: { alt: string }) {
   }, [run, sel]);
   const cur = sel ?? auto;
   const s = SITES[cur];
-  const curve = (x: number, y: number) => `M ${x} ${y} Q ${(x + HUB.x) / 2 + (x < HUB.x ? -4 : 4)} ${(y + HUB.y) / 2 - 8} ${HUB.x} ${HUB.y}`;
+  const curve = (x: number, y: number) => `M ${x} ${y} Q ${(x + HUB.x) / 2} ${y + (HUB.y - y) * 0.15 + (y < HUB.y ? -3 : 3)} ${HUB.x} ${HUB.y}`;
   return (
     <div ref={ref} className="psn [position:relative] [width:100%] [height:100%]" onMouseLeave={() => setSel(null)}>
       {/* the team, in a rounded rectangle like the other site heroes */}
       <motion.figure className="psn__photo [position:absolute] [inset:0] [margin:0] [border-radius:2.4rem] [overflow:hidden]"
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
-        <img src={src(largeHero)} alt={alt} fetchPriority="high" className="[width:100%] [height:100%] [object-fit:cover] [object-position:64%_40%]" />
-        <span className="[position:absolute] [inset:0] [background:linear-gradient(180deg,_rgba(17,_22,_69,_0.35)_0%,_rgba(17,_22,_69,_0.15)_45%,_rgba(17,_22,_69,_0.55)_100%)]" aria-hidden />
+        <img src={src(largeHero)} alt={alt} fetchPriority="high" className="[position:absolute] [left:0] [top:-18%] [width:100%] [height:124%] [max-width:none] [object-fit:cover] [object-position:64%_0%]" />
+        <span className="[position:absolute] [inset:0] [background:linear-gradient(180deg,_rgba(17,_22,_69,_0.1)_0%,_rgba(17,_22,_69,_0.1)_40%,_rgba(17,_22,_69,_0.6)_100%)]" aria-hidden />
       </motion.figure>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible] [pointer-events:none]" aria-hidden>
         {SITES.map((t, i) => (
@@ -212,7 +212,7 @@ export function LargeNetwork({ alt }: { alt: string }) {
       </svg>
 
       {/* the team at the centre: the selected site's numbers */}
-      <motion.div className={`psn__hub ${CARD} [position:absolute] [left:50%] [top:15%] [translate:-50%_-50%] [min-width:22rem] [padding:1.8rem_2.2rem] [text-align:center] [@media(max-width:_640px)]:[min-width:0] [@media(max-width:_640px)]:[top:25%] [@media(max-width:_640px)]:[padding:1.2rem_1.4rem] [@media(max-width:_640px)]:[white-space:nowrap]`}
+      <motion.div className={`psn__hub ${CARD} [position:absolute] [left:50%] [top:71%] [translate:-50%_-50%] [min-width:22rem] [padding:1.8rem_2.2rem] [text-align:center] [@media(max-width:_640px)]:[min-width:0] [@media(max-width:_640px)]:[padding:1.2rem_1.4rem] [@media(max-width:_640px)]:[white-space:nowrap]`}
         initial={off ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: ease.out, delay: 0.5 }}>
         <span className={`${MONO} [color:var(--purple)]`}>Your team</span>
         <AnimatePresence mode="wait">

@@ -1,12 +1,13 @@
 'use client';
 /**
  * Practice-size page (/small-practices/, /private-practices/, /large-practices/).
- * Fold order: Hero (signature widget per size) → In short → [rail | Sound familiar? → What changes → Switch → Video CTA → Results → Guide]
- * → Services panel (state pages) → RCM by specialty (service pages) → EHR wall (specialty pages) → In-house vs AffinityCore + pricing
+ * Fold order: Hero (signature widget per size) → In short → Built for + sourced figures → Sound familiar? → What changes → [large: As you grow] → Switch → Video CTA → Results → Sample report → Guide
+ * → Services panel (state pages) → RCM by specialty (service pages) → EHR wall (specialty pages) → In-house vs AffinityCore + pricing → Security and terms
  * → Testimonials → States we serve → Assessment → FAQ → CTA.
  */
 import { useEffect } from 'react';
 import { PszHero, PszSizes, PszFamiliar, PszChanges, PszSwitch, PszVideoCta, PszProof, PszGuide } from '../components/PracticeSize';
+import { PszFacts, PszReport, PszTerms, PszGroup } from '../components/PracticeSizeFolds';
 import { ServicesPanel } from '../components/ServicesPanel';
 import { SpecialtyLens } from '../components/DenialFolds';
 import { EhrFlow } from '../components/CardiologyV2';
@@ -43,13 +44,16 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
     <>
       <PszHero p={p} />
       <PszSizes p={p} />
+      <PszFacts p={p} />
       <div className="psz-body container [padding-inline:var(--gutter)] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:8rem]">
         <div className="psz-body__main [min-width:0]">
           <PszFamiliar p={p} />
           <PszChanges p={p} />
+          <PszGroup p={p} />
           <PszSwitch p={p} />
           <PszVideoCta p={p} />
           <PszProof p={p} />
+          <PszReport p={p} />
           <PszGuide p={p} />
         </div>
       </div>
@@ -60,6 +64,7 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
       <SpecialtyLens copy={{ eyebrow: '/ Specialties we bill', lines: p.specialties.lines, lead: p.specialties.lead }} featured={p.specialties.featured} />
       <EhrFlow t={{ ehr: 'with our own logins and a full audit trail' }} />
       <div id="pricing" className="[scroll-margin-top:6rem]"><Compare d={p.compare} /></div>
+      <PszTerms p={p} />
       <Testimonials />
       <StatesFold />
       <Assessment monthly={p.monthly} source={`practice-size:${p.slug}`} />

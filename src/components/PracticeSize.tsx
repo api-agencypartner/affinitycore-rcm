@@ -16,7 +16,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { SmallWeek, PrivateKeys, LargeNetwork } from './PracticeSizeHeroes';
-import { icons, ArrowRight, Check, Plus, Phone, ArrowUpRight, type LucideIcon } from 'lucide-react';
+import { icons, ArrowRight, Check, Plus, Phone, ArrowUpRight, FileSearch, KeyRound, Send, BarChart3, CircleCheckBig, type LucideIcon } from 'lucide-react';
+
+/** Switch timeline markers: review, access, first claims, first report, day 90. */
+const STEP_ICONS: LucideIcon[] = [FileSearch, KeyRound, Send, BarChart3, CircleCheckBig];
 import { Button, Eyebrow, Reveal, SplitWords } from './ui';
 import { HeroCapture } from './HeroCapture';
 import { Link, u } from '../router';
@@ -171,7 +174,7 @@ export function PszChanges({ p }: { p: PracticeSize }) {
               initial={off ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.06 }}>
               <div className="[display:grid] [grid-template-columns:minmax(0,_1fr)_16rem] [gap:2rem] [padding:2.4rem_3.2rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[padding:2.4rem_0]">
                 <div className="[display:flex] [flex-direction:column] [gap:0.8rem]">
-                  <span className={`${MONO} [color:#8a8fa0]`}>0{i + 1} · The problem</span>
+                  <span className={`${MONO} [color:#8a8fa0]`}>The problem</span>
                   <p className="[font-size:max(1.7rem,15px)] [line-height:1.55] [color:#5b5f72]">{pr.problem}</p>
                 </div>
                 <div className="[display:flex] [flex-direction:column] [justify-content:flex-start] [@media(max-width:_640px)]:[flex-direction:row] [@media(max-width:_640px)]:[align-items:baseline] [@media(max-width:_640px)]:[gap:1rem]">
@@ -214,7 +217,7 @@ export function PszSwitch({ p }: { p: PracticeSize }) {
           </span>
           {p.switch.steps.map((s, i) => (
             <li key={s.title} className="psz-sw__step [position:relative] [padding:2.8rem_3.2rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_#ece8f4] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
-              <span className="[position:absolute] [left:-5.6rem] [top:2.6rem] [display:grid] [place-items:center] [width:4rem] [height:4rem] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)] [color:var(--purple)] [font-weight:600] [font-size:max(1.5rem,14px)] [@media(max-width:_640px)]:[left:-4.4rem] [@media(max-width:_640px)]:[width:2.8rem] [@media(max-width:_640px)]:[height:2.8rem]" aria-hidden>{i + 1}</span>
+              <span className="[position:absolute] [left:-5.6rem] [top:2.6rem] [display:grid] [place-items:center] [width:4rem] [height:4rem] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)] [color:var(--purple)] [@media(max-width:_640px)]:[left:-4.4rem] [@media(max-width:_640px)]:[width:2.8rem] [@media(max-width:_640px)]:[height:2.8rem] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem]" aria-hidden>{(() => { const Ico = STEP_ICONS[Math.min(i, STEP_ICONS.length - 1)]; return <Ico strokeWidth={2} />; })()}</span>
               <span className={`${MONO} [color:var(--purple)]`}>{s.when}</span>
               <h3 className="[margin-top:0.6rem] [font-weight:500] [font-size:max(2.4rem,19px)] [line-height:1.2] [color:var(--ink-2)]">{s.title}</h3>
               <p className="[margin-top:0.8rem] [font-size:max(1.7rem,15px)] [line-height:1.55] [color:#5b5f72]">{s.body}</p>
@@ -309,9 +312,8 @@ export function PszGuide({ p }: { p: PracticeSize }) {
       </div>
       <div className="psz-guide__wrap [margin-top:4.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_0.62fr)] [gap:4.8rem] [align-items:start] [@media(max-width:_1399px)]:[grid-template-columns:minmax(0,_1fr)]">
       <div className="psz-guide__body [display:flex] [flex-direction:column] [border-top:1px_solid_#e8e5ef]">
-        {p.guide.sections.map((s, i) => (
-          <article key={s.h} className="psz-guide__sec [display:grid] [grid-template-columns:6rem_minmax(0,_1fr)] [gap:2.4rem] [padding:3.2rem_0] [border-bottom:1px_solid_#e8e5ef] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[gap:0.8rem]">
-            <span className={`${MONO} [color:var(--purple)] [padding-top:0.6rem]`}>{String(i + 1).padStart(2, '0')}</span>
+        {p.guide.sections.map((s) => (
+          <article key={s.h} className="psz-guide__sec [padding:3.2rem_0] [border-bottom:1px_solid_#e8e5ef]">
             <div className="[display:flex] [flex-direction:column] [gap:1.2rem]">
               <h3 className="[font-weight:500] [font-size:max(2.6rem,20px)] [line-height:1.2] [letter-spacing:-0.04rem] [color:var(--ink-2)]">{s.h}</h3>
               {s.p.map((t) => <p key={t} className={`${LEAD} [max-width:72ch]`}>{t}</p>)}
