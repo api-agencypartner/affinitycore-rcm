@@ -65,7 +65,7 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'accessibility
               <h2><span>{String(i + 1).padStart(2, '0')}</span>{s.h}</h2>
               {s.body.map((b, k) => Array.isArray(b)
                 ? <ul key={k}>{b.map((li) => <li key={li}>{li}</li>)}</ul>
-                : <p key={k}>{b}</p>)}
+                : <p key={k}>{lead(b)}</p>)}
             </motion.section>
           ))}
           <div className="lg-cta">
@@ -77,4 +77,10 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'accessibility
       </div>
     </main>
   );
+}
+
+/** `**Label.** rest` → bold lead-in + rest. */
+function lead(t: string) {
+  const m = /^\*\*(.+?)\*\*\s*(.*)$/s.exec(t);
+  return m ? <><b className="lg-sec__lead [font-weight:600] [color:var(--ink-2)]">{m[1]}</b> {m[2]}</> : t;
 }

@@ -1,109 +1,149 @@
 /**
- * Privacy policy and terms copy. Written as a sound starting point for a U.S. medical billing
- * company's marketing site; have counsel review before relying on it.
+ * Privacy policy and terms: the client's own text (Privacy Policy and Terms & Conditions docx, Dec 2026).
+ * `**Label.**` at the start of a paragraph renders as a bold lead-in. Open items: docs/CONTENT-TO-CONFIRM.md.
  */
 export type LegalBlock = { h: string; id: string; body: (string | string[])[] };
 export type LegalDoc = { eyebrow: string; title: string; intro: string; updated: string; sections: LegalBlock[] };
 
-const CONTACT = 'AffinityCore, 5830 Granite Pkwy, STE 100 - 219, Plano, TX 75024 · info@affinitycorebillers.com · 214-851-2698';
+const ENTITY = 'AffinityCore Consulting LLC, doing business as AffinityCore Billers';
+const EMAIL = 'info@affinitycorebillers.com';
+const ADDRESS = '5830 Granite Pkwy, STE 100 - 219, Plano, TX 75024';
 
 export const PRIVACY: LegalDoc = {
   eyebrow: '/ Privacy policy',
   title: 'How we handle your information.',
-  intro: 'This policy explains what we collect when you use affinitycorebillers.com, why we collect it and the choices you have. Patient information we handle for clients is covered separately, by HIPAA and the Business Associate Agreement we sign with each practice.',
-  updated: 'November 17, 2026',
+  intro: 'What personal information we collect through this website, how we use and share it, and the choices you have. Patient information we handle for clients is covered by our client agreements and Business Associate Agreements, not by this policy.',
+  updated: 'December 15, 2026',
   sections: [
     { h: 'Who we are', id: 'who-we-are', body: [
-      'AffinityCore (“AffinityCore”, “we”, “us”) provides medical billing, coding and revenue cycle management services to healthcare practices in the United States. We are based in Plano, Texas.',
-      'This policy applies to this website and to the forms on it. It does not apply to third-party sites we link to.',
+      `This website, https://affinitycorebillers.com/ (the “Site”), is operated by ${ENTITY} (“we”, “us”, “our”). This Privacy Policy explains what personal information we collect through the Site, how we use and share it, and the choices you have. By using the Site, you acknowledge this Policy. Our Terms of Service also apply.`,
+    ] },
+    { h: 'Scope and health information', id: 'scope', body: [
+      'This Policy covers information collected through the Site and our related marketing communications. It does not cover information we handle on behalf of healthcare clients while performing services for them. That information is governed by our written agreements with those clients, including Business Associate Agreements (BAAs) where required by HIPAA.',
+      'Please do not submit protected health information (PHI), patient names, medical record details, insurance IDs, or Social Security numbers through the Site’s forms, chat, or email. The Site is a business-to-business website and is not designed to receive PHI. If you need to share PHI with us, contact us first so we can arrange a compliant, secure channel.',
     ] },
     { h: 'Information we collect', id: 'information-we-collect', body: [
-      'Information you give us when you request an assessment, contact us or apply for a job:',
-      ['Your name, work email and phone number', 'Your practice name, specialty, state and approximate monthly collections', 'Anything you type in a message field', 'Your résumé and application details, if you apply for a role'],
-      'Information collected automatically when you browse:',
-      ['Device and browser type, pages viewed, referring page and approximate location from your IP address', 'Cookies and similar technologies, described below'],
-      'Please don’t send patient information through this website. Our forms are not built to receive protected health information (PHI).',
+      '**Information you provide.** When you fill out a form, request a demo or quote, subscribe to updates, or contact us, we may collect your name, business email address, phone number, company name, job title, and the content of your message.',
+      '**Information collected automatically.** When you visit the Site, we and our service providers may collect your IP address, browser type and version, device type, operating system, pages viewed, referring page, date and time of visit, time spent on pages, and similar diagnostic data.',
+      '**Cookies and similar technologies.** We use cookies, pixels, tags, and scripts as described in Section 5.',
+      '**Location.** We may infer your approximate location (city or region) from your IP address. We do not collect precise device location.',
+      'We do not knowingly collect sensitive personal information such as government ID numbers, financial account numbers, or health information through the Site.',
     ] },
-    { h: 'How we use it', id: 'how-we-use-it', body: [
-      ['To respond to your request and prepare your free revenue assessment', 'To schedule calls and send information you asked for', 'To review job applications', 'To understand how the site is used and improve it', 'To keep the site secure and prevent fraud', 'To meet legal obligations'],
-      'We don’t sell your personal information, and we don’t share it for cross-context behavioral advertising.',
+    { h: 'How we use information', id: 'how-we-use-it', body: [
+      'We use personal information to:',
+      ['operate, maintain, and secure the Site;', 'respond to inquiries and provide requested information, demos, or proposals;', 'provide customer support and communicate about our services;', 'send newsletters, marketing, and promotional messages (you can opt out at any time);', 'analyze Site usage and improve our content, services, and user experience;', 'detect, prevent, and address fraud, abuse, and technical issues;', 'comply with legal obligations, resolve disputes, and enforce our agreements; and', 'for any other purpose described when you provide the information or with your consent.'],
     ] },
-    { h: 'Patient information and HIPAA', id: 'hipaa', body: [
-      'When a practice becomes a client, we act as its Business Associate under HIPAA. We sign a Business Associate Agreement (BAA) before we access any record, and we use and disclose PHI only as that agreement and the law allow.',
-      'PHI is handled inside the client’s own systems or in secured environments, limited to the staff who need it and logged. If you’re a patient with a question about your records, please contact your healthcare provider directly.',
+    { h: 'Cookies, analytics, and advertising', id: 'cookies', body: [
+      'We use the following categories of cookies and similar technologies:',
+      ['Strictly necessary: needed for the Site to function and stay secure.', 'Preference: remember your settings.', 'Analytics: help us understand how visitors use the Site. We may use analytics providers such as Google Analytics.', 'Advertising and remarketing: we may use advertising or remarketing tools such as Google Ads, the LinkedIn Insight Tag, or the Meta Pixel to measure campaigns and show relevant ads on other sites.'],
+      '**Your choices.** You can block or delete cookies in your browser settings, though some parts of the Site may not work properly. You can opt out of Google Analytics using the Google Analytics Opt-out Browser Add-on. Where required by law, we honor browser opt-out signals such as Global Privacy Control (GPC) as a request to opt out of the sale or sharing of personal information for targeted advertising.',
     ] },
-    { h: 'Cookies and analytics', id: 'cookies', body: [
-      'We use essential cookies so the site works, and analytics cookies to see which pages are useful. You can block or delete cookies in your browser settings; the site will still work, though some features may not.',
-      'Where we use third-party analytics, those providers process data on our behalf under their own terms and privacy policies.',
+    { h: 'How we share information', id: 'sharing', body: [
+      'We do not sell personal information for money. We may share personal information as follows:',
+      ['Service providers that help us run the Site and our business, such as hosting, analytics, email and CRM, scheduling, and IT support providers. They may use the information only to perform services for us.', 'Advertising and analytics partners, where we use the tools described in Section 5. Under some state laws, this may be considered “sharing” for cross-context behavioral advertising, and you can opt out as described in Section 9.', 'Affiliates under common ownership with us.', 'Legal and safety: to comply with law, respond to lawful requests from public authorities, or protect the rights, property, or safety of us, our clients, or others.', 'Business transfers: in connection with a merger, acquisition, financing, or sale of assets, in which case your information may be transferred to the successor.', 'With your consent or at your direction, including displaying a client’s name or logo on the Site with that client’s permission.'],
     ] },
-    { h: 'Who we share it with', id: 'sharing', body: [
-      'We share information only with:',
-      ['Service providers who help us run the site, our CRM, email and scheduling, under contracts that limit their use of it', 'Professional advisers such as lawyers and accountants', 'Authorities, when the law requires it or to protect our rights and safety', 'A buyer or successor, if our business is reorganized or sold, under this policy'],
-    ] },
-    { h: 'How long we keep it', id: 'retention', body: [
-      'We keep enquiry and assessment details for as long as we need them to respond and follow up, and then for a reasonable period for our records, usually no longer than three years. Job applications are kept for up to two years unless you ask us to delete them sooner.',
+    { h: 'Data retention', id: 'retention', body: [
+      'We keep personal information only as long as needed for the purposes in this Policy, including to meet legal, accounting, or reporting requirements, resolve disputes, and enforce our agreements. Inquiry and contact records are generally retained for 24 months after our last interaction unless a longer period is required. Usage data is generally retained for a shorter period, or in aggregated form.',
     ] },
     { h: 'Security', id: 'security', body: [
-      'We use administrative, technical and physical safeguards to protect information, including encryption in transit, access controls and staff training. No method of transmission or storage is completely secure, so we can’t guarantee absolute security.',
+      'We use reasonable administrative, technical, and physical safeguards to protect personal information. No method of transmission or storage is completely secure, so we cannot guarantee absolute security. Please do not send sensitive information through the Site’s general forms or email.',
     ] },
-    { h: 'Your choices and rights', id: 'your-rights', body: [
-      'Depending on where you live, including under the Texas Data Privacy and Security Act, you may have the right to:',
-      ['Know what personal information we hold about you', 'Correct it', 'Delete it', 'Get a copy of it', 'Opt out of marketing emails at any time, using the link in the email'],
-      'To make a request, email info@affinitycorebillers.com. We’ll confirm your request and respond within the time the law requires. We won’t discriminate against you for exercising your rights.',
+    { h: 'Your privacy rights', id: 'your-rights', body: [
+      '**U.S. state residents.** Depending on where you live (for example, California, Colorado, Connecticut, Virginia, Texas, and other states with comprehensive privacy laws), you may have the right to:',
+      ['know and access the personal information we hold about you;', 'correct inaccurate personal information;', 'delete your personal information, subject to legal exceptions;', 'obtain a portable copy of your information;', 'opt out of the sale or sharing of personal information, and of targeted advertising or profiling; and', 'not be discriminated against for exercising your rights.'],
+      'We do not use or disclose sensitive personal information for purposes that would require a right to limit under California law.',
+      '**EEA, UK, and similar jurisdictions.** If you are in the European Economic Area or United Kingdom, you may also have the right to object to or restrict processing, withdraw consent, and lodge a complaint with your local data protection authority. Where required, our legal bases for processing are your consent, our legitimate interests in operating and promoting our business, performance of a contract, and compliance with legal obligations.',
+      `**How to exercise your rights.** Email us at ${EMAIL} with the subject line “Privacy Request.” We may need to verify your identity before acting on your request. You may use an authorized agent to submit a request on your behalf, and if we deny a request you may appeal by replying to our response with the subject line “Appeal.” We aim to respond within 45 days, or sooner where the law requires.`,
     ] },
-    { h: 'Children', id: 'children', body: [
-      'This site is meant for healthcare professionals and job seekers. It isn’t directed to children under 13, and we don’t knowingly collect their information.',
+    { h: 'Marketing communications', id: 'marketing', body: [
+      `We send marketing emails only in accordance with applicable law, including CAN-SPAM. Every marketing email includes an unsubscribe link, and you can also opt out by emailing ${EMAIL}. Opting out of marketing will not stop transactional or service-related messages.`,
+    ] },
+    { h: 'International transfers', id: 'international', body: [
+      'We are based in the United States, and information we collect may be processed and stored in the United States and other countries where we or our service providers operate, which may have different data protection laws than your country. Where required, we use appropriate safeguards for these transfers.',
+    ] },
+    { h: 'Third-party links', id: 'links', body: [
+      'The Site may link to websites we do not control. We are not responsible for their content or privacy practices, and we encourage you to read their privacy policies.',
+    ] },
+    { h: 'Children’s privacy', id: 'children', body: [
+      'The Site is intended for business users and is not directed to anyone under 18. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, contact us and we will delete it.',
     ] },
     { h: 'Changes to this policy', id: 'changes', body: [
-      'We may update this policy from time to time. When we do, we’ll change the date at the top of this page. If a change is significant, we’ll make it clear on the site.',
+      'We may update this Policy from time to time. We will post the updated version on this page with a new effective date. If changes are material, we will provide additional notice, such as a notice on the Site or an email where appropriate. Continued use of the Site after changes take effect means you accept the updated Policy.',
     ] },
-    { h: 'Contact us', id: 'contact', body: [`Questions about this policy or your information: ${CONTACT}.`] },
+    { h: 'Contact us', id: 'contact', body: [
+      ENTITY,
+      [`Email: ${EMAIL}`, `Address: ${ADDRESS}`],
+    ] },
   ],
 };
 
 export const TERMS: LegalDoc = {
   eyebrow: '/ Terms and conditions',
   title: 'The terms for using this website.',
-  intro: 'These terms apply to your use of affinitycorebillers.com. By using the site, you agree to them. Our billing services are provided under a separate written services agreement and BAA, which take precedence over these terms.',
-  updated: 'November 17, 2026',
+  intro: 'These Terms of Service govern your access to and use of affinitycorebillers.com. Together with our Privacy Policy, they form your agreement with us. Our services themselves are provided under a separate written agreement.',
+  updated: 'December 15, 2026',
   sections: [
-    { h: 'Using this site', id: 'using-this-site', body: [
-      'You may use this site to learn about our services, request an assessment, contact us and apply for jobs. You agree not to:',
-      ['Use the site for anything unlawful or misleading', 'Try to gain unauthorized access to the site or its systems', 'Interfere with how the site works, including by sending malware or automated traffic', 'Copy or scrape the site’s content at scale', 'Submit patient information or anyone else’s personal information without the right to do so'],
+    { h: 'Introduction and acceptance', id: 'acceptance', body: [
+      `Welcome to AffinityCore Billers. These Terms of Service (“Terms”) govern your access to and use of https://affinitycorebillers.com/ (the “Site”), operated by ${ENTITY} (“Company”, “we”, “us”, “our”). Together with our Privacy Policy, these Terms form your agreement with us. By accessing or using the Site, you confirm that you have read and agree to be bound by them. If you do not agree, please do not use the Site, and contact us at ${EMAIL} if you would like to discuss a solution.`,
     ] },
-    { h: 'No professional advice', id: 'no-advice', body: [
-      'Content on this site, including articles, payer rules, state guides and estimates, is general information. It isn’t legal, tax, compliance or medical advice, and payer rules change. Check current rules with the payer or your advisers before acting on them.',
+    { h: 'The Site and our services', id: 'services', body: [
+      'The Site provides information about our healthcare revenue cycle management and related consulting services. Content on the Site is for general information only and is not legal, medical, coding, billing, tax, or compliance advice. Our actual services are provided only under a separate written agreement, such as a services agreement or statement of work, signed by both parties. If anything in these Terms conflicts with such a written agreement, the written agreement controls for those services.',
     ] },
-    { h: 'Estimates and assessments', id: 'estimates', body: [
-      'Calculators and figures on this site are illustrative and based on averages. Your free revenue assessment is based on the data you share with us and is offered without obligation. Neither creates a contract or guarantees a result.',
-      'Statistics we publish, such as clean claim rates or days in A/R, are averages across active clients and are not a promise of the results any one practice will see.',
+    { h: 'Eligibility', id: 'eligibility', body: [
+      'The Site is intended for business use by individuals who are at least eighteen (18) years old. By using the Site, you represent that you meet this requirement and have the authority to enter into these Terms, including on behalf of any organization you represent.',
     ] },
-    { h: 'Our services', id: 'services', body: [
-      'We provide billing services only under a signed services agreement and Business Associate Agreement. Pricing, scope, service levels and responsibilities are set out in those documents, not on this site.',
+    { h: 'No protected health information', id: 'no-phi', body: [
+      'The Site is not designed to receive protected health information (PHI) or other sensitive personal data. Do not submit PHI, patient information, medical records, insurance IDs, Social Security numbers, or payment card data through the Site’s forms, chat, or email. Any PHI shared in connection with our services must be exchanged only after a Business Associate Agreement (BAA) is in place and through a secure channel we designate. We are not responsible for information you submit in violation of this section.',
+    ] },
+    { h: 'Communications', id: 'communications', body: [
+      `If you submit your contact details, you agree that we may contact you about your inquiry. We will send you marketing or promotional messages only where permitted by law, and you can opt out of them at any time by using the unsubscribe link in any message or by emailing ${EMAIL}. Opting out of marketing does not affect messages about an active inquiry or services.`,
+    ] },
+    { h: 'Fees and refunds', id: 'fees', body: [
+      'The Site does not currently offer online purchases. Fees for our services, billing terms, and any refund or cancellation rights are set out in the applicable written services agreement.',
+    ] },
+    { h: 'Submissions and feedback', id: 'submissions', body: [
+      'If you send us information through the Site, such as inquiry details, suggestions, ideas, or feedback (“Submissions”), you confirm that you have the right to share it. You grant us a non-exclusive, worldwide, royalty-free, perpetual license to use Submissions to respond to you, operate and improve our business, and develop our services, without any obligation to you. Submissions that you intend to be confidential should not be sent through the Site; confidential information should be shared only under a signed non-disclosure or services agreement. Personal information in Submissions is handled according to our Privacy Policy.',
     ] },
     { h: 'Intellectual property', id: 'intellectual-property', body: [
-      'The site and its content, including text, graphics, logos and design, belong to AffinityCore or its licensors and are protected by law. You may view and print pages for your own, non-commercial use. Other use needs our written permission.',
-      'Third-party names, payer names and logos are the property of their owners and are used to identify them. Their use doesn’t imply endorsement or affiliation.',
+      'The Site and its content, including text, graphics, logos, designs, layout, and software, are owned by Company or its licensors and are protected by copyright, trademark, and other laws. The names “AffinityCore” and “AffinityCore Billers” and related logos are our trademarks. You may view and print Site content for your own internal, non-commercial business use. You may not copy, modify, distribute, republish, reverse engineer, or create derivative works from the Site or its content, or use our trademarks, without our prior written permission.',
     ] },
-    { h: 'Links to other sites', id: 'links', body: [
-      'We link to payer, government and other sites for convenience. We don’t control them and aren’t responsible for their content or practices.',
+    { h: 'Prohibited uses', id: 'prohibited-uses', body: [
+      'You may use the Site only for lawful purposes and in accordance with these Terms. You agree not to:',
+      ['violate any applicable law or regulation;', 'impersonate us, our personnel, or any other person or entity;', 'submit false, misleading, fraudulent, or harmful information;', 'send spam, chain letters, or unsolicited promotional material through the Site;', 'use any robot, spider, scraper, or other automated means to access or copy the Site, except standard search engine indexing;', 'attempt to gain unauthorized access to the Site, our servers, or any connected system, or interfere with or disrupt them;', 'introduce viruses or other malicious or harmful code;', 'launch denial-of-service or similar attacks, or otherwise overburden or impair the Site; or', 'use the Site to harm, or attempt to harm, minors in any way.'],
     ] },
-    { h: 'Disclaimers', id: 'disclaimers', body: [
-      'The site is provided “as is” and “as available”. To the fullest extent the law allows, we disclaim all warranties, express or implied, including fitness for a particular purpose and non-infringement, and we don’t promise the site will be uninterrupted or error-free.',
+    { h: 'Third-party links and services', id: 'links', body: [
+      'The Site may link to or integrate third-party websites and services (such as scheduling or analytics tools) that we do not own or control. We are not responsible for their content, policies, or practices, and your use of them is at your own risk and subject to their terms.',
+    ] },
+    { h: 'Copyright policy and DMCA notices', id: 'dmca', body: [
+      `We respect the intellectual property rights of others. If you believe that content on the Site infringes your copyright, send a written notice to our designated agent at ${EMAIL} with the subject line “Copyright Infringement” that includes, as required by 17 U.S.C. § 512(c)(3):`,
+      ['your physical or electronic signature, or that of a person authorized to act for the copyright owner;', 'a description of the copyrighted work you claim was infringed;', 'the specific URL or location on the Site of the allegedly infringing material;', 'your address, telephone number, and email address;', 'a statement that you have a good-faith belief that the use is not authorized by the copyright owner, its agent, or the law; and', 'a statement, under penalty of perjury, that the information in your notice is accurate and that you are the copyright owner or authorized to act on the owner’s behalf.'],
+      'Knowingly misrepresenting that material is infringing may make you liable for damages, including costs and attorneys’ fees.',
+    ] },
+    { h: 'Disclaimer of warranties', id: 'disclaimers', body: [
+      'THE SITE AND ALL CONTENT ARE PROVIDED “AS IS” AND “AS AVAILABLE,” WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SITE WILL BE ACCURATE, COMPLETE, UNINTERRUPTED, SECURE, OR ERROR-FREE, OR THAT IT WILL BE FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS. YOUR USE OF THE SITE IS AT YOUR SOLE RISK. THIS SECTION DOES NOT AFFECT ANY WARRANTIES THAT CANNOT BE EXCLUDED UNDER APPLICABLE LAW.',
     ] },
     { h: 'Limitation of liability', id: 'liability', body: [
-      'To the fullest extent the law allows, AffinityCore won’t be liable for any indirect, incidental, special or consequential damages, or lost profits or revenue, arising from your use of this website. Our total liability for any claim relating to the site is limited to one hundred U.S. dollars ($100).',
+      'TO THE FULLEST EXTENT PERMITTED BY LAW, COMPANY AND ITS OFFICERS, DIRECTORS, MEMBERS, EMPLOYEES, AND AGENTS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, OR GOODWILL, ARISING OUT OF OR RELATED TO YOUR USE OF, OR INABILITY TO USE, THE SITE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. OUR TOTAL LIABILITY FOR ANY CLAIM RELATING TO THE SITE WILL NOT EXCEED ONE HUNDRED U.S. DOLLARS (US$100). LIABILITY FOR SERVICES IS GOVERNED BY THE APPLICABLE WRITTEN SERVICES AGREEMENT. SOME JURISDICTIONS DO NOT ALLOW CERTAIN LIMITATIONS, SO SOME OF THE ABOVE MAY NOT APPLY TO YOU.',
     ] },
-    { h: 'Indemnity', id: 'indemnity', body: [
-      'You agree to indemnify AffinityCore against claims, losses and costs arising from your misuse of the site or breach of these terms.',
+    { h: 'Indemnification', id: 'indemnity', body: [
+      'You agree to defend, indemnify, and hold harmless Company and its officers, members, employees, and agents from any claims, damages, liabilities, and expenses (including reasonable attorneys’ fees) arising from your misuse of the Site, your violation of these Terms, or your violation of any law or third-party right.',
     ] },
-    { h: 'Governing law', id: 'governing-law', body: [
-      'These terms are governed by the laws of the State of Texas, without regard to conflict-of-law rules. Disputes will be handled in the state or federal courts located in Collin County, Texas.',
+    { h: 'Termination', id: 'termination', body: [
+      'We may suspend or restrict your access to the Site at any time, without notice, for any reason, including breach of these Terms. You may stop using the Site at any time. Provisions that by their nature should survive termination, including intellectual property, disclaimers, limitation of liability, indemnification, and governing law, will survive.',
     ] },
-    { h: 'Changes to these terms', id: 'changes', body: [
-      'We may update these terms. The date at the top shows when they last changed. Continuing to use the site after a change means you accept the updated terms.',
+    { h: 'Governing law and disputes', id: 'governing-law', body: [
+      'These Terms are governed by the laws of the State of Texas, United States, without regard to its conflict-of-law rules. You and Company agree that any dispute arising out of or relating to these Terms or the Site will be brought exclusively in the state or federal courts located in Collin County, Texas, and you consent to the personal jurisdiction of those courts.',
     ] },
-    { h: 'Contact us', id: 'contact', body: [`Questions about these terms: ${CONTACT}.`] },
+    { h: 'Changes to the Site and to these Terms', id: 'changes', body: [
+      'We may modify, suspend, or discontinue any part of the Site at any time without notice or liability. We may update these Terms by posting the revised version on this page with a new effective date. Your continued use of the Site after changes take effect means you accept the revised Terms.',
+    ] },
+    { h: 'General', id: 'general', body: [
+      'These Terms, together with the Privacy Policy and any applicable written services agreement, are the entire agreement between you and us regarding the Site. If any provision is held invalid or unenforceable, the rest will remain in effect. Our failure to enforce a provision is not a waiver of it. You may not assign these Terms without our consent; we may assign them in connection with a merger, acquisition, or sale of assets.',
+    ] },
+    { h: 'Contact us', id: 'contact', body: [
+      ENTITY,
+      [`Email: ${EMAIL}`, `Address: ${ADDRESS}`],
+    ] },
   ],
 };
 

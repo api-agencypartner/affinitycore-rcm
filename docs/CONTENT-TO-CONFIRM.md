@@ -52,3 +52,15 @@ Data in `src/data/service-v2/why.ts`.
 - Alaska and Hawaii "billing team on your hours" headings: confirm the team covers Alaska and Hawaii hours.
 - Blog posts and case studies are not in the marketing doc: ask for their titles and meta descriptions.
 - Home page: the doc's "Peer-to-peer prep inside your current EHR" was not applied (wrong topic for the home Platforms fold).
+
+## Privacy policy and terms (client docx, Dec 15 2026)
+
+- **Legal entity**: "AffinityCore Consulting LLC, doing business as AffinityCore Billers" was in brackets in the docx. Confirm the exact registered name.
+- **Contact email**: the docx used [support@affinitycorebillers.com] (and info@ once). The site uses info@affinitycorebillers.com everywhere. Confirm whether support@ exists and should replace it on these pages.
+- **Address**: the docx address line held an email; the site shows the Plano, TX office (5830 Granite Pkwy, STE 100 - 219). Confirm.
+- **Analytics and ads**: the docx left "[Google Analytics / other provider(s)]" and "[We use / We do not use] Google Ads, LinkedIn Insight Tag, Meta Pixel" open. The site now says "may use". Confirm which tools the production build actually loads.
+- **Retention**: "24 months" was bracketed. Confirm.
+- **Governing law**: the docx left [State] and [County, State]. The site uses Texas and Collin County (as before). Confirm, and decide on the optional arbitration clause.
+- **DMCA**: register a designated agent with the U.S. Copyright Office to qualify for safe harbor (internal note from the docx, not shown on the site).
+- **Job applications**: the careers form collects résumés, but the new privacy policy no longer mentions applicant data (the old version did). Consider adding a line.
+- Legal review recommended before launch.
