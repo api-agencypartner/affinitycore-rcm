@@ -14,14 +14,17 @@ import {
 import { Button, Eyebrow, SplitWords } from './ui';
 import { ease, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
-import type { ArtFigure, ArtGroup, ArtSection, SizeArticle } from '../data/practice-size-content';
+import type { ArtAside, ArtFigure, ArtGroup, ArtSection, SizeArticle } from '../data/practice-size-content';
 import smallReception from '../assets/ps/small-reception.webp';
 import privateOwner from '../assets/ps/private-owner.webp';
 import largeMeeting from '../assets/ps/large-meeting.webp';
 import flutedPurple from '../assets/fluted-purple.jpg';
+import cutSmall from '../assets/ps/cut-small.webp';
+import phoneSmall from '../assets/ps/phone-small.webp';
+import clipboard from '../assets/ps/clipboard.webp';
 
 const ICONS: Record<string, LucideIcon> = { UserRound, FileX2, ScrollText, Wallet, Send, RotateCcw, PiggyBank, Users, BarChart3, HeartPulse, ShieldCheck, ClipboardCheck, FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig };
-const PHOTOS: Record<string, string> = { 'small-reception': smallReception, 'private-owner': privateOwner, 'large-meeting': largeMeeting };
+const PHOTOS: Record<string, string> = { 'small-reception': smallReception, 'private-owner': privateOwner, 'large-meeting': largeMeeting, 'cut-small': cutSmall, 'phone-small': phoneSmall, clipboard };
 
 const H2 = 'h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
 const H3 = '[font-weight:500] [font-size:max(2.4rem,19px)] [line-height:1.25] [letter-spacing:-0.04rem] [color:var(--ink-2)] [text-wrap:balance]';
@@ -340,6 +343,23 @@ function Section({ s, first }: { s: ArtSection; first: boolean }) {
   );
 }
 
+function ImageAside({ s: x }: { s: ArtAside }) {
+  return (
+    <figure className="psc__img [margin:0]">
+      {x.cut ? (
+        <div className="[position:relative] [isolation:isolate] [overflow:hidden] [border-radius:2.4rem] [aspect-ratio:0.82] [display:flex] [align-items:flex-end] [justify-content:center] [background:linear-gradient(160deg,_#efe9ff,_#d9cdff)]">
+          <img src={flutedPurple} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [opacity:0.35] [mix-blend-mode:multiply]" />
+          <img src={PHOTOS[x.img]} alt={x.alt} className="[display:block] [width:100%] [height:auto]" />
+        </div>
+      ) : (
+        <img src={PHOTOS[x.img]} alt={x.alt} className="[display:block] [width:100%] [aspect-ratio:0.82] [object-fit:cover] [border-radius:2.4rem]" />
+      )}
+      <figcaption className="[margin-top:1.6rem] [font-size:max(1.6rem,15px)] [line-height:1.5] [color:#4a4f63]">{x.caption}</figcaption>
+      <div className="[margin-top:2rem]"><Button>{x.button}</Button></div>
+    </figure>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* A group of sections with its sticky side panel                      */
 /* ------------------------------------------------------------------ */
@@ -350,9 +370,7 @@ export function PscGroup({ a, g }: { a: SizeArticle; g: ArtGroup }) {
         {g.sections.map((s, i) => <Section key={s.id} s={s} first={i === 0} />)}
       </div>
       <div className="psc__aside [position:sticky] [top:12rem] [@media(max-width:_1099px)]:[display:none]">
-        {g.aside === 'review' && <ReviewCard a={a} />}
-        {g.aside === 'photo' && <PhotoPanel a={a} />}
-        {g.aside === 'pricing' && <PricingPanel a={a} />}
+        <ImageAside s={g.aside} />
       </div>
     </div>
   );

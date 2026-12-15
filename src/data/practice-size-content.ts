@@ -28,7 +28,9 @@ export type ArtSection = {
   cta?: { title: string; body: string; button: string };
 };
 /** One run of sections that share a sticky side panel */
-export type ArtGroup = { aside: 'review' | 'photo' | 'pricing'; sections: ArtSection[] };
+/** Side panel: a photo from the earlier page design with a caption and a button (cut: a cut-out on a tinted panel) */
+export type ArtAside = { img: string; alt: string; caption: string; button: string; cut?: boolean };
+export type ArtGroup = { aside: ArtAside; sections: ArtSection[] };
 export type SizeArticle = {
   review: { title: string; body: string; points: string[]; button: string };
   photo: { img: string; alt: string; caption: string };
@@ -47,7 +49,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
     groups: {
       /* ------------------------------------------------------------ */
       problems: {
-        aside: 'review',
+        aside: { img: 'small-reception', alt: 'Receptionist taking a call at the front desk of a small clinic', caption: 'One person on phones, check-in and billing. That’s where claims start to wait.', button: 'Get my free review' },
         sections: [
           {
             id: 'challenges',
@@ -94,7 +96,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
       },
       /* ------------------------------------------------------------ */
       process: {
-        aside: 'photo',
+        aside: { img: 'cut-small', alt: 'Billing lead at AffinityCore', caption: 'Your billing lead knows your practice, and two more billers know your account.', button: 'Talk to a billing lead', cut: true },
         sections: [
           {
             id: 'process',
@@ -128,7 +130,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
       },
       /* ------------------------------------------------------------ */
       cost: {
-        aside: 'pricing',
+        aside: { img: 'phone-small', alt: 'Monthly billing report for a small clinic on a phone', caption: 'One report every month: days in A/R, denial rate and collections, each against its target.', button: 'Get my quote' },
         sections: [
           {
             id: 'cost',
@@ -188,7 +190,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
       },
       /* ------------------------------------------------------------ */
       guide: {
-        aside: 'review',
+        aside: { img: 'clipboard', alt: 'Checklist of questions to ask a billing company before signing', caption: 'Seven questions to ask any billing company before you sign.', button: 'Get my free review' },
         sections: [
           {
             id: 'guide',
