@@ -176,7 +176,7 @@ export const SIZES: PracticeSize[] = [
       lead: 'What we sign before we start, and what stays yours if you ever leave.',
       protect: [
         ['BAA before access', 'We sign a business associate agreement before anyone on our team logs in.'],
-        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins. Nothing is copied to spreadsheets or personal devices.'],
+        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins and two-step sign-in. Nothing is copied to spreadsheets or personal devices.'],
         ['Every action logged', 'Role-based access you can switch off at any time, with an audit trail of who touched which claim.'],
         ['Trained, U.S.-based team', 'HIPAA and security training every year, certified coders and regular coding audits.'],
         ['Rules we track for you', 'NCCI edits, payer policy changes, the No Surprises Act and the CMS prior authorization rule.'],
@@ -343,7 +343,7 @@ export const SIZES: PracticeSize[] = [
       lead: 'Owners tell us the fear is losing control of the business. These are the protections and terms we put in the contract before we touch a claim.',
       protect: [
         ['BAA before access', 'We sign a business associate agreement before anyone on our team logs in.'],
-        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins. Nothing is copied to spreadsheets or personal devices.'],
+        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins and two-step sign-in. Nothing is copied to spreadsheets or personal devices.'],
         ['Every action logged', 'Role-based access you can switch off at any time, with an audit trail of who touched which claim.'],
         ['Trained, U.S.-based team', 'HIPAA and security training every year, certified coders and regular coding audits.'],
         ['Rules we track for you', 'NCCI edits, payer policy changes, the No Surprises Act and the CMS prior authorization rule.'],
@@ -514,7 +514,7 @@ export const SIZES: PracticeSize[] = [
       lead: 'What we put in place before go-live across every location, and the terms in the contract.',
       protect: [
         ['One BAA for every site', 'One business associate agreement covers every location, signed before anyone logs in.'],
-        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins. Nothing is copied to spreadsheets or personal devices.'],
+        ['Patient data stays in your systems', 'We work inside your EHR and clearinghouse with named logins and two-step sign-in. Nothing is copied to spreadsheets or personal devices.'],
         ['Every action logged, by site', 'Role-based access per location you can switch off at any time, with an audit trail of who touched which claim.'],
         ['Trained, U.S.-based team', 'HIPAA and security training every year, certified coders and regular coding audits.'],
         ['Rules we track for you', 'NCCI edits, payer policy changes, the No Surprises Act and the CMS prior authorization rule.'],
