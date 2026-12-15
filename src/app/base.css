@@ -50,11 +50,7 @@
  @media (max-width: 767px) {
   .foot__cols>.foot__col--services { grid-column: 1 / -1; display: block !important; columns: 2; column-gap: 2rem; } }
  @media (max-width: 767px) {
-  .foot__cols>.foot__col--company { grid-column: 1 / -1; display: block !important; columns: 2; column-gap: 2rem; } }
- @media (max-width: 767px) {
   .foot__col--services a { display: block; break-inside: avoid; margin-bottom: 0.8rem; } }
- @media (max-width: 767px) {
-  .foot__col--company a { display: block; break-inside: avoid; margin-bottom: 0.8rem; } }
  @media (max-width: 767px) {
   .foot__col--services { order: 1; } }
  @media (max-width: 767px) {
@@ -62,7 +58,9 @@
  @media (max-width: 767px) {
   .foot__col--states { order: 3; } }
  @media (max-width: 767px) {
-  .foot__col--company { order: 4; } }
+  .foot__col--who-we-help { order: 4; } }
+ @media (max-width: 767px) {
+  .foot__col--company { order: 5; } }
  .xt__swap--watch { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
  .xt__swap--miss { color: #b6b1c9; }
  .tc__side--bad { background: #fbfafd; }
