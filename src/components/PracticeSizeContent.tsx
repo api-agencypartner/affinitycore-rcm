@@ -102,7 +102,7 @@ function CtaBand({ c, attached }: { c: NonNullable<ArtSection['cta']>; attached?
 /* ------------------------------------------------------------------ */
 /* Diagrams that sit with the text                                     */
 /* ------------------------------------------------------------------ */
-const FIG = 'psc__fig [margin-top:4.8rem] [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.4rem_1.6rem]';
+const FIG = String.raw`psc__fig [margin-top:4.8rem] [.psc\_\_aside_&]:[margin-top:0] [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.4rem_1.6rem]`;
 const FIG_T = '[font-weight:500] [font-size:max(2rem,17px)] [line-height:1.3] [color:var(--ink-2)]';
 const CAP = '[margin-top:2.4rem] [font-size:max(1.4rem,13px)] [line-height:1.55] [color:#6b6f7c]';
 
@@ -115,19 +115,19 @@ function Figure({ f }: { f: ArtFigure }) {
     return (
       <figure className={FIG}>
         <figcaption className={FIG_T}>{f.title}</figcaption>
-        <div className="[margin-top:2.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:4rem] [align-items:center] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
-          <div className="[display:grid] [grid-template-columns:repeat(10,_minmax(0,_1fr))] [gap:0.6rem] [max-width:44rem]" role="img" aria-label={`${nums[0]} of ${f.total} claims ${f.labels[0]}, ${f.denied} ${f.labels[1]}, ${f.lost} of those ${f.labels[2]}.`}>
+        <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:4rem] [align-items:center] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[gap:2.4rem]`}>
+          <div className={String.raw`[display:grid] [grid-template-columns:repeat(10,_minmax(0,_1fr))] [gap:0.6rem] [max-width:52rem] [.psc\_\_aside_&]:[max-width:none]`} role="img" aria-label={`${nums[0]} of ${f.total} claims ${f.labels[0]}, ${f.denied} ${f.labels[1]}, ${f.lost} of those ${f.labels[2]}.`}>
             {cells.map((c, i) => (
               <motion.span key={i} className={`[aspect-ratio:1] [border-radius:0.5rem] ${tone[c]}`}
                 initial={off ? false : { opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={vp} transition={{ duration: 0.4, ease: ease.out, delay: c ? 0.6 + (i % 10) * 0.05 : (i / 100) * 0.5 }} />
             ))}
           </div>
-          <ul className="[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column]">
+          <ul className={String.raw`[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:1.6rem]`}>
             {f.labels.map((l, i) => (
-              <li key={l} className="[display:flex] [align-items:center] [gap:1.6rem] [padding:1.6rem_0] [&+&]:[border-top:1px_solid_var(--lav-border)]">
+              <li key={l} className={String.raw`[display:flex] [align-items:center] [gap:1.6rem] [padding:1.6rem_0] [&+&]:[border-top:1px_solid_var(--lav-border)] [.psc\_\_aside_&]:[flex-wrap:wrap] [.psc\_\_aside_&]:[gap:0.4rem_1rem] [.psc\_\_aside_&]:[padding:0] [.psc\_\_aside_&]:[border-top:0]!`}>
                 <i className={`[flex:none] [width:1.6rem] [height:1.6rem] [border-radius:0.4rem] ${tone[i]}`} aria-hidden />
-                <b className="[font-weight:500] [font-size:max(3.6rem,26px)] [line-height:1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [min-width:6.4rem]">{nums[i]}</b>
-                <span className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">{l}</span>
+                <b className="[font-weight:500] [font-size:max(3.6rem,26px)] [line-height:1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [min-width:6.4rem] [.psc\_\_aside_&]:[min-width:0]">{nums[i]}</b>
+                <span className={String.raw`[font-size:max(1.6rem,15px)] [color:#4a4f63] [.psc\_\_aside_&]:[flex-basis:100%] [.psc\_\_aside_&]:[font-size:max(1.5rem,14px)]`}>{l}</span>
               </li>
             ))}
           </ul>
@@ -249,7 +249,7 @@ function Figure({ f }: { f: ArtFigure }) {
 /* ------------------------------------------------------------------ */
 /* A section                                                           */
 /* ------------------------------------------------------------------ */
-function Section({ s, first }: { s: ArtSection; first: boolean }) {
+function Section({ s, first, hideFigure }: { s: ArtSection; first: boolean; hideFigure?: boolean }) {
   const off = useMotionOff();
   const fade = (i = 0) => (off ? {} : { initial: { opacity: 0, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: vp, transition: { duration: 0.7, ease: ease.out, delay: i * 0.04 } });
   const layout = s.layout ?? 'stack';
@@ -262,7 +262,7 @@ function Section({ s, first }: { s: ArtSection; first: boolean }) {
       <div className="[margin-top:2.8rem] [display:flex] [flex-direction:column] [gap:1.6rem]">
         {s.intro.map((t, i) => <p key={i} className={P}>{t}</p>)}
       </div>
-      {s.figure && <Figure f={s.figure} />}
+      {s.figure && !hideFigure && <Figure f={s.figure} />}
 
       {s.items && layout === 'stack' && (
         <div className="psc__stack [margin-top:4rem] [display:flex] [flex-direction:column] [border-top:1px_solid_var(--lav-border)]">
@@ -360,13 +360,19 @@ function ImageAside({ s: x }: { s: ArtAside }) {
 /* A group of sections with its sticky side panel                      */
 /* ------------------------------------------------------------------ */
 export function PscGroup({ a, g }: { a: SizeArticle; g: ArtGroup }) {
+  void a;
+  const fig = g.aside.figure ? g.sections.find((x) => x.figure)?.figure : undefined;
   return (
     <div className="psc container [padding-inline:var(--gutter)] [padding-top:14rem] [display:grid] [grid-template-columns:minmax(0,_0.82fr)_minmax(0,_1.18fr)] [gap:6.4rem] [align-items:start] [@media(max-width:_1399px)]:[gap:4.8rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:8rem] [@media(max-width:_1099px)]:[gap:4rem]">
-      <div className="psc__aside [position:sticky] [top:12rem] [height:min(76rem,_calc(100vh_-_16rem))] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[top:0] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[aspect-ratio:4/3]">
-        <ImageAside s={g.aside} />
-      </div>
+      {fig ? (
+        <div className="psc__aside [position:sticky] [top:12rem] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[top:0]"><Figure f={fig} /></div>
+      ) : (
+        <div className="psc__aside [position:sticky] [top:12rem] [height:min(76rem,_calc(100vh_-_16rem))] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[top:0] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[aspect-ratio:4/3]">
+          <ImageAside s={g.aside} />
+        </div>
+      )}
       <div className="psc__main [min-width:0]">
-        {g.sections.map((s, i) => <Section key={s.id} s={s} first={i === 0} />)}
+        {g.sections.map((s, i) => <Section key={s.id} s={s} first={i === 0} hideFigure={!!fig && s.figure === fig} />)}
       </div>
     </div>
   );
