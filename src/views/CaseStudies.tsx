@@ -12,6 +12,8 @@ import { ease, vp } from '../motion';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
 import { finalDesc, finalTitle } from '../data/seo-final';
+import { getCaseDetail } from '../data/case-detail';
+import { CaseStudyDetail } from './CaseStudyDetail';
 
 const svc = (slug: string) => SERVICES.find((s) => s.slug === slug);
 const fmtM = (k: MetricKey, v: number) => `${Math.round(v)}${METRICS.find((m) => m.key === k)!.unit}`;
@@ -211,7 +213,7 @@ export function CaseStudiesHub() {
 }
 
 /* ================= Case study template ================= */
-function Board({ c }: { c: Case }) {
+export function Board({ c }: { c: Case }) {
   return (
     <div className="cb [position:relative] [isolation:isolate] [overflow:hidden] [border-radius:4rem] [border:1px_solid_rgba(106,_65,_249,_0.14)] [box-shadow:0_4rem_10rem_-4rem_rgba(80,_40,_220,_0.25)] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background:rgba(255,_255,_255,_0.72)] [padding:3.6rem] [@media(max-width:_1099px)]:[padding:2rem] [@media(max-width:_1099px)]:[border-radius:2.8rem]">
       <div className="sl__bg [position:absolute] [inset:0] [z-index:-2] [overflow:hidden] [&_img]:[position:absolute] [&_img]:[inset:-4%] [&_img]:[width:108%] [&_img]:[height:108%] [&_img]:[max-width:none] [&_img]:[object-fit:cover] [&_img]:[animation:jy-drift_26s_ease-in-out_infinite_alternate]" aria-hidden><img src={fluted} alt="" /></div>
@@ -234,7 +236,7 @@ function Board({ c }: { c: Case }) {
   );
 }
 
-function NinetyDays({ c }: { c: Case }) {
+export function NinetyDays({ c }: { c: Case }) {
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { once: true, amount: 0.4 });
   const [day, setDay] = useState(0);
@@ -309,6 +311,12 @@ function NinetyDays({ c }: { c: Case }) {
 
 export function CaseStudyPage({ slug }: { slug: string }) {
   const c = getCase(slug)!;
+  const detail = getCaseDetail(slug);
+  if (detail) return <CaseStudyDetail c={c} d={detail} />;
+  return <CaseStudyShort c={c} slug={slug} />;
+}
+
+function CaseStudyShort({ c, slug }: { c: Case; slug: string }) {
   const others = CASES.filter((x) => x.slug !== slug).slice(0, 3);
   useEffect(() => setMeta(`${c.specialty} Case Study: ${c.title}`, `${c.tag}. ${c.challenge[0]}`), [c]);
   return (

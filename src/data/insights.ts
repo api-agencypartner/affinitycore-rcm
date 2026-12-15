@@ -10,6 +10,7 @@ import imaging from '../assets/case-imaging-desk.jpg';
 import urgentDesk from '../assets/case-urgent-desk.jpg';
 import coder from '../assets/case-coder-desk.jpg';
 import orthoDesk from '../assets/case-ortho-desk.jpg';
+import groupMeeting from '../assets/ps/large-meeting.webp';
 
 export type MetricKey = 'denial' | 'ar' | 'clean' | 'net';
 export const METRICS: { key: MetricKey; label: string; unit: string; better: 'down' | 'up'; short: string }[] = [
@@ -33,6 +34,25 @@ export type Case = {
 };
 
 export const CASES: Case[] = [
+  {
+    slug: 'multi-specialty-group-aged-ar', tag: 'Multi-specialty · 3 locations', specialty: 'Multi-specialty', title: '$1.6M of aged A/R recovered in 12 months.', photo: groupMeeting, alt: 'Clinical leaders of a multi-specialty group reviewing billing results on a laptop', pos: '55% 40%',
+    profile: [['Specialty', 'Cardiology, orthopedics and internal medicine'], ['Providers', '24 providers'], ['Location', 'Three sites in North Texas'], ['Systems', 'athenaOne and existing clearinghouse, unchanged'], ['Scope', 'A/R recovery, then full revenue cycle']],
+    services: ['ar-recovery', 'denial-management', 'revenue-cycle-management'],
+    before: { denial: 11, ar: 58, clean: 84, net: 90 }, after: { denial: 4, ar: 31, clean: 97, net: 97 }, headline: 'ar',
+    challenge: ['$2.3M sat in A/R older than 90 days, and nobody owned it after two billers left.', 'Payers were holding claims for medical records that were never sent.', 'Each site billed its own way, so the same error repeated three times.'],
+    did: [
+      { title: 'A/R split by why it was stuck', body: 'Every open claim was tagged by cause and value, so records requests, auth denials and coding errors each went to the right specialist.' },
+      { title: 'A records-request desk', body: 'Payer record requests now come to one queue and go back within 48 hours, with the claim resubmitted the same day.' },
+      { title: 'One workflow for three sites', body: 'Charge entry, scrubber rules and follow-up timing were set once and used at every location.' },
+    ],
+    timeline: [
+      { day: 0, label: 'Kickoff', body: 'A/R pulled by site, payer and age.' },
+      { day: 14, label: 'A/R segmented', body: '$2.3M tagged by cause and value.' },
+      { day: 30, label: 'Records desk live', body: 'Requests answered within 48 hours.' },
+      { day: 60, label: 'Auth appeals sent', body: 'Ortho imaging denials appealed with records.' },
+      { day: 90, label: 'Day 90 readout', body: '$420K recovered, days in A/R down to 44.' },
+    ],
+  },
   {
     slug: 'cardiology-group-denials', tag: 'Cardiology · 6 providers', specialty: 'Cardiology', title: 'Denials cut by more than half in 90 days.', photo: imaging, alt: 'Physician reviewing imaging results at a workstation', pos: '50% 30%',
     profile: [['Specialty', 'Non-invasive and interventional cardiology'], ['Providers', '6 physicians, 2 NPs'], ['Location', 'North Texas'], ['Systems', 'Existing EHR and clearinghouse, unchanged'], ['Scope', 'Denials, A/R, coding review']],
@@ -124,7 +144,8 @@ export type Block =
 
 import type { Cover } from '../components/BlogCover';
 export type Article = {
-  /** cover image (16:9), e.g. '/blog/covers/<slug>.webp'. Used everywhere the article is shown; a CMS only needs to supply this. */
+  /** cover background (16:9), e.g. '/blog/covers/<slug>.webp': brand background + widget only, no text. The topic chip, hook and logo
+   *  are drawn on top from `topic` and `hook`, so they stay editable in the CMS. The share image with the hook baked in is /blog/og/<slug>.webp. */
   image?: string;
   /** optional taller crop (about 1.22:1) for the featured card on desktop; falls back to image */
   featureImage?: string;

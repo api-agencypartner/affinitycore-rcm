@@ -3,13 +3,14 @@
  * Practice-size folds added from the Dec 2026 competitor research (docs: "Practice size pages: competitor gap research").
  *  PszFacts   – "Built for" chips + three third-party figures with their source (under In short).
  *  PszReport  – sample monthly report: claim speed, A/R aging, denials (+ by site on the large page). Tabs, tabKeys.
- *  PszTerms   – how patient data is protected + the terms in the contract.
+ *  PszTerms   – Vault diagram (your systems inside a boundary, our team through one named-login gate, live access log,
+ *               a switch to turn our access off) + protections + the contract terms as a signed document.
  *  PszGroup   – large page only: what happens when the group adds a provider, opens a site or buys a practice; governance.
  * Numbers in the report are illustrative (labelled). BEM blocks: psz-facts, psz-rep, psz-terms, psz-grp.
  */
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Check, ShieldCheck, Lock, ScrollText, FileSignature, GraduationCap, Scale, UserPlus, Building2, Handshake } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useInView } from 'motion/react';
+import { Check, ShieldCheck, Lock, ScrollText, FileSignature, GraduationCap, Scale, KeyRound, UserPlus, Building2, Handshake } from 'lucide-react';
 import { Eyebrow, SplitWords } from './ui';
 import { ease, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
@@ -182,9 +183,117 @@ export function PszReport({ p }: { p: PracticeSize }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Data protection + contract terms                                    */
+/* Data protection (the vault) + contract terms                        */
 /* ------------------------------------------------------------------ */
 const PROTECT_ICONS = [ShieldCheck, Lock, ScrollText, GraduationCap, Scale];
+/* Sample access-log lines (illustrative): who opened what, inside the practice's own systems */
+const LOG: [string, string, string][] = [
+  ['09:12', 'M. Lopez, billing lead', 'Opened claim 48213 in your EHR'],
+  ['09:14', 'M. Lopez, billing lead', 'Sent claim 48213 through your clearinghouse'],
+  ['09:31', 'P. Shah, coder', 'Reviewed note for visit 77410'],
+  ['09:47', 'J. Carter, A/R specialist', 'Called payer about claim 46902'],
+  ['10:05', 'J. Carter, A/R specialist', 'Posted payment for claim 46902'],
+  ['10:22', 'P. Shah, coder', 'Added modifier 25 with note reference'],
+];
+/* Diagram points in % of the stage */
+const N = { team: [11, 50], gate: [31, 50], ehr: [50, 26], ch: [66, 56], bank: [50, 82], payer: [90, 56] } as const;
+const path = (a: readonly number[], b: readonly number[]) => `M ${a[0]} ${a[1]} C ${(a[0] + b[0]) / 2} ${a[1]} ${(a[0] + b[0]) / 2} ${b[1]} ${b[0]} ${b[1]}`;
+
+function Vault() {
+  const off = useMotionOff();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.3 });
+  const [open, setOpen] = useState(true);
+  const [n, setN] = useState(3);
+  const run = inView && !off && open;
+  useEffect(() => {
+    if (!run) return;
+    const t = window.setInterval(() => setN((k) => k + 1), 2400);
+    return () => window.clearInterval(t);
+  }, [run]);
+  const rows = Array.from({ length: Math.min(n, 4) }, (_, i) => LOG[(n - 1 - i) % LOG.length]);
+  const flows: [string, readonly number[], readonly number[], boolean][] = [
+    ['in', N.team, N.gate, true], ['in2', N.gate, N.ehr, true], ['claim', N.ehr, N.ch, false], ['edi', N.ch, N.payer, false], ['pay', N.payer, N.bank, false],
+  ];
+  const Node = ({ at, title, sub, dim, strong }: { at: readonly number[]; title: string; sub: string; dim?: boolean; strong?: boolean }) => (
+    <div className={`psz-vault__node [position:absolute] [translate:-50%_-50%] [padding:1.2rem_1.6rem] [border-radius:1.4rem] [white-space:nowrap] [transition:opacity_0.4s,background_0.4s] [box-shadow:0_1.2rem_3rem_rgba(40,_20,_120,_0.1)] [@media(max-width:_640px)]:[padding:0.8rem_1rem] ${strong ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:var(--ink-2)] [border:1px_solid_var(--lav-border)]'}`}
+      style={{ left: `${at[0]}%`, top: `${at[1]}%`, opacity: dim ? 0.45 : 1 }}>
+      <b className="[display:block] [font-weight:500] [font-size:max(1.5rem,13px)]">{title}</b>
+      <span className={`[display:block] [margin-top:0.2rem] [font-size:max(1.2rem,11px)] ${strong ? '[color:rgba(255,_255,_255,_0.8)]' : '[color:#6b6f7c]'} [@media(max-width:_640px)]:[display:none]`}>{sub}</span>
+    </div>
+  );
+  return (
+    <div ref={ref} className="psz-vault [display:grid] [grid-template-columns:minmax(0,_1.45fr)_minmax(0,_1fr)] [border-radius:2.4rem] [border:1px_solid_var(--lav-border)] [overflow:hidden] [background:#fff] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
+      {/* The diagram */}
+      <div className="psz-vault__stage [position:relative] [min-height:46rem] [background:var(--panel)] [@media(max-width:_640px)]:[min-height:34rem]" role="img"
+        aria-label={`Diagram: your EHR, clearinghouse and bank account sit inside your practice’s systems. AffinityCore’s team reaches them only through a named login${open ? '' : ', which is switched off right now'}. Claims go out to payers through your clearinghouse, and payments go straight to your bank account.`}>
+        {/* the practice boundary */}
+        <div className="[position:absolute] [left:31%] [right:20%] [top:9%] [bottom:9%] [border-radius:2.4rem] [border:2px_dashed_#c9bdfb] [background:rgba(255,_255,_255,_0.6)]" aria-hidden>
+          <span className="[position:absolute] [left:2rem] [top:1.4rem] [font-size:max(1.3rem,12px)] [font-weight:500] [color:var(--purple)]">Your practice’s systems</span>
+        </div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible] [pointer-events:none]" aria-hidden>
+          {flows.map(([k, a, b, gated]) => (
+            <g key={k}>
+              <path d={path(a, b)} fill="none" stroke={gated && !open ? '#d7d3e3' : '#8a6bff'} strokeWidth={1.6} strokeDasharray={k === 'edi' ? '4 4' : undefined} vectorEffect="non-scaling-stroke" />
+              {inView && !off && (!gated || open) && [0, 1].map((j) => (
+                <circle key={j} r="0.9" fill="#6a41f9">
+                  <animateMotion dur="2.8s" begin={`${j * 1.4}s`} repeatCount="indefinite" path={path(a, b)} />
+                </circle>
+              ))}
+            </g>
+          ))}
+        </svg>
+        <Node at={N.team} title="AffinityCore team" sub="U.S.-based, trained yearly" dim={!open} />
+        <Node at={N.ehr} title="Your EHR" sub="Patient data stays here" />
+        <Node at={N.ch} title="Your clearinghouse" sub="Claims go out here" />
+        <Node at={N.bank} title="Your bank account" sub="Payments land here" />
+        <Node at={N.payer} title="Payer" sub="Encrypted EDI" />
+        {/* the gate */}
+        <div className="psz-vault__gate [position:absolute] [translate:-50%_-50%] [display:grid] [place-items:center] [width:5.6rem] [height:5.6rem] [border-radius:50%] [transition:background_0.4s,color_0.4s,box-shadow_0.4s] [@media(max-width:_640px)]:[width:4.4rem] [@media(max-width:_640px)]:[height:4.4rem]"
+          style={{ left: `${N.gate[0]}%`, top: `${N.gate[1]}%`, background: open ? 'var(--purple)' : '#fff', color: open ? '#fff' : 'var(--ink-2)', boxShadow: open ? '0 0 0 0.8rem rgba(106,65,249,0.15)' : '0 0 0 0.8rem rgba(25,37,51,0.06)', border: open ? '0' : '2px solid #d7d3e3' }} aria-hidden>
+          {open ? <KeyRound size={22} /> : <Lock size={22} />}
+        </div>
+        <span className="[position:absolute] [translate:-50%_0] [white-space:nowrap] [font-size:max(1.2rem,11px)] [font-weight:500] [color:var(--ink-2)] [padding:0.3rem_0.8rem] [border-radius:999px] [background:#fff] [border:1px_solid_var(--lav-border)]" style={{ left: `${N.gate[0]}%`, top: `calc(${N.gate[1]}% + 4rem)` }}>{open ? 'Named login' : 'Access off'}</span>
+      </div>
+
+      {/* The log + the switch */}
+      <div className="psz-vault__side [display:flex] [flex-direction:column] [gap:2rem] [padding:3.2rem] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_1099px)]:[border-left:0] [@media(max-width:_1099px)]:[border-top:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
+        <div className="[display:flex] [justify-content:space-between] [align-items:center] [gap:1.2rem]">
+          <h3 className="[font-weight:500] [font-size:max(2.2rem,18px)] [color:var(--ink-2)]">Access log</h3>
+          <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">
+            <i className="[width:0.8rem] [height:0.8rem] [border-radius:50%]" style={{ background: open ? 'var(--purple)' : '#c8c4d4' }} aria-hidden />{open ? 'Live sample' : 'Paused'}
+          </span>
+        </div>
+        <ul className="[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column] [gap:0.8rem] [min-height:28rem]">
+          <AnimatePresence initial={false} mode="popLayout">
+            {!open && (
+              <motion.li key="revoked" layout className="[padding:1.4rem_1.6rem] [border-radius:1.4rem] [background:var(--ink-2)] [color:#fff]"
+                initial={off ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: ease.out }}>
+                <b className="[display:block] [font-weight:500] [font-size:max(1.5rem,14px)]">Access switched off by your practice</b>
+                <span className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.75)]">Every AffinityCore login ends at once. Your data never moved.</span>
+              </motion.li>
+            )}
+            {rows.map(([t, who, what], i) => (
+              <motion.li key={`${n}-${i}-${t}`} layout className="[display:grid] [grid-template-columns:5.2rem_minmax(0,_1fr)] [gap:1.2rem] [padding:1.2rem_1.4rem] [border-radius:1.4rem] [background:var(--panel)]"
+                initial={off ? false : { opacity: 0, y: -10 }} animate={{ opacity: open ? 1 : 0.5, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: ease.out }}>
+                <span className="[font-size:max(1.3rem,12px)] [color:#6b6f7c] [font-variant-numeric:tabular-nums]">{t}</span>
+                <span><b className="[display:block] [font-weight:500] [font-size:max(1.4rem,13px)] [color:var(--ink-2)]">{what}</b><span className="[display:block] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">{who}</span></span>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ul>
+        <button type="button" role="switch" aria-checked={open} onClick={() => setOpen((o) => !o)}
+          className="[margin-top:auto] [display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [padding:1.6rem_1.8rem] [border-radius:1.6rem] [border:1px_solid_var(--lav-border)] [background:#fff] [cursor:pointer] [font:inherit] [text-align:left] [&:hover]:[border-color:#c9bdfb]">
+          <span><b className="[display:block] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)]">{open ? 'Switch off our access' : 'Switch access back on'}</b><span className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">You can do this from your EHR at any time.</span></span>
+          <span className={`[position:relative] [flex:none] [width:5.2rem] [height:3rem] [border-radius:999px] [transition:background_0.3s] ${open ? '[background:var(--purple)]' : '[background:#d7d3e3]'}`} aria-hidden>
+            <motion.i className="[position:absolute] [top:0.3rem] [width:2.4rem] [height:2.4rem] [border-radius:50%] [background:#fff]" animate={{ left: open ? '2.5rem' : '0.3rem' }} transition={{ duration: off ? 0 : 0.3, ease: ease.out }} />
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function PszTerms({ p }: { p: PracticeSize }) {
   const off = useMotionOff();
   const t = p.terms;
@@ -195,38 +304,36 @@ export function PszTerms({ p }: { p: PracticeSize }) {
         <div id="psz-terms-t"><SplitWords className={H2S} lines={t.lines} /></div>
         <p className={LEAD}>{t.lead}</p>
       </div>
-      <div className="[margin-top:4.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:2rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
-        <div className="psz-terms__col [padding:3.2rem] [border-radius:2.4rem] [border:1px_solid_var(--lav-border)] [background:#fff] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
-          <span className={`${MONO} [color:var(--purple)]`}>How we protect patient data</span>
-          <ul className="[list-style:none] [margin:2rem_0_0] [padding:0] [display:flex] [flex-direction:column]">
-            {t.protect.map(([h, b], i) => {
-              const Ico = PROTECT_ICONS[i % PROTECT_ICONS.length];
-              return (
-                <motion.li key={h} className="[display:grid] [grid-template-columns:3.6rem_minmax(0,_1fr)] [gap:1.6rem] [padding:1.8rem_0] [border-top:1px_solid_#f0edf8] [first:border-top:0] [first:padding-top:0]"
-                  initial={off ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.7, ease: ease.out, delay: i * 0.05 }}>
-                  <span className="[display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [background:#f1edff] [color:var(--purple)]" aria-hidden><Ico size={18} strokeWidth={1.8} /></span>
-                  <div><b className="[display:block] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]">{h}</b><span className="[display:block] [margin-top:0.4rem] [font-size:max(1.6rem,15px)] [line-height:1.55] [color:#4a4f63]">{b}</span></div>
-                </motion.li>
-              );
-            })}
-          </ul>
+      <div className="[margin-top:4.8rem]"><Vault /></div>
+      {/* the protections, as short lines under the diagram */}
+      <ul className="psz-terms__protect [list-style:none] [margin:2rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.2rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
+        {t.protect.map(([h, b], i) => {
+          const Ico = PROTECT_ICONS[i % PROTECT_ICONS.length];
+          return (
+            <motion.li key={h} className="[padding:2rem] [border-radius:2rem] [border:1px_solid_var(--lav-border)] [background:#fff]"
+              initial={off ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.7, ease: ease.out, delay: i * 0.05 }}>
+              <span className="[display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [background:#f1edff] [color:var(--purple)]" aria-hidden><Ico size={18} strokeWidth={1.8} /></span>
+              <b className="[display:block] [margin-top:1.4rem] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]">{h}</b>
+              <span className="[display:block] [margin-top:0.4rem] [font-size:max(1.4rem,13px)] [line-height:1.5] [color:#4a4f63]">{b}</span>
+            </motion.li>
+          );
+        })}
+      </ul>
+      {/* The contract, as a signed document */}
+      <div className="psz-terms__doc [margin-top:2rem] [position:relative] [padding:4rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
+        <div className="[display:flex] [flex-wrap:wrap] [justify-content:space-between] [align-items:center] [gap:1.2rem]">
+          <h3 className="[font-weight:500] [font-size:max(2.4rem,19px)] [line-height:1.2] [letter-spacing:-0.04rem] [color:var(--ink-2)]">In your contract</h3>
+          <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:999px] [background:#fff] [border:1px_solid_var(--lav-border)] [font-size:max(1.3rem,12px)] [color:var(--ink-2)]"><FileSignature size={14} className="[color:var(--purple)]" aria-hidden /> Signed before go-live</span>
         </div>
-        {/* The contract, as a document */}
-        <div className="psz-terms__doc [position:relative] [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
-          <div className="[display:flex] [justify-content:space-between] [align-items:center] [gap:1.2rem]">
-            <span className={`${MONO} [color:var(--purple)]`}>In your contract</span>
-            <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1.1rem] [border-radius:999px] [background:#fff] [border:1px_solid_var(--lav-border)] [font-size:max(1.3rem,12px)] [color:var(--ink-2)]"><FileSignature size={14} className="[color:var(--purple)]" aria-hidden /> Signed before go-live</span>
-          </div>
-          <ul className="[list-style:none] [margin:2rem_0_0] [padding:0] [display:flex] [flex-direction:column] [gap:1rem]">
-            {t.terms.map(([h, b], i) => (
-              <motion.li key={h} className="[display:flex] [gap:1.4rem] [align-items:flex-start] [padding:1.8rem_2rem] [border-radius:1.6rem] [background:#fff]"
-                initial={off ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.7, ease: ease.out, delay: 0.1 + i * 0.05 }}>
-                <span className="[flex:none] [display:grid] [place-items:center] [width:2.6rem] [height:2.6rem] [margin-top:0.1rem] [border-radius:50%] [background:var(--purple)] [color:#fff]" aria-hidden><Check size={14} strokeWidth={3} /></span>
-                <div><b className="[display:block] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]">{h}</b><span className="[display:block] [margin-top:0.3rem] [font-size:max(1.5rem,14px)] [line-height:1.55] [color:#4a4f63]">{b}</span></div>
-              </motion.li>
-            ))}
-          </ul>
-        </div>
+        <ul className="[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
+          {t.terms.map(([h, b], i) => (
+            <motion.li key={h} className="[display:flex] [gap:1.4rem] [align-items:flex-start] [padding:1.8rem_2rem] [border-radius:1.6rem] [background:#fff]"
+              initial={off ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.7, ease: ease.out, delay: 0.1 + i * 0.05 }}>
+              <span className="[flex:none] [display:grid] [place-items:center] [width:2.6rem] [height:2.6rem] [margin-top:0.1rem] [border-radius:50%] [background:var(--purple)] [color:#fff]" aria-hidden><Check size={14} strokeWidth={3} /></span>
+              <div><b className="[display:block] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]">{h}</b><span className="[display:block] [margin-top:0.3rem] [font-size:max(1.5rem,14px)] [line-height:1.55] [color:#4a4f63]">{b}</span></div>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );

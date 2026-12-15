@@ -165,8 +165,8 @@ export function PszChanges({ p }: { p: PracticeSize }) {
         <p className={LEAD}>{p.changes.lead}</p>
       </div>
       <div className="psz-chg__grid [margin-top:4.8rem] [display:grid] [grid-template-columns:minmax(0,_0.9fr)_minmax(0,_1.1fr)] [gap:4rem] [align-items:start] [@media(max-width:_1399px)]:[grid-template-columns:minmax(0,_1fr)]">
-        <div className="psz-chg__photo [position:sticky] [top:12rem] [@media(max-width:_1399px)]:[position:static]">
-          <img src={img(p.changes.img)} alt={p.changes.alt} loading="lazy" className="[width:100%] [aspect-ratio:4_/_5] [object-fit:cover] [border-radius:2.4rem] [@media(max-width:_1399px)]:[aspect-ratio:16_/_9]" />
+        <div className="psz-chg__photo [position:relative] [align-self:stretch] [@media(max-width:_1399px)]:[align-self:auto]">
+          <img src={img(p.changes.img)} alt={p.changes.alt} loading="lazy" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [border-radius:2.4rem] [@media(max-width:_1399px)]:[position:static] [@media(max-width:_1399px)]:[aspect-ratio:16_/_9] [@media(max-width:_1399px)]:[height:auto]" />
         </div>
         <ol className="psz-chg__pairs [list-style:none] [padding:0] [margin:0] [display:flex] [flex-direction:column] [gap:1.6rem]">
           {p.changes.pairs.map((pr, i) => (
@@ -174,7 +174,7 @@ export function PszChanges({ p }: { p: PracticeSize }) {
               initial={off ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.06 }}>
               <div className="[display:grid] [grid-template-columns:minmax(0,_1fr)_16rem] [gap:2rem] [padding:2.4rem_3.2rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[padding:2.4rem_0]">
                 <div className="[display:flex] [flex-direction:column] [gap:0.8rem]">
-                  <span className={`${MONO} [color:#8a8fa0]`}>The problem</span>
+                  <span className="[font-size:max(1.5rem,14px)] [font-weight:500] [color:#6b6f7c]">The problem</span>
                   <p className="[font-size:max(1.7rem,15px)] [line-height:1.55] [color:#5b5f72]">{pr.problem}</p>
                 </div>
                 <div className="[display:flex] [flex-direction:column] [justify-content:flex-start] [@media(max-width:_640px)]:[flex-direction:row] [@media(max-width:_640px)]:[align-items:baseline] [@media(max-width:_640px)]:[gap:1rem]">
@@ -310,7 +310,7 @@ export function PszGuide({ p }: { p: PracticeSize }) {
         <div id="psz-guide-t"><SplitWords className={H2S} lines={p.guide.lines} /></div>
         <p className={LEAD}>{p.guide.lead}</p>
       </div>
-      <div className="psz-guide__wrap [margin-top:4.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_0.62fr)] [gap:4.8rem] [align-items:start] [@media(max-width:_1399px)]:[grid-template-columns:minmax(0,_1fr)]">
+      <div className="psz-guide__wrap [margin-top:4.8rem] [display:grid] [grid-template-columns:minmax(0,_0.62fr)_minmax(0,_1fr)] [gap:4.8rem] [align-items:start] [@media(max-width:_1399px)]:[grid-template-columns:minmax(0,_1fr)]">
       <div className="psz-guide__body [display:flex] [flex-direction:column] [border-top:1px_solid_#e8e5ef]">
         {p.guide.sections.map((s) => (
           <article key={s.h} className="psz-guide__sec [padding:3.2rem_0] [border-bottom:1px_solid_#e8e5ef]">
@@ -329,7 +329,7 @@ export function PszGuide({ p }: { p: PracticeSize }) {
           </article>
         ))}
       </div>
-      <figure className="psz-guide__clip [position:sticky] [top:12rem] [margin:0] [border-radius:2.4rem] [overflow:hidden] [background:#f2f2f0] [@media(max-width:_1399px)]:[position:static] [@media(max-width:_1399px)]:[max-width:56rem]">
+      <figure className="psz-guide__clip [order:-1] [@media(max-width:_1399px)]:[order:0] [position:sticky] [top:12rem] [margin:0] [border-radius:2.4rem] [overflow:hidden] [background:#f2f2f0] [@media(max-width:_1399px)]:[position:static] [@media(max-width:_1399px)]:[max-width:56rem]">
         <img src={src(clipboard)} alt="Checklist: seven questions to ask any billing company before you sign" loading="lazy" className="[width:100%] [height:auto] [display:block]" />
       </figure>
       </div>
