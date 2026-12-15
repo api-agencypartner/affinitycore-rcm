@@ -116,9 +116,9 @@ function Figure({ f }: { f: ArtFigure }) {
       <figure className={FIG}>
         <figcaption className={FIG_T}>{f.title}</figcaption>
         <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:4rem] [align-items:center] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[gap:2.4rem]`}>
-          <div className={String.raw`[display:grid] [grid-template-columns:repeat(10,_minmax(0,_1fr))] [gap:0.6rem] [max-width:52rem] [.psc\_\_aside_&]:[max-width:none]`} role="img" aria-label={`${nums[0]} of ${f.total} claims ${f.labels[0]}, ${f.denied} ${f.labels[1]}, ${f.lost} of those ${f.labels[2]}.`}>
+          <div className={String.raw`[display:grid] [grid-template-columns:repeat(10,_minmax(0,_1fr))] [gap:0.6rem] [max-width:52rem] [.psc\_\_aside_&]:[max-width:none] [.psc\_\_aside_&]:[gap:0.4rem]`} role="img" aria-label={`${nums[0]} of ${f.total} claims ${f.labels[0]}, ${f.denied} ${f.labels[1]}, ${f.lost} of those ${f.labels[2]}.`}>
             {cells.map((c, i) => (
-              <motion.span key={i} className={`[aspect-ratio:1] [border-radius:0.5rem] ${tone[c]}`}
+              <motion.span key={i} className={String.raw`[aspect-ratio:1] [border-radius:0.5rem] [.psc\_\_aside_&]:[aspect-ratio:2.2] [.psc\_\_aside_&]:[border-radius:0.4rem] ${tone[c]}`}
                 initial={off ? false : { opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={vp} transition={{ duration: 0.4, ease: ease.out, delay: c ? 0.6 + (i % 10) * 0.05 : (i / 100) * 0.5 }} />
             ))}
           </div>
