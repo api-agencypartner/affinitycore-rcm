@@ -3,7 +3,7 @@
  * Practice-size page (/small-practices/, /private-practices/, /large-practices/).
  * Fold order: Hero (signature widget per size) → In short → Built for + sourced figures → Sound familiar? → What changes → [large: As you grow] → Switch → Video CTA → Guide
  * → Services panel (state pages) → RCM by specialty (service pages) → EHR wall (specialty pages) → In-house vs AffinityCore Billers + pricing → Security and terms
- * → Testimonials → States we serve → Assessment → FAQ → CTA.
+ * → States we serve → Assessment → FAQ → CTA.
  */
 import { useEffect } from 'react';
 import { PszHero, PszSizes, PszFamiliar, PszChanges, PszSwitch, PszVideoCta, PszGuide } from '../components/PracticeSize';
@@ -14,7 +14,6 @@ import { EhrFlow } from '../components/CardiologyV2';
 import { StatesFold } from '../sections/StatesFold';
 import { SERVICES } from '../data/services';
 import { Compare } from '../components/Compare';
-import { Testimonials } from '../sections/Testimonials';
 import { Assessment } from '../sections/Assessment';
 import { CTA, FAQ } from '../sections/Closing';
 import { getSize, type SizeSlug } from '../data/practice-size';
@@ -52,7 +51,6 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
   const ehr = <EhrFlow t={{ ehr: 'with our own logins and a full audit trail' }} />;
   const closing = (
     <>
-      <Testimonials />
       <StatesFold />
       <Assessment monthly={p.monthly} source={`practice-size:${p.slug}`} />
       <FAQ items={p.faqs} lines={p.faqLines} />
@@ -102,7 +100,6 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
       <EhrFlow t={{ ehr: 'with our own logins and a full audit trail' }} />
       <div id="pricing" className="[scroll-margin-top:6rem]"><Compare d={p.compare} /></div>
       <PszTerms p={p} />
-      <Testimonials />
       <StatesFold />
       <Assessment monthly={p.monthly} source={`practice-size:${p.slug}`} />
       <FAQ items={p.faqs} lines={p.faqLines} />

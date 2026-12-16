@@ -18,6 +18,8 @@ import { useMotionOff } from '../motionPref';
 import smallHero from '../assets/ps/small-hero.webp';
 import privateOwner from '../assets/ps/private-owner.webp';
 import largeHero from '../assets/ps/large-hero.webp';
+import { specialtyPhoto } from '../data/sp-photos';
+import { SPECIALTIES } from '../data/specialties';
 
 type Img = string | { src: string };
 const src = (i: Img) => (typeof i === 'string' ? i : i.src);
@@ -30,6 +32,46 @@ function useLive(ref: React.RefObject<HTMLElement | null>) {
   return { off, run: inView && !off };
 }
 
+
+/* Rotating hero photo: the page's own photo first, then the photos of its featured specialties, each with a name pill. */
+const ROT_MS = 3800;
+function useRotation(n: number, run: boolean) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (!run || n < 2) return;
+    const t = window.setInterval(() => setI((v) => (v + 1) % n), ROT_MS);
+    return () => window.clearInterval(t);
+  }, [run, n]);
+  return i;
+}
+function slidesFor(featured: string[] = []) {
+  return featured.flatMap((slug) => {
+    const img = specialtyPhoto(slug);
+    const name = SPECIALTIES.find((x) => x.slug === slug)?.name;
+    return img && name ? [{ img: src(img as Img), name }] : [];
+  });
+}
+/** Stack of photos that cross-fade; slide 0 is the page's own photo (children render it). */
+function PhotoStack({ idx, slides, pill }: { idx: number; slides: { img: string; name: string }[]; pill: 'tl' | 'bl' }) {
+  return (
+    <>
+      {slides.map((sl, k) => (
+        <img key={sl.img} src={sl.img} alt="" aria-hidden loading="lazy"
+          className="psx__slide [position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [object-position:50%_30%] [transition:opacity_1.2s_ease,scale_6s_linear] [z-index:1]"
+          style={{ opacity: idx === k + 1 ? 1 : 0, scale: idx === k + 1 ? '1.06' : '1' }} />
+      ))}
+      <AnimatePresence mode="wait">
+        {idx > 0 && slides[idx - 1] && (
+          <motion.span key={slides[idx - 1].name} className={`psx__pill [position:absolute] [z-index:2] ${pill === 'tl' ? '[left:2rem] [top:2rem]' : '[left:2rem] [bottom:2rem]'} [display:inline-flex] [align-items:center] [gap:0.8rem] [padding:0.8rem_1.4rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.94)] [color:var(--ink-2)] [font-size:max(1.4rem,13px)] [font-weight:500] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.14)]`}
+            initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.4, ease: ease.out }}>
+            <span className="[width:0.8rem] [height:0.8rem] [border-radius:50%] [background:var(--purple)]" aria-hidden />{slides[idx - 1].name}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Small practices: the week the biller was out                        */
 /* ------------------------------------------------------------------ */
@@ -40,24 +82,27 @@ const WEEK = [
   { d: 'Thu', us: 45, own: 61 },
   { d: 'Fri', us: 37, own: 44 },
 ];
-export function SmallWeek({ alt }: { alt: string }) {
+export function SmallWeek({ alt, featured }: { alt: string; featured?: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { off } = useLive(ref);
+  const { off, run } = useLive(ref);
+  const slides = slidesFor(featured);
+  const idx = useRotation(slides.length + 1, run);
   const [us, setUs] = useState(true);
   const max = 64;
   const late = us ? 0 : 40;
   return (
     <div ref={ref} className="psw [position:relative] [width:100%] [height:100%] [display:grid] [grid-template-rows:minmax(0,_1fr)_auto] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-rows:30rem_auto] [@media(max-width:_640px)]:[grid-template-rows:24rem_auto]">
-      <motion.figure className="psw__photo [position:relative] [margin:0] [border-radius:2.4rem] [overflow:hidden] [min-height:24rem]"
+      <motion.figure className="psw__photo [position:relative] [isolation:isolate] [margin:0] [border-radius:2.4rem] [overflow:hidden] [min-height:24rem]"
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: ease.out, delay: 0.2 }}>
         <img src={src(smallHero)} alt={alt} fetchPriority="high" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [object-position:78%_22%]" />
+        <PhotoStack idx={idx} slides={slides} pill="bl" />
         {/* hand-drawn style marker: the one person billing depends on */}
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible] [pointer-events:none]" aria-hidden>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="[position:absolute] [z-index:2] [inset:0] [width:100%] [height:100%] [overflow:visible] [pointer-events:none] [transition:opacity_0.6s]" style={{ opacity: idx === 0 ? 1 : 0 }} aria-hidden>
           <motion.ellipse cx="78" cy="30" rx="14" ry="26" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeDasharray="5 6" vectorEffect="non-scaling-stroke"
             initial={off ? false : { pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.95 }} transition={{ duration: 1.4, ease: ease.out, delay: 0.8 }} />
         </svg>
-        <motion.span className={`${MONO} [position:absolute] [left:2rem] [top:2rem] [padding:0.8rem_1.2rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.94)] [color:var(--ink-2)] [display:flex] [align-items:center] [gap:0.8rem]`}
-          initial={off ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: ease.out, delay: 1 }}>
+        <motion.span className={`${MONO} [position:absolute] [z-index:2] [left:2rem] [top:2rem] [padding:0.8rem_1.2rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.94)] [color:var(--ink-2)] [display:flex] [align-items:center] [gap:0.8rem]`}
+          initial={off ? false : { opacity: 0, y: -8 }} animate={{ opacity: idx === 0 ? 1 : 0, y: 0 }} transition={{ duration: 0.7, ease: ease.out, delay: idx === 0 ? 1 : 0 }}>
           <span className="[width:0.8rem] [height:0.8rem] [border-radius:50%] [background:var(--purple)]" />Your only biller
         </motion.span>
       </motion.figure>
@@ -104,9 +149,11 @@ export function SmallWeek({ alt }: { alt: string }) {
 /* ------------------------------------------------------------------ */
 const MONTHS = [['Jun', 148], ['Jul', 156], ['Aug', 152], ['Sep', 163], ['Oct', 170], ['Nov', 184]] as const;
 const KEEP = ['Your EHR', 'Your staff', 'Your payer contracts'];
-export function PrivateKeys({ alt }: { alt: string }) {
+export function PrivateKeys({ alt, featured }: { alt: string; featured?: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { off } = useLive(ref);
+  const { off, run } = useLive(ref);
+  const slides = slidesFor(featured);
+  const idx = useRotation(slides.length + 1, run);
   const [m, setM] = useState(MONTHS.length - 1);
   const [nudge, setNudge] = useState<number | null>(null);
   const W = 300, H = 90, lo = 140, hi = 190;
@@ -115,13 +162,14 @@ export function PrivateKeys({ alt }: { alt: string }) {
   return (
     <div ref={ref} className="psk [position:relative] [width:100%] [height:100%]">
       {/* the owner, in a rounded rectangle like the other site heroes */}
-      <motion.figure className="psk__photo [position:absolute] [inset:0] [margin:0] [overflow:hidden] [border-radius:2.4rem]"
+      <motion.figure className="psk__photo [position:absolute] [isolation:isolate] [inset:0] [margin:0] [overflow:hidden] [border-radius:2.4rem]"
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
         <img src={src(privateOwner)} alt={alt} fetchPriority="high" className="[width:100%] [height:100%] [object-fit:cover] [object-position:100%_40%]" />
+        <PhotoStack idx={idx} slides={slides} pill="tl" />
       </motion.figure>
 
       {/* owner report: scrub the months */}
-      <motion.div className={`psk__report ${CARD} [position:absolute] [right:2.4rem] [top:2.4rem] [width:44%] [@media(max-width:_640px)]:[width:56%] [padding:2rem_2.2rem]`}
+      <motion.div className={`psk__report ${CARD} [position:absolute] [z-index:3] [right:2.4rem] [top:2.4rem] [width:44%] [@media(max-width:_640px)]:[width:56%] [padding:2rem_2.2rem]`}
         initial={off ? false : { opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, ease: ease.out, delay: 0.5 }}>
         <span className={`${MONO} [color:var(--purple)]`}>Owner report · {MONTHS[m][0]}</span>
         <div className="[display:flex] [align-items:baseline] [gap:1rem] [margin-top:0.6rem]">
@@ -142,7 +190,7 @@ export function PrivateKeys({ alt }: { alt: string }) {
       </motion.div>
 
       {/* what stays yours: switches that can't be switched off */}
-      <motion.ul className={`psk__keys ${CARD} [position:absolute] [left:2.4rem] [bottom:2.4rem] [width:50%] [list-style:none] [margin:0] [padding:1.2rem_1.6rem]`}
+      <motion.ul className={`psk__keys ${CARD} [position:absolute] [z-index:3] [left:2.4rem] [bottom:2.4rem] [width:50%] [list-style:none] [margin:0] [padding:1.2rem_1.6rem]`}
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: ease.out, delay: 0.7 }}>
         {KEEP.map((k, i) => (
           <li key={k} className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem] [padding:1rem_0] [border-top:1px_solid_#f1eef8] [first:border-top:0]">
@@ -176,9 +224,11 @@ const SITES = [
   { n: 'West', ar: 38, den: '5.1%', x: 17, y: 88 },
   { n: 'Downtown', ar: 27, den: '3.2%', x: 83, y: 88 },
 ];
-export function LargeNetwork({ alt }: { alt: string }) {
+export function LargeNetwork({ alt, featured }: { alt: string; featured?: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const { off, run } = useLive(ref);
+  const slides = slidesFor(featured);
+  const idx = useRotation(slides.length + 1, run);
   const [sel, setSel] = useState<number | null>(null);
   const [auto, setAuto] = useState(0);
   useEffect(() => {
@@ -192,10 +242,11 @@ export function LargeNetwork({ alt }: { alt: string }) {
   return (
     <div ref={ref} className="psn [position:relative] [width:100%] [height:100%]" onMouseLeave={() => setSel(null)}>
       {/* the team, in a rounded rectangle like the other site heroes */}
-      <motion.figure className="psn__photo [position:absolute] [inset:0] [margin:0] [border-radius:2.4rem] [overflow:hidden]"
+      <motion.figure className="psn__photo [position:absolute] [isolation:isolate] [inset:0] [margin:0] [border-radius:2.4rem] [overflow:hidden]"
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}>
         <img src={src(largeHero)} alt={alt} fetchPriority="high" className="[position:absolute] [left:0] [top:-18%] [width:100%] [height:124%] [max-width:none] [object-fit:cover] [object-position:64%_0%]" />
-        <span className="[position:absolute] [inset:0] [background:linear-gradient(180deg,_rgba(17,_22,_69,_0.1)_0%,_rgba(17,_22,_69,_0.1)_40%,_rgba(17,_22,_69,_0.6)_100%)]" aria-hidden />
+        <PhotoStack idx={idx} slides={slides} pill="tl" />
+        <span className="[position:absolute] [z-index:2] [inset:0] [pointer-events:none] [background:linear-gradient(180deg,_rgba(17,_22,_69,_0.1)_0%,_rgba(17,_22,_69,_0.1)_40%,_rgba(17,_22,_69,_0.6)_100%)]" aria-hidden />
       </motion.figure>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible] [pointer-events:none]" aria-hidden>
         {SITES.map((t, i) => (

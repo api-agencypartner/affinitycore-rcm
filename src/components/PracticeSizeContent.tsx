@@ -10,7 +10,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 import {
   UserRound, FileX2, ScrollText, Wallet, Send, RotateCcw, PiggyBank, Users, BarChart3, HeartPulse, ShieldCheck, ClipboardCheck,
-  FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig, Check, Phone, TrendingDown, TrendingUp, CalendarDays, Stethoscope, Banknote, type LucideIcon,
+  FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig, Check, Scale, EyeOff, Eye, Building2, Handshake, Hourglass, UserRoundCheck, Workflow, Phone, TrendingDown, TrendingUp, CalendarDays, Stethoscope, Banknote, type LucideIcon,
 } from 'lucide-react';
 import { Button, Eyebrow, SplitWords } from './ui';
 import { ease, vp } from '../motion';
@@ -25,7 +25,7 @@ import phoneSmall from '../assets/ps/phone-small.webp';
 import clipboard from '../assets/ps/clipboard.webp';
 import claimForm from '../assets/sv/medical-billing-bottom.jpg';
 
-const ICONS: Record<string, LucideIcon> = { UserRound, FileX2, ScrollText, Wallet, Send, RotateCcw, PiggyBank, Users, BarChart3, HeartPulse, ShieldCheck, ClipboardCheck, FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig };
+const ICONS: Record<string, LucideIcon> = { Scale, EyeOff, Eye, Building2, Handshake, Hourglass, UserRoundCheck, Workflow, UserRound, FileX2, ScrollText, Wallet, Send, RotateCcw, PiggyBank, Users, BarChart3, HeartPulse, ShieldCheck, ClipboardCheck, FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig };
 const PHOTOS: Record<string, string> = { 'small-reception': smallReception, 'private-owner': privateOwner, 'large-meeting': largeMeeting, 'cut-small': cutSmall, 'phone-small': phoneSmall, clipboard, 'claim-form': claimForm };
 
 const H2 = 'h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
@@ -134,6 +134,10 @@ function Figure({ f }: { f: ArtFigure }) {
   if (f.kind === 'leak') return <LeakFig f={f} />;
   if (f.kind === 'lanes') return <LanesFig f={f} />;
   if (f.kind === 'gantt') return <GanttFig f={f} />;
+  if (f.kind === 'gap') return <GapFig f={f} />;
+  if (f.kind === 'kpis') return <KpiFig f={f} />;
+  if (f.kind === 'sites') return <SitesFig f={f} />;
+  if (f.kind === 'capacity') return <CapacityFig f={f} />;
   return <ScoreFig f={f} />;
 }
 
@@ -219,6 +223,173 @@ function LanesFig({ f }: { f: Extract<ArtFigure, { kind: 'lanes' }> }) {
   );
 }
 
+
+const EASE_OUT = 'cubic-bezier(.16,1,.3,1)';
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+/* Gap: each paid claim fills toward its contracted rate; the short ones are flagged and totalled. Plays once on view. */
+function GapFig({ f }: { f: Extract<ArtFigure, { kind: 'gap' }> }) {
+  const { ref, i } = useOnce(3, 650, 300);
+  const short = f.rows.reduce((t, r) => t + Math.max(0, r.contract - r.paid), 0);
+  const n = f.rows.filter((r) => r.paid < r.contract).length;
+  return (
+    <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
+      <figcaption className={FIG_T}>{f.title}</figcaption>
+      <p className="[margin-top:1.2rem] [display:flex] [flex-wrap:wrap] [gap:0.6rem_1.6rem] [font-size:max(1.4rem,13px)] [color:#4a4f63]">
+        <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className={`[width:1.2rem] [height:1.2rem] [border-radius:0.4rem] ${GRAD}`} aria-hidden />Paid</span>
+        <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className="[width:1.2rem] [height:1.2rem] [border-radius:0.4rem] [border:1.5px_dashed_var(--purple-2)]" aria-hidden />Contracted rate</span>
+      </p>
+      <ul className="[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:flex] [flex-direction:column] [gap:1.4rem]">
+        {f.rows.map((r, k) => {
+          const gap = r.contract - r.paid;
+          return (
+            <li key={r.code + k} className="[display:grid] [grid-template-columns:minmax(0,_13.6rem)_minmax(0,_1fr)_6.4rem] [gap:1.2rem] [align-items:center]">
+              <span className="[display:flex] [flex-direction:column] [line-height:1.25]">
+                <b className="[font-family:var(--f-mono)] [font-weight:500] [font-size:max(1.4rem,13px)] [color:var(--ink-2)]">{r.code}</b>
+                <span className="[font-size:max(1.3rem,12px)] [color:#6b6f7c]">{r.label}</span>
+              </span>
+              <span className="[position:relative] [height:2.8rem] [border-radius:0.8rem] [border:1.5px_dashed_#cbbcff] [background:#fff]">
+                <span className={`[position:absolute] [left:0] [top:0] [bottom:0] [border-radius:0.7rem] ${GRAD} [transform-origin:left] [transition:scale_0.8s_${EASE_OUT}]`}
+                  style={{ width: `${(r.paid / r.contract) * 100}%`, scale: `${i >= 1 ? 1 : 0} 1`, transitionDelay: `${k * 60}ms` }} />
+              </span>
+              <span className="[justify-self:end] [font-size:max(1.4rem,13px)] [font-variant-numeric:tabular-nums] [white-space:nowrap]">
+                {gap > 0
+                  ? <b className="[display:inline-block] [padding:0.3rem_0.8rem] [border-radius:999px] [background:var(--ink-2)] [color:#fff] [font-weight:500] [transition:opacity_.4s,scale_.4s]" style={{ opacity: i >= 2 ? 1 : 0, scale: i >= 2 ? '1' : '0.8' }}>−{money(gap)}</b>
+                  : <span className="[color:var(--purple)] [display:inline-flex] [align-items:center] [gap:0.4rem] [transition:opacity_.4s]" style={{ opacity: i >= 2 ? 1 : 0 }}><Check size={14} strokeWidth={3} aria-hidden />Paid</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="[margin-top:2.4rem] [padding:1.8rem_2rem] [border-radius:1.6rem] [display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [transition:background_.5s,color_.5s]" style={{ background: i >= 2 ? 'var(--ink-2)' : '#fff', color: i >= 2 ? '#fff' : 'var(--ink-2)', border: '1px solid var(--lav-border)' }}>
+        <span className="[font-size:max(1.5rem,14px)]">{n} of {f.rows.length} claims paid short</span>
+        <b className="[font-weight:500] [font-size:max(2.4rem,19px)] [font-variant-numeric:tabular-nums]">{i >= 2 ? money(short) : '$0'} owed</b>
+      </div>
+      <p className={CAP}>{f.caption}</p>
+    </figure>
+  );
+}
+
+/* KPIs: the monthly owner report; each measure fills toward its target and gets a status. Plays once on view. */
+function KpiFig({ f }: { f: Extract<ArtFigure, { kind: 'kpis' }> }) {
+  const { ref, i } = useOnce(f.rows.length + 1, 260, 300);
+  const fmt = (v: number, u: string) => (u === 'K' ? `$${v}K` : `${v}${u}`);
+  return (
+    <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
+      <figcaption className={FIG_T}>{f.title}</figcaption>
+      <div className="[margin-top:2rem] [padding:2.4rem] [border-radius:2rem] [background:#fff] [border:1px_solid_var(--lav-border)] [box-shadow:0_1.6rem_4rem_rgba(40,_20,_120,_0.06)]">
+        <div className="[display:flex] [justify-content:space-between] [align-items:baseline] [gap:1.2rem] [padding-bottom:1.6rem] [border-bottom:1px_solid_var(--lav-border)]">
+          <b className="[font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--ink-2)]">Owner report</b>
+          <span className="[font-size:max(1.4rem,13px)] [color:#6b6f7c]">{f.month}</span>
+        </div>
+        <ul className="[list-style:none] [margin:0] [padding:0]">
+          {f.rows.map((r, k) => {
+            const on = i > k;
+            const ok = r.better === 'up' ? r.value >= r.target : r.value <= r.target;
+            return (
+              <li key={r.label} className="[padding:1.6rem_0] [border-bottom:1px_solid_#f1eef8] [last:border-bottom:0] [last:padding-bottom:0]">
+                <div className="[display:flex] [justify-content:space-between] [align-items:baseline] [gap:1.2rem]">
+                  <span className="[font-size:max(1.5rem,14px)] [color:#4a4f63]">{r.label}</span>
+                  <span className="[display:inline-flex] [align-items:baseline] [gap:0.8rem]">
+                    <b className="[font-weight:500] [font-size:max(2rem,17px)] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{fmt(r.value, r.unit)}</b>
+                    <span className="[display:inline-flex] [align-items:center] [gap:0.3rem] [padding:0.2rem_0.8rem] [border-radius:999px] [background:#f1edff] [color:var(--purple)] [font-size:max(1.2rem,11px)] [font-weight:500] [transition:opacity_.4s]" style={{ opacity: on && ok ? 1 : 0 }}><Check size={11} strokeWidth={3} aria-hidden />On target</span>
+                  </span>
+                </div>
+                <span className="[position:relative] [display:block] [margin-top:1rem] [height:0.8rem] [border-radius:999px] [background:#efebfb]">
+                  <span className={`[position:absolute] [left:0] [top:0] [bottom:0] [border-radius:999px] ${GRAD} [transform-origin:left] [transition:scale_0.7s_${EASE_OUT}]`} style={{ width: `${(r.value / r.max) * 100}%`, scale: `${on ? 1 : 0} 1` }} />
+                  <span className="[position:absolute] [top:-0.4rem] [bottom:-0.4rem] [width:2px] [border-radius:2px] [background:var(--ink-2)]" style={{ left: `${(r.target / r.max) * 100}%` }} title={`Target ${fmt(r.target, r.unit)}`} />
+                </span>
+                <span className="[display:block] [margin-top:0.6rem] [font-size:max(1.2rem,11px)] [color:#8a8fa0]">Target {r.better === 'up' ? 'at least' : 'under'} {fmt(r.target, r.unit)}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <p className={CAP}>{f.caption}</p>
+    </figure>
+  );
+}
+
+/* Sites: days in A/R by location against the target; the group average looks fine until the aging site is flagged. Plays once on view. */
+function SitesFig({ f }: { f: Extract<ArtFigure, { kind: 'sites' }> }) {
+  const { ref, i } = useOnce(3, 700, 300);
+  const max = Math.max(...f.rows.map((r) => r.ar)) * 1.12;
+  const avg = Math.round(f.rows.reduce((t, r) => t + r.ar, 0) / f.rows.length);
+  const pct = (v: number) => `${(v / max) * 100}%`;
+  return (
+    <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
+      <figcaption className={FIG_T}>{f.title}</figcaption>
+      <div className="[margin-top:2rem] [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1rem]">
+        <div className="[padding:1.4rem_1.6rem] [border-radius:1.4rem] [background:#fff] [border:1px_solid_var(--lav-border)]">
+          <span className="[display:block] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">Group average</span>
+          <b className="[font-weight:500] [font-size:max(2.4rem,19px)] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{avg} days</b>
+        </div>
+        <div className="[padding:1.4rem_1.6rem] [border-radius:1.4rem] [transition:background_.5s,color_.5s,border-color_.5s]" style={{ background: i >= 2 ? 'var(--ink-2)' : '#fff', color: i >= 2 ? '#fff' : 'var(--ink-2)', border: `1px solid ${i >= 2 ? 'var(--ink-2)' : 'var(--lav-border)'}` }}>
+          <span className="[display:block] [font-size:max(1.3rem,12px)] [opacity:0.75]">Sites over target</span>
+          <b className="[font-weight:500] [font-size:max(2.4rem,19px)] [font-variant-numeric:tabular-nums]">{i >= 2 ? f.rows.filter((r) => r.ar > f.target).length : '—'}</b>
+        </div>
+      </div>
+      <div className="[position:relative] [margin-top:4.4rem]">
+        <ul className="[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column] [gap:1.2rem]">
+          {f.rows.map((r, k) => {
+            const bad = r.ar > f.target;
+            return (
+              <li key={r.site} className="[display:grid] [grid-template-columns:9.6rem_minmax(0,_1fr)] [gap:1.2rem] [align-items:center]">
+                <span className="[font-size:max(1.5rem,14px)] [color:var(--ink-2)] [font-weight:500]">{r.site}</span>
+                <span className="[position:relative] [height:3.2rem]">
+                  <span className={`[position:absolute] [left:0] [top:0] [bottom:0] [display:flex] [align-items:center] [justify-content:flex-end] [padding-right:1rem] [border-radius:0.8rem] [transform-origin:left] [transition:scale_0.8s_${EASE_OUT},background_.5s] [color:#fff] [font-size:max(1.3rem,12px)] [font-weight:500] [font-variant-numeric:tabular-nums] [white-space:nowrap]`}
+                    style={{ width: pct(r.ar), scale: `${i >= 1 ? 1 : 0} 1`, transitionDelay: `${k * 70}ms`, background: bad && i >= 2 ? 'var(--ink-2)' : 'linear-gradient(100deg,#8a6bff,#6a41f9)' }}>{r.ar}d</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <span aria-hidden className="[position:absolute] [top:-1.2rem] [bottom:-0.4rem] [width:0] [border-left:1.5px_dashed_var(--ink-2)] [pointer-events:none]" style={{ left: `calc(10.8rem + (100% - 10.8rem) * ${f.target / max})` }}>
+          <span className="[position:absolute] [top:-2rem] [left:0] [translate:-50%_0] [white-space:nowrap] [font-size:max(1.2rem,11px)] [color:var(--ink-2)] [font-weight:500]">Target {f.target}d</span>
+        </span>
+      </div>
+      <p className={CAP}>{f.caption}</p>
+    </figure>
+  );
+}
+
+/* Capacity: weekly claim volume; your team covers up to its line, our billers take the rest, so nothing rolls over. Plays once on view. */
+function CapacityFig({ f }: { f: Extract<ArtFigure, { kind: 'capacity' }> }) {
+  const { ref, i } = useOnce(3, 800, 300);
+  const max = Math.max(...f.rows.map((r) => r.volume)) * 1.12;
+  const over = f.rows.reduce((t, r) => t + Math.max(0, r.volume - f.team), 0);
+  return (
+    <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
+      <figcaption className={FIG_T}>{f.title}</figcaption>
+      <p className="[margin-top:1.2rem] [display:flex] [flex-wrap:wrap] [gap:0.6rem_1.6rem] [font-size:max(1.4rem,13px)] [color:#4a4f63]">
+        <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className="[width:1.2rem] [height:1.2rem] [border-radius:0.4rem] [background:#d9cfff]" aria-hidden />Your team</span>
+        <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className={`[width:1.2rem] [height:1.2rem] [border-radius:0.4rem] ${GRAD}`} aria-hidden />AffinityCore Billers</span>
+        <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className="[width:1.6rem] [height:0] [border-top:1.5px_dashed_var(--ink-2)]" aria-hidden />Your team’s capacity, {f.team.toLocaleString('en-US')} a week</span>
+      </p>
+      <div className="[position:relative] [margin-top:3.2rem] [height:26rem] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.2rem] [align-items:end] [border-bottom:1px_solid_var(--lav-border)]">
+        {f.rows.map((r, k) => {
+          const base = Math.min(r.volume, f.team);
+          const top = Math.max(0, r.volume - f.team);
+          return (
+            <div key={r.label} className="[position:relative] [height:100%] [display:flex] [flex-direction:column] [justify-content:flex-end]">
+              <span className="[display:block] [text-align:center] [margin-bottom:0.6rem] [font-size:max(1.3rem,12px)] [font-weight:500] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [transition:opacity_.4s]" style={{ opacity: i >= 1 ? 1 : 0 }}>{r.volume.toLocaleString('en-US')}</span>
+              <span className={`[display:block] [border-radius:0.8rem_0.8rem_0_0] ${GRAD} [transform-origin:bottom] [transition:scale_0.7s_${EASE_OUT}]`} style={{ height: `${(top / max) * 100}%`, scale: `1 ${i >= 2 ? 1 : 0}`, transitionDelay: `${k * 80}ms` }} />
+              <span className={`[display:block] [background:#d9cfff] [transform-origin:bottom] [transition:scale_0.7s_${EASE_OUT}] ${top ? '' : '[border-radius:0.8rem_0.8rem_0_0]'}`} style={{ height: `${(base / max) * 100}%`, scale: `1 ${i >= 1 ? 1 : 0}`, transitionDelay: `${k * 70}ms` }} />
+            </div>
+          );
+        })}
+        <span aria-hidden className="[position:absolute] [left:0] [right:0] [height:0] [border-top:1.5px_dashed_var(--ink-2)] [pointer-events:none]" style={{ bottom: `${(f.team / max) * 100}%` }} />
+      </div>
+      <div className="[margin-top:1rem] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.2rem] [font-size:max(1.3rem,12px)] [color:#6b6f7c] [text-align:center]">{f.rows.map((r) => <span key={r.label}>{r.label}</span>)}</div>
+      <div className="[margin-top:2rem] [padding:1.6rem_2rem] [border-radius:1.6rem] [display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [background:#fff] [border:1px_solid_var(--lav-border)]">
+        <span className="[font-size:max(1.5rem,14px)] [color:#4a4f63]">Claims rolled into next month</span>
+        <b className="[font-weight:500] [font-size:max(2.4rem,19px)] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [transition:color_.4s]" style={{ color: i >= 2 ? 'var(--purple)' : 'var(--ink-2)' }}>{i >= 2 ? '0' : over.toLocaleString('en-US')}</b>
+      </div>
+      <p className={CAP}>{f.caption}</p>
+    </figure>
+  );
+}
+
 /* Gantt: once on view, a week marker sweeps the first 90 days; the plan fills in behind it and each check-in lights up as it is reached. */
 const TICK = 150;
 function GanttFig({ f }: { f: Extract<ArtFigure, { kind: 'gantt' }> }) {
@@ -253,7 +424,7 @@ function GanttFig({ f }: { f: Extract<ArtFigure, { kind: 'gantt' }> }) {
           <p className="[display:none] [@media(max-width:_640px)]:[display:flex] [margin-top:1.2rem] [align-items:flex-start] [gap:0.8rem] [font-size:15px] [line-height:1.5] [color:var(--ink-2)]"><BarChart3 size={16} className="[flex:none] [margin-top:0.3rem] [color:var(--purple)]" aria-hidden />{f.marks.map((m) => `${m.label} (week ${m.at})`).join(', ')}</p>
           <div className="[position:relative] [height:4.4rem] [@media(max-width:_640px)]:[display:none]">
             {f.marks.map((m) => (
-              <span key={m.label} className={String.raw`[position:absolute] [top:50%] [translate:-50%_-50%] [white-space:nowrap] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [transition:background-color_.4s,color_.4s,scale_.4s] [border-radius:999px] [border:1px_solid_#d9cfff] [font-size:max(1.3rem,11px)] [@media(max-width:_640px)]:[padding:0.4rem_0.7rem] [font-weight:500] [.psc\_\_aside_&]:[padding:0.3rem_0.8rem]! [.psc\_\_aside_&]:[&_svg]:[display:none] [.psc\_\_aside_&]:[font-size:max(1.2rem,11px)]!`}
+              <span key={m.at} className={String.raw`[position:absolute] [top:50%] [translate:-50%_-50%] [white-space:nowrap] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [transition:background-color_.4s,color_.4s,scale_.4s] [border-radius:999px] [border:1px_solid_#d9cfff] [font-size:max(1.3rem,11px)] [@media(max-width:_640px)]:[padding:0.4rem_0.7rem] [font-weight:500] [.psc\_\_aside_&]:[padding:0.3rem_0.8rem]! [.psc\_\_aside_&]:[&_svg]:[display:none] [.psc\_\_aside_&]:[font-size:max(1.2rem,11px)]!`}
                 style={{ background: w >= m.at ? 'var(--purple)' : '#fff', color: w >= m.at ? '#fff' : 'var(--purple)', scale: live && w === m.at ? 1.08 : 1, ...(m.at >= f.weeks ? { right: 0, translate: '0 -50%' } : { left: `calc(${((m.at - 0.5) / f.weeks) * 100}%)` }) }}><BarChart3 size={13} aria-hidden />{m.label}</span>
             ))}
           </div>

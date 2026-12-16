@@ -96,9 +96,9 @@ export function PszHero({ p }: { p: PracticeSize }) {
 
       {/* Signature media for this practice size (components/PracticeSizeHeroes.tsx) */}
       <div className="psz-fan__stage [position:relative] [width:var(--media)] [aspect-ratio:1_/_1.02] [margin-bottom:3.2rem] [@media(max-width:_1099px)]:[justify-self:center] [@media(max-width:_640px)]:[aspect-ratio:1_/_1.25] [@media(max-width:_1099px)]:[&:has(.psw)]:[aspect-ratio:auto]">
-        {p.slug === 'small' && <SmallWeek alt={p.hero.alt} />}
-        {p.slug === 'private' && <PrivateKeys alt={p.hero.alt} />}
-        {p.slug === 'large' && <LargeNetwork alt={p.hero.alt} />}
+        {p.slug === 'small' && <SmallWeek alt={p.hero.alt} featured={p.specialties.featured} />}
+        {p.slug === 'private' && <PrivateKeys alt={p.hero.alt} featured={p.specialties.featured} />}
+        {p.slug === 'large' && <LargeNetwork alt={p.hero.alt} featured={p.specialties.featured} />}
       </div>
     </section>
   );
