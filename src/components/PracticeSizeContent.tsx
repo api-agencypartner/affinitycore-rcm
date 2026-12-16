@@ -10,7 +10,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 import {
   UserRound, FileX2, ScrollText, Wallet, Send, RotateCcw, PiggyBank, Users, BarChart3, HeartPulse, ShieldCheck, ClipboardCheck,
-  FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig, Check, Phone, TrendingDown, TrendingUp, ArrowRight, type LucideIcon,
+  FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig, Check, Phone, TrendingDown, TrendingUp, CalendarDays, Stethoscope, Banknote, type LucideIcon,
 } from 'lucide-react';
 import { Button, Eyebrow, SplitWords } from './ui';
 import { ease, vp } from '../motion';
@@ -107,18 +107,27 @@ const FIG = String.raw`psc__fig [margin-top:4.8rem] [.psc\_\_aside_&]:[margin-to
 const FIG_T = '[font-weight:500] [font-size:max(2rem,17px)] [line-height:1.3] [color:var(--ink-2)]';
 const CAP = '[margin-top:2.4rem] [font-size:max(1.4rem,13px)] [line-height:1.55] [color:#6b6f7c]';
 
-/** Steps a looping figure animation while it is on screen. `live` is false when motion is off (show the end state). */
-function useLoop(n: number, ms: number) {
+/** Plays a figure's steps once, the first time it scrolls into view. With motion off it shows the end state. */
+function useOnce(n: number, ms: number, wait = 500) {
   const ref = useRef<HTMLElement>(null);
-  const seen = useInView(ref, { amount: 0.3 });
+  const seen = useInView(ref, { once: true, amount: 0.35 });
   const off = useMotionOff();
   const [i, setI] = useState(0);
   useEffect(() => {
     if (off || !seen) return;
-    const t = setInterval(() => setI((v) => (v + 1) % n), ms);
-    return () => clearInterval(t);
-  }, [off, seen, n, ms]);
-  return { ref, i, live: !off };
+    let k = 0;
+    let t: ReturnType<typeof setInterval> | undefined;
+    const d = setTimeout(() => {
+      t = setInterval(() => {
+        k += 1;
+        setI(k);
+        if (k >= n - 1 && t) clearInterval(t);
+      }, ms);
+    }, wait);
+    return () => { clearTimeout(d); if (t) clearInterval(t); };
+  }, [off, seen, n, ms, wait]);
+  const step = off ? n - 1 : i;
+  return { ref, i: step, live: !off, done: step >= n - 1 };
 }
 
 function Figure({ f }: { f: ArtFigure }) {
@@ -128,11 +137,10 @@ function Figure({ f }: { f: ArtFigure }) {
   return <ScoreFig f={f} />;
 }
 
-/* Leak: claims go out, some come back denied, some of those are never worked. Loops sent → denied → lost. */
+/* Leak: claims go out, some come back denied, some of those are never worked. Plays once on view: sent → denied → lost. */
 function LeakFig({ f }: { f: Extract<ArtFigure, { kind: 'leak' }> }) {
   const off = useMotionOff();
-  const { ref, i: s0, live } = useLoop(4, 1700);
-  const step = live ? s0 : 3;
+  const { ref, i: step } = useOnce(3, 900, 900);
   const cells = Array.from({ length: f.total }, (_, i) => (i < f.total - f.denied ? 0 : i < f.total - f.lost ? 1 : 2));
   const tone = ['[background:#d9cfff]', '[background:var(--purple-2)]', '[background:var(--ink-2)]'];
   const nums = [f.total - f.denied, f.denied, f.lost];
@@ -149,7 +157,7 @@ function LeakFig({ f }: { f: Extract<ArtFigure, { kind: 'leak' }> }) {
         </div>
         <ul className={String.raw`[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:1.6rem]`}>
           {f.labels.map((l, i) => (
-            <li key={l} style={{ opacity: i <= step || step === 3 ? 1 : 0.4, transition: 'opacity .5s' }} className={String.raw`[display:flex] [align-items:center] [gap:1.6rem] [padding:1.6rem_0] [&+&]:[border-top:1px_solid_var(--lav-border)] [.psc\_\_aside_&]:[flex-wrap:wrap] [.psc\_\_aside_&]:[gap:0.4rem_1rem] [.psc\_\_aside_&]:[padding:0] [.psc\_\_aside_&]:[border-top:0]!`}>
+            <li key={l} style={{ opacity: i <= step ? 1 : 0.4, transition: 'opacity .5s' }} className={String.raw`[display:flex] [align-items:center] [gap:1.6rem] [padding:1.6rem_0] [&+&]:[border-top:1px_solid_var(--lav-border)] [.psc\_\_aside_&]:[flex-wrap:wrap] [.psc\_\_aside_&]:[gap:0.4rem_1rem] [.psc\_\_aside_&]:[padding:0] [.psc\_\_aside_&]:[border-top:0]!`}>
               <i className={`[flex:none] [width:1.6rem] [height:1.6rem] [border-radius:0.4rem] ${tone[i]}`} aria-hidden />
               <b className="[font-weight:500] [font-size:max(3.6rem,26px)] [line-height:1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [min-width:6.4rem] [.psc\_\_aside_&]:[min-width:0]">{nums[i]}</b>
               <span className={String.raw`[font-size:max(1.6rem,15px)] [color:#4a4f63] [.psc\_\_aside_&]:[flex-basis:100%] [.psc\_\_aside_&]:[font-size:max(1.5rem,14px)]`}>{l}</span>
@@ -162,58 +170,62 @@ function LeakFig({ f }: { f: Extract<ArtFigure, { kind: 'leak' }> }) {
   );
 }
 
-/* Lanes: the active stage steps from booking to payment, so the hand-off reads in order. */
+/* Lanes: one claim travels from booking to payment. Each stage lights up as it arrives, with the tasks coloured by who does them. Plays once on view. */
+const STAGE_ICONS: LucideIcon[] = [CalendarDays, Stethoscope, Send, RotateCcw];
 function LanesFig({ f }: { f: Extract<ArtFigure, { kind: 'lanes' }> }) {
-  const off = useMotionOff();
-  const { ref, i, live } = useLoop(f.phases.length, 1800);
-  const at = live ? i : -1;
-  const dim = (j: number) => (at < 0 || at === j ? 1 : 0.5);
-  const cell = (c: string[], us: boolean | undefined, on: boolean) => (
-    <div className={`${on ? '[box-shadow:0_0_0_2px_var(--purple-2),0_1rem_2.4rem_rgba(106,65,249,.18)] [translate:0_-0.3rem]' : ''} [transition:box-shadow_.5s,translate_.5s] [display:flex] [flex-direction:column] [gap:0.6rem] [padding:1.2rem] [border-radius:1.4rem] [min-height:9rem] [@media(max-width:_767px)]:[min-height:0] ${c.length ? (us ? GRAD : '[background:#fff] [border:1px_solid_var(--lav-border)]') : '[border:1px_dashed_#e0d9f7] [@media(max-width:_767px)]:[display:none]'}`}>
-      {c.map((t) => <span key={t} className={`[font-size:max(1.4rem,14px)] [line-height:1.35] ${us ? '[color:#fff]' : '[color:#4a4f63]'}`}>{t}</span>)}
-    </div>
-  );
+  const n = f.phases.length;
+  const { ref, i } = useOnce(n + 1, 650, 400);
+  const practice = f.rows.find((r) => !r.us);
+  const us = f.rows.find((r) => r.us);
   return (
     <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
       <figcaption className={FIG_T}>{f.title}</figcaption>
-      <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:16rem_repeat(4,_minmax(0,_1fr))] [gap:1rem] [@media(max-width:_767px)]:[display:none] [.psc\_\_aside_&]:[display:none]`}>
-        <span />
-        {f.phases.map((ph, i) => (
-          <span key={ph} style={{ opacity: dim(i) }} className="[transition:opacity_.5s] [display:flex] [align-items:center] [gap:0.8rem] [padding-bottom:1.2rem] [border-bottom:2px_solid_var(--purple)] [font-size:max(1.5rem,14px)] [font-weight:500] [color:var(--ink-2)]">
-            {ph}{i < f.phases.length - 1 && <ArrowRight size={14} className="[margin-left:auto] [color:var(--purple)]" aria-hidden />}
-          </span>
-        ))}
-        {f.rows.map((r) => (
-          <div key={r.who} className="[display:contents]">
-            <span className={`[display:flex] [align-items:center] [padding:1.2rem_0] [font-weight:500] [font-size:max(1.6rem,15px)] ${r.us ? '[color:var(--purple)]' : '[color:var(--ink-2)]'}`}>{r.who}</span>
-            {r.cells.map((c, j) => (
-              <motion.div key={j} initial={off ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.6, ease: ease.out, delay: j * 0.12 + (r.us ? 0.2 : 0) }}><div style={{ opacity: dim(j) }} className="[height:100%] [transition:opacity_.5s]">{cell(c, r.us, at === j && c.length > 0)}</div></motion.div>
-            ))}
-          </div>
-        ))}
-      </div>
-      {/* phone: one block per phase */}
-      <ol className={String.raw`[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:none] [@media(max-width:_767px)]:[display:flex] [flex-direction:column] [gap:2rem] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:2.4rem_1.6rem] [@media(max-width:_1099px)]:[.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)]`}>
-        {f.phases.map((ph, j) => (
-          <li key={ph} style={{ opacity: dim(j) }} className="[transition:opacity_.5s] [display:flex] [flex-direction:column] [gap:0.8rem]">
-            <span className="[font-weight:500] [font-size:max(1.6rem,16px)] [color:var(--ink-2)] [padding-bottom:0.8rem] [border-bottom:2px_solid_var(--purple)]">{ph}</span>
-            {f.rows.filter((r) => r.cells[j].length).map((r) => (
-              <div key={r.who}><span className={`[display:block] [margin-bottom:0.4rem] [font-size:13px] [font-weight:500] ${r.us ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{r.who}</span>{cell(r.cells[j], r.us, at === j)}</div>
-            ))}
-          </li>
-        ))}
+      <p className="[margin-top:1.2rem] [display:flex] [flex-wrap:wrap] [gap:0.6rem_1.6rem] [font-size:max(1.4rem,13px)] [color:#4a4f63]">
+        {practice && <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className="[width:1.2rem] [height:1.2rem] [border-radius:0.4rem] [background:#fff] [border:1.5px_solid_#d9cfff]" aria-hidden />{practice.who}</span>}
+        {us && <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className={`[width:1.2rem] [height:1.2rem] [border-radius:0.4rem] ${GRAD}`} aria-hidden />{us.who}</span>}
+      </p>
+      <ol className="psc-flow [list-style:none] [margin:2.4rem_0_0] [padding:0] [display:flex] [flex-direction:column]">
+        {f.phases.map((ph, j) => {
+          const Ico = STAGE_ICONS[j % STAGE_ICONS.length];
+          const on = i >= j;
+          return (
+            <li key={ph} className="[position:relative] [display:grid] [grid-template-columns:3.6rem_minmax(0,_1fr)] [gap:1.6rem] [padding-bottom:2.4rem]">
+              {/* segment to the next stage */}
+              <span aria-hidden className="[position:absolute] [left:1.7rem] [top:3.6rem] [bottom:0] [width:2px] [background:var(--lav-border)]">
+                <span className="[position:absolute] [inset:0] [background:var(--purple)] [transform-origin:top] [transition:scale_0.6s_cubic-bezier(.16,1,.3,1)]" style={{ scale: `1 ${i > j ? 1 : 0}` }} />
+              </span>
+              <span aria-hidden className="[position:relative] [z-index:1] [display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:50%] [transition:background_.4s,color_.4s,box-shadow_.4s]"
+                style={{ background: on ? 'var(--purple)' : '#fff', color: on ? '#fff' : '#b5a8ec', boxShadow: i === j ? '0 0 0 0.6rem rgba(106,65,249,.16)' : on ? 'none' : 'inset 0 0 0 1.5px #ddd4fb' }}>
+                <Ico size={16} strokeWidth={2} />
+              </span>
+              <div className="[transition:opacity_.4s]" style={{ opacity: on ? 1 : 0.4 }}>
+                <b className="[display:block] [padding-top:0.6rem] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)]">{ph}</b>
+                <div className="[margin-top:1rem] [display:flex] [flex-wrap:wrap] [gap:0.6rem]">
+                  {f.rows.flatMap((r) => r.cells[j].map((t) => (
+                    <span key={r.who + t} className={`[display:inline-flex] [align-items:center] [padding:0.6rem_1.2rem] [border-radius:999px] [font-size:max(1.4rem,13px)] [line-height:1.3] ${r.us ? `${GRAD} [color:#fff]` : '[background:#fff] [border:1px_solid_#ddd4fb] [color:#4a4f63]'}`}>{t}</span>
+                  )))}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+        <li className="[display:grid] [grid-template-columns:3.6rem_minmax(0,_1fr)] [gap:1.6rem] [align-items:center]">
+          <span aria-hidden className="[display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:50%] [transition:background_.4s,color_.4s]" style={{ background: i >= n ? 'var(--purple)' : '#fff', color: i >= n ? '#fff' : '#b5a8ec', boxShadow: i >= n ? '0 0 0 0.6rem rgba(106,65,249,.16)' : 'inset 0 0 0 1.5px #ddd4fb' }}><Banknote size={16} strokeWidth={2} /></span>
+          <b className="[font-weight:500] [font-size:max(1.6rem,15px)] [transition:color_.4s]" style={{ color: i >= n ? 'var(--purple)' : '#b5a8ec' }}>Paid into your bank account</b>
+        </li>
       </ol>
       <p className={CAP}>{f.caption}</p>
     </figure>
   );
 }
 
-/* Gantt: a week marker sweeps the first 90 days; the plan fills in behind it and each check-in lights up as it is reached. */
-const TICK = 520;
+/* Gantt: once on view, a week marker sweeps the first 90 days; the plan fills in behind it and each check-in lights up as it is reached. */
+const TICK = 150;
 function GanttFig({ f }: { f: Extract<ArtFigure, { kind: 'gantt' }> }) {
   const off = useMotionOff();
-  const { ref, i, live } = useLoop(f.weeks + 4, TICK);
-  const w = live ? Math.min(i, f.weeks) : f.weeks;
+  const { ref, i, live: on, done } = useOnce(f.weeks + 1, TICK, 700);
+  const live = on && !done;
+  const w = Math.min(i, f.weeks);
   const jump = i === 0;
   const head = `${(w / f.weeks) * 100}%`;
   const pct = (w: number) => `${((w - 1) / f.weeks) * 100}%`;
@@ -230,7 +242,7 @@ function GanttFig({ f }: { f: Extract<ArtFigure, { kind: 'gantt' }> }) {
             <div key={b.label} className="[display:contents]">
               <span className="[display:flex] [align-items:center] [font-size:max(1.5rem,14px)] [color:var(--ink-2)] [font-weight:500] [@media(max-width:_640px)]:[margin-top:1rem]">{b.label}</span>
               <div className="[position:relative] [height:4.4rem] [background:repeating-linear-gradient(90deg,_transparent_0_calc(100%/13_-_1px),_#ece7fb_calc(100%/13_-_1px)_calc(100%/13))]">
-                <motion.span className={`[position:absolute] [top:0.6rem] [bottom:0.6rem] [border-radius:999px] [transform-origin:left] ${b.soft ? '[background:repeating-linear-gradient(135deg,_#c7b8ff_0_0.8rem,_#d9cfff_0.8rem_1.6rem)]' : GRAD}`}
+                <motion.span className={`[position:absolute] [top:0.6rem] [bottom:0.6rem] [border-radius:999px] [transform-origin:left] ${GRAD}`}
                   style={{ left: pct(b.from), width: `${((b.to - b.from + 1) / f.weeks) * 100}%` }}
                   initial={off ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={vp} transition={{ duration: 0.9, ease: ease.out, delay: 0.15 * i }} />
                 {live && <span aria-hidden className="[position:absolute] [top:0] [bottom:0] [right:0] [background:rgba(249,248,255,.72)] [pointer-events:none]" style={{ left: head, transition: jump ? 'none' : `left ${TICK}ms linear` }} />}
@@ -264,8 +276,7 @@ function ScoreFig({ f }: { f: Extract<ArtFigure, { kind: 'score' }> }) {
   const off = useMotionOff();
   const uid = useId().replace(/:/g, '');
   const n = f.cols.length;
-  const { ref, i: i0, live } = useLoop(n + 2, 1200);
-  const at = live ? Math.min(i0, n - 1) : n - 1;
+  const { ref, i: at, live } = useOnce(n, 700);
   const reveal = (at / Math.max(n - 1, 1)) * 104;
   return (
     <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>

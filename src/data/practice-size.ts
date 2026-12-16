@@ -162,7 +162,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     builtFor: ['Solo providers', 'Part-time practices', '1–5 providers', 'New practices', 'Practices with one biller'],
-    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020'], ['$51,140', 'median pay for one medical records specialist, before benefits', 'U.S. Bureau of Labor Statistics, May 2025']],
+    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020'], ['$51,140', 'median pay for one medical records specialist', 'U.S. Bureau of Labor Statistics, May 2025']],
     report: {
       lines: ['What your monthly report', 'shows you.'],
       lead: 'One page, every month. These are the numbers the AMA tells practices to get from any billing company, so you can see if claims are moving without asking anyone to pull a report.',
