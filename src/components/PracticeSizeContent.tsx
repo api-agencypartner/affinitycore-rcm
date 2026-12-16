@@ -140,7 +140,7 @@ function Figure({ f }: { f: ArtFigure }) {
 /* Leak: claims go out, some come back denied, some of those are never worked. Plays once on view: sent → denied → lost. */
 function LeakFig({ f }: { f: Extract<ArtFigure, { kind: 'leak' }> }) {
   const off = useMotionOff();
-  const { ref, i: step } = useOnce(3, 900, 900);
+  const { ref, i: step } = useOnce(3, 450, 450);
   const cells = Array.from({ length: f.total }, (_, i) => (i < f.total - f.denied ? 0 : i < f.total - f.lost ? 1 : 2));
   const tone = ['[background:#d9cfff]', '[background:var(--purple-2)]', '[background:var(--ink-2)]'];
   const nums = [f.total - f.denied, f.denied, f.lost];
@@ -150,9 +150,9 @@ function LeakFig({ f }: { f: Extract<ArtFigure, { kind: 'leak' }> }) {
       <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:4rem] [align-items:center] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[gap:2.4rem]`}>
         <div className={String.raw`[display:grid] [grid-template-columns:repeat(10,_minmax(0,_1fr))] [gap:0.6rem] [max-width:52rem] [.psc\_\_aside_&]:[max-width:none] [.psc\_\_aside_&]:[gap:0.4rem]`} role="img" aria-label={`${nums[0]} of ${f.total} claims ${f.labels[0]}, ${f.denied} ${f.labels[1]}, ${f.lost} of those ${f.labels[2]}.`}>
           {cells.map((c, i) => (
-            <motion.span key={i} className={String.raw`[aspect-ratio:1] [border-radius:0.5rem] [.psc\_\_aside_&]:[aspect-ratio:2.2] [.psc\_\_aside_&]:[border-radius:0.4rem] ${tone[c === 2 ? (step >= 2 ? 2 : step >= 1 ? 1 : 0) : c === 1 ? (step >= 1 ? 1 : 0) : 0]} [transition:background-color_0.5s_ease]`}
-              style={{ transitionDelay: `${(i % 10) * 40 + Math.floor(i / 10) * 25}ms` }}
-              initial={off ? false : { opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={vp} transition={{ duration: 0.4, ease: ease.out, delay: c ? 0.6 + (i % 10) * 0.05 : (i / 100) * 0.5 }} />
+            <motion.span key={i} className={String.raw`[aspect-ratio:1] [border-radius:0.5rem] [.psc\_\_aside_&]:[aspect-ratio:2.2] [.psc\_\_aside_&]:[border-radius:0.4rem] ${tone[c === 2 ? (step >= 2 ? 2 : step >= 1 ? 1 : 0) : c === 1 ? (step >= 1 ? 1 : 0) : 0]} [transition:background-color_0.25s_ease]`}
+              style={{ transitionDelay: `${(i % 10) * 20 + Math.floor(i / 10) * 12}ms` }}
+              initial={off ? false : { opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={vp} transition={{ duration: 0.3, ease: ease.out, delay: c ? 0.3 + (i % 10) * 0.025 : (i / 100) * 0.25 }} />
           ))}
         </div>
         <ul className={String.raw`[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:1.6rem]`}>

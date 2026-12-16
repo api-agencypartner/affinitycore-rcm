@@ -16,7 +16,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { SmallWeek, PrivateKeys, LargeNetwork } from './PracticeSizeHeroes';
-import { icons, ArrowRight, Check, Plus, Phone, ArrowUpRight, FileSearch, KeyRound, Send, BarChart3, CircleCheckBig, Clock, BadgeCheck, CalendarClock, Users, ShieldCheck, DoorOpen, type LucideIcon } from 'lucide-react';
+import { icons, ArrowRight, Check, Plus, Phone, ArrowUpRight, FileSearch, KeyRound, Send, BarChart3, CircleCheckBig, type LucideIcon } from 'lucide-react';
 
 /** Switch timeline markers: review, access, first claims, first report, day 90. */
 const STEP_ICONS: LucideIcon[] = [FileSearch, KeyRound, Send, BarChart3, CircleCheckBig];
@@ -66,16 +66,6 @@ const SOFT = '[background:var(--soft-grain),_var(--soft-bg)]';
 /* ------------------------------------------------------------------ */
 /* Hero                                                                */
 /* ------------------------------------------------------------------ */
-/** Icon for a hero stat, picked from its label. */
-function statIcon(l: string): LucideIcon {
-  if (/A\/R/.test(l)) return CalendarClock;
-  if (/after the visit|24h/.test(l)) return Clock;
-  if (/notice|leave/.test(l)) return DoorOpen;
-  if (/providers/.test(l)) return Users;
-  if (/denial/.test(l)) return ShieldCheck;
-  return BadgeCheck;
-}
-
 export function PszHero({ p }: { p: PracticeSize }) {
   const off = useMotionOff();
   const rise = (d: number) => ({ initial: off ? false : { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: ease.out, delay: d } });
@@ -86,22 +76,22 @@ export function PszHero({ p }: { p: PracticeSize }) {
         <SplitWords as="p" animateNow delay={0.2} stagger={0.06} lines={p.hero.lines} bold={p.hero.bold}
           className="page-title psz-fan__title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem] [@media(max-width:_640px)]:[font-size:3.8rem]" />
         <motion.p className={`${LEAD} [max-width:58rem]`} {...rise(0.5)}>{p.hero.lead}</motion.p>
-        <motion.div {...rise(0.65)}><HeroCapture source={`practice-size:${p.slug}`} /></motion.div>
-        <ul className="psz-fan__stats [list-style:none] [margin:1.6rem_0_0] [padding:2.4rem_0_0] [border-top:1px_solid_var(--lav-border)] [align-self:stretch] [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:2.4rem_3.2rem] [@media(max-width:_480px)]:[grid-template-columns:minmax(0,_1fr)] [&_li]:[display:flex] [&_li]:[align-items:center] [&_li]:[gap:1.4rem] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:max(2rem,16px)] [&_b]:[line-height:1.2] [&_b]:[color:var(--ink-2)] [&_b]:[font-variant-numeric:tabular-nums] [&_b]:[white-space:nowrap] [&_small]:[display:block] [&_small]:[font-size:max(1.56rem,14px)] [&_small]:[line-height:1.3] [&_small]:[color:#646776]" aria-label="Results and safeguards">
-          {p.hero.stats.map(([v, l], i) => {
-            const Ico = statIcon(l);
-            return (
-              <motion.li key={l} {...rise(0.8 + i * 0.1)} className="psz-fan__stat">
-                <Ico className="psz-fan__ico [flex:none] [width:5.2rem] [height:5.2rem] [border-radius:50%] [@media(max-width:_640px)]:[width:4.8rem] [@media(max-width:_640px)]:[height:4.8rem] [padding:1.3rem] [background:#f1ecff] [color:var(--purple)]" aria-hidden strokeWidth={1.8} />
-                <span><b>{v}</b><small>{l}</small></span>
-              </motion.li>
-            );
-          })}
-          <motion.li {...rise(0.8 + p.hero.stats.length * 0.1)} className="psz-fan__hipaa">
-            <img src={hipaa} alt="" className="psz-fan__ico [flex:none] [width:5.2rem] [height:5.2rem] [border-radius:50%] [@media(max-width:_640px)]:[width:4.8rem] [@media(max-width:_640px)]:[height:4.8rem] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7]" />
-            <span><b>HIPAA compliant</b><small>BAA with every client</small></span>
-          </motion.li>
+        <ul className="psz-fan__stats [list-style:none] [margin:0.8rem_0_0] [padding:0] [display:flex] [flex-wrap:wrap] [gap:2.4rem_4rem] [@media(max-width:_1099px)]:[gap:2.4rem] [@media(max-width:_640px)]:[display:grid] [@media(max-width:_640px)]:[grid-template-columns:repeat(3,_minmax(0,_auto))] [@media(max-width:_640px)]:[gap:1.6rem]" aria-label="Results">
+          {p.hero.stats.map(([v, l], i) => (
+            <motion.li key={l} {...rise(0.7 + i * 0.1)} className="psz-fan__stat [display:flex] [flex-direction:column] [gap:0.2rem]">
+              <b className="[font-weight:600] [font-size:4.03rem] [line-height:1] [letter-spacing:-0.09rem] [color:var(--ink)] [font-variant-numeric:tabular-nums] [white-space:nowrap] [@media(max-width:_1099px)]:[font-size:2.88rem] [@media(max-width:_640px)]:[font-size:24px]">{v}</b>
+              <span className="[font-size:max(1.53rem,14px)] [color:#4a4f63] [@media(max-width:_1099px)]:[font-size:16px] [@media(max-width:_1099px)]:[line-height:1.6] [@media(max-width:_640px)]:[font-size:14px] [@media(max-width:_640px)]:[line-height:1.4]">{l}</span>
+            </motion.li>
+          ))}
         </ul>
+        <motion.div className="[margin-top:1.6rem]" {...rise(0.9)}><HeroCapture source={`practice-size:${p.slug}`} /></motion.div>
+        <motion.div className="psz-fan__cert [margin-top:2.4rem]" {...rise(1)}>
+          <p className="[font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [margin-bottom:1.2rem]">Certified by</p>
+          <div className="[display:flex] [align-items:center] [gap:1.4rem]">
+            <span className="[display:grid] [place-items:center] [padding:0.9rem_1.62rem] [border:1px_solid_#ebe7f7] [border-radius:1.44rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)]"><img src={hipaa} alt="" className="[width:10.08rem] [height:5.58rem] [object-fit:contain]" /></span>
+            <span className="[display:flex] [flex-direction:column] [gap:0.2rem]"><b className="[font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)]">HIPAA compliant</b><small className="[font-size:max(1.3rem,13px)] [color:#6b6f7c]">BAA signed with every client</small></span>
+          </div>
+        </motion.div>
       </div>
 
       {/* Signature media for this practice size (components/PracticeSizeHeroes.tsx) */}
