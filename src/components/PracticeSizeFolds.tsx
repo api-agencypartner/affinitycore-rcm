@@ -27,6 +27,14 @@ const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)
 /* ------------------------------------------------------------------ */
 /* Built for + sourced figures                                         */
 /* ------------------------------------------------------------------ */
+/** Splits a label at the space nearest its middle, so every card reads as two even lines. */
+function halves(l: string): string[] {
+  const mid = l.length / 2;
+  let at = -1;
+  for (let i = 0; i < l.length; i++) if (l[i] === ' ' && (at < 0 || Math.abs(i - mid) < Math.abs(at - mid))) at = i;
+  return at < 0 ? [l] : [l.slice(0, at), l.slice(at + 1)];
+}
+
 /** Icon for an industry figure, picked from its label. */
 function factIcon(l: string): LucideIcon {
   if (/resubmitted/.test(l)) return RotateCcw;
@@ -58,7 +66,7 @@ export function PszFacts({ p }: { p: PracticeSize }) {
               <Ico className="[flex:none] [width:5.6rem] [height:5.6rem] [padding:1.4rem] [border-radius:1.6rem] [background:var(--grad)] [color:#fff] [box-shadow:0_0.8rem_2rem_rgba(106,65,249,.22)]" aria-hidden strokeWidth={1.8} />
               <span className="[display:flex] [flex-direction:column] [gap:0.8rem]">
                 <b className="[font-weight:500] [font-size:4.4rem] [line-height:1] [letter-spacing:-0.12rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{v}</b>
-                <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:#4a4f63]">{l}</span>
+                <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:#4a4f63]">{halves(l).map((h, k) => <span key={k} className="[display:block] [white-space:nowrap] [@media(max-width:_1399px)]:[display:inline] [@media(max-width:_1399px)]:[white-space:normal]">{k ? ' ' : ''}{h}</span>)}</span>
               </span>
             </motion.li>
           );
