@@ -54,6 +54,9 @@ export const PEOPLE = [person1, person2, person3, person4, person5, cutLarge, cu
 /** Image library for split and figure blocks: these keys, or any specialty slug (its hero photo). */
 const IMG: Record<string, string> = { reception, meeting, owner };
 const libImg = (k: string) => IMG[k] ?? (specialtyPhoto(k) as string | undefined) ?? reception;
+/** People used in the side CTA beside an article (the four that sit best in the tall card); picked per article by slug. */
+export const SIDE_PEOPLE = [0, 3, 5, 7];
+export const sidePersonFor = (slug: string) => SIDE_PEOPLE[personFor(slug) % SIDE_PEOPLE.length];
 /** A stable person index per article, so the side CTA differs from post to post. */
 export const personFor = (slug: string, offset = 0) => {
   let h = 0;

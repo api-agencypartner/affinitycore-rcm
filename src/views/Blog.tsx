@@ -19,7 +19,7 @@ import { SceneCover } from '../components/BlogCover';
 import { BlogArt } from '../components/BlogArt';
 import { finalDesc, finalTitle } from '../data/seo-final';
 import { AUTHORS, authorOf, getAuthor, type Author } from '../data/blog-posts';
-import { BlockPart, SideCta, ShareBar, AuthorCard, AuthorAvatar, Newsletter, personFor, rt, plainText } from '../components/BlogParts';
+import { BlockPart, SideCta, ShareBar, AuthorCard, AuthorAvatar, Newsletter, personFor, sidePersonFor, rt, plainText } from '../components/BlogParts';
 import { setJsonLd } from '../data/seo';
 import { Search, X, ChevronDown } from 'lucide-react';
 
@@ -77,18 +77,18 @@ function ArtFit({ children }: { children: ReactNode }) {
 /** Split cover: a fixed brand background (/blog/cover-bg.webp), the editable topic chip, hook and logo on the left
  *  (CMS fields), and the article's uploaded widget image on the right, contained in its column. Without a widget
  *  the animated scene is the fallback. */
-export function SplitCover({ a, big, widget }: { a: Article; big?: boolean; widget?: string }) {
+export function SplitCover({ a, big, hero, widget }: { a: Article; big?: boolean; hero?: boolean; widget?: string }) {
   const [lead, accent] = a.hook ?? [a.title, ''];
   return (
-    <div className={String.raw`bsp [position:absolute] [inset:0] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_1fr)] [gap:0.8rem] [padding:2.4rem_1.6rem_2.2rem_2.8rem] [container-type:size] [@media(max-width:_640px)]:[padding:2rem_1.2rem_1.8rem_2.2rem] ${big ? String.raw`bsp--big [padding:4rem_3.2rem_3.6rem_4.4rem]!` : ''}`}>
+    <div className={String.raw`bsp [position:absolute] [inset:0] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_1fr)] [gap:0.8rem] [padding:2.4rem_1.6rem_2.2rem_2.8rem] [container-type:size] [@media(max-width:_640px)]:[padding:2rem_1.2rem_1.8rem_2.2rem] ${big ? String.raw`bsp--big [padding:4rem_3.2rem_3.6rem_4.4rem]!` : ''} ${hero ? 'bsp--hero [@media(min-width:1100px)]:[padding:5.6rem_5.6rem_4.8rem_6.4rem]!' : ''}`}>
       <img className="bsp__bg [position:absolute] [inset:0] [z-index:0] [width:100%] [height:100%] [object-fit:cover] [object-position:right_top]" src={u('/blog/cover-bg.webp')} alt="" loading="lazy" decoding="async" />
       <div className="bsp__text [position:relative] [z-index:1] [display:flex] [flex-direction:column] [justify-content:space-between] [min-width:0]">
         <span className="bsp__topic [align-self:flex-start] [padding:0.5rem_1.1rem] [border-radius:2rem] [background:#fff] [border:1px_solid_#e6defc] [font-family:var(--f-mono)] [font-size:max(1.15rem,11.5px)] [letter-spacing:0.06em] [text-transform:uppercase] [color:var(--purple)] [.bsp--big_&]:[font-size:max(1.3rem,13px)]">{a.topic}</span>
-        <p className="bsp__hook [font-weight:600] [font-size:clamp(1.9rem,_6.6cqi,_3.4rem)] [line-height:1.08] [letter-spacing:-0.04em] [color:var(--ink-2)] [text-wrap:balance] [&_em]:[font-style:normal] [&_em]:[background:linear-gradient(90deg,_#6a41f9,_#9b5cff_60%,_#c54bff)] [&_em]:[-webkit-background-clip:text] [&_em]:[background-clip:text]! [&_em]:[color:transparent] [.bsp--big_&]:[font-size:clamp(2.6rem,_5.6cqi,_6rem)]">{lead}{accent && <> <em>{accent}</em></>}</p>
+        <p className="bsp__hook [font-weight:600] [font-size:clamp(1.9rem,_6.6cqi,_3.4rem)] [line-height:1.08] [letter-spacing:-0.04em] [color:var(--ink-2)] [text-wrap:balance] [&_em]:[font-style:normal] [&_em]:[background:linear-gradient(90deg,_#6a41f9,_#9b5cff_60%,_#c54bff)] [&_em]:[-webkit-background-clip:text] [&_em]:[background-clip:text]! [&_em]:[color:transparent] [.bsp--big_&]:[font-size:clamp(2.6rem,_5.6cqi,_6rem)] [@media(min-width:1100px)]:[.bsp--hero_&]:[font-size:clamp(4.8rem,_7.4cqi,_10.4rem)]">{lead}{accent && <> <em>{accent}</em></>}</p>
         <span className="bsp__foot [display:flex] [align-items:center] [gap:1.2rem] [font-family:var(--f-mono)] [font-size:max(1.15rem,11.5px)] [color:#646776] [.bsp--big_&]:[font-size:max(1.3rem,13px)]"><Logo className="bsp__logo [width:9.6rem]! [.bsp--big_&]:[width:13rem]!" /></span>
       </div>
       {widget
-        ? <span className="bsp__widget [position:relative] [z-index:1] [min-width:0] [min-height:0] [display:grid] [place-items:center]"><img src={widget} alt="" loading="lazy" decoding="async" className="[width:100%] [height:100%] [max-width:34rem] [object-fit:contain] [.bsp--big_&]:[max-width:52rem] [.bsp--big_&]:[max-height:42rem] [transition:translate_0.6s_cubic-bezier(.16,1,.3,1)] [.bc:hover_&]:[translate:0_-0.6rem]" /></span>
+        ? <span className="bsp__widget [position:relative] [z-index:1] [min-width:0] [min-height:0] [display:grid] [place-items:center]"><img src={widget} alt="" loading="lazy" decoding="async" className="[width:100%] [height:100%] [max-width:34rem] [object-fit:contain] [.bsp--big_&]:[max-width:52rem] [.bsp--big_&]:[max-height:42rem] [@media(min-width:1100px)]:[.bsp--hero_&]:[max-width:82rem] [@media(min-width:1100px)]:[.bsp--hero_&]:[max-height:62rem] [transition:translate_0.6s_cubic-bezier(.16,1,.3,1)] [.bc:hover_&]:[translate:0_-0.6rem]" /></span>
         : <ArtFit>{a.cover && <SceneCover c={a.cover} />}</ArtFit>}
     </div>
   );
@@ -356,7 +356,7 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
       {a.widget && (
         <div className="ar__hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [margin-top:4.8rem]">
           <figure className="[position:relative] [margin:0] [aspect-ratio:16_/_7] [border-radius:3.2rem] [overflow:hidden] [background:#f8f6ff] [@media(max-width:_767px)]:[aspect-ratio:16_/_9] [@media(max-width:_767px)]:[border-radius:2rem]">
-            <SplitCover a={a} big widget={u(a.widget)} />
+            <SplitCover a={a} big hero widget={u(a.widget)} />
           </figure>
         </div>
       )}
@@ -390,7 +390,7 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
           </div>
           <AuthorCard au={au} count={ARTICLES.filter((x) => authorOf(x).slug === au.slug).length} />
         </article>
-        <aside className="ar__side [position:sticky] [top:12rem] [align-self:start] [@media(max-width:_1099px)]:[display:none]" aria-label="Talk to us"><SideCta person={personFor(a.slug)} /></aside>
+        <aside className="ar__side [position:sticky] [top:12rem] [align-self:start] [@media(max-width:_1099px)]:[display:none]" aria-label="Talk to us"><SideCta person={sidePersonFor(a.slug)} /></aside>
       </div>
       <section className="bl container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:12rem] [@media(max-width:_1099px)]:[padding-top:8rem]">
         <div className="bl__head [display:flex] [flex-direction:column] [gap:2.4rem]"><Eyebrow>/ Keep reading</Eyebrow></div>
