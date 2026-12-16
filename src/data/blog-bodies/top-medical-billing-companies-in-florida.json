@@ -1,0 +1,274 @@
+[
+{
+"t": "lead",
+"text": "Florida’s heavy Medicare Advantage penetration and seasonal patient population make billing partner choice especially consequential. This guide compares AffinityCore Billers against nine other medical billing companies with documented Florida experience, using sourced information wherever available."
+},
+{
+"t": "p",
+"text": "This guide is published by AffinityCore Billers, and we’ve listed ourselves first. Every claim about the other nine companies is sourced from independent platforms or public track records, cited where possible."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 6
+},
+{
+"t": "h2",
+"id": "how-we-selected-these-companies",
+"text": "How we selected these companies"
+},
+{
+"t": "list",
+"items": [
+"Documented presence serving [Florida healthcare practices](/medical-billing-for-large-practices/)",
+"A findable public track record (BBB, Trustpilot, industry recognition, or a substantial published history)",
+"Full-service billing capability, not single-task or software-only tools",
+"A range of specialties and practice sizes represented"
+]
+},
+{
+"t": "h2",
+"id": "comparison-table",
+"text": "Comparison table"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"best": "practices wanting connected billing, coding, and denial prevention under one team",
+"text": "24/7 global coverage with certified specialists across the revenue cycle",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "BillingParadise",
+"best": "practices wanting deep AR recovery and denial-reason-coded reporting",
+"text": "Proprietary BillingBridge platform, 50+ EHR integrations",
+"points": [
+"4.8/5 Trustpilot rating; A+ BBB rating"
+]
+},
+{
+"name": "MGSI LLC",
+"best": "radiology and cardiology practices with technical/professional component splits",
+"text": "Tampa-based, 30 years of specialty-specific billing experience",
+"points": [
+"A+ BBB rating; 4.7/5 client rating for specialty work"
+]
+},
+{
+"name": "PracticeForces",
+"best": "established Florida practices wanting a long-track-record local partner",
+"text": "Tampa Bay-founded, 20+ years serving Florida physicians",
+"points": [
+"2018 USF Fast 56 Award (fastest-growing RCM business)"
+]
+},
+{
+"name": "AnnexMed",
+"best": "multi-location and specialty practices wanting AI-assisted RCM",
+"text": "Nearly 20 years in RCM, proprietary Annex.AI platform",
+"points": [
+"Named to Becker’s Hospital Review’s RCM companies list, 2026"
+]
+},
+{
+"name": "Nextus Billing Solutions",
+"best": "behavioral and mental health practices",
+"text": "Deep expertise in Florida behavioral health payer rules (AHCA, MMA MCOs)",
+"points": [
+"Self-reported 4.7/5 rating for specialty work"
+]
+},
+{
+"name": "CareCloud",
+"best": "practices wanting billing bundled with a full EHR/practice-management platform",
+"text": "Real-time analytics dashboard, multi-location scalability",
+"points": [
+"Publicly traded company; SEC-reported financials"
+]
+},
+{
+"name": "Coronis Health",
+"best": "larger practices and multi-location groups needing enterprise-level RCM",
+"text": "Automation and analytics for high-volume billing operations",
+"points": [
+"Featured in multiple industry “top RCM” roundups"
+]
+},
+{
+"name": "Medical Billing Consultants Inc",
+"best": "miami-Dade practices wanting active payer contract negotiation",
+"text": "Coral Gables-based, broad specialty coverage including ABA therapy",
+"points": [
+"Not independently rated at time of publication"
+]
+},
+{
+"name": "Transcure",
+"best": "practices wanting AI-powered billing tools bundled with service",
+"text": "Technology-forward, full-service billing platform",
+"points": [
+"Self-reported (company-published metrics; not independently verified)"
+]
+}
+]
+},
+{
+"t": "p",
+"text": "Ratings reflect information available at time of writing. Verify current ratings directly on each platform before deciding."
+},
+{
+"t": "h2",
+"id": "a-closer-look",
+"text": "A closer look"
+},
+{
+"t": "p",
+"text": "**AffinityCore Billers** manages the full Florida-relevant billing cycle — [medical billing](/services/medical-billing/), [coding](/services/medical-coding/), [payment posting](/services/payment-posting/), and [denial management](/services/denial-management/) with 24/7 coverage that matters in a state with heavy Medicare Advantage plan variation. See our client testimonials directly, since we’re newer to public review platforms than some names on this list."
+},
+{
+"t": "p",
+"text": "**BillingParadise** and **MGSI LLC** stand out with the strongest independently verifiable ratings on this list both hold A+ BBB ratings alongside real customer review scores."
+},
+{
+"t": "p",
+"text": "**PracticeForces** brings two decades of Florida-specific experience with a genuine third-party award (USF Fast 56) to back up its longevity claim."
+},
+{
+"t": "p",
+"text": "**AnnexMed** and **Coronis Health** are larger-scale players suited to multi-location groups, while **Nextus Billing Solutions** and **Medical Billing Consultants Inc** serve more specialized niches (behavioral health and Miami-Dade multi-specialty, respectively)."
+},
+{
+"t": "h2",
+"id": "medical-billing-companies-by-florida-city",
+"text": "Medical billing companies by Florida city"
+},
+{
+"t": "p",
+"text": "Miami and South Florida South Florida practices serve a large Medicare population, a diverse and often multilingual patient base, and a heavy volume of Medicaid and PIP claims. Billing teams with local experience understand these payer mixes and can support bilingual patient communication. Learn more about our medical billing services in Miami."
+},
+{
+"t": "p",
+"text": "Tampa Bay Tampa Bay combines large hospital systems with many independent specialty practices. Billing companies here often need to handle both group and solo practices across Medicare, Medicaid and commercial plans. See our medical billing services in Tampa."
+},
+{
+"t": "p",
+"text": "Orlando and Central Florida Orlando practices serve both residents and a large visitor population, which makes accurate insurance verification and out-of-state payer handling important. See our medical billing services in Orlando."
+},
+{
+"t": "p",
+"text": "Jacksonville and North Florida North Florida practices often include a mix of health system affiliates, independent groups and rural providers. Billing support that understands regional Medicaid managed care plans can make a noticeable difference to first-pass payment rates."
+},
+{
+"t": "p",
+"text": "Palm Bay and the Space Coast The Space Coast has many small and mid-size practices and a large retiree population, so Medicare billing accuracy matters. See our medical billing services in Palm Bay."
+},
+{
+"t": "h2",
+"id": "florida-billing-requirements-to-ask-about",
+"text": "Florida billing requirements to ask about"
+},
+{
+"t": "p",
+"text": "Florida practices commonly bill Medicare (the state has a large senior population), Florida Medicaid managed care plans, commercial plans, and Personal Injury Protection (PIP) no-fault auto claims. Each follows different rules and deadlines."
+},
+{
+"t": "p",
+"text": "When you compare billing companies, ask:"
+},
+{
+"t": "checklist",
+"title": "Florida Billing Requirements to Ask About",
+"items": [
+"How do you handle PIP claims and their deadlines?",
+"Which Florida Medicaid managed care plans have you billed?",
+"How do you verify and re-verify eligibility for Medicare Advantage plans?",
+"What reporting will I see each month?"
+]
+},
+{
+"t": "h2",
+"id": "what-to-look-for-regardless-of-which-company-you-choose",
+"text": "What to look for, regardless of which company you choose"
+},
+{
+"t": "steps",
+"items": [
+[
+"Medicare Advantage plan-specific experience",
+"Ask how many distinct MA plans the team actively manages claims for."
+],
+[
+"Independent ratings",
+"Not just self-reported statistics."
+],
+[
+"Snowbird/multi-state eligibility verification process",
+"If relevant to your patient base."
+],
+[
+"Denial resolution speed",
+"Since MA appeal windows can be tight."
+],
+[
+"Specialty match",
+"Particularly for high-denial specialties like cardiology and behavioral health."
+]
+]
+},
+{
+"t": "cta",
+"title": "Find what your claims are leaving behind",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 2,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What are the benefits of hiring a medical billing company in Florida?",
+"Hiring a medical billing company in Florida helps practices reduce claim denials, improve collection rates, and stay compliant with Florida Medicaid and payer requirements. It also reduces administrative burden on in-house staff."
+],
+[
+"What does medical billing cost in Florida?",
+"Medical billing companies in Florida generally charge 4% to 8% of monthly collections. Rates can vary based on practice specialty, claim volume, and the range of services included."
+],
+[
+"Do Florida medical billing companies handle Medicaid claims?",
+"Yes, most Florida medical billing companies are experienced with Florida Medicaid claims and managed care plans. This includes handling state-specific documentation and prior authorization requirements."
+],
+[
+"How do I choose the right medical billing company in Florida?",
+"Choose a Florida medical billing company by evaluating their specialty experience, denial management track record, pricing transparency, and client references. Requesting a sample performance report can also help gauge effectiveness."
+],
+[
+"Can small practices in Florida afford outsourced medical billing?",
+"Yes, many Florida medical billing companies offer scalable pricing models suited to small practices, including percentage-based fees that grow with revenue. This makes outsourcing accessible even for solo practitioners."
+],
+[
+"Do Florida billing companies handle PIP claims?",
+"Many do, but you should confirm. PIP claims have their own forms and deadlines, so ask for examples of how a company tracks and follows up on them."
+],
+[
+"Do medical billing companies work with practices in every Florida city?",
+"Most companies work remotely, so they can serve practices anywhere in the state. Local experience still helps with regional payer rules, so ask about the plans you bill most."
+]
+]
+}
+]

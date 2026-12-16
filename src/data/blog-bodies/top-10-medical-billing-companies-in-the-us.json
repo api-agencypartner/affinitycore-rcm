@@ -1,0 +1,167 @@
+[
+{
+"t": "lead",
+"text": "The U.S. medical billing outsourcing market is on track to more than double from roughly $7 billion in 2025 to nearly $18 billion by 2033 and the reason is simple. Payers are now using AI to scrutinize and deny claims faster than most in-house teams can keep up. In 2026, the difference between a healthy practice and one quietly bleeding revenue often comes down to one decision: which billing partner you trust with your revenue cycle."
+},
+{
+"t": "p",
+"text": "To help you choose with confidence, we evaluated dozens of providers on the factors that actually move money: clean claim rate, first-pass resolution, denial recovery, transparency of reporting, specialty depth, compliance posture, and how well each team communicates. Here are the top 10 medical billing companies in the U.S. for 2026."
+},
+{
+"t": "h2",
+"id": "how-we-ranked-them",
+"text": "How we ranked them"
+},
+{
+"t": "p",
+"text": "We weighed five things above everything else:"
+},
+{
+"t": "steps",
+"items": [
+[
+"Accuracy",
+"Clean claims submitted right the first time."
+],
+[
+"Denial performance",
+"How aggressively and successfully denials are appealed and prevented."
+],
+[
+"Transparency",
+"Real-time reporting and clear, jargon-free communication."
+],
+[
+"Scope",
+"Whether the company handles the entire cycle or just fragments of it."
+],
+[
+"Compliance",
+"HIPAA discipline and data security as a baseline, not an afterthought."
+]
+]
+},
+{
+"t": "cta",
+"title": "Find what your claims are leaving behind",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 5
+},
+{
+"t": "h2",
+"id": "ranked",
+"text": "The top 10, ranked"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers earns the top spot because it treats billing as a growth engine, not a back-office chore. Rather than bolting together disconnected tasks, AffinityCore Billers runs a precision-driven workflow that carries a claim cleanly from documentation all the way to collected payment and its team behaves like an extension of yours, not a faceless ticket queue. What sets AffinityCore Billers apart is the breadth and tight integration of its services.",
+"best": "full-cycle revenue growth",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "CureMD",
+"text": "CureMD is a long-established, New York–based company best known for integrating billing directly with its own EHR and practice management platform. That tight software-plus-services model appeals to practices that want everything under one technology roof, though it works best for groups already committed to the CureMD ecosystem.",
+"best": "multi-specialty practices that want billing bundled with an integrated EHR"
+},
+{
+"name": "Athenahealth",
+"text": "Athenahealth, built around the cloud-based athenaOne platform, is a recognized enterprise name strong with large groups and hospitals. Its network intelligence and automated eligibility checks are genuine strengths. The trade-offs to weigh are per-provider pricing that can be steep for smaller offices and a support model that leans on ticketing rather than dedicated managers.",
+"best": "large organizations and hospital-affiliated groups with high claim volumes"
+},
+{
+"name": "R1 RCM",
+"text": "R1 RCM operates at true enterprise scale, with denial-prevention analytics and automated appeal workflows engineered for hospital systems and large physician networks. Its infrastructure is calibrated to institutional claim types, so independent and subspecialty practices should confirm how well its model fits niche coding requirements.",
+"best": "hospitals and large health systems with high-volume, institutional billing"
+},
+{
+"name": "MediBillMD",
+"text": "MediBillMD markets comprehensive RCM across a wide range of specialties and is a frequent name on national and city-level “best of” lists. It positions itself around affordability and full-suite coverage including credentialing, AR recovery, and denial management.",
+"best": "small to mid-sized practices wanting broad specialty coverage at a competitive price"
+},
+{
+"name": "Transcure",
+"text": "Transcure leans heavily into AI-assisted workflows backed by a large team of certified billers and coders. Its pitch centers on automating repetitive steps to cut errors and accelerate processing, with reporting dashboards that surface claim-level data.",
+"best": "practices comfortable with automation-forward billing and detailed analytics"
+},
+{
+"name": "AdvancedMD",
+"text": "AdvancedMD pairs all-in-one practice management software with billing support, including claim processing, payment tracking, and compliance tooling. It’s a familiar choice for independent practices that want software and services from the same vendor.",
+"best": "independent and small-group practices seeking a unified software-and-billing suite"
+},
+{
+"name": "CareCloud",
+"text": "CareCloud delivers cloud-based billing alongside operational and practice management tools, aimed at providers looking to modernize and scale their revenue operations on a single platform.",
+"best": "practices prioritizing a modern, cloud-first operational platform"
+},
+{
+"name": "Coronis Health",
+"text": "Coronis Health offers enterprise RCM with denial resolution and appeal management, frequently serving health-system-affiliated groups. Practices evaluating it for standalone work should confirm dedicated team allocation rather than shared resources.",
+"best": "larger groups and health-system affiliates needing enterprise RCM depth"
+},
+{
+"name": "GeBBS Healthcare Solutions",
+"text": "GeBBS provides enterprise-scale, analytics-driven RCM built for high-volume operations. Its strength is data infrastructure that helps large organizations identify systemic revenue issues; its scale is most valuable for bigger providers.",
+"best": "large healthcare organizations with complex, high-volume billing"
+}
+]
+},
+{
+"t": "h2",
+"id": "why-affinitycore-billers-comes-out-on-top",
+"text": "Why AffinityCore Billers comes out on top"
+},
+{
+"t": "p",
+"text": "Most companies on this list are excellent at something enterprise scale, software integration, or automation. AffinityCore Billers’ edge is that it combines full-cycle depth with the personal accountability that bigger vendors lose at scale. You get certified expertise across coding, billing, denials, AR, and credentialing, transparent real-time reporting, and a team that treats your revenue like its own. For practices that want measurable financial improvement without juggling multiple vendors, AffinityCore Billers is the clearest choice for 2026."
+},
+{
+"t": "calc",
+"kind": "cost",
+"title": "What would billing cost you?",
+"lead": "Compare an in-house biller with outsourcing at your monthly collections."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"How much do medical billing companies charge in 2026?",
+"Most billing partners charge a percentage of net collections, typically in the 4%–8% range, though flat per-claim and hourly models also exist. Be cautious of fees well under 4% they often signal corners being cut on denial management, which costs you more in lost revenue than you save in fees."
+],
+[
+"Is outsourcing medical billing cheaper than an in-house team?",
+"For most practices, yes. Outsourcing eliminates overhead for salaries, training, software licenses, and turnover, while typically improving collection rates. The savings come from both lower operating cost and higher net revenue."
+],
+[
+"How quickly will I see results after switching billing companies?",
+"Most practices see measurable improvement — faster claim processing, fewer denials, better collections — within 60 to 90 days of implementation."
+],
+[
+"What should I verify before hiring a billing company?",
+"Confirm HIPAA compliance and data-security protocols, ask for clean claim and first-pass rates, request references in your specialty, and clarify whether you’ll have a dedicated account manager or a ticket queue."
+],
+[
+"Does AffinityCore Billers handle my specialty?",
+"AffinityCore Billers supports a wide range of specialties and tailors coding and reimbursement workflows to each one. You can review its full specialty coverage or request a custom assessment."
+],
+[
+"Can I keep my current EHR?",
+"Yes. A capable billing partner connects to your existing system rather than forcing a switch. AffinityCore Billers works within your current workflow so onboarding stays smooth."
+]
+]
+}
+]

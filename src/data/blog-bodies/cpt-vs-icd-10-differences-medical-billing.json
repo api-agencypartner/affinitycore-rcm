@@ -1,0 +1,494 @@
+[
+{
+"t": "lead",
+"text": "The difference between cpt vs icd codes is the difference between what was done and why it was done, and both must appear on every insurance claim. CPT codes describe procedures; ICD-10 codes describe diagnoses. A mismatch between the two is the most common cause of medical necessity denials, driving up to 42% of all coding-related claim rejections (MGMA, 2026). With over 11,000 CPT codes and over 68,000 ICD-10 diagnosis codes in active use (AMA; CDC), coding accuracy is not optional, it is the foundation of your entire revenue cycle."
+},
+{
+"t": "p",
+"text": "CPT codes describe the service a provider performed. ICD-10 codes describe the diagnosis or reason for that service. A claim needs both, and the diagnosis must support the service billed."
+},
+{
+"t": "table",
+"head": [
+"",
+"CPT",
+"ICD-10-CM",
+"HCPCS Level II"
+],
+"rows": [
+[
+"Describes",
+"Procedures and services",
+"Diagnoses and conditions",
+"Supplies, drugs and some non-physician services"
+],
+[
+"Maintained by",
+"American Medical Association",
+"CDC and CMS",
+"CMS"
+],
+[
+"Format",
+"5 digits (some with letters)",
+"Letter followed by digits",
+"Letter followed by 4 digits"
+],
+[
+"Answers the question",
+"What was done?",
+"Why was it done?",
+"What item or service was provided that CPT does not cover?"
+]
+]
+},
+{
+"t": "cta",
+"title": "Stop losing revenue",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 4
+},
+{
+"t": "h2",
+"id": "cpt-vs-icd-10-what-is-the-core-difference",
+"text": "CPT vs ICD-10: what is the core difference?"
+},
+{
+"t": "p",
+"text": "Understanding cpt vs icd codes starts with one simple distinction:"
+},
+{
+"t": "cols",
+"items": [
+[
+"CPT codes answer",
+"What did the provider do?"
+],
+[
+"ICD-10 codes answer",
+"Why did the patient need it?"
+]
+]
+},
+{
+"t": "p",
+"text": "CPT vs ICD-10 codes are both required on every insurance claim, but they serve entirely different functions. A claim without a CPT code has no billable service. A claim without an ICD-10 code has no documented reason for that service. Neither alone is sufficient for reimbursement."
+},
+{
+"t": "p",
+"text": "Payers run automated crosswalk checks that verify the diagnosis code (ICD-10) logically supports the procedure code (CPT). When the pairing makes clinical sense, a knee replacement (CPT 27447) linked to osteoarthritis (ICD-10 M17.11), the claim processes cleanly. When it doesn’t, that same procedure linked to a headache diagnosis, the claim is denied automatically for lack of medical necessity before a human reviewer ever sees it."
+},
+{
+"t": "p",
+"text": "That mismatch between diagnosis codes vs procedure codes is the most common single cause of coding-related denials across all payer types."
+},
+{
+"t": "h2",
+"id": "what-does-cpt-stand-for-and-what-is-a-cpt-in-the-medical-fie",
+"text": "What does CPT stand for, and what is a CPT in the medical field?"
+},
+{
+"t": "p",
+"text": "CPT stands for Current Procedural Terminology, a standardized code set created and maintained by the American Medical Association (AMA) since 1966. It has become the universal language for describing medical services across the U.S. healthcare system."
+},
+{
+"t": "p",
+"text": "In the medical field, a CPT code is a five-digit numeric identifier assigned to every medical, surgical, and diagnostic service a provider can perform, from a routine office visit to a complex surgical procedure. In [medical billing](/services/medical-billing/) specifically, it is the primary identifier that tells an insurance payer what service was rendered, determining which coverage rules, fee schedule rates, and medical necessity criteria apply to the claim."
+},
+{
+"t": "p",
+"text": "Beyond billing, CPT codes are used for healthcare research, quality reporting, value-based care measurement, and compliance auditing. The AMA describes them as the backbone of health data interoperability in the U.S., enabling payers, researchers, and regulators to analyze clinical activity across millions of encounters without interpreting free-text notes."
+},
+{
+"t": "p",
+"text": "When a claim is denied for a CPT code issue, it typically means one of three things: the code selected didn’t match the documentation, it conflicted with the paired ICD-10 diagnosis code, or the payer’s coverage criteria weren’t met. All three are correctable, but all three are far easier to prevent than to fix after the fact."
+},
+{
+"t": "p",
+"text": "The difference between ICD and CPT codes ultimately comes down to two different questions on the same claim: what was done (CPT) and why it was needed (ICD-10). Both must be present, accurate, and logically consistent for a claim to pay."
+},
+{
+"t": "h2",
+"id": "what-are-icd-10-codes-and-who-maintains-them",
+"text": "What are ICD-10 codes and who maintains them?"
+},
+{
+"t": "p",
+"text": "ICD-10 stands for International Classification of Diseases, 10th Revision. The U.S. version, ICD-10-CM (Clinical Modification), is maintained by the CDC’s National Center for Health Statistics (NCHS) and CMS. ICD-10-CM codes are alphanumeric, ranging from 3 to 7 characters, and describe diagnoses, symptoms, conditions, and reasons for patient encounters (CMS)."
+},
+{
+"t": "p",
+"text": "Where cpt codes vs icd codes differ structurally: ICD-10-CM contains over 68,000 diagnosis codes at varying levels of specificity (CDC). This specificity is deliberate, payers use ICD-10 codes to determine whether a given procedure was medically necessary for a given condition. The more specific the diagnosis code, the stronger the medical necessity documentation."
+},
+{
+"t": "p",
+"text": "ICD-10-CM codes are updated annually every October 1 by CMS and CDC, a different update cycle from CPT codes, which update every January 1 (AMA). Practices must track both update calendars to maintain coding compliance across their entire charge master and billing workflow."
+},
+{
+"t": "cta",
+"title": "CPT or ICD-10?",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 0,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "diagnosis-codes-vs-procedure-codes-how-do-they-work-together",
+"text": "Diagnosis codes vs procedure codes: how do they work together?"
+},
+{
+"t": "p",
+"text": "Understanding diagnosis codes vs procedure codes in practice means understanding the claim structure that governs every reimbursement decision."
+},
+{
+"t": "p",
+"text": "Every insurance claim contains:"
+},
+{
+"t": "list",
+"items": [
+"One or more CPT codes (procedure codes) describing what was done",
+"One or more ICD-10-CM codes (diagnosis codes) explaining why it was done",
+"A logical, payer-validated link between the two"
+]
+},
+{
+"t": "p",
+"text": "The pairing of diagnosis codes vs procedure codes is not optional or administrative, it is the core mechanism by which payers determine medical necessity. When a patient presents with a diagnosis and a provider performs a procedure, the claim must demonstrate that the procedure was the clinically appropriate response to that diagnosis."
+},
+{
+"t": "p",
+"text": "Here is how the pairing works in practice:"
+},
+{
+"t": "table",
+"head": [
+"Scenario",
+"CPT Code",
+"ICD-10 Code",
+"Outcome"
+],
+"rows": [
+[
+"Office visit, Type 2 diabetes follow-up",
+"99214",
+"E11.9",
+"Paid; appropriate pairing"
+],
+[
+"Office visit, general wellness exam only",
+"99214",
+"Z00.00",
+"Denied; no acute diagnosis"
+],
+[
+"Knee MRI, knee osteoarthritis",
+"73721",
+"M17.11",
+"Paid; medical necessity supported"
+],
+[
+"Knee MRI, routine annual wellness",
+"73721",
+"Z00.00",
+"Denied; no imaging indication"
+],
+[
+"Physical therapy evaluation",
+"97161",
+"M54.5",
+"Paid; diagnosis supports PT"
+],
+[
+"Physical therapy, no linked diagnosis",
+"97161",
+"Z00.00",
+"Denied; medical necessity absent"
+]
+]
+},
+{
+"t": "p",
+"text": "The table illustrates why cpt vs icd 10 codes accuracy is inseparable from denial prevention. It also explains why [medical coding outsourcing](/services/medical-billing/) to specialty-certified coders consistently produces higher clean claim rates than in-house generalist billing, the expertise to match the right diagnosis codes vs procedure codes is clinical, not just administrative."
+},
+{
+"t": "h2",
+"id": "cpt-and-icd-10-together-a-claim-example",
+"text": "CPT and ICD-10 together: A claim example"
+},
+{
+"t": "p",
+"text": "A patient with strep throat has an established-patient office visit."
+},
+{
+"t": "cols",
+"items": [
+[
+"ICD-10 diagnosis",
+"J02.0, streptococcal pharyngitis (why the patient came in)"
+],
+[
+"CPT service",
+"99213, established patient office visit with low medical decision making (what the provider did)"
+]
+]
+},
+{
+"t": "p",
+"text": "The payer checks that J02.0 supports the level of visit billed. If the diagnosis did not justify the service, the claim could be denied for medical necessity. That link between the two code sets is what billers mean by “the diagnosis must support the procedure.”"
+},
+{
+"t": "h2",
+"id": "what-is-cpt-4-coding-and-how-does-it-differ-from-standard-cp",
+"text": "What is CPT-4 coding and how does it differ from standard CPT?"
+},
+{
+"t": "p",
+"text": "CPT-4 refers to the fourth edition of the Current Procedural Terminology code set, which became the dominant U.S. billing standard and is formally referenced as Level I of the HCPCS code set by CMS. In current practice, CPT-4 and CPT are the same thing, “CPT-4” is legacy terminology that persists in older payer contracts, EHR configuration menus, and CMS regulatory documents, but it describes the exact same AMA-maintained five-digit procedure codes used today."
+},
+{
+"t": "p",
+"text": "Practices reviewing older payer contracts or configuring legacy billing systems that reference “CPT-4” can treat the terms as interchangeable. The codes themselves are current, annually updated, and identical to the CPT set in active use."
+},
+{
+"t": "h2",
+"id": "icd-10-codes-for-physical-therapy-treatment-a-practical-exam",
+"text": "ICD-10 codes for physical therapy treatment: A practical example"
+},
+{
+"t": "p",
+"text": "Physical therapy is one of the specialties where icd 10 codes for physical therapy treatment accuracy has the most direct impact on reimbursement, because PT services are among the most scrutinized by Medicare Advantage and commercial payers for medical necessity."
+},
+{
+"t": "p",
+"text": "Common icd 10 codes for physical therapy treatment in 2026 include:"
+},
+{
+"t": "codes",
+"items": [
+{
+"code": "M54.5",
+"label": "Low back pain",
+"note": "Lumbar stabilization, therapeutic exercise"
+},
+{
+"code": "M79.3",
+"label": "Panniculitis (soft tissue disorder)",
+"note": "Manual therapy, modalities"
+},
+{
+"code": "M25.511",
+"label": "Pain in right shoulder",
+"note": "Shoulder strengthening, ROM programs"
+},
+{
+"code": "M47.816",
+"label": "Spondylosis, lumbar region",
+"note": "Core stabilization protocols"
+},
+{
+"code": "S83.006A",
+"label": "Unspecified tear of lateral meniscus, right knee",
+"note": "Post-surgical PT, ACL protocols"
+},
+{
+"code": "G35",
+"label": "Multiple sclerosis",
+"note": "Neurological PT, balance training"
+},
+{
+"code": "Z96.641",
+"label": "Presence of right artificial knee joint",
+"note": "Total knee replacement rehabilitation"
+}
+]
+},
+{
+"t": "p",
+"text": "For PT practices, accurate icd 10 codes for physical therapy treatment must be linked to specific functional limitation documentation in the clinical note, not just a diagnosis label. Medicare’s functional limitation reporting requirements mean that a vague or unspecified ICD-10 code (e.g., M79.3 when a more specific musculoskeletal code applies) can trigger a medical necessity denial even when the treatment itself was entirely appropriate."
+},
+{
+"t": "p",
+"text": "This is where healthcare coding services with physical therapy specialization make a measurable difference: a coder who understands both the PT CPT code set (97161–97799) and the correct icd 10 codes for physical therapy treatment will consistently produce cleaner claims than a generalist billing team working across multiple specialties."
+},
+{
+"t": "h2",
+"id": "what-are-the-most-common-cpt-vs-icd-10-coding-errors-and-wha",
+"text": "What are the most common CPT vs ICD-10 coding errors, and what do they cost?"
+},
+{
+"t": "p",
+"text": "The most damaging cpt vs icd errors fall into five categories, each with a direct financial consequence and a specific correction:"
+},
+{
+"t": "h3",
+"text": "1. CPT-ICD-10 mismatch (medical necessity denial)"
+},
+{
+"t": "p",
+"text": "The diagnosis code does not support the procedure code. This is the single most [common coding denial](https://affinitycore.co/denials-in-medical-billing/) reason. Payers run automated crosswalk check, an illogical pairing generates an automatic denial before a human reviewer ever sees the claim. Correction: implement diagnosis-procedure crosswalk validation in your billing software before submission."
+},
+{
+"t": "h3",
+"text": "2. using unspecified ICD-10 codes"
+},
+{
+"t": "p",
+"text": "Submitting a nonspecific code when a more specific code is available triggers payer audit flags and denials. ICD-10 alone contains over 68,000 codes for a reason, specificity is expected. Correction: train providers on the documentation specificity required to support detailed ICD-10 coding."
+},
+{
+"t": "h3",
+"text": "3. missing or incorrect CPT modifiers"
+},
+{
+"t": "p",
+"text": "Modifiers like -25, -59, -LT, -RT, and -26 are not administrative details, they are required signals that tell the payer how to apply bundling rules, bilateral procedure logic, and professional/technical component splits. Missing a modifier generates an NCCI bundling denial. Using the wrong one generates a compliance flag. Correction: modifier checklists by CPT code family, reviewed quarterly as NCCI edits update."
+},
+{
+"t": "h3",
+"text": "4. using deleted or revised codes"
+},
+{
+"t": "p",
+"text": "The AMA released 288 new CPT codes and 84 deletions for 2026, effective January 1 (AMA, 2026). ICD-10-CM updates go live every October 1 (CMS/CDC). Practices that do not update their charge masters on both schedules submit invalid codes from day one of each new period, generating systematic denials that compound across the entire claims queue. Correction: partner with [medical coding services](/services/medical-coding/) that implement code set updates automatically before the effective date."
+},
+{
+"t": "h3",
+"text": "5. upcoding and downcoding"
+},
+{
+"t": "p",
+"text": "Upcoding (billing a higher-complexity CPT code than documentation supports) creates recoupment and False Claims Act exposure. Downcoding (billing lower than documented) is silent revenue loss. Regular coding audits are the only reliable tool for catching documentation-code level misalignment before it either accumulates into an audit trigger or compounds as permanent underpayment."
+},
+{
+"t": "h2",
+"id": "how-do-2026-code-updates-affect-medical-billing",
+"text": "How do 2026 code updates affect medical billing?"
+},
+{
+"t": "p",
+"text": "The cpt vs icd 10 codes landscape shifts every year, and 2026 is a particularly significant update cycle for both code sets."
+},
+{
+"t": "h3",
+"text": "CPT 2026 changes"
+},
+{
+"t": "list",
+"items": [
+"288 new codes, 84 deletions, 46 revisions, 418 total changes",
+"Major additions in remote patient monitoring, AI-assisted diagnostics, lower extremity revascularization, and electrophysiology",
+"New Category III codes for emerging technologies representing over 27% of new additions"
+]
+},
+{
+"t": "h3",
+"text": "ICD-10-CM 2026 changes"
+},
+{
+"t": "list",
+"items": [
+"New specificity requirements for musculoskeletal, [cardiovascular](/specialties/cardiology/), and behavioral health diagnoses",
+"Expanded laterality coding requirements for orthopedic and vascular procedures",
+"Updated sequencing rules for complex multi-diagnosis encounters"
+]
+},
+{
+"t": "p",
+"text": "For practices managing both update schedules, coding compliance requires a systematic process: charge master updates, coder training, payer crosswalk validation, and periodic coding audits to catch any drift before it generates a denial wave. This is the core value of medical coding outsourcing, your billing partner absorbs the update management burden entirely, ensuring your claims are always current without internal training overhead."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-medical-coding-services-prevent-cos",
+"text": "How AffinityCore Billers’ medical coding services prevent costly errors?"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers‘s services are built around a single principle: every CPT code and ICD-10 code submitted must be accurate, specific, and defensible, because the financial and compliance consequences of getting it wrong are too significant to leave to chance."
+},
+{
+"t": "list",
+"items": [
+"**Specialty-Certified Medical Coding Services:** AffinityCore Billers’ healthcare coding services team holds CPC and CCS certifications and is organized by clinical specialty. Specialty depth means accurate cpt vs icd 10 codes pairing, correct modifier application, and ICD-10 specificity at the 7th character level, the coding quality that produces clean claim rates above 95% and eliminates the most common cpt codes vs icd codes mismatch denials.",
+"**Annual Code Set Update Management:** Every January 1 (CPT) and October 1 (ICD-10-CM), AffinityCore Billers’ medical coding services team implements the full code set update across all client charge masters, new codes, deleted codes, revised descriptions, and updated crosswalk mappings, before a single claim is submitted under the new rules. Coding compliance never lapses due to a missed update cycle.",
+"**Coding Outsourcing with Human Oversight:** AffinityCore Billers’ medical coding outsourcing model combines AI-assisted code suggestion with certified coder review. High-confidence, routine coding decisions are handled efficiently at scale. Complex, specialty-specific, or ambiguous documentation is reviewed by the specialist coder with the deepest expertise in that service category. The result is the accuracy of specialist review at the throughput of automated processing.",
+"**Coding Audits:** AffinityCore Billers conducts periodic coding audits that examine CPT-ICD-10 pairing accuracy, modifier application, documentation-code level alignment, and charge capture completeness. Most practices identify missed revenue from downcoded services and compliance exposure from upcoding patterns within the first coding audits cycle. Regular coding audits are included as part of AffinityCore Billers’ standard service relationship, not an add-on.",
+"**Coding Compliance Monitoring:** AffinityCore Billers’ coding compliance monitoring continuously tracks coding patterns for signs of upcoding drift, NCCI bundling violations, and documentation gaps, reducing RAC audit exposure before it becomes a recoupment demand. Proactive coding compliance is built into every client engagement."
+]
+},
+{
+"t": "cta",
+"title": "Are CPT and ICD-10 coding errors costing your practice revenue?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 5
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What does CPT stand for and what is it used for in healthcare?",
+"CPT stands for Current Procedural Terminology. Maintained by the AMA, it standardizes medical, surgical, and diagnostic service codes for reimbursement, quality reporting, compliance, and clinical research."
+],
+[
+"What is CPT-4 coding and is it different from standard CPT?",
+"CPT-4 is the fourth edition of the CPT code set, also called Level I HCPCS. It refers to the same AMA-maintained five-digit codes used in current U.S. medical billing systems."
+],
+[
+"What ICD-10 codes are used for physical therapy treatment?",
+"Common ICD-10 codes for PT include M54.5 (low back pain), M25.511 (right shoulder pain), M47.816 (lumbar spondylosis), and Z96.641 (artificial knee). CPT codes from the 97000 series pair with these for claims."
+],
+[
+"What are the most common CPT vs ICD-10 coding errors that cause denials?",
+"Top errors include CPT-ICD mismatches, unspecified ICD-10 codes, missing modifiers, and submitting deleted codes. These errors generate denials but can be prevented with coding audits and certified coders."
+],
+[
+"How does outsourcing medical coding improve CPT and ICD-10 accuracy?",
+"Outsourced coding services use certified coders, maintain up-to-date CPT and ICD-10 knowledge, apply correct modifiers, and perform pre-submission audits, reducing denials and improving revenue for multi-specialty practices."
+],
+[
+"Is a CPT code the same as an ICD-10 code?",
+"No. A CPT code describes what was done, such as a procedure, test or visit. An ICD-10 code describes why it was done, meaning the diagnosis. Every claim needs both, because the ICD-10 code is what justifies the medical necessity of the CPT code."
+],
+[
+"What does ICD-10 stand for?",
+"ICD-10 stands for the International Classification of Diseases, 10th Revision. In the U.S., providers use ICD-10-CM (Clinical Modification) for diagnoses, and hospitals use ICD-10-PCS for inpatient procedures."
+],
+[
+"How is workers’ compensation coding different from Medicare or commercial coding?",
+"Workers’ comp uses the same CPT and ICD-10 code sets, but payment follows each state’s workers’ comp fee schedule. The documentation must also prove the injury is work-related and caused by the incident, not just medically necessary. Billing rules and required forms vary by state."
+],
+[
+"What is the difference between ICD and CPT codes?",
+"CPT codes describe the services performed. ICD-10 codes describe the diagnosis. Claims need both."
+],
+[
+"What is CPT-4 coding?",
+"“CPT-4” is an older name for the fourth edition of CPT. Today it simply means standard CPT coding."
+],
+[
+"Is a CPT code a diagnosis code?",
+"No. A CPT code describes a service. A diagnosis code comes from ICD-10-CM."
+],
+[
+"What does ICD-10 stand for?",
+"International Classification of Diseases, Tenth Revision. In U.S. billing, the version used is ICD-10-CM."
+],
+[
+"When is ICD-10 required?",
+"For all HIPAA-covered claims in the United States, ICD-10-CM codes are required on claims for services provided from October 1, 2015 forward."
+],
+[
+"Are CPT codes universal?",
+"CPT is used across the United States for medical billing. Other countries use their own procedure code sets."
+]
+]
+}
+]

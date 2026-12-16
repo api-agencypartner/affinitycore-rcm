@@ -1,0 +1,570 @@
+[
+{
+"t": "lead",
+"text": "A medical billing system is the set of software and processes a healthcare organization uses to turn patient care into claims, payments and patient bills. There are three types of medical billing systems: closed (data stays inside one practice), open (data is shared across providers and systems) and isolated (data is shared selectively within a defined network). Hospitals and physicians also bill differently. Hospital billing (HB) uses the UB-04 form, and professional billing (PB) uses the CMS-1500."
+},
+{
+"t": "p",
+"text": "Choosing the right billing system affects how fast you get paid, how many claims are denied and how much staff time billing takes. At AffinityCore Billers, we work in all three system types every day, across independent practices, multi-site groups and hospitals. This guide explains each system, the billing and payment models behind it, and the software features that keep claims clean."
+},
+{
+"t": "cta",
+"title": "Simplify your billing operations with the right revenue cycle management partner",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 3
+},
+{
+"t": "h2",
+"id": "what-is-a-medical-billing-system",
+"text": "What is a medical billing system?"
+},
+{
+"t": "p",
+"text": "A medical billing system is the combination of software, people and workflows that records the services a provider delivers, codes them, sends claims to payers, posts payments and bills patients for their share. In healthcare, “billing system” can mean the software (a practice management or hospital billing platform) or the overall model for how data and claims flow between organizations."
+},
+{
+"t": "p",
+"text": "Every healthcare billing system, whether it serves a solo practice or a 500-bed hospital, moves a claim through the same core steps:"
+},
+{
+"t": "list",
+"items": [
+"**Patient registration:** demographics and insurance details are captured.",
+"**Eligibility and authorization:** coverage is verified and prior authorizations are obtained.",
+"**Coding:** diagnoses are coded in ICD-10-CM and services in CPT/HCPCS (or ICD-10-PCS for inpatient procedures).",
+"**Charge entry:** coded services, units and fees are entered into the billing system.",
+"**Claim scrubbing:** software edits check the claim for errors before it is sent.",
+"**Claim submission:** the claim goes to the payer, usually through a clearinghouse as an 837 file.",
+"**Payment posting:** the payer’s remittance (835/ERA) is posted, and denials are flagged.",
+"**Denial management and AR follow-up:** unpaid and denied claims are worked and appealed.",
+"**Patient billing:** the patient receives a statement for any remaining balance."
+]
+},
+{
+"t": "p",
+"text": "The type of billing system you use decides how smoothly data passes between these steps, and between you and other providers."
+},
+{
+"t": "h2",
+"id": "what-are-the-3-types-of-billing-systems-in-healthcare",
+"text": "What are the 3 types of billing systems in Healthcare?"
+},
+{
+"t": "p",
+"text": "The three types of medical billing systems are closed, open and isolated. They differ in one thing: how much patient and billing data can be shared outside the organization that created it."
+},
+{
+"t": "h3",
+"text": "1. closed medical billing system"
+},
+{
+"t": "p",
+"text": "A **closed system** keeps all patient and billing data inside one practice or facility. Records created there stay there. Small independent practices that use a single EHR and billing tool typically run closed systems."
+},
+{
+"t": "cols",
+"items": [
+[
+"Pros",
+"Strong privacy control, simple workflows, lower cost."
+],
+[
+"Cons",
+"Hard to coordinate care or billing with outside providers, and records must be re-entered when patients are referred elsewhere."
+]
+]
+},
+{
+"t": "h3",
+"text": "2. open medical billing system"
+},
+{
+"t": "p",
+"text": "An **open system** is built for interoperability. Patient and billing data move between providers, labs, hospitals and payers through connected EHRs and health information exchanges (HIEs). Large health systems and integrated networks typically run open systems."
+},
+{
+"t": "cols",
+"items": [
+[
+"Pros",
+"Less duplicate data entry, better care coordination, more accurate billing across departments."
+],
+[
+"Cons",
+"Higher cost, more complex security and HIPAA oversight, and dependence on integration standards such as HL7 and FHIR."
+]
+]
+},
+{
+"t": "h3",
+"text": "3. isolated (partially open) medical billing system"
+},
+{
+"t": "p",
+"text": "An **isolated system** sits between the two. Data is shared selectively within a defined group, such as a hospital and its affiliated clinics, while staying closed to everyone else. Patients may also see their records through a portal."
+},
+{
+"t": "cols",
+"items": [
+[
+"Pros",
+"Balances privacy and coordination, and suits multi-location groups."
+],
+[
+"Cons",
+"Sharing rules need careful management, and the network’s boundaries can still create data gaps."
+]
+]
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 8,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "closed-vs-open-vs-isolated-comparison",
+"text": "Closed vs open vs isolated: comparison"
+},
+{
+"t": "table",
+"head": [
+"Factor",
+"Closed",
+"Isolated",
+"Open"
+],
+"rows": [
+[
+"Data sharing",
+"None outside the practice",
+"Within a defined network",
+"Across providers, labs, payers"
+],
+[
+"Typical user",
+"Solo or small practice",
+"Hospital group, multi-site practice",
+"Health system, integrated network"
+],
+[
+"Cost",
+"Lowest",
+"Moderate",
+"Highest"
+],
+[
+"Privacy control",
+"Highest",
+"High",
+"Requires strongest safeguards"
+],
+[
+"Care coordination",
+"Limited",
+"Good within network",
+"Best"
+],
+[
+"Duplicate data entry",
+"Most",
+"Some",
+"Least"
+]
+]
+},
+{
+"t": "p",
+"text": "Many modern practices also use a cloud-based billing system. This describes where the software runs, not how data is shared, so a cloud system can be closed, isolated or open."
+},
+{
+"t": "h2",
+"id": "hb-vs-pb-billing-hospital-billing-vs-professional-billing",
+"text": "HB vs PB billing: hospital billing vs professional billing"
+},
+{
+"t": "p",
+"text": "HB billing (hospital or facility billing) charges for the facility side of care: the room, equipment, staff and supplies. PB billing (professional billing) charges for the physician’s or clinician’s own services. One hospital visit can generate both an HB claim and a PB claim."
+},
+{
+"t": "table",
+"head": [
+"",
+"HB (hospital/facility billing)",
+"PB (professional billing)"
+],
+"rows": [
+[
+"Bills for",
+"Facility services: room, equipment, staff, supplies",
+"Physician and clinician services"
+],
+[
+"Claim form",
+"UB-04 (837I electronic)",
+"CMS-1500 (837P electronic)"
+],
+[
+"Key codes",
+"Revenue codes, type of bill, CPT/HCPCS, ICD-10",
+"CPT/HCPCS, modifiers, ICD-10"
+],
+[
+"Medicare payment systems",
+"Hospital payment systems, such as the outpatient prospective payment system",
+"Medicare Physician Fee Schedule"
+],
+[
+"Who bills",
+"The hospital or facility",
+"The provider group or employed physicians"
+]
+]
+},
+{
+"t": "h2",
+"id": "types-of-providers-in-medical-billing",
+"text": "Types of providers in medical billing"
+},
+{
+"t": "p",
+"text": "There are two main types: institutional providers, which bill on the UB-04 (hospitals, skilled nursing facilities, home health agencies, hospices), and professional providers, which bill on the CMS-1500 (physicians, non-physician practitioners and therapists). Suppliers of DME and medical equipment also bill on the CMS-1500, to the DME contractor."
+},
+{
+"t": "h2",
+"id": "what-is-the-type-of-bill-tob-code",
+"text": "What is the type of bill (TOB) code?"
+},
+{
+"t": "p",
+"text": "The **type of bill** is a 4-digit code in Form Locator 4 of the UB-04. It tells the payer what kind of facility sent the claim, the type of care and where the claim sits in the billing sequence. The first digit is a leading zero, the second is the facility type, the third is the care type and the fourth is the frequency."
+},
+{
+"t": "table",
+"head": [
+"Bill type",
+"Meaning"
+],
+"rows": [
+[
+"0111",
+"Hospital inpatient, admit through discharge"
+],
+[
+"0131",
+"Hospital outpatient, admit through discharge"
+],
+[
+"0211",
+"Skilled nursing facility inpatient"
+],
+[
+"0321",
+"Home health under a plan of treatment"
+],
+[
+"0711",
+"Rural health clinic"
+],
+[
+"0811",
+"Hospice (non-hospital based)"
+],
+[
+"0851",
+"Critical access hospital outpatient"
+],
+[
+"xxx7 / xxx8",
+"Replacement of a prior claim / void of a prior claim"
+]
+]
+},
+{
+"t": "h2",
+"id": "what-is-type-of-service-in-medical-billing",
+"text": "What is type of service in medical billing?"
+},
+{
+"t": "p",
+"text": "Type of service (TOS) is a one-character code Medicare uses to classify each service, for example 1 = medical care, 2 = surgery, 4 = diagnostic radiology, 5 = diagnostic lab and 7 = anesthesia. Medicare assigns TOS from the HCPCS code, so it isn’t entered on today’s CMS-1500. Don’t confuse it with place of service (POS), the 2-digit code for where care happened, such as 11 office, 22 on-campus outpatient hospital or 23 emergency room."
+},
+{
+"t": "h3",
+"text": "Types of medical billing software"
+},
+{
+"t": "p",
+"text": "Medical billing software falls into three main types, defined by what it connects to and where it runs."
+},
+{
+"t": "table",
+"head": [
+"Type",
+"What it is",
+"Best for"
+],
+"rows": [
+[
+"**Standalone billing software**",
+"Billing and claims only; clinical data comes from a separate EHR",
+"Practices that want to keep their EHR and upgrade billing"
+],
+[
+"**Integrated PM/EHR suite**",
+"Scheduling, clinical notes, coding and billing in one platform",
+"Practices that want one login and no re-entry between systems"
+],
+[
+"**Hospital billing / enterprise RCM platform**",
+"Institutional billing with revenue codes, chargemaster, DRG/APC grouping",
+"Hospitals and health systems"
+]
+]
+},
+{
+"t": "p",
+"text": "Each type can be **cloud-based** (hosted by the vendor, accessed in a browser) or **on-premise** (installed on the practice’s own servers). Cloud systems now dominate in physician practices because updates, backups and security patches are handled by the vendor."
+},
+{
+"t": "h2",
+"id": "must-have-medical-billing-features",
+"text": "Must-have medical billing features"
+},
+{
+"t": "list",
+"items": [
+"**Real-time eligibility checks** before the visit",
+"**Claim scrubber** with payer-specific edits",
+"**Clearinghouse integration** for 837 submission and 835 remittance",
+"**Electronic remittance (ERA) and auto-posting**",
+"**Denial tracking** by CARC/RARC code, payer and provider",
+"**AR aging reports** in 0–30, 31–60, 61–90 and 90+ day buckets",
+"**Patient statements and online payments**, including a patient portal",
+"**HIPAA safeguards**: role-based access, audit logs and encryption"
+]
+},
+{
+"t": "h3",
+"text": "What edits does insurance billing software run?"
+},
+{
+"t": "p",
+"text": "A claim scrubber runs edits that stop errors before payers see them. Two of the most important are:"
+},
+{
+"t": "list",
+"items": [
+"**NCCI procedure-to-procedure (PTP) edits:** flag code pairs that shouldn’t be billed together on the same day for the same patient, unless a modifier such as 59 or XS supports a distinct service.",
+"**Medically Unlikely Edits (MUEs):** flag units above the maximum CMS considers plausible for one patient on one day, for example too many units of a timed therapy code."
+]
+},
+{
+"t": "p",
+"text": "Other common edits check diagnosis-to-procedure medical necessity (against LCDs and NCDs), missing or invalid data (NPI, member ID, date of birth), age and gender conflicts, and timely filing limits."
+},
+{
+"t": "h2",
+"id": "healthcare-payment-methodologies-and-reimbursement-systems",
+"text": "Healthcare payment methodologies and reimbursement systems"
+},
+{
+"t": "p",
+"text": "A billing system has to support the way each payer pays. Six payment methodologies cover most U.S. healthcare reimbursement:"
+},
+{
+"t": "table",
+"head": [
+"Payment method",
+"How it pays",
+"Common examples"
+],
+"rows": [
+[
+"**Fee-for-service (FFS)**",
+"A set amount for each service billed",
+"Commercial plans, Medicare Physician Fee Schedule"
+],
+[
+"**Capitation**",
+"A fixed amount per member per month, whatever services are used",
+"HMOs, Medicare Advantage provider contracts"
+],
+[
+"**DRG (inpatient prospective payment)**",
+"One payment per inpatient stay, based on the diagnosis-related group",
+"Medicare IPPS (MS-DRGs)"
+],
+[
+"**APC (outpatient prospective payment)**",
+"Payment per outpatient service group",
+"Medicare OPPS for hospital outpatient departments"
+],
+[
+"**Bundled / episode payment**",
+"One payment for all care in an episode, such as a joint replacement",
+"CMS bundled payment models, commercial bundles"
+],
+[
+"**Value-based payment**",
+"Payment adjusted for quality and cost results",
+"ACOs, MIPS, shared savings contracts"
+]
+]
+},
+{
+"t": "p",
+"text": "Hospitals mostly work with DRGs and APCs. Physician practices mostly work with fee-for-service and, more and more, value-based adjustments. A billing system that can’t model your contracts can’t tell you when a payer underpays."
+},
+{
+"t": "h2",
+"id": "medical-billing-financial-class-list",
+"text": "Medical billing financial class list"
+},
+{
+"t": "p",
+"text": "A **financial class** groups patient accounts by who pays, so billing teams can apply the right rules and track AR by payer type. A typical list:"
+},
+{
+"t": "list",
+"items": [
+"Medicare (traditional)",
+"Medicare Advantage",
+"Medicaid and Medicaid managed care",
+"Commercial / private insurance",
+"Managed care (HMO, PPO, EPO)",
+"TRICARE and VA (CHAMPVA, Community Care)",
+"Workers’ compensation",
+"Auto / liability (motor vehicle accident)",
+"Self-pay (uninsured or patient responsibility)",
+"Charity / financial assistance"
+]
+},
+{
+"t": "h2",
+"id": "in-house-billing-department-vs-outsourced-medical-billing",
+"text": "In-House billing department vs outsourced medical billing"
+},
+{
+"t": "p",
+"text": "The software is only half of a billing system; the other half is the people running it. Practices either staff an **in-house billing department** or **outsource** billing to a revenue cycle partner."
+},
+{
+"t": "compare",
+"caption": "In-House Billing Department vs Outsourced Medical Billing",
+"head": [
+"Factor",
+"In-house billing department",
+"Outsourced billing partner"
+],
+"rows": [
+[
+"Cost model",
+"Salaries, benefits, software and training",
+"Usually a percentage of collections"
+],
+[
+"Expertise",
+"Depends on a few staff members",
+"Certified coders and specialty teams"
+],
+[
+"Coverage",
+"Gaps during turnover, illness or leave",
+"Continuous team coverage"
+],
+[
+"Payer rule updates",
+"Staff must track changes themselves",
+"Partner tracks rules across payers"
+],
+[
+"Control",
+"Full, day-to-day",
+"Shared, through reporting and KPIs"
+],
+[
+"Scalability",
+"Hiring needed to grow",
+"Scales with volume"
+]
+],
+"best": 2
+},
+{
+"t": "p",
+"text": "In-house billing works well when you have experienced staff and stable volume. Outsourcing makes sense when denials are rising, AR is aging past 90 days, or one person holds all the billing knowledge. See our full [in-house vs outsourced medical billing comparison](/blog/in-house-vs-outsourced-medical-billing/)."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-makes-any-medical-billing-system-wo",
+"text": "How AffinityCore Billers makes any medical billing system work harder"
+},
+{
+"t": "p",
+"text": "Whatever billing system you run, closed, open or isolated, standalone or integrated, AffinityCore Billers works inside it. We don’t ask you to switch software. We fix the process around it."
+},
+{
+"t": "list",
+"items": [
+"[End-to-end revenue cycle management](/services/revenue-cycle-management/) **:** registration, eligibility, coding, charge entry, claims, payment posting and patient billing, handled by one team.",
+"**Hospital and professional billing:** UB-04 and CMS-1500 expertise, including correct type of bill, revenue codes, place of service and modifiers.",
+"[Certified coding](/services/medical-coding/) **andcharge entry:** AAPC-certified coders, with NCCI and MUE checks built into every claim.",
+"[Denial management](/services/denial-management/) **and AR recovery:** root-cause fixes so the same denial doesn’t come back.",
+"**Real-time reporting:** dashboards for clean-claim rate, denial rate, days in AR and collections by financial class."
+]
+},
+{
+"t": "cta",
+"title": "Not sure your billing system is collecting everything you’re owed?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 4
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What are the 3 types of billing systems in healthcare?",
+"The three types are closed, open and isolated. A closed system keeps data inside one practice. An open system shares data across providers and payers. An isolated system shares data only within a defined network, such as a hospital and its clinics."
+],
+[
+"What is the difference between HB and PB billing?",
+"HB (hospital billing) bills a facility’s costs on the UB-04 form. PB (professional billing) bills a clinician’s services on the CMS-1500. One hospital visit can produce both an HB claim and a PB claim."
+],
+[
+"What is a bill type in medical billing?",
+"A bill type is a 4-digit code in Form Locator 4 of the UB-04 that identifies the facility type, the type of care and the claim frequency. For example, 0111 is a hospital inpatient claim covering admission through discharge."
+],
+[
+"What are the main types of medical billing software?",
+"The main types are standalone billing software, integrated practice management and EHR suites, and enterprise hospital billing platforms. Any of them can be cloud-based or installed on-premise."
+],
+[
+"What are two edits associated with insurance billing software?",
+"Two key edits are NCCI procedure-to-procedure edits, which flag code pairs that shouldn’t be billed together, and Medically Unlikely Edits (MUEs), which flag units above the daily maximum CMS allows."
+],
+[
+"What are the main healthcare payment methodologies?",
+"The main methods are fee-for-service, capitation, DRG-based inpatient payment, APC-based outpatient payment, bundled episode payments and value-based payment tied to quality and cost results."
+],
+[
+"Can one visit generate both HB and PB claims?",
+"Yes. In a hospital outpatient setting, the hospital bills the facility fee on an HB claim and the physician group bills the professional service on a PB claim. Each follows its own rules."
+],
+[
+"Which claim form does each use?",
+"HB claims use the UB-04 (837I electronically). PB claims use the CMS-1500 (837P electronically)."
+]
+]
+}
+]

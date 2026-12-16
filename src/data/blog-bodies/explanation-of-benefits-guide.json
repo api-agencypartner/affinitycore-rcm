@@ -1,0 +1,279 @@
+[
+{
+"t": "lead",
+"text": "An EOB (Explanation of Benefits) is a statement from a health insurance company showing how it processed a claim. It lists what the provider billed, what the plan allowed and paid, and what the patient may still owe. An EOB is not a bill. If you owe money, the bill comes separately from your provider."
+},
+{
+"t": "p",
+"text": "If you’ve ever opened a letter from your health insurance company and felt more confused after reading it than before, you’re not alone. That letter is almost always an **Explanation of Benefits**, or EOB one of the most misunderstood documents in healthcare. Patients often mistake it for a bill. Providers sometimes treat it as paperwork to file away rather than a tool to catch costly errors."
+},
+{
+"t": "p",
+"text": "In this guide, we’ll break down exactly what an EOB is, what EOB stands for in medical billing, how it works, and why getting EOBs right matters just as much for healthcare providers as it does for patients."
+},
+{
+"t": "h2",
+"id": "what-does-eob-stand-for",
+"text": "What does EOB stand for?"
+},
+{
+"t": "p",
+"text": "EOB stands for **Explanation of Benefits**. In medical billing, the term refers to a statement sent by a health insurance company after it processes a claim from a healthcare provider. It is not a request for payment. It’s a summary that explains how the insurer reviewed the claim, what portion of the cost the plan covered, and what amount, if any, the patient may owe."
+},
+{
+"t": "p",
+"text": "So when someone asks “EOB stands for medical what?” the answer is simple: it stands for Explanation of Benefits, and it applies to medical, dental, and even some vision claims."
+},
+{
+"t": "h2",
+"id": "what-is-an-explanation-of-benefits-exactly",
+"text": "What is an Explanation of Benefits, exactly?"
+},
+{
+"t": "p",
+"text": "An Explanation of Benefits is a statement issued by a health insurance company that details how a medical claim was processed. Think of it as a receipt for the insurance side of a medical visit, rather than for the visit itself."
+},
+{
+"t": "p",
+"text": "Every time a patient sees a provider, gets a lab test, fills a prescription, or undergoes a procedure, the provider’s office submits a claim to the patient’s insurance company. Once the insurer reviews and adjudicates that claim, it generates an EOB and sends it to the patient (and often makes a corresponding version, called an ERA, available to the provider)."
+},
+{
+"t": "p",
+"text": "A typical EOB includes:"
+},
+{
+"t": "list",
+"items": [
+"**Patient and policy information** — name, member ID, and plan details",
+"**Provider information** — who delivered the service",
+"**Date and type of service** — what was done and when",
+"**Billed amount** — what the provider originally charged",
+"**Allowed amount** — the negotiated or contracted rate the insurer recognizes",
+"**Amount paid by insurance** — what the plan covered",
+"**Patient responsibility** — copay, coinsurance, deductible, or non-covered charges",
+"**Claim or denial codes** — reason codes if any portion of the claim wasn’t paid"
+]
+},
+{
+"t": "p",
+"text": "This is the core of EOB health insurance documentation, and the format is fairly consistent across most major payers, even though the exact layout will vary by insurance company."
+},
+{
+"t": "h2",
+"id": "explanation-of-benefits-vs-bill-what-s-the-difference",
+"text": "Explanation of Benefits vs. bill: what’s the difference?"
+},
+{
+"t": "p",
+"text": "This is the single most common point of confusion, and it’s worth spelling out clearly."
+},
+{
+"t": "table",
+"head": [
+"",
+"Explanation of Benefits (EOB)",
+"Medical Bill"
+],
+"rows": [
+[
+"**Sent by**",
+"The insurance company",
+"The healthcare provider (or billing office)"
+],
+[
+"**Purpose**",
+"Explains how a claim was processed",
+"Requests payment for services"
+],
+[
+"**Action required**",
+"None, informational only",
+"Payment is expected"
+],
+[
+"**Timing**",
+"Issued after the claim is processed",
+"Issued after the EOB, once the patient’s share is determined"
+],
+[
+"**Contains**",
+"Billed amount, allowed amount, insurance payment, patient responsibility",
+"Total due, payment due date, payment instructions"
+]
+]
+},
+{
+"t": "p",
+"text": "The short version: an EOB tells you what happened with your claim. A bill tells you what to pay and to whom. If a patient ignores an EOB thinking it’s a bill, they might pay nothing when payment is actually due later or worse, panic and pay an insurer that was never asking for money in the first place. Providers who understand this distinction can do a much better job setting patient expectations up front, which means fewer confused phone calls to the front desk."
+},
+{
+"t": "h2",
+"id": "how-does-the-eob-process-work",
+"text": "How does the EOB process work?"
+},
+{
+"t": "p",
+"text": "Understanding the full sequence helps both patients and provider billing teams know what to expect:"
+},
+{
+"t": "steps",
+"items": [
+[
+"Patient receives care.",
+"A visit, test, procedure, or prescription is provided."
+],
+[
+"The provider submits a claim.",
+"The provider’s billing team (in-house or outsourced) submits the claim with the appropriate procedure and diagnosis codes to the insurance company, typically through a clearinghouse."
+],
+[
+"The insurer adjudicates the claim.",
+"The payer reviews the claim against the patient’s plan benefits, network status, deductible, and coverage rules."
+],
+[
+"The EOB is generated.",
+"The insurer sends the EOB to the patient and a parallel remittance document to the provider."
+],
+[
+"Payment is issued.",
+"If approved, the insurer pays the provider directly (or reimburses the patient, depending on the plan) via check or electronic funds transfer."
+],
+[
+"The patient is billed separately, if applicable.",
+"Any remaining patient responsibility shows up on a separate bill from the provider not the EOB itself."
+]
+]
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 2
+},
+{
+"t": "h2",
+"id": "what-is-an-eob-in-medical-billing-the-provider-s-perspective",
+"text": "What is an EOB in medical billing? the provider’s perspective"
+},
+{
+"t": "p",
+"text": "For patients, an EOB is mostly about transparency. For healthcare providers and billing teams, EOBs (and their electronic counterpart, the ERA, or Electronic Remittance Advice) are a critical operational document. Here’s why EOBs in medical billing matter so much on the provider side:"
+},
+{
+"t": "cols",
+"items": [
+[
+"They confirm payment accuracy",
+"Every EOB/ERA should be checked against the original claim. If the allowed amount, payment, or adjustment doesn’t match what was expected, that’s a signal something needs review before the funds are posted."
+],
+[
+"They flag denials and underpayments early",
+"Denial codes and reason codes on an EOB tell a billing team exactly why a claim wasn’t paid in full whether it’s a coding issue, a missing prior authorization, a non-covered service, or a coordination-of-benefits problem with a secondary payer. Catching these early is the difference between a quick resubmission and a claim that ages into a write-off."
+],
+[
+"They drive patient billing accuracy",
+"The patient responsibility amount on the EOB should match what eventually appears on the patient’s invoice. A mismatch here is one of the fastest ways to damage patient trust and trigger billing disputes."
+],
+[
+"They support appeals",
+"When a claim is underpaid or denied incorrectly, the EOB is the documentation a practice needs to file a formal appeal with the payer."
+],
+[
+"They’re essential for revenue cycle health",
+"A practice that reviews EOBs methodically"
+]
+]
+},
+{
+"t": "p",
+"text": "rather than just posting payments and moving on catches underpayments, contract rate discrepancies, and denial patterns that would otherwise quietly drain revenue month after month."
+},
+{
+"t": "p",
+"text": "This is exactly where a lot of practices fall behind. Reviewing EOBs and ERAs line by line, reconciling them against claims, and chasing down discrepancies is time-consuming work that competes with patient care for staff attention. It’s one of the main reasons many practices turn to dedicated [medical billing services](/services/medical-billing/) and medical coding services rather than trying to manage the full cycle in-house."
+},
+{
+"t": "h2",
+"id": "common-eob-terms-worth-knowing",
+"text": "Common EOB terms worth knowing"
+},
+{
+"t": "p",
+"text": "A few terms show up on almost every EOB, and understanding them makes the document far less intimidating:"
+},
+{
+"t": "list",
+"items": [
+"**Allowed amount** — the maximum amount the insurer recognizes for a service, based on the contracted rate with the provider",
+"**Patient responsibility** — the portion the patient owes, made up of deductible, copay, and/or coinsurance",
+"**Write-off / contractual adjustment** — the difference between the billed amount and the allowed amount, which the provider agrees not to charge the patient under their payer contract",
+"**Denial code** — a code explaining why all or part of a claim wasn’t paid",
+"**Coordination of benefits (COB)** — how charges are split when a patient has more than one insurance plan"
+]
+},
+{
+"t": "h2",
+"id": "why-getting-this-right-matters-for-both-sides",
+"text": "Why getting this right matters for both sides"
+},
+{
+"t": "p",
+"text": "For patients, understanding their EOB means fewer surprises, better budgeting for out-of-pocket costs, and the ability to catch errors like being billed for a service they never received before they escalate."
+},
+{
+"t": "p",
+"text": "For providers, treating EOBs as a routine but vital part of the revenue cycle means fewer missed underpayments, faster denial resolution, and more accurate patient billing. In an environment where claim accuracy and timely reimbursement directly affect a practice’s financial health, EOB review isn’t paperwork it’s revenue protection."
+},
+{
+"t": "p",
+"text": "This is the gap AffinityCore Billers exists to close. As a [medical billing company in Dallas](/states/texas/), AffinityCore Billers works with practices, clinics, and hospitals to manage the full revenue cycle including the painstaking work of reconciling EOBs and ERAs against every claim submitted. Our [medical coding services](/services/medical-coding/) and medical billing services are built to catch denials and underpayments early, so practices recover revenue they would otherwise lose to small, easy-to-miss discrepancies. If your team is spending more time chasing claims than caring for patients, that’s usually a sign your billing process needs a closer look."
+},
+{
+"t": "cta",
+"title": "Find what your claims are leaving behind",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 7,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "the-bottom-line",
+"text": "The bottom line"
+},
+{
+"t": "p",
+"text": "An Explanation of Benefits is not a bill it’s a breakdown of how an insurance claim was processed, what the plan paid, and what may still be owed. For patients, it’s a transparency tool. For providers, it’s a critical checkpoint in the revenue cycle that, when reviewed carefully, protects against lost revenue and billing errors. Whether you’re trying to make sense of a confusing mailer from your insurer or trying to tighten up your practice’s claims process, understanding the EOB is the first step toward fewer surprises and a healthier bottom line."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What does EOB stand for?",
+"EOB stands for Explanation of Benefits, a statement from a health insurance company explaining how a medical claim was processed."
+],
+[
+"Is an Explanation of Benefits the same as a bill?",
+"No. An EOB is informational and doesn’t require payment. A separate bill from the provider will state the actual amount owed, if any."
+],
+[
+"What is an EOB in medical billing?",
+"In medical billing, an EOB (and its electronic counterpart, the ERA) is the document providers use to verify that a claim was paid correctly, identify denials, and confirm the patient’s responsibility before issuing a bill."
+],
+[
+"Why did I get an EOB if I don’t owe anything?",
+"Insurers send EOBs for every processed claim, even fully covered ones, simply to document how the claim was handled and what the plan paid."
+],
+[
+"What should a provider do if an EOB shows an unexpected denial?",
+"Review the denial code, compare it against the original claim, and either correct and resubmit the claim or file an appeal with supporting documentation from the EOB."
+]
+]
+}
+]

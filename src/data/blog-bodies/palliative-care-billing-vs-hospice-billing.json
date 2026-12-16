@@ -1,0 +1,494 @@
+[
+{
+"t": "lead",
+"text": "Palliative care and hospice care are often mentioned in the same breath, and clinically they are closely related. For a billing team, they are two different worlds. Each pathway has its own payment model, its own eligibility standard and its own claim requirements. When a practice treats them as interchangeable, the outcome is predictable: denied claims, recoupments months after payment, and revenue that never arrives for work that was clinically sound."
+},
+{
+"t": "p",
+"text": "This guide breaks down where the two pathways diverge, which modifiers carry the most financial risk, the mistakes that cost practices the most, and how to move a patient from one pathway to the other without leaving money on the table."
+},
+{
+"t": "quote",
+"text": "Quick answer: Palliative care billing is fee-for-service. Practices bill Medicare Part B for each visit, there is no prognosis requirement, and curative treatment can continue. Hospice billing is a daily rate paid to the hospice agency for patients who are certified as terminally ill and have elected hospice. The costliest errors are missed election dates and wrong GV or GW modifiers.",
+"who": "Client feedback, AffinityCore Billers"
+},
+{
+"t": "h2",
+"id": "why-the-difference-matters-for-your-bottom-line",
+"text": "Why the difference matters for your bottom line"
+},
+{
+"t": "p",
+"text": "[Palliative care](/specialties/palliative-care-billing/) is specialized medical care focused on relief from the symptoms and stress of a serious illness. It can begin at diagnosis, it can run alongside curative or disease-directed treatment, and it is not tied to a prognosis. Hospice care is a defined benefit for patients who are certified as terminally ill and who choose comfort-focused care instead of curative treatment of that illness."
+},
+{
+"t": "figure",
+"img": "hospice-billing-services",
+"alt": "Hospice practice team at work"
+},
+{
+"t": "p",
+"text": "That clinical distinction creates a billing distinction with real financial consequences:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Different payers of record.",
+"A palliative visit is generally billed as a professional service. Once a patient elects hospice, many related services are paid through the hospice, not through your claim."
+],
+[
+"Different documentation burdens.",
+"Palliative claims live or die on medical necessity, time and the visit note. Hospice claims depend on certification, election dates and the relationship between the service and the terminal diagnosis."
+],
+[
+"Different timing risk.",
+"A hospice election can start on a date that overlaps with claims you have already submitted. If you did not check status, that overlap shows up later as a denial or a recoupment."
+]
+]
+},
+{
+"t": "p",
+"text": "For a practice that sees seriously ill patients, even a small error rate here adds up quickly. A single wrong modifier repeated across a panel of patients is a pattern, and payers and auditors look for patterns."
+},
+{
+"t": "cta",
+"title": "Losing revenue to palliative or hospice claim errors?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 4
+},
+{
+"t": "h2",
+"id": "core-differences-between-palliative-care-and-hospice-billing",
+"text": "Core differences between palliative care and hospice billing"
+},
+{
+"t": "p",
+"text": "The quickest way to see the gap is side by side. Here is a high-level view, followed by a closer look at the three areas that cause the most trouble."
+},
+{
+"t": "table",
+"head": [
+"Area",
+"Palliative Care",
+"Hospice"
+],
+"rows": [
+[
+"Prognosis requirement",
+"None. Any stage of serious illness",
+"Certified terminal illness, typically a prognosis of six months or less if the disease runs its normal course"
+],
+[
+"Curative treatment",
+"Can continue alongside palliative care",
+"Patient gives up Medicare coverage of curative treatment for the terminal illness and related conditions"
+],
+[
+"Medicare payment",
+"Standard Part B fee-for-service claims",
+"Per diem payment to the hospice for each day of care"
+],
+[
+"Patient action required",
+"None beyond consent to care",
+"Signed election statement"
+],
+[
+"Key billing risk",
+"Medical necessity, documentation, diagnosis coding",
+"Election dates, modifiers, related vs. unrelated services"
+]
+]
+},
+{
+"t": "h3",
+"text": "Benefit structure & payment models"
+},
+{
+"t": "p",
+"text": "Medicare does not have a standalone palliative care benefit. A palliative care physician, nurse practitioner or physician assistant bills under the regular **Medicare Part B** fee schedule, using the same evaluation and management (E/M) codes as any other specialty. Many palliative programs also bill [advance care planning codes (CPT 99497 and 99498)](/blog/acp-billing-99497-99498-g2211-palliative-care/) when the documentation supports the time and content, and they support the claim with a diagnosis for the underlying serious illness plus Z51.5, the encounter for palliative care code, where appropriate."
+},
+{
+"t": "p",
+"text": "That means palliative billing is a service-by-service exercise. You are paid for each visit that meets the requirements for the code you submit. Your revenue depends on capturing the right level of service, the right time-based codes and the right diagnoses. The same dynamics appear in specialties that treat advanced illness every day, such as [oncology](/specialties/oncology/) and [internal medicine](/specialties/internal-medicine/)."
+},
+{
+"t": "p",
+"text": "Hospice works differently. Medicare pays the hospice agency a **daily rate** for each day a patient is enrolled, set by one of four levels of care: routine home care, continuous home care, inpatient respite care and general inpatient care. The per diem is intended to cover the hospice team’s services, related drugs, equipment and supplies for the terminal illness and related conditions. Hospice is also subject to benefit periods, recertification requirements and a face-to-face encounter requirement before the third benefit period."
+},
+{
+"t": "p",
+"text": "The practical takeaway: palliative care revenue is built claim by claim, while hospice revenue is built day by day through one agency. A practice that is not employed by or contracted with the hospice is not paid the per diem. Its role in billing is narrower and governed by modifiers, which we cover below."
+},
+{
+"t": "h3",
+"text": "What Medicare covers and what patients pay"
+},
+{
+"t": "p",
+"text": "Medicare covers medically necessary palliative services under Part B like any other physician service, so the usual Part B deductible and coinsurance apply to the patient. Hospice is a separate Part A benefit with limited patient cost sharing: [Medicare.gov](https://www.medicare.gov/coverage/hospice-care) lists $0 for hospice care from a Medicare-approved provider, up to $5 per outpatient prescription for symptom management, and 5% of the Medicare-approved amount for inpatient respite care. Room and board may be owed if the patient lives in a facility. Care unrelated to the terminal illness stays with Original Medicare, with its normal deductibles and coinsurance. Medicare Advantage members who elect hospice are paid through Original Medicare for hospice care, so verify how the plan handles everything else."
+},
+{
+"t": "h3",
+"text": "Key codes at a glance"
+},
+{
+"t": "table",
+"head": [
+"Code",
+"What it is",
+"Used for",
+"Pathway"
+],
+"rows": [
+[
+"99202–99215",
+"CPT office and outpatient E/M",
+"Palliative visits in the office",
+"Palliative; hospice attending (with GV)"
+],
+[
+"99341–99350",
+"CPT home or residence E/M",
+"Palliative visits at home",
+"Palliative; hospice attending (with GV)"
+],
+[
+"99497, 99498",
+"CPT advance care planning, first and each additional 30 minutes",
+"Time-based goals-of-care discussions",
+"Palliative"
+],
+[
+"Z51.5",
+"ICD-10-CM encounter for palliative care",
+"Supporting diagnosis alongside the underlying illness",
+"Palliative"
+],
+[
+"GV",
+"HCPCS modifier",
+"Attending not employed or paid by the hospice, related service",
+"Hospice patient, Part B"
+],
+[
+"GW",
+"HCPCS modifier",
+"Service not related to the terminal condition",
+"Hospice patient, Part B"
+],
+[
+"0651, 0652, 0655, 0656",
+"Revenue codes",
+"Routine home, continuous home, inpatient respite, general inpatient care",
+"Hospice claim (CMS-1450)"
+],
+[
+"081x, 082x",
+"Type of bill",
+"Non-hospital-based and hospital-based hospice claims",
+"Hospice claim"
+]
+]
+},
+{
+"t": "h3",
+"text": "Patient eligibility & election status"
+},
+{
+"t": "p",
+"text": "Palliative care has no election form and no prognosis threshold. A patient with advanced heart failure, COPD, cancer, dementia or another serious condition can receive it while continuing disease-directed treatment. Eligibility checks are mostly about coverage, prior authorization where required by a commercial or Medicare Advantage plan, and medical necessity."
+},
+{
+"t": "p",
+"text": "Hospice requires a clear, documented chain of events:"
+},
+{
+"t": "list",
+"items": [
+"A physician certifies that the patient is terminally ill.",
+"The patient, or their representative, signs an election statement and chooses the hospice.",
+"The patient designates an attending physician, nurse practitioner or physician assistant, if they have one.",
+"The hospice submits its Notice of Election, which sets the effective date in the Medicare system."
+]
+},
+{
+"t": "p",
+"text": "**Hospice election** is the event that changes your billing. From the election date forward, services related to the terminal illness and related conditions are the hospice’s responsibility. If your practice is not checking election status before you bill, you will eventually submit claims that Medicare rejects because the beneficiary is in a hospice period."
+},
+{
+"t": "p",
+"text": "A practical rule: verify hospice status at scheduling, again on the date of service, and again before claim submission. A patient’s status can change in the days between the visit and the claim."
+},
+{
+"t": "p",
+"text": "Timing matters on the hospice side too. Under CMS rules, the hospice must file its Notice of Election within 5 calendar days of admission. If it is late, the days until acceptance are non-covered and become the hospice’s liability, so a late notice can leave your own claims out of step with what the system shows."
+},
+{
+"t": "cta",
+"title": "Need help getting patient transitions right?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 0,
+"tone": "light"
+},
+{
+"t": "h3",
+"text": "Place of service and concurrent care rules"
+},
+{
+"t": "p",
+"text": "Palliative care is delivered in many settings: the office, the patient’s home, an assisted living facility, a nursing facility, a hospital or by telehealth where payer rules allow. You report the place of service where the visit actually happened. Hospice care is also delivered in many settings, including the patient’s home, nursing facilities and inpatient hospice units, and POS 34 applies to services furnished in a hospice facility."
+},
+{
+"t": "p",
+"text": "The bigger issue is **concurrent care billing**. Under the standard Medicare hospice benefit, a patient who elects hospice gives up Medicare coverage of curative treatment for the terminal illness. That is why a patient cannot simply receive full palliative care from your practice and full hospice care at the same time for the same terminal condition without the billing following the hospice rules."
+},
+{
+"t": "p",
+"text": "Two important nuances:"
+},
+{
+"t": "list",
+"items": [
+"**Services unrelated to the terminal illness** can still be billed to Medicare Part B by any qualified provider, using the correct modifier.",
+"**Some payers and populations follow different rules.** Medicaid and CHIP programs must allow concurrent hospice and curative care for children under 21, and some commercial plans and Medicare Advantage arrangements have their own concurrent care policies. CMS has also tested concurrent care models in the past, so confirm what is currently in force for each payer before you bill."
+]
+},
+{
+"t": "p",
+"text": "When you are unsure, the right move is to confirm the payer’s policy first. An assumption that a patient “can have both” is one of the most expensive assumptions in this specialty."
+},
+{
+"t": "h2",
+"id": "critical-modifiers-you-must-get-right-gv-gw",
+"text": "Critical modifiers you must get right (GV & GW)"
+},
+{
+"t": "p",
+"text": "The **GV and GW modifiers** are the center of Medicare Part B billing for patients who have elected hospice. They are short, easy to mix up, and expensive when wrong."
+},
+{
+"t": "p",
+"text": "**GV modifier: Attending physician not employed or paid under arrangement by the patient’s hospice provider.** Use GV when all of the following are true:"
+},
+{
+"t": "list",
+"items": [
+"The patient elected hospice.",
+"The patient designated you as their attending physician or nurse practitioner.",
+"You are not employed by, and not paid under arrangement by, the hospice.",
+"The service is related to the terminal illness or related conditions."
+]
+},
+{
+"t": "p",
+"text": "**GW modifier: Service not related to the patient’s terminal condition.** Use GW when the patient is in hospice but the service you provided is unrelated to the terminal diagnosis. Any provider can use GW, including the attending, as long as the service is truly unrelated. A visit for a fractured wrist in a hospice patient whose terminal diagnosis is cancer is a typical example."
+},
+{
+"t": "p",
+"text": "A few points that trip up billing teams:"
+},
+{
+"t": "list",
+"items": [
+"If you are **not** the designated attending physician and the service is related to the terminal illness, it is not billable to Part B. Payment for that care is the hospice’s responsibility, and you would have to arrange payment with the hospice.",
+"If a hospice employs you, GV does not apply. Your services are part of the hospice’s billing.",
+"GV and GW are not interchangeable. GV says the service **is** related and you are the attending. GW says the service is **not** related.",
+"Medicare Part B contractors apply edits to these modifiers. A missing or incorrect modifier on a hospice patient’s claim is among the most common reasons for a denial in this area."
+]
+},
+{
+"t": "p",
+"text": "On the claim side, the safe habit is to build the modifier decision into the workflow. Before the claim drops, the biller should be able to answer two questions: “Is this patient in an active hospice period?” and “Is this service related to the terminal illness?” If the answers are yes and yes, the next question is whether the provider is the designated attending."
+},
+{
+"t": "cta",
+"title": "Not sure if your current claims are using the correct pathway?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 5
+},
+{
+"t": "h2",
+"id": "common-costly-mistakes-practices-make",
+"text": "Common costly mistakes practices make"
+},
+{
+"t": "p",
+"text": "In our experience reviewing claims for specialties that treat seriously ill patients, the same handful of problems appear again and again:"
+},
+{
+"t": "list",
+"items": [
+"**Billing after the hospice effective date without checking status.** The patient elected hospice on the 3rd; the claim for the visit on the 5th goes out as a standard palliative visit. The claim is denied, or paid and recouped later.",
+"**Using GV when GW is correct, or the reverse.** Teams often default to one modifier for every hospice patient. That is a compliance risk as well as a payment risk.",
+"**Missing modifiers entirely.** The claim is clean in every other respect, but the hospice indicator in the payer’s system triggers a rejection.",
+"**Weak documentation of relatedness.** If the note does not make it clear why a service is or is not related to the terminal illness, the modifier choice is hard to defend in an audit.",
+"**Coding palliative visits without supporting diagnoses.** Z51.5 on its own does not tell the story. The underlying serious illness and relevant symptoms need to be on the claim.",
+"**Advance care planning billed without the time and content documented.** The 99497 and 99498 codes are time-based. If the minutes and the discussion are not in the record, the codes are vulnerable.",
+"**Assuming concurrent care is allowed everywhere.** Policies differ across Medicare, Medicaid, Medicare Advantage and commercial plans.",
+"**Not following up on denials fast enough.** Hospice-related denials are often fixable with a corrected claim or an appeal, but only if the team sees them in time."
+]
+},
+{
+"t": "p",
+"text": "Each of these is preventable with front-end checks and a consistent review process. When a [palliative care claim denial](/blog/palliative-care-claim-denial-reasons/) does slip through, structured [denial management](/services/denial-management/) turns it into a corrected claim instead of a write-off. Together, these mistakes explain why a specialty with strong clinical demand can still struggle to collect."
+},
+{
+"t": "h2",
+"id": "how-to-correctly-transition-a-patient-from-palliative-to-hos",
+"text": "How to correctly transition a patient from palliative to hospice"
+},
+{
+"t": "p",
+"text": "Most hospice patients began as palliative patients, so the transition is a routine event that needs a routine process. A clean handoff protects your revenue and keeps the patient’s care continuous."
+},
+{
+"t": "steps",
+"items": [
+[
+"Document the clinical decision.",
+"Record the prognosis discussion, the goals-of-care conversation and the reasons for referral. This supports the hospice’s certification and your own prior claims."
+],
+[
+"Confirm the effective date of the hospice election.",
+"Get it from the hospice and verify it in the payer’s eligibility system. Do not rely on a verbal date."
+],
+[
+"Establish who the attending is.",
+"If the patient designates your clinician as their attending, you will continue billing Part B with GV for related services. If the hospice physician takes over, your related services stop being billable to Part B."
+],
+[
+"Stop billing related services under the palliative workflow on the election date.",
+"From that day, switch to the hospice-aware workflow: check status, apply GV or GW as appropriate, and review any care that is unrelated to the terminal diagnosis."
+],
+[
+"Reconcile claims around the election window.",
+"Review claims with dates of service close to the effective date and correct any that overlap."
+],
+[
+"Coordinate on care plan updates and communication.",
+"Billing errors often start with clinical teams that were never told the election happened."
+],
+[
+"Track the benefit periods.",
+"If your clinicians remain involved, make sure the dates, certifications and documentation continue to line up as the patient moves through hospice benefit periods."
+]
+]
+},
+{
+"t": "p",
+"text": "The transition is also the moment when patient and family confusion peaks. A billing team that is aware of what changes, and when, can help the clinical team set expectations about what will and will not be billed."
+},
+{
+"t": "p",
+"text": "**What if the patient revokes hospice?** A patient can revoke the election at any time, but only in writing. After revocation, the patient regains the Medicare coverage that was waived and can re-elect later. Billing returns to the standard pathway from the revocation date, so confirm that date before submitting claims."
+},
+{
+"t": "h2",
+"id": "best-practices-to-protect-revenue",
+"text": "Best practices to protect revenue"
+},
+{
+"t": "p",
+"text": "Practices that handle both pathways well tend to share the same habits:"
+},
+{
+"t": "list",
+"items": [
+"**Verify hospice status at three points:** scheduling, date of service and claim submission.",
+"**Build modifier logic into the claim scrubber.** Flag any claim for a beneficiary with a hospice indicator so a human reviews GV and GW before it goes out.",
+"**Train clinicians on relatedness documentation.** A one-sentence statement of why a service is or is not related to the terminal illness protects the claim.",
+"**Standardize advance care planning documentation.** Include start and stop times, participants, the topics discussed and the patient’s decisions.",
+"**Keep payer policy sheets current.** Concurrent care, telehealth, prior authorization and visit limits vary by payer and change often.",
+"**Audit a sample every month.** Review a handful of palliative and hospice-adjacent claims for modifier accuracy, diagnosis coding and timing.",
+"**Work denials by root cause.** Track the reason codes. If the same issue appears five times, fix the process, not just the claims.",
+"**Monitor days in A/R for this patient group.** Aging balances on seriously ill patients are a signal that claims are stuck in a denial loop."
+]
+},
+{
+"t": "p",
+"text": "Rules in this area are updated periodically by CMS and by Medicare Administrative Contractors, so build a regular review into your calendar and confirm details against current payer guidance. If you are weighing outside help, our roundup of the [top hospice medical billing companies in the U.S.](/blog/top-hospice-medical-billing-companies-us-2026/) is a useful starting point."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-handles-both-pathways-seamlessly",
+"text": "How AffinityCore Billers handles both pathways seamlessly"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers is a Plano, Texas-based medical billing and [revenue cycle management](/services/revenue-cycle-management/) company that supports practices across the full revenue cycle, from charge entry and coding to payment posting, denial management and AR recovery. For palliative care groups and the practices that treat their patients, that means a billing process designed around the specific places this specialty goes wrong."
+},
+{
+"t": "p",
+"text": "Here is how our team approaches it:"
+},
+{
+"t": "list",
+"items": [
+"**Eligibility and hospice status checks before the claim is built**, so overlapping election dates are caught early.",
+"**Modifier review for GV and GW** on every claim for a patient with a hospice indicator, with a documented reason for each decision.",
+"**Coding and documentation support** for palliative visits, including advance care planning, diagnosis sequencing and time-based services.",
+"**Denial and AR follow-up** that identifies the root cause of palliative and hospice denials and corrects the process behind them.",
+"**Claim audits** that look at your recent claims, flag pathway errors and show what is recoverable.",
+"**Transparent reporting** so you can see clean claim rates, denial reasons and days in A/R without waiting for a monthly summary."
+]
+},
+{
+"t": "p",
+"text": "Our goal is simple: your clinicians focus on patients, and your claims go out right the first time, whichever pathway the patient is on."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"Can a patient receive both palliative care and hospice at the same time?",
+"Clinically, yes, since hospice includes palliative care. For billing, a Medicare hospice election ends coverage of curative treatment for the terminal illness. Unrelated services use GW, and an outside attending bills related care with GV. Children under 21 and some commercial plans follow different concurrent care rules."
+],
+[
+"When should I use the GV modifier vs the GW modifier?",
+"Use GV when you are the designated attending, not employed or paid by the hospice, and the service relates to the terminal illness. Use GW when the service is unrelated to the terminal condition; any provider may use it."
+],
+[
+"Does Medicare pay for palliative care the same way it pays for hospice?",
+"No. Palliative care is billed fee-for-service under Medicare Part B using standard E/M and advance care planning codes. Hospice is paid to the agency as a daily rate by level of care. Eligibility, documentation and payment mechanics all differ."
+],
+[
+"What happens to billing when a patient elects the hospice benefit?",
+"From the election date, services related to the terminal illness fall under the hospice’s daily rate. Outside providers generally cannot bill Part B for related care unless they are the designated attending (GV). Unrelated services use GW. Missed status checks lead to denials or recoupments."
+],
+[
+"How can I reduce denials caused by palliative/hospice confusion?",
+"Verify hospice status at scheduling, on the date of service and before submission. Add modifier checks to your claim scrubber, document relatedness and review denial reasons monthly. An outside claim audit can find root causes fast."
+],
+[
+"What documentation supports a palliative care claim?",
+"Record medical necessity, the underlying serious illness and symptoms, and Z51.5 where appropriate. For advance care planning (99497/99498), document start and stop times, participants and topics discussed. Time-based codes without minutes in the note are audit risks."
+],
+[
+"Does hospice election change billing for unrelated conditions?",
+"Not for unrelated care. A hospice patient can still see providers for conditions unrelated to the terminal illness, and Medicare Part B is billed with the GW modifier. The note should clearly state why the service is unrelated."
+],
+[
+"Does Medicare cover palliative care?",
+"Yes, when medically necessary. Palliative services are covered under Medicare Part B like other physician services, so the usual deductible and coinsurance apply. Hospice is a separate Part A benefit with limited cost sharing for eligible, terminally ill patients."
+],
+[
+"What codes are used for palliative care billing?",
+"Palliative visits use standard E/M codes, such as office (99202–99215) or home (99341–99350) visits, plus advance care planning codes 99497 and 99498. Z51.5 supports the claim with the underlying diagnosis. Hospice claims use revenue codes such as 0651."
+],
+[
+"Can a patient revoke hospice and return to standard billing?",
+"Yes. A patient can revoke hospice at any time, in writing, and regains the Medicare coverage waived at election. Billing returns to the standard pathway from the revocation date, so confirm that date before submitting claims."
+]
+]
+}
+]

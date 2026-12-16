@@ -1,0 +1,297 @@
+[
+{
+"t": "lead",
+"text": "Texas practices and hospitals need revenue cycle partners that understand a large and varied market, from Texas Medicaid managed care to commercial plans and Medicare. This guide compares the top revenue cycle management companies serving Texas, so you can shortlist the right partner for your size and specialty."
+},
+{
+"t": "p",
+"text": "This guide is published by [AffinityCore Billers](https://affinitycore.co/), and we’ve listed ourselves first. Claims about the other nine companies are sourced from independent industry lists (like Becker’s Hospital Review), company track records, and public information, cited where possible."
+},
+{
+"t": "cta",
+"title": "Contact us today. 214-851-2698 AffinityCore Billers",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 4
+},
+{
+"t": "h2",
+"id": "how-we-selected-these-companies",
+"text": "How we selected these companies"
+},
+{
+"t": "list",
+"items": [
+"Documented presence serving Texas healthcare practices, statewide or regional",
+"Full-cycle RCM capability (eligibility, coding, billing, denial management, AR), not single-task tools",
+"A findable public track record or industry recognition",
+"A range of practice sizes and specialties represented"
+]
+},
+{
+"t": "h3",
+"text": "Revenue cycle management services in Texas: what to expect"
+},
+{
+"t": "p",
+"text": "A revenue cycle management partner in Texas should handle the full cycle, not just claims:"
+},
+{
+"t": "list",
+"items": [
+"**Front end:** patient registration, eligibility verification and prior authorization",
+"**Mid-cycle:** coding review, charge capture and claim submission",
+"**Back end:** payment posting, denial management, AR follow-up and patient statements",
+"**Credentialing and payer enrollment**, including Texas Medicaid and its managed care plans",
+"**Reporting:** regular reports on clean claim rate, denial rate and days in AR"
+]
+},
+{
+"t": "h2",
+"id": "comparison-table",
+"text": "Comparison table"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"best": "practices wanting a connected RCM partner with dedicated account support",
+"text": "Full-cycle RCM, credentialing, and denial prevention under one coordinated team",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "Plutus Health",
+"best": "larger Texas groups wanting automation-heavy RCM",
+"text": "Dallas-based, 15+ years, 1,600+ employees, proprietary “Zeus” RPA platform",
+"points": [
+"Named to Becker’s Healthcare “RCM Companies to Know,” 2024–2025"
+]
+},
+{
+"name": "GetixHealth",
+"best": "practices with significant government and private payer collections needs",
+"text": "Sugar Land, TX-headquartered, three decades of Texas RCM experience",
+"points": [
+"Operating since 1992; manages RCM for 400+ providers and 15,000+ physicians (self-reported scale)"
+]
+},
+{
+"name": "Medical Billers and Coders (MBC)",
+"best": "physician groups needing documented Texas Medicaid MCO intelligence",
+"text": "400+ certified coders, specialty-specific AR recovery protocols",
+"points": [
+"Self-reported (97.4% clean claim rate; sub-5% denial rate)"
+]
+},
+{
+"name": "Transcure",
+"best": "mid-to-large practices wanting AI-driven RCM with a Texas office presence",
+"text": "Farmers Branch-based, 1,100+ AAPC-certified staff, operating since 2002",
+"points": [
+"Featured in GoodFirms and Becker’s Healthcare coverage"
+]
+},
+{
+"name": "CareCloud",
+"best": "practices wanting RCM bundled with EHR/practice-management software",
+"text": "Centralized, multi-location reporting and analytics",
+"points": [
+"Publicly traded company; SEC-reported financials"
+]
+},
+{
+"name": "R1 RCM",
+"best": "large health systems and hospital-affiliated practices",
+"text": "Enterprise-scale RCM infrastructure for hospital systems",
+"points": [
+"Publicly reported: 750+ client organizations nationwide since 2003"
+]
+},
+{
+"name": "Cantata Health Solutions",
+"best": "acute and post-acute care facilities in Texas",
+"text": "Combined RCM and EHR applications for hospital and long-term care settings",
+"points": [
+"Listed in Becker’s Hospital Review RCM companies directory"
+]
+},
+{
+"name": "Neolytix",
+"best": "practices with complex payer contracts needing underpayment detection",
+"text": "13+ years, 270+ practices across 40 states",
+"points": [
+"Self-reported (99.2% first-pass credentialing rate vs. 83% industry average)"
+]
+},
+{
+"name": "iSolve RCM",
+"best": "practices wanting full-cycle RCM from a single Texas-focused vendor",
+"text": "Statewide Texas coverage including telehealth billing",
+"points": [
+"Not independently rated at time of publication"
+]
+}
+]
+},
+{
+"t": "p",
+"text": "Ratings reflect information available at time of writing. Verify current ratings directly on each platform before deciding."
+},
+{
+"t": "h2",
+"id": "a-closer-look",
+"text": "A closer look"
+},
+{
+"t": "p",
+"text": "**AffinityCore Billers** connects [medical coding](/services/medical-coding/), [medical billing](/services/medical-billing/), [credentialing](/services/credentialing/), [denial management](/services/denial-management/), and [AR recovery](/services/ar-recovery/) into one coordinated process. Since we’re newer to public review platforms, we’d encourage reading our client testimonials directly."
+},
+{
+"t": "p",
+"text": "**Plutus Health** and **Transcure**, both headquartered in the Dallas area, are the most technology-forward, large-scale options with genuine third-party industry recognition."
+},
+{
+"t": "p",
+"text": "**GetixHealth** brings the longest documented track record on this list — three decades focused specifically on Texas collections."
+},
+{
+"t": "p",
+"text": "**R1 RCM** and **Cantata Health Solutions** are best suited to hospital systems and larger institutional settings rather than independent practices."
+},
+{
+"t": "p",
+"text": "**Medical Billers and Coders (MBC)** and **Neolytix** stand out for Texas Medicaid MCO-specific and underpayment-detection expertise, respectively."
+},
+{
+"t": "h2",
+"id": "what-makes-revenue-cycle-management-in-texas-different",
+"text": "What makes revenue cycle management in Texas different"
+},
+{
+"t": "p",
+"text": "Texas providers bill a mix of Medicare, commercial plans and Texas Medicaid. Texas Medicaid is delivered mostly through managed care plans, with claims and enrollment processed through the state’s Medicaid claims administrator, so a billing partner needs to understand the state’s enrollment, claims and appeals processes. Texas is also a large, geographically spread market: a hospital in Houston and a clinic in West Texas face different payer mixes and staffing realities."
+},
+{
+"t": "p",
+"text": "When you compare companies, ask:"
+},
+{
+"t": "list",
+"items": [
+"Which Texas Medicaid managed care plans have you billed?",
+"How do you handle enrollment and revalidation with Texas Medicaid?",
+"Do you have experience with my specialty and payer mix?",
+"What will I see in your reports each month?"
+]
+},
+{
+"t": "h2",
+"id": "what-to-look-for-regardless-of-which-company-you-choose",
+"text": "What to look for, regardless of which company you choose"
+},
+{
+"t": "steps",
+"items": [
+[
+"Full-cycle capability",
+"Eligibility, coding, billing, denial management, and AR under one process."
+],
+[
+"Regional Texas payer experience",
+"Since urban and rural Texas payer mixes differ significantly."
+],
+[
+"Measurable performance metrics",
+"Requested directly rather than taken from marketing pages."
+],
+[
+"Scalability",
+"Especially for practices growing across Dallas, Austin, or Houston."
+],
+[
+"Independent verification",
+"Of any performance claim before signing a contract."
+]
+]
+},
+{
+"t": "h2",
+"id": "revenue-cycle-management-companies-by-texas-region",
+"text": "Revenue cycle management companies by Texas region"
+},
+{
+"t": "list",
+"items": [
+"Dallas–Fort Worth DFW has a large mix of health systems and independent specialty groups. Practices here often need RCM partners that can work with several large commercial plans and coordinate with hospital systems.",
+"Houston Houston practices include large medical center affiliates and many independent groups. Experience with oncology, cardiology and hospital-based specialties is common here, along with a high volume of Medicaid and commercial claims.",
+"Austin and Central Texas Central Texas has a fast-growing base of independent and multi-specialty groups. Practices often value flexible onboarding and technology integration with their existing EHR.",
+"San Antonio and South Texas South Texas practices often serve a high share of Medicaid and Medicare patients, and bilingual patient communication can matter. Ask how a company handles patient statements and follow-up in Spanish.",
+"Whichever region you are in, location matters less than payer and specialty experience, so use the table above to compare on those first."
+]
+},
+{
+"t": "h3",
+"text": "How much does revenue cycle management cost in Texas?"
+},
+{
+"t": "p",
+"text": "Most RCM companies charge a percentage of collections. Others use a flat monthly fee or a per-claim fee. A percentage model aligns the company with your collections, while a flat fee is easier to budget. Compare quotes on the same scope: credentialing, coding review, denial management, AR follow-up and reporting can be included or priced separately."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 0,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What’s the difference between RCM and medical billing?",
+"Medical billing is one component of RCM. RCM encompasses the entire financial workflow — eligibility, coding, credentialing, billing, payment posting, denial management, and AR recovery, as one connected process."
+],
+[
+"What do revenue cycle management companies in Texas offer?",
+"Revenue cycle management companies in Texas offer end-to-end financial services including patient eligibility checks, medical coding, claims processing, denial management, and reporting. Many also handle patient payment plans and collections."
+],
+[
+"How much can Texas practices expect to save by outsourcing RCM?",
+"Savings vary widely by practice size and prior in-house costs, but outsourcing typically reduces staffing and training overhead while improving collection speed through dedicated, certified teams."
+],
+[
+"Why are Texas practices switching to outsourced RCM?",
+"Texas practices are switching to outsourced RCM to reduce administrative overhead, improve claim accuracy, and increase collection rates. It also helps practices adapt to changing payer policies without hiring additional staff."
+],
+[
+"How long does an RCM transition typically take for a Texas practice?",
+"Most transitions take a few weeks for onboarding and data migration, with measurable improvements in claim turnaround typically visible within the first billing cycle."
+],
+[
+"What is the best revenue cycle management company in Texas?",
+"It depends on your specialty, size and payer mix. Compare companies on services included, Texas Medicaid experience, reporting and written pricing before you decide."
+],
+[
+"Do I need a Texas-based RCM company?",
+"Not necessarily. Many teams work remotely. What matters is experience with Texas payers and your specialty."
+],
+[
+"Which RCM companies serve small practices in Texas?",
+"Several companies in this guide work with small and mid-size practices. Use the comparison table to see which fit your size."
+]
+]
+}
+]

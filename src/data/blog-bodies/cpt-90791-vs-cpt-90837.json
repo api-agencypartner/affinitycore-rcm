@@ -1,0 +1,420 @@
+[
+{
+"t": "lead",
+"text": "Choosing between CPT 90791 vs CPT 90837 depends primarily on the service provided, not simply how long the appointment lasted. CPT 90791 is used for a psychiatric diagnostic evaluation without medical services, while CPT 90837 is used for individual psychotherapy when the applicable time requirement is met. Understanding the difference is essential for accurate behavioral health billing, proper documentation, clean claims, and denial prevention. In this guide, we explain when to use 90791 or 90837, how psychotherapy time affects coding, what documentation supports each code, whether both can be billed on the same day, common billing mistakes, and how behavioral health practices can improve their revenue cycle."
+},
+{
+"t": "p",
+"text": "Getting this right matters as we’ve covered in a broader look at [why CPT codes matter in medical billing](/blog/importance-of-cpt-codes-in-medical-billing/), the CPT code on a claim is what tells the payer what actually happened in the room, and an inaccurate code can affect everything from reimbursement to audit risk."
+},
+{
+"t": "cta",
+"title": "Need help identifying billing gaps?",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 8
+},
+{
+"t": "h2",
+"id": "cpt-90791-vs-90837-what-is-the-difference",
+"text": "CPT 90791 vs 90837: what is the difference?"
+},
+{
+"t": "cols",
+"items": [
+[
+"90791",
+"= psychiatric diagnostic evaluation (assessment, diagnosis, treatment planning) no medical services"
+],
+[
+"90837",
+"= individual psychotherapy, 53+ minutes of documented psychotherapy time"
+]
+]
+},
+{
+"t": "p",
+"text": "Below, we cover when to use each code, how psychotherapy time thresholds work, what documentation each one requires, whether they can be billed together, and the mistakes that most often trigger denials."
+},
+{
+"t": "figure",
+"img": "mental-health",
+"alt": "Mental health practice team at work"
+},
+{
+"t": "codes",
+"items": [
+{
+"code": "90791",
+"label": "Psychiatric diagnostic evaluation, no medical services",
+"note": "New assessment, diagnosis, and treatment planning"
+},
+{
+"code": "90792",
+"label": "Psychiatric diagnostic evaluation, with medical services",
+"note": "Evaluation that includes a medical component"
+},
+{
+"code": "90832",
+"label": "Individual psychotherapy",
+"note": "16–37 minutes"
+},
+{
+"code": "90834",
+"label": "Individual psychotherapy",
+"note": "38–52 minutes"
+},
+{
+"code": "90837",
+"label": "Individual psychotherapy",
+"note": "53+ minutes"
+}
+]
+},
+{
+"t": "h3",
+"text": "CPT 90791: psychiatric diagnostic evaluation"
+},
+{
+"t": "p",
+"text": "90791 covers the work of understanding the patient’s presenting problem, forming a diagnosis, and building a treatment plan. A qualifying evaluation typically addresses:"
+},
+{
+"t": "list",
+"items": [
+"Presenting problem and current symptoms",
+"Psychiatric, medical, family, and social history",
+"Prior treatment and substance use history (when relevant)",
+"Mental status exam and risk assessment",
+"Diagnostic formulation and initial treatment goals"
+]
+},
+{
+"t": "h3",
+"text": "90791 is an evaluation code not an “intake” code."
+},
+{
+"t": "p",
+"text": "A patient being new to the practice doesn’t automatically make 90791 correct, and an established patient returning after a gap doesn’t automatically qualify either. What matters is whether the encounter was genuinely a diagnostic evaluation, and whether the payer’s frequency rules allow it."
+},
+{
+"t": "h3",
+"text": "CPT 90837: individual psychotherapy (53+ minutes)"
+},
+{
+"t": "p",
+"text": "90837 covers ongoing individual psychotherapy the delivery of therapeutic interventions such as CBT, trauma-focused work, behavioral interventions, or emotional regulation strategies aimed at the patient’s treatment goals."
+},
+{
+"t": "p",
+"text": "The diagnosis alone doesn’t justify the code. Documentation needs to show the psychotherapy time, the interventions used, the patient’s response, and medical necessity."
+},
+{
+"t": "h3",
+"text": "How much time does 90837 actually require?"
+},
+{
+"t": "cols",
+"items": [
+[
+"90832",
+"16–37 minutes"
+],
+[
+"90834",
+"38–52 minutes"
+],
+[
+"90837",
+"53+ minutes"
+]
+]
+},
+{
+"t": "p",
+"text": "These are ranges for actual psychotherapy time delivered, not scheduled appointment length. A 60-minute slot doesn’t automatically mean 90837 if the patient arrives 15 minutes late and only 40 minutes of therapy occurs, the documented time supports 90834, not 90837."
+},
+{
+"t": "h3",
+"text": "90791 vs 90837: the simple test"
+},
+{
+"t": "p",
+"text": "Ask what the primary purpose of the visit was:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Evaluating, diagnosing, and planning treatment",
+"→ 90791"
+],
+[
+"Delivering ongoing therapeutic intervention",
+"→ 90837"
+]
+]
+},
+{
+"t": "p",
+"text": "This is a far more reliable test than “new patient” or “the session ran an hour.”"
+},
+{
+"t": "cta",
+"title": "Get paid for the work you already did",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 4,
+"tone": "light"
+},
+{
+"t": "h3",
+"text": "90791 vs 90792"
+},
+{
+"t": "p",
+"text": "If the diagnostic evaluation includes a medical component relevant for prescribers or providers performing medical services during the evaluation 90792 may be the correct code instead of 90791. It’s also worth remembering that the CPT code and the diagnosis code are doing two different jobs on the same claim: the CPT code describes the service performed, while the ICD-10 code describes the diagnosis behind it. For a closer look at how the two work together (and where practices mix them up), see [CPT vs. ICD-10: the differences in medical billing](/blog/cpt-vs-icd-10-differences-medical-billing/)."
+},
+{
+"t": "h3",
+"text": "Can 90791 and 90837 be billed on the same day?"
+},
+{
+"t": "p",
+"text": "Don’t assume yes. These are distinct services, but many payers restrict or edit same-day reporting of both. Identify the primary service delivered, and confirm the specific payer’s policy Medicare, [Medicaid](https://www.medicaid.gov/), and commercial plans often differ before billing both on one date of service."
+},
+{
+"t": "h2",
+"id": "documentation-that-supports-each-code",
+"text": "Documentation that supports each code"
+},
+{
+"t": "h3",
+"text": "90791Notes should establish"
+},
+{
+"t": "list",
+"items": [
+"Presenting problem and relevant history",
+"Mental status exam findings",
+"Symptoms and functional impact",
+"Diagnostic reasoning and risk assessment",
+"Treatment plan, goals, and referrals",
+"Provider credentials and signature"
+]
+},
+{
+"t": "h3",
+"text": "90837 notes should establish"
+},
+{
+"t": "list",
+"items": [
+"Start/end time or documented psychotherapy duration",
+"Diagnosis, symptoms, and functional limitations",
+"Specific interventions used and the patient’s response",
+"Clinical progress toward treatment goals and medical necessity",
+"Provider credentials and signature"
+]
+},
+{
+"t": "p",
+"text": "The difference between weak and strong documentation is specificity:"
+},
+{
+"t": "p",
+"text": "**Weak:** “Patient discussed anxiety and is doing better.”"
+},
+{
+"t": "p",
+"text": "**Strong:** “Patient reported increased work-related anxiety. Provider used cognitive restructuring to address maladaptive thought patterns, practiced coping strategies, and reviewed progress toward treatment goals.”"
+},
+{
+"t": "p",
+"text": "The weak version tells a reviewer almost nothing no intervention, no clinical reasoning, no measurable response. The strong version answers the questions an auditor or payer will actually ask: What was the presenting issue? What did the provider do about it? How did the patient respond? Did the session connect back to the treatment plan? That last question matters more than practices often realize a note can describe a technically correct intervention and still get denied if it doesn’t tie back to a documented goal."
+},
+{
+"t": "h2",
+"id": "side-by-side-documentation-checklist",
+"text": "Side-by-Side documentation checklist"
+},
+{
+"t": "table",
+"head": [
+"Documentation Element",
+"Required for 90791",
+"Required for 90837"
+],
+"rows": [
+[
+"Presenting problem",
+"Yes",
+"Yes (brief, contextual)"
+],
+[
+"Full psychiatric/medical/social history",
+"Yes",
+"Not required"
+],
+[
+"Mental status exam",
+"Yes",
+"Only if clinically relevant"
+],
+[
+"Risk assessment",
+"Yes",
+"As clinically indicated"
+],
+[
+"Diagnostic formulation",
+"Yes",
+"Reference existing diagnosis"
+],
+[
+"Start/end time or session duration",
+"Not required",
+"Yes, required"
+],
+[
+"Specific intervention(s) used",
+"Not applicable",
+"Yes"
+],
+[
+"Patient’s response to intervention",
+"Not applicable",
+"Yes"
+],
+[
+"Progress toward treatment goals",
+"Initial goals only",
+"Yes, ongoing"
+],
+[
+"Medical necessity statement",
+"Yes",
+"Yes"
+],
+[
+"Provider credentials/signature",
+"Yes",
+"Yes"
+]
+]
+},
+{
+"t": "p",
+"text": "This side-by-side view is useful for practices building templates or auditing existing notes it makes clear that 90791 documentation is history- and formulation-heavy, while 90837 documentation is time- and intervention-heavy. A note that reads like a diagnostic evaluation but is billed as 90837 (or vice versa) is one of the more common audit red flags."
+},
+{
+"t": "p",
+"text": "Meeting the time threshold isn’t enough on its own, either. Payers also weigh medical necessity, authorization status, provider credentials, place of service, and telehealth-specific requirements before a claim gets paid a technically correct CPT code with a documentation gap anywhere else in that list can still result in a denial."
+},
+{
+"t": "h2",
+"id": "common-billing-errors-to-avoid",
+"text": "Common billing errors to avoid"
+},
+{
+"t": "list",
+"items": [
+"Defaulting to 90791 for every new patient, regardless of whether a full diagnostic evaluation occurred",
+"Defaulting to 90837 for every session, regardless of actual psychotherapy time",
+"Coding to scheduled time instead of actual time a 60-minute slot isn’t automatically 53+ minutes of therapy",
+"Thin documentation that doesn’t show intervention, response, or medical necessity",
+"Skipping authorization checks required by some payers for behavioral health services",
+"Overlooking telehealth-specific requirements place of service, modifiers, patient location, platform rules",
+"Applying one payer’s rules to every payer Medicare, Medicaid, and commercial plans frequently differ",
+"Fixing denials one at a time instead of identifying and correcting the root cause"
+]
+},
+{
+"t": "p",
+"text": "Repeated 90837 claims without clear medical-necessity documentation, or repeated 90791 claims that don’t reflect a genuine evaluation, tend to draw payer scrutiny. The fix isn’t avoiding a code it’s making sure the code matches the documented service."
+},
+{
+"t": "h2",
+"id": "a-note-on-practice-transitions",
+"text": "A note on practice transitions"
+},
+{
+"t": "p",
+"text": "If a therapist moves to a new practice and continues treating the same patients, that alone doesn’t justify billing another 90791. Consider the actual service provided, treatment history, the new billing entity’s credentialing status, and payer frequency limits."
+},
+{
+"t": "p",
+"text": "A single miscoded claim looks minor on its own, but multiplied across hundreds of claims a month, small coding and documentation gaps compound into real revenue loss a documentation gap turns into a coding error, which turns into a rejected or denied claim, which turns into a delayed appeal, aging AR, and eventually a possible write-off. Untangling that after the fact is far more work than getting the coding and documentation right the first time, which is why many practices bring in a billing partner that treats coding, claims, denials, and collections as one connected process rather than separate handoffs. If you’re weighing that decision, our roundup of the [best behavioral health revenue cycle management companies](/blog/best-behavioral-health-revenue-cycle-management-companies/) is a useful starting point for comparing options."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps-behavioral-health-practices",
+"text": "How AffinityCore Billers helps behavioral health practices"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers helps behavioral health practices manage that full revenue cycle rather than focusing narrowly on claim submission. Its approach is built to support coding accuracy, claims processing, authorization tracking, denial management, credentialing, and AR recovery as one connected workflow instead of five disconnected tasks."
+},
+{
+"t": "p",
+"text": "Its [medical coding services](/services/medical-coding/) help align submitted CPT codes including 90791, 90837, and related psychotherapy codes with what’s actually documented in the clinical note, reducing the risk of both under-coding and audit-triggering over-coding. When claims are denied anyway, its denial management services focus on identifying the underlying cause documentation, authorization, eligibility, or coding rather than simply resubmitting the claim and hoping for a different outcome, since correcting the root cause is what stops the same denial from recurring on future claims."
+},
+{
+"t": "p",
+"text": "For practices carrying older unpaid claims, AffinityCore Billers’ [AR recovery services](/services/ar-recovery/) work aging accounts to identify what’s still recoverable and pursue payment before timely filing windows close. And because provider enrollment issues are a common, often overlooked source of downstream claim problems, its medical credentialing services help practices close enrollment gaps before they turn into denied or delayed claims. For practices that want one partner across the entire process, AffinityCore Billers’ [healthcare billing services](/services/medical-billing/) are built to identify workflow gaps and revenue leakage across coding, claims, authorization, and collections with particular attention to the behavioral health billing rules covered throughout this guide."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 0
+},
+{
+"t": "h2",
+"id": "conclusion",
+"text": "Conclusion"
+},
+{
+"t": "p",
+"text": "The simplest way to remember the distinction is this: 90791 is a psychiatric diagnostic evaluation without medical services, used for assessment, diagnosis, and treatment planning; 90837 is individual psychotherapy that meets the 53-minute-or-longer threshold, used for ongoing therapeutic intervention. Neither code should be chosen because a patient is new, because a session happened to run an hour, or because one code reimburses more than the other the code needs to match the service that was actually delivered and documented."
+},
+{
+"t": "p",
+"text": "Getting that right consistently is less about memorizing time thresholds and more about building a workflow where clinical documentation, coding, claims submission, [denial management](/services/denial-management/), and AR follow-up all reinforce each other. Practices that treat those as one connected process rather than fixing problems one denied claim at a time tend to see fewer denials, faster payment, and a lot less administrative rework down the line."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What’s the main difference between 90791 and 90837?",
+"90791 is a psychiatric diagnostic evaluation without medical services; 90837 is individual psychotherapy of 53+ minutes. Choose based on the service actually performed and documented."
+],
+[
+"Can you bill 90837 for a 50-minute session?",
+"Generally no. 50 minutes typically falls in the 90834 range (38–52 minutes), subject to payer rules."
+],
+[
+"Can you bill 90791 and 90837 on the same day?",
+"Not automatically confirm the specific payer’s same-day billing policy first."
+],
+[
+"Can 90791 be billed for an existing patient?",
+"Yes, in cases where a genuine new diagnostic evaluation is warranted but not simply because the patient returned after time away."
+],
+[
+"Can you bill 90837 for every therapy session?",
+"Only when the session meets the time and medical-necessity requirements not by default."
+],
+[
+"What is CPT 90791?",
+"CPT 90791 is a psychiatric diagnostic evaluation without medical services. It’s the intake assessment done before treatment begins. 90837 is a 60-minute psychotherapy session (53 minutes or more)."
+]
+]
+}
+]

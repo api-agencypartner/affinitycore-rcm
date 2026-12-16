@@ -1,0 +1,287 @@
+[
+{
+"t": "lead",
+"text": "The best mental health billing companies in California specialize in behavioral health CPT coding, Medi-Cal County carve-out rules, and MHPAEA parity compliance, not general medical billing. California therapists and psychiatric practices lose revenue most often to expired authorizations, incorrect use of codes like 90837 and 90847, and telehealth place-of-service errors. Below is a ranked, researched comparison of the top 10 mental health billing partners for California providers in 2026, along with the exact criteria to use before you sign a contract."
+},
+{
+"t": "h2",
+"id": "why-mental-health-billing-in-california-is-harder-than-it-lo",
+"text": "Why mental health billing in California is harder than it looks"
+},
+{
+"t": "p",
+"text": "If you run a therapy practice, psychiatric clinic, or behavioral health group in California, you already know billing here is not like billing anywhere else. A few things make it uniquely difficult."
+},
+{
+"t": "figure",
+"img": "mental-health",
+"alt": "Mental health practice team at work"
+},
+{
+"t": "cols",
+"items": [
+[
+"County-level Medi-Cal variation",
+"Depending on the county, mental health services for Medi-Cal beneficiaries may be handled by County Mental Health Plans rather than standard Medi-Cal fee-for-service. Authorization rules, covered services, and claim procedures change from one county to the next, and a billing partner without California-specific experience will stumble here repeatedly."
+],
+[
+"Session-based, time-bound CPT codes",
+"Psychotherapy, psychiatric evaluations, medication management, and group therapy are billed differently, and payers apply session limits and modifier rules that general billers often miss."
+],
+[
+"Telehealth parity rules",
+"California’s telehealth parity law affects how virtual sessions must be coded, and place-of-service errors are a common, avoidable source of denials."
+],
+[
+"Higher-than-average denial rates",
+"Behavioral health claims are denied more often than most other specialties. Authorization mismatches, missing modifiers, and medical necessity disputes are common, and practices without a structured denial and appeal workflow watch that revenue age out of accounts receivable and eventually get written off."
+],
+[
+"Growing regulatory exposure",
+"California’s SB 363 surprise billing and appeals law adds real financial penalties for improper denials, and Medi-Cal behavioral health audits have increased year over year, so compliance is no longer optional."
+]
+]
+},
+{
+"t": "cta",
+"title": "See where your practice is losing revenue",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 5
+},
+{
+"t": "h2",
+"id": "what-to-look-for-in-a-mental-health-billing-partner",
+"text": "What to look for in a mental health billing partner"
+},
+{
+"t": "p",
+"text": "Before comparing companies, know what actually separates a strong partner from a generic one:"
+},
+{
+"t": "list",
+"items": [
+"Behavioral health-specific coding experience, not a generalist team that occasionally touches mental health claims",
+"Documented Medi-Cal and county mental health plan expertise, since rules vary by county",
+"A structured [denial management](/services/denial-management/) process with root-cause tracking and appeal protocols built for behavioral health",
+"Credentialing support, since payer enrollment delays are one of the most common reasons new practices lose months of revenue",
+"Transparent pricing, typically a flat percentage of collections rather than confusing tiered fees",
+"Real-time reporting, so you always know where your claims and your money stand",
+"HIPAA-compliant infrastructure and clear data security practices"
+]
+},
+{
+"t": "h2",
+"id": "california-mental-health-billing-rules-to-know",
+"text": "California mental health billing rules to know"
+},
+{
+"t": "p",
+"text": "California mental health billing mixes commercial plans, Medicare and Medi-Cal. For Medi-Cal, specialty mental health services are generally delivered through county mental health plans, so authorization and claim routes depend on the county and the severity of need. State parity law also requires commercial plans to cover medically necessary mental health treatment. A billing partner should know which route each of your patients’ plans uses."
+},
+{
+"t": "p",
+"text": "Billing points that trip up practices:"
+},
+{
+"t": "list",
+"items": [
+"Psychotherapy codes by time: 90832 (16–37 min), 90834 (38–52 min), 90837 (53+ min)",
+"Add-on psychotherapy codes with E/M visits (90833, 90836, 90838)",
+"Telehealth modifiers and place of service, which vary by payer",
+"Enrollment rules by license type (LCSW, LMFT, psychologist, associate clinicians)"
+]
+},
+{
+"t": "h2",
+"id": "top-10-mental-health-billing-companies-in-california-2026",
+"text": "Top 10 mental health billing companies in California (2026)"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers offers dedicated behavioral health billing services built specifically for therapists, psychiatrists, and psychiatric group practices in California. Its team handles session-based CPT coding, telehealth place-of-service accuracy, and payer-specific authorization tracking, backed by a proactive denial management process and full medical credentialing support for new and re-enrolling providers. Pricing runs as a flat percentage of collections with no setup fees, and practices typically see measurable improvement within 60 to 90 days.",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "Sirius Solutions Global",
+"text": "Sirius Solutions Global runs a dedicated behavioral health billing division with AI-assisted claims processing and specific California payer expertise, making it a strong fit for larger behavioral health groups that need scale."
+},
+{
+"name": "MedCloudMD",
+"text": "MedCloudMD focuses heavily on Medi-Cal compliance and psychiatry billing accuracy, with structured appeal protocols aimed at reducing the denial rate that behavioral health practices typically see."
+},
+{
+"name": "CareRCM",
+"text": "CareRCM’s behavioral health team covers the full complexity of California billing, from mental health CPT coding and MHPAEA parity documentation to telehealth billing under state parity law and credentialing for licensed therapists and psychiatrists."
+},
+{
+"name": "Annexmed",
+"text": "Annexmed brings close to two decades of revenue cycle management experience across specialty healthcare, including behavioral health, with a strong focus on authorization tracking and structured accounts receivable follow-up."
+},
+{
+"name": "CHB Medical Billing (Certified Healthcare Billing)",
+"text": "Based in Los Angeles, CHB Medical Billing has built a reputation specifically around mental health billing, with an emphasis on staying current with changing payer rules across California."
+},
+{
+"name": "Medical Billers and Coders (MBC)",
+"text": "MBC serves psychiatrists, psychologists, psychiatric social workers, and psychoanalysts across California’s major metro areas and smaller counties alike, with HIPAA-compliant workflows and broad specialty coverage beyond mental health."
+},
+{
+"name": "Practice With Ease",
+"text": "Practice With Ease positions itself as a mental health-focused billing partner that handles coding, insurance approvals, and provider qualification verification for California therapy practices of varying sizes."
+},
+{
+"name": "Valant",
+"text": "Valant is a behavioral health-focused EHR and practice management platform that also offers dedicated billing services, useful for practices that want billing bundled with their clinical software."
+},
+{
+"name": "TherapyNotes",
+"text": "TherapyNotes provides billing services built specifically around its own EHR ecosystem, which can be a convenient option for solo and small group practices already using the platform."
+}
+]
+},
+{
+"t": "h2",
+"id": "how-these-companies-compare",
+"text": "How these companies compare"
+},
+{
+"t": "table",
+"head": [
+"Factor",
+"Best For"
+],
+"rows": [
+[
+"**AffinityCore Billers**",
+"End-to-end behavioral health RCM, denial management, and credentialing in one partner"
+],
+[
+"**Sirius Solutions Global**",
+"Larger groups needing AI-assisted claims scale"
+],
+[
+"**MedCloudMD**",
+"Medi-Cal-heavy psychiatric practices"
+],
+[
+"**CareRCM**",
+"Practices needing full parity and telehealth compliance documentation"
+],
+[
+"**Annexmed**",
+"Practices prioritizing AR follow-up and authorization tracking"
+],
+[
+"**CHB Medical Billing**",
+"LA-based practices wanting a specialist mental health biller"
+],
+[
+"**MBC**",
+"Multi-specialty practices that include behavioral health"
+],
+[
+"**Practice With Ease**",
+"Small to mid-size therapy practices"
+],
+[
+"**Valant**",
+"Practices wanting billing bundled with an EHR"
+],
+[
+"**TherapyNotes**",
+"Solo practitioners already on the TherapyNotes platform"
+]
+]
+},
+{
+"t": "h2",
+"id": "how-to-choose-the-right-partner-for-your-practice",
+"text": "How to choose the right partner for your practice"
+},
+{
+"t": "p",
+"text": "Match the company to your practice’s actual pain point instead of picking based on the biggest name. If your denials are your biggest problem, prioritize a company with a documented appeal process or you’re opening a new practice or adding providers, prioritize credentialing turnaround, since commercial payer enrollment typically takes 60 to 120 days and Medicaid managed care plans can take longer. If you’re scaling across counties, prioritize documented Medi-Cal county-plan experience over general behavioral health experience. Ask every company on your shortlist for their actual net collection rate improvement and average days in [accounts receivable](/services/ar-recovery/) before signing anything."
+},
+{
+"t": "h3",
+"text": "Pricing models for mental health billing"
+},
+{
+"t": "p",
+"text": "Most companies charge a percentage of collections. Others charge a flat monthly fee or a per-claim fee. Ask what is included: credentialing, eligibility checks, denial follow-up and patient statements."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps",
+"text": "How AffinityCore Billers helps"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers was built to solve the exact problems California mental health practices run into most: expired authorizations, telehealth coding errors, county-by-county Medi-Cal rule changes, and claims that sit unresolved in AR for months. Its team works only within specialty-trained workflows for medical billing and [revenue cycle management](/services/revenue-cycle-management/), pairing accurate session-based coding with proactive denial tracking and appeal management so claims get resolved instead of written off. For practices onboarding new clinicians, AffinityCore Billers also manages payer credentialing end to end, so providers can start billing without months of enrollment delays eating into revenue. The result is a partner that treats your billing like a revenue strategy, not a back-office chore."
+},
+{
+"t": "h2",
+"id": "conclusion",
+"text": "Conclusion"
+},
+{
+"t": "p",
+"text": "Choosing a mental health billing company in California comes down to one question: does this partner actually understand behavioral health billing, or are they applying general medical billing rules to a specialty that does not work that way. County-level Medi-Cal variation, session-based CPT coding, telehealth parity rules, and above-average denial rates make this one of the most demanding specialties to bill correctly. The companies listed above each bring different strengths, but the right partner is the one that matches your practice’s specific gaps, whether that’s denial management, credentialing speed, or full-scale revenue cycle support."
+},
+{
+"t": "cta",
+"title": "Get credentialed faster and get paid sooner. book a free consultation now",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 1,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is the best mental health billing company in California?",
+"There is no single best company for every practice. AffinityCore Billers is a strong fit for practices that want end-to-end behavioral health billing, denial management, and credentialing from one partner, while other companies on this list may suit specific needs like EHR-bundled billing or large-scale AI-assisted claims processing."
+],
+[
+"How much do mental health billing services cost in California?",
+"Most behavioral health billing companies charge between 5% and 9% of monthly collections, which runs slightly higher than general medical billing because of frequent session-based claims and payer-specific authorization limits. Look for flat percentage pricing with no hidden setup fees."
+],
+[
+"Why do behavioral health claims get denied more than other specialties?",
+"Behavioral health billing involves session limits, prior authorization renewals, and strict documentation tied to CPT codes like 90837 and 90847. A missed authorization or expired session count is one of the most common denial triggers, and practices using general billers instead of behavioral health-trained coders tend to see denial rates well above average."
+],
+[
+"Do California mental health billing companies handle telehealth sessions?",
+"Yes, most established mental health billing companies bill telehealth visits with the correct place-of-service codes and modifiers for each payer, since telehealth billing rules still vary between commercial insurers and Medi-Cal."
+],
+[
+"How long does credentialing take for a new mental health provider in California?",
+"Credentialing and payer enrollment for therapists, psychiatrists, and counselors typically takes 60 to 120 days with commercial payers, and it can take longer with Medi-Cal managed care plans, which is why many practices outsource this step to avoid delays in billing."
+],
+[
+"Do you bill for LMFTs, LCSWs and psychologists?",
+"Most companies do, but payer enrollment rules differ by license. For example, Medicare began enrolling marriage and family therapists and mental health counselors in 2024. Confirm your license type is covered for each payer."
+],
+[
+"How do I bill 90834 vs 90837 correctly?",
+"Bill by the session’s documented face-to-face time: 38–52 minutes is 90834, and 53 minutes or more is 90837. Document start and stop times."
+]
+]
+}
+]

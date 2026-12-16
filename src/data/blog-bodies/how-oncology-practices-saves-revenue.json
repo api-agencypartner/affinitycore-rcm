@@ -1,0 +1,197 @@
+[
+{
+"t": "lead",
+"text": "Oncology is one of the most financially complex specialties in medicine. Between high-cost infusion drugs, prior authorizations, multi-payer coordination, and constantly shifting coding requirements, even well-run practices leak revenue without realizing it. A 2025 MGMA report found that oncology practices experience some of the highest claim denial rates of any specialty often north of 10%, compared to a 5–8% industry average. That gap isn’t random. It’s structural, and in most cases, it’s fixable."
+},
+{
+"t": "p",
+"text": "This article breaks down exactly where oncology practices lose money, why it happens at each stage of the billing cycle, and what a stronger, more deliberate approach to [revenue cycle management](/services/revenue-cycle-management/) actually looks like in practice not in theory."
+},
+{
+"t": "h2",
+"id": "why-oncology-billing-is-uniquely-high-risk",
+"text": "Why oncology billing is uniquely high-risk"
+},
+{
+"t": "p",
+"text": "Most specialties bill for a visit, a procedure, or a defined course of treatment. Oncology bills for all three simultaneously often within the same encounter while also managing a set of variables most other specialties never have to touch:"
+},
+{
+"t": "figure",
+"img": "oncology",
+"alt": "Oncology practice team at work"
+},
+{
+"t": "list",
+"items": [
+"**High-dollar drug claims** (chemotherapy, immunotherapy, biologics) that require precise HCPCS coding and exact units billing",
+"**Frequent prior authorizations** that must be renewed every time a treatment plan changes",
+"**Multiple concurrent payers** for patients receiving coordinated care across oncology, radiology, and surgery",
+"**Site-of-care billing differences** between hospital-based infusion centers and freestanding clinics",
+"**Rapid coding updates** tied to newly approved drugs, biosimilars, and evolving treatment protocols",
+"**Documentation burden** tied to medical necessity for expensive, high-scrutiny therapies"
+]
+},
+{
+"t": "p",
+"text": "Each of these is a point where a claim can be delayed, underpaid, or denied outright. Because oncology claims tend to carry high dollar values compared to most specialties, even a modest error rate translates into a disproportionately large revenue impact which is exactly why denial rates that look “acceptable” on paper can still represent six figures in lost or delayed revenue for a mid-sized practice."
+},
+{
+"t": "cta",
+"title": "Not sure how much revenue your practice is actually losing?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 0
+},
+{
+"t": "h2",
+"id": "where-the-revenue-actually-leaks",
+"text": "Where the revenue actually leaks"
+},
+{
+"t": "h3",
+"text": "1. drug and infusion coding errors"
+},
+{
+"t": "p",
+"text": "Chemotherapy and infusion billing require exact matching between HCPCS codes, National Drug Codes (NDCs), administered units, and documented wastage. A single mismatched unit calculation billing 200mg instead of the 180mg actually administered, for example, can trigger an automatic denial or, worse, flag the claim for a payer audit months later. These errors are rarely intentional; they’re usually the result of billers working from general [medical coding](/services/medical-coding/) knowledge rather than oncology-specific training."
+},
+{
+"t": "h3",
+"text": "2. prior authorization gaps"
+},
+{
+"t": "p",
+"text": "Oncology treatment plans shift constantly based on patient response, tolerance, and disease progression. If a prior authorization isn’t updated the moment a regimen changes a dosage adjustment, a switch in drug, an added supportive therapy that claim for that visit is denied, even though the care delivered was medically necessary and fully documented. Because authorizations are tied to specific drugs, dosages, and timeframes, this is one of the most common and most preventable sources of [denial in oncology billing](/services/denial-management/)."
+},
+{
+"t": "h3",
+"text": "3. denial management that reacts instead of prevents"
+},
+{
+"t": "p",
+"text": "Many practices only work denials after they’ve already happened, which means revenue sits delayed for 30, 60, sometimes 90-plus days while staff draft and submit appeals. Practices with strong oncology revenue cycle management build denial prevention into the front end of the process verifying eligibility, confirming authorization status, and checking coding accuracy before the claim is ever submitted, rather than fixing it after the fact."
+},
+{
+"t": "h3",
+"text": "4. understaffed or generalist billing teams"
+},
+{
+"t": "p",
+"text": "General medical billers often aren’t trained on oncology-specific coding nuances NDC-to-HCPCS crosswalks, drug wastage documentation rules, or infusion time-based billing increments. Without dedicated oncology expertise on the team, error rates climb steadily, and so does the practice’s average days in A/R. This is often the root cause behind a practice that “does everything right” clinically but still struggles financially."
+},
+{
+"t": "h3",
+"text": "5. slow follow-up on aging claims"
+},
+{
+"t": "p",
+"text": "Every day a claim sits unworked past 30 days in A/R, the odds of full recovery decrease. Payers deprioritize older claims, appeal windows begin closing, and staff attention shifts to newer, easier-to-resolve issues. Practices without dedicated oncology billing management processes often don’t have the staff bandwidth to work aging claims aggressively and that lost time compounds directly into lost revenue."
+},
+{
+"t": "h3",
+"text": "6. underpayment that goes unnoticed"
+},
+{
+"t": "p",
+"text": "Not every revenue leak comes from an outright denial. Underpayments where a payer reimburses less than the contracted rate are common in oncology because of the sheer volume and complexity of line items per claim. Without systematic contract-rate reconciliation, these underpayments often go completely unnoticed and unrecovered."
+},
+{
+"t": "h2",
+"id": "what-strong-oncology-revenue-cycle-management-actually-looks",
+"text": "What strong oncology revenue cycle management actually looks like"
+},
+{
+"t": "p",
+"text": "The fix isn’t a single tactic it’s a system. Practices that successfully stop the leak typically have four things in place, working together rather than in isolation:"
+},
+{
+"t": "steps",
+"items": [
+[
+"Front-end accuracy",
+"Eligibility, authorization, and coding checks completed before submission, not corrected after denial"
+],
+[
+"Specialized coding expertise",
+"Billers trained specifically in oncology drug and infusion coding, not general E/M billing"
+],
+[
+"Proactive denial management",
+"A defined, fast-turnaround process for the small percentage of claims that are still denied despite front-end checks"
+],
+[
+"Transparent reporting",
+"Ongoing visibility into clean claim rate, days in A/R, and collection ratio, so problems are caught in week two, not month three"
+]
+]
+},
+{
+"t": "p",
+"text": "This is the operating model behind AffinityCore Billers’ [oncology billing services](/specialties/oncology/) built specifically around the coding complexity and reimbursement patterns unique to oncology, rather than adapted from a general medical billing playbook."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps-oncology-practices-close-the",
+"text": "How AffinityCore Billers helps oncology practices close the gap"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers‘s oncology billing services are built around the specific failure points outlined above not retrofitted from a general medical billing model. Our coding team works exclusively with oncology-specific HCPCS, NDC, and infusion billing rules, so drug and units errors are caught before a claim goes out, not after it’s denied. Prior authorizations are tracked and renewed proactively as treatment plans change, closing one of the most common and most preventable denial gaps in oncology billing."
+},
+{
+"t": "p",
+"text": "On the back end, our oncology revenue cycle management process includes systematic denial prevention, aging A/R follow-up, and contract-rate reconciliation to catch underpayments that often go unnoticed. Practices get transparent, ongoing reporting on clean claim rate, days in A/R, and collections so issues surface in weeks, not quarters. The result is a billing operation that behaves like an extension of your practice, not a black box you have to chase for answers."
+},
+{
+"t": "h2",
+"id": "the-cost-of-waiting",
+"text": "The cost of waiting"
+},
+{
+"t": "p",
+"text": "Every month a practice continues operating with a reactive billing process, the gap compounds. Denied claims age past the point of easy appeal. Billing staff spend their time chasing old claims instead of preventing new denials from happening in the first place. And practice leadership ends up making financial and staffing decisions based on incomplete or delayed revenue data which makes it harder to catch the next leak before it happens."
+},
+{
+"t": "p",
+"text": "Practices that shift to a specialized, prevention-first billing approach typically see measurable improvement within one to two billing cycles: cleaner claims on first submission, faster average reimbursement timelines, and far fewer surprises during month-end reporting."
+},
+{
+"t": "cta",
+"title": "Ready to stop the leak?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 5,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"Why do oncology practices have higher claim denial rates than other specialties?",
+"Oncology billing involves complex drug and infusion coding, frequent prior authorization changes, and multi-payer coordination all of which create more opportunities for errors than standard visit-based billing common in other specialties."
+],
+[
+"What is the biggest cause of denied oncology claims?",
+"Coding errors related to chemotherapy and infusion drugs particularly mismatched units, NDC-to-HCPCS crosswalk errors, and missing wastage documentation are among the most common causes of oncology claim denials."
+],
+[
+"How can an oncology practice reduce claim denials?",
+"Practices reduce denials by verifying eligibility and prior authorization before the visit, using oncology-trained coders, and correcting errors at the front end of the billing process rather than after a denial has already occurred."
+],
+[
+"How much revenue do oncology practices typically lose to billing errors?",
+"It varies by practice size and payer mix, but denial rates above the specialty average of 10% can represent hundreds of thousands of dollars annually in delayed or lost reimbursement for a mid-sized oncology group."
+],
+[
+"Should oncology practices outsource their billing?",
+"Many practices outsource to specialized oncology billing services to gain access to trained coders, proactive denial management, and reporting infrastructure that would be costly and time-consuming to build in-house."
+]
+]
+}
+]

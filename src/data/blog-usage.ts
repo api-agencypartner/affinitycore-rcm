@@ -1,0 +1,28 @@
+/* Generated with the blog import: how often each article block is used across the imported posts, with example posts.
+ * Shown on /design-system/blog-components/. */
+export const BLOCK_USE: [block: string, uses: number, posts: number, examples: string[]][] = [
+  ["p", 1136, 62, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["h2", 519, 62, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["h3", 307, 41, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["list", 154, 50, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["cta", 83, 62, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["table", 81, 26, ["87798-vs-87801-vs-87999-pcr-panel-billing", "acp-billing-99497-99498-g2211-palliative-care", "best-anesthesia-billing-companies"]],
+  ["lead", 63, 63, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["faq", 62, 62, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["cols", 61, 33, ["acp-billing-99497-99498-g2211-palliative-care", "best-behavioral-health-revenue-cycle-management-companies", "best-dermatology-rcm-companies"]],
+  ["cta:light", 48, 48, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["figure", 39, 39, ["87798-vs-87801-vs-87999-pcr-panel-billing", "90-day-global-period-mistakes-orthopedic-practices", "acp-billing-99497-99498-g2211-palliative-care"]],
+  ["steps", 27, 25, ["87798-vs-87801-vs-87999-pcr-panel-billing", "best-anesthesia-billing-companies", "colonoscopy-billing-revenue-loss-gastroenterology-practices"]],
+  ["ranked", 27, 27, ["best-anesthesia-billing-companies", "best-behavioral-health-billing-companies-in-texas", "best-behavioral-health-revenue-cycle-management-companies"]],
+  ["checklist", 13, 13, ["87798-vs-87801-vs-87999-pcr-panel-billing", "acp-billing-99497-99498-g2211-palliative-care", "common-wound-care-cpt-codes-and-when-to-use-them"]],
+  ["codes", 8, 8, ["common-wound-care-cpt-codes-and-when-to-use-them", "complete-anesthesia-cpt-codes-guide", "cpt-90791-vs-cpt-90837"]],
+  ["stats", 6, 6, ["best-claim-denial-management-companies-us", "eob-denial-reason", "in-house-vs-outsourced-gastroenterology-billing-cost"]],
+  ["calc:cost", 5, 5, ["best-billing-outsourcing-companies-for-medical-practices", "in-house-vs-outsourced-gastroenterology-billing-cost", "in-house-vs-outsourced-medical-billing"]],
+  ["calc:denial", 5, 5, ["best-claim-denial-management-companies-us", "best-healthcare-claim-recovery-services", "eob-denial-reason"]],
+  ["quote", 4, 4, ["acp-billing-99497-99498-g2211-palliative-care", "cpt-code-99213-billing-guide", "palliative-care-billing-vs-hospice-billing"]],
+  ["callout:tip", 3, 3, ["87798-vs-87801-vs-87999-pcr-panel-billing", "cpt-code-78452-billing-guide", "cpt-code-97112-billing-guide"]],
+  ["calc:ar", 3, 3, ["oncology-rcm-partner-actually-delivers", "outsourcing-dermatology-rcm-cost-reduce-ar", "top-accounts-receivable-recovery-companies-us"]],
+  ["calc:units", 2, 2, ["cpt-code-97112-billing-guide", "medicare-8-minute-rule"]],
+  ["takeaways", 1, 1, ["top-rcm-companies-for-2026"]],
+  ["compare", 1, 1, ["types-of-medical-billing-systems"]],
+];

@@ -1,0 +1,266 @@
+[
+{
+"t": "lead",
+"text": "Orthopedic practices face growing audit exposure on durable medical equipment (DME) and bracing claims, with CMS reporting improper payment rates between 35.2% and 54.4% for orthotics in fiscal year 2024. The most common audit triggers are missing face-to-face documentation, unsupported KX modifier use, weak medical necessity notes, and repeat-device billing without justification. Practices reduce risk by standardizing clinical documentation templates, verifying LCD coverage criteria before billing, training staff on modifier usage, and running internal pre-bill audits. With CMS’s 2026 fraud crackdown placing spine and orthopedic bracing under closer review, proactive compliance, not reactive appeals, is now the only sustainable strategy for protecting revenue and avoiding recoupments."
+},
+{
+"t": "cta",
+"title": "Take the next step →",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 1
+},
+{
+"t": "h2",
+"id": "why-dme-and-bracing-audits-are-a-growing-threat-to-orthopedi",
+"text": "Why DME and bracing audits are a growing threat to orthopedic practices"
+},
+{
+"t": "p",
+"text": "If you run or manage an [orthopedic practice](/medical-billing-for-small-practices/), you already know bracing and DME are supposed to be a win-win: better patient outcomes and a healthy revenue stream. But in 2026, that same product line has become one of the most heavily scrutinized areas in Medicare billing."
+},
+{
+"t": "figure",
+"img": "orthotics-billing",
+"alt": "Orthotics practice team at work"
+},
+{
+"t": "p",
+"text": "CMS has publicly identified [DMEPOS](https://www.cms.gov/medicare/payment/fee-schedules/dmepos) as a frequent fraud target, reporting $1.9 billion in improper payments in fiscal 2024, a 21.4% improper payment rate. Zoom in on orthotics specifically, and the picture gets worse. Improper payment rates for orthotics ranged from 35.2% to 54.4% in fiscal year 2024, meaning more than one in three claims risked denial or audit, most often due to documentation errors or compliance gaps rather than outright fraud."
+},
+{
+"t": "p",
+"text": "The scrutiny is intensifying, not easing. CMS’s mid-2026 proposed rule signals that groups who prescribe, furnish, or partner around braces should review their DMEPOS documentation, ordering patterns, replacement-item support, beneficiary contact practices, and supplier relationships, and even audit their own enrollment records. Regulators have specifically flagged rigid and semirigid orthotic devices used to support or restrict motion in the leg, arm, back, and neck as a direct connection point for musculoskeletal fraud reviews."
+},
+{
+"t": "p",
+"text": "For a busy orthopedic practice, this isn’t an abstract compliance issue. It’s a direct threat to cash flow, payer relationships, and in serious cases, provider enrollment status. This guide breaks down exactly why these audits happen, what triggers them, and the specific steps your practice can take today to reduce your risk."
+},
+{
+"t": "h2",
+"id": "what-counts-as-dme-and-bracing-in-an-orthopedic-setting",
+"text": "What counts as “DME and bracing” in an orthopedic setting"
+},
+{
+"t": "p",
+"text": "Before diving into audit triggers, it helps to define the category. In orthopedics, DME and bracing typically includes:"
+},
+{
+"t": "list",
+"items": [
+"Prefabricated and custom knee orthoses (OA unloader braces, post-op knee immobilizers)",
+"Ankle-foot orthoses (AFO/KAFO)",
+"Spinal orthoses (back braces, cervical collars)",
+"Upper extremity orthotics (wrist, elbow, shoulder braces)",
+"Walking boots, walkers, and post-surgical mobility devices",
+"Custom orthotics and diabetic footwear (in practices offering podiatric-adjacent services)"
+]
+},
+{
+"t": "p",
+"text": "Because these items sit at the intersection of clinical care and equipment supply, they’re billed under different rules than standard E/M or procedural codes, which is exactly where most audit risk originates."
+},
+{
+"t": "h2",
+"id": "the-core-reasons-dme-and-bracing-claims-get-flagged",
+"text": "The core reasons DME and bracing claims get flagged"
+},
+{
+"t": "h3",
+"text": "1. missing or incomplete face-to-face documentation"
+},
+{
+"t": "p",
+"text": "Medicare requires a documented face-to-face encounter establishing medical necessity before many [DME](/specialties/dme-billing/) items are ordered. Even under CMS’s proposed easing of repeat-documentation burden for replacement items, audited claims would still need documentation from the original face-to-face encounter showing that medical necessity, billing, and coverage requirements were met. In other words, replacement does not mean unsupported. The original chart note still has to justify why the device was needed, why it remained necessary, and whether coverage criteria were met."
+},
+{
+"t": "h3",
+"text": "2. misapplied or unsupported KX modifier"
+},
+{
+"t": "p",
+"text": "The KX modifier tells the payer that documentation exists proving medical necessity criteria have been met. It is not a formality. Use of the modifier indicates that the supplier has confirmed coverage criteria for the DMEPOS item are met, and that supporting documentation exists and must be available on request. Appending KX without genuinely meeting, and being able to prove, those criteria is one of the fastest ways to trigger a payer review or a recoupment demand."
+},
+{
+"t": "h3",
+"text": "3. generic or pain-only diagnosis coding"
+},
+{
+"t": "p",
+"text": "Auditors want to see specific, structural diagnoses that clinically justify the device, not vague pain codes. Documentation should clearly connect the [ICD-10 code](/blog/cpt-vs-icd-10-differences-medical-billing/), the functional limitation, and the specific brace ordered."
+},
+{
+"t": "cta",
+"title": "Protect your practice from costly DME audits",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 6,
+"tone": "light"
+},
+{
+"t": "h3",
+"text": "4. repeat or replacement devices without justification"
+},
+{
+"t": "p",
+"text": "Billing the same category of device for the same patient more than once within a 12-month window is a well-known audit trigger. Reviewers expect a documented reason: did the original device wear out, did the patient’s condition change, or did their size or weight change significantly? Billing custom orthotics for the same patient multiple times within a 12-month period without documented clinical justification creates audit risk."
+},
+{
+"t": "h3",
+"text": "5. disconnected authorization and charge capture workflows"
+},
+{
+"t": "p",
+"text": "Structural, system-level gaps compound the problem. When authorization tracking is managed outside the billing system, the risk of missed approvals and denials increases. When DME charges across multiple care settings don’t consistently flow into billing, coding support often fails to reflect orthopedic-specific modifier usage and payer rules. These aren’t just efficiency problems; they’re compliance blind spots that surface during an audit."
+},
+{
+"t": "h3",
+"text": "6. enrollment and supplier relationship gaps"
+},
+{
+"t": "p",
+"text": "CMS’s 2026 proposals extend beyond individual claims. Practices should proactively audit their CMS-855 and PECOS enrollment records, ownership disclosures, and managing employee information, since enrollment-level issues can now trigger revocation independent of claim-level findings."
+},
+{
+"t": "h2",
+"id": "8-practical-ways-to-reduce-dme-bracing-audit-risk",
+"text": "8 practical ways to reduce DME & bracing audit risk"
+},
+{
+"t": "h3",
+"text": "1. standardize your clinical documentation templates"
+},
+{
+"t": "p",
+"text": "Build templates that automatically prompt for diagnosis specificity, functional limitations, failed conservative treatment, and the physician’s clinical rationale for the specific device ordered, not just “brace recommended.”"
+},
+{
+"t": "h3",
+"text": "2. confirm LCD/coverage criteria before every DME order"
+},
+{
+"t": "p",
+"text": "Each DMEPOS category has its own Local Coverage Determination (LCD). Before billing, verify the specific medical policy criteria for that HCPCS code rather than assuming a blanket standard applies across all bracing."
+},
+{
+"t": "h3",
+"text": "3. apply modifiers with discipline, not habit"
+},
+{
+"t": "p",
+"text": "Use the KX modifier only when documentation genuinely supports it, and pair it correctly with laterality modifiers (LT/RT) and replacement modifiers (RB) where applicable. Never apply KX simply because “that’s what always gets it paid.”"
+},
+{
+"t": "h3",
+"text": "4. build a repeat-device justification protocol"
+},
+{
+"t": "p",
+"text": "Any device billed again within 12 months should require a documented trigger (wear, condition change, or physical change) captured in the chart before the claim goes out."
+},
+{
+"t": "h3",
+"text": "5. run internal pre-bill and periodic post-bill audits"
+},
+{
+"t": "p",
+"text": "Practices can prepare for audits by conducting regular coding reviews, maintaining complete documentation, monitoring modifier usage, reviewing NCCI edits, and providing ongoing coder education. Proactive auditing catches compliance risk before it becomes a payer finding."
+},
+{
+"t": "h3",
+"text": "6. train staff continuously, not just at onboarding"
+},
+{
+"t": "p",
+"text": "CMS policy and payer LCDs change frequently. Coders and front-office staff handling DME orders need refreshers as rules evolve, especially around modifier thresholds and documentation expectations."
+},
+{
+"t": "h3",
+"text": "7. review your enrollment and supplier relationships annually"
+},
+{
+"t": "p",
+"text": "Confirm your PECOS and CMS-855 records, ownership disclosures, and any third-party bracing supplier relationships are current, accurate, and defensible."
+},
+{
+"t": "h3",
+"text": "8. close the gap between clinical and billing systems"
+},
+{
+"t": "p",
+"text": "Authorization status, physician orders, and charge capture should flow through one connected workflow rather than living in separate spreadsheets or disconnected modules. This is often where preventable denials and audit flags originate. AffinityCore Billers’ [medical billing audit services](/services/medical-billing-audits/) are built specifically to find these gaps before a payer does."
+},
+{
+"t": "h2",
+"id": "what-happens-if-your-practice-is-selected-for-a-dme-audit",
+"text": "What happens if your practice is selected for a DME audit"
+},
+{
+"t": "p",
+"text": "Most orthopedic DME audits begin as a request for records, either an Additional Documentation Request (ADR) from a MAC, or a more targeted review from a UPIC or SMRC contractor. What separates a manageable audit from a financially damaging one is almost always documentation readiness. Practices with standardized templates, defensible modifier usage, and a clean paper trail typically respond, resolve, and move on. Practices without that infrastructure face repayment demands, extrapolated overpayment findings across a broader claim sample, and in repeated or severe cases, enrollment revocation risk."
+},
+{
+"t": "h2",
+"id": "building-an-audit-ready-orthopedic-billing-workflow",
+"text": "Building an audit-ready orthopedic billing workflow"
+},
+{
+"t": "p",
+"text": "Reducing audit risk isn’t a one-time project. It’s an operational standard. That means every DME or bracing claim should pass through the same checkpoints: verified medical necessity documentation, correct diagnosis-to-device linkage, accurate modifier application, and a compliance review before submission. Practices that treat this as routine, rather than reactive, after a denial or audit letter arrives, consistently see fewer recoupments and faster, cleaner reimbursement. This is also where specialty-specific [orthopedic medical billing](/specialties/orthopedics/) expertise matters: generic billing knowledge doesn’t account for the nuances of bracing LCDs, replacement timelines, or orthopedic-specific modifier rules."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps-orthopedic-practices-stay-aud",
+"text": "How AffinityCore Billers helps orthopedic practices stay audit-ready"
+},
+{
+"t": "p",
+"text": "Reducing DME and bracing audit risk requires more than good intentions. It requires certified coders who understand orthopedic-specific LCDs, documentation templates built around payer requirements, and a compliance-first review process applied to every claim before it goes out the door. AffinityCore Billers’ team combines orthopedic billing specialists with dedicated medical coding services and structured denial management services to catch documentation gaps, modifier misuse, and coverage mismatches before they become recoupment demands. Instead of scrambling to respond to an audit letter, practices working with AffinityCore Billers build the documentation discipline and pre-bill review process that keeps DME and bracing revenue protected from the start."
+},
+{
+"t": "h2",
+"id": "final-thoughts",
+"text": "Final thoughts"
+},
+{
+"t": "p",
+"text": "DME and bracing audits aren’t going away. If anything, CMS’s 2026 enforcement posture makes them more likely, not less. The practices that come out ahead are the ones that treat documentation, modifier accuracy, and [internal auditing](/services/medical-billing-audits/) as standard operating procedure rather than a response to a payer letter. Start with your highest-volume brace codes, tighten the documentation trail behind them, and build the review habits outlined above before your next audit request lands on your desk."
+},
+{
+"t": "cta",
+"title": "Strengthen your DME billing process",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 2
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"When should the KX modifier be used on orthopedic DME claims?",
+"The KX modifier should only be appended when the patient’s documented clinical condition fully meets the specific medical policy criteria for that DMEPOS item, and supporting documentation is on file and available on request. It should never be added automatically or simply to get a claim paid. Unsupported KX use is a well-documented audit and recoupment trigger."
+],
+[
+"What documentation does Medicare require for a brace or orthotic claim?",
+"Medicare requires evidence of a face-to-face encounter, a specific structural diagnosis, documented functional limitations, evidence of failed conservative treatment where applicable, and a clear clinical rationale connecting the diagnosis to the specific device ordered. Generic pain-only documentation is insufficient and frequently flagged."
+],
+[
+"How often can a practice bill a replacement brace for the same patient?",
+"There’s no automatic prohibition on replacement devices within 12 months, but billing without a documented reason (such as device wear, a change in the patient’s condition, or a significant change in size or weight) creates immediate audit risk. The justification must be in the chart before the claim is submitted."
+],
+[
+"What triggers a DME or bracing audit for an orthopedic practice?",
+"The most common triggers are missing face-to-face documentation, unsupported KX modifier use, generic diagnosis coding, repeat-device billing without justification, and disconnected authorization or charge-capture workflows. CMS has also flagged enrollment and supplier-relationship gaps as an emerging audit entry point in 2026."
+],
+[
+"Should orthopedic practices outsource DME billing compliance?",
+"Practices with limited in-house coding bandwidth or rising DME denial rates often benefit from outsourcing to a specialty-trained RCM partner. Outsourced teams typically bring orthopedic-specific LCD knowledge, structured pre-bill audit processes, and dedicated denial management, reducing both audit exposure and administrative burden compared to a generalist in-house team managing it alongside everything else."
+]
+]
+}
+]

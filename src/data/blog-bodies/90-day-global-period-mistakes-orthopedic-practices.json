@@ -1,0 +1,225 @@
+[
+{
+"t": "lead",
+"text": "The 90-day global period bundles a major orthopedic surgery and all “routine” post-operative care into one payment, so billing a follow-up visit or a second procedure without the correct modifier gets it denied or silently absorbed into the surgical fee. Most orthopedic practices lose revenue here not because of one big error, but because of small, repeated modifier mix-ups (24 vs. 79, 58 vs. 78) multiplied across hundreds of post-op visits a year. Fixing this starts with knowing exactly what the global period covers, what falls outside it, and which modifier proves the difference to the payer."
+},
+{
+"t": "p",
+"text": "If your practice has ever had a legitimate post-op claim denied, or has quietly stopped billing for services it’s actually entitled to, this guide breaks down where that revenue is disappearing, and how to get it ba"
+},
+{
+"t": "cta",
+"title": "Ready to stop losing revenue to global period errors?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 3
+},
+{
+"t": "h2",
+"id": "what-is-the-90-day-global-period-exactly",
+"text": "What is the 90-day global period, exactly?"
+},
+{
+"t": "p",
+"text": "The Centers for Medicare & Medicaid Services (CMS) defines the global surgery package as a single bundled payment that covers a procedure plus the routine care surrounding it. Depending on the procedure’s complexity, CMS assigns one of three global periods: 0-day, 10-day, or 90-day."
+},
+{
+"t": "figure",
+"img": "orthopedics",
+"alt": "Orthopedics practice team at work"
+},
+{
+"t": "p",
+"text": "Most major orthopedic procedures (total knee and hip replacements, ACL reconstructions, spinal fusions, and ORIF, or open reduction internal fixation, fracture repairs) fall under the 90-day global period. Here’s the detail that trips up even experienced billing teams: a “90-day” global period is actually **92 days**. CMS counts one day before the surgery, the day of surgery itself, and the 90 days that follow."
+},
+{
+"t": "p",
+"text": "During this window, the surgical fee already includes:"
+},
+{
+"t": "list",
+"items": [
+"The pre-operative visit the day before surgery",
+"The surgery itself",
+"Routine post-operative office visits (wound checks, suture or staple removal, casting changes)",
+"Standard post-surgical pain management and patient counseling",
+"Typical complications that don’t require a return to the operating room"
+]
+},
+{
+"t": "p",
+"text": "Because all of this is bundled, billing a plain E/M code for a routine post-op visit inside the window is a guaranteed denial since the payer already paid for it once. This is where a specialized [orthopedic medical billing](/specialties/orthopedics/) partner earns its keep: knowing precisely what’s bundled and what isn’t, on every single claim."
+},
+{
+"t": "h2",
+"id": "the-hidden-mistakes-draining-orthopedic-revenue",
+"text": "The hidden mistakes draining orthopedic revenue"
+},
+{
+"t": "p",
+"text": "Global period errors rarely show up as one dramatic loss. They show up as a slow leak: a few hundred dollars here, a denied claim there, until a full-cycle audit reveals tens of thousands of dollars in missed or incorrectly billed revenue. Here are the mistakes practices make most often."
+},
+{
+"t": "h3",
+"text": "1. billing routine post-op visits without modifier 24"
+},
+{
+"t": "p",
+"text": "Modifier 24 marks an E/M visit that is unrelated to the original surgery but happens to fall inside the global window. For example, the knee replacement patient who comes in for an unrelated shoulder complaint six weeks later. Practices lose revenue two ways here: they either forget the modifier on a legitimate unrelated visit (and the claim denies as bundled), or they attach modifier 24 to a visit that’s actually routine post-op care (which looks like an unbundling attempt and invites a payer audit or recoupment)."
+},
+{
+"t": "h3",
+"text": "2. confusing modifier 79 with modifier 58"
+},
+{
+"t": "p",
+"text": "This is consistently the single most common point of confusion in orthopedic billing, and it shows up constantly in billing forums and coder discussion threads."
+},
+{
+"t": "list",
+"items": [
+"**Modifier 58** applies when a second procedure during the global period is planned, staged, or more extensive than the original. Think a manipulation under anesthesia for post-op stiffness after a joint replacement. It’s related to the original surgery and starts a new global period.",
+"**Modifier 79** applies when the second procedure is completely unrelated to the first. Think the same knee-replacement patient falling and fracturing their wrist during recovery. This also starts a new global period, but the clinical logic is opposite: unrelated, not staged."
+]
+},
+{
+"t": "p",
+"text": "Swap these two and the claim either underpays or gets flagged for review. Industry estimates suggest 15–20% of orthopedic E/M denials trace directly back to a missed or incorrect modifier 24 or 79."
+},
+{
+"t": "h3",
+"text": "3. forgetting modifier 78 for a return to the OR"
+},
+{
+"t": "p",
+"text": "When a patient has to go back to the operating room during the global period for a complication related to the original surgery (a hematoma evacuation, an infection washout, a dislocation reduction), modifier 78 applies. Unlike 58 and 79, modifier 78 does **not** start a new global period and reimburses only the intraoperative portion. Practices that don’t flag this correctly either fail to bill it at all (leaving real revenue on the table) or bill it as a fresh procedure, which payers will kick back."
+},
+{
+"t": "h3",
+"text": "4. no system-level tracking of global period end dates"
+},
+{
+"t": "p",
+"text": "This is the root cause behind nearly every mistake on this list. If your practice management system doesn’t flag that a patient is still inside an active global period, front-desk and billing staff have no way of knowing a claim needs a modifier at all. The result is duplicate E/M submissions, denials that pile up in accounts receivable, and staff time wasted reworking claims that should have gone out clean the first time."
+},
+{
+"t": "h3",
+"text": "5. weak documentation for “unrelated” claims"
+},
+{
+"t": "p",
+"text": "Even with the right modifier, a claim for an unrelated visit or procedure during the global period needs documentation that clearly separates it from the original surgery: a distinct diagnosis, a different anatomical site, or clear physician notes stating the condition is unrelated. Payers are increasingly requiring this proof upfront rather than approving first and auditing later. Vague notes are one of the fastest ways to turn a legitimate claim into a denial."
+},
+{
+"t": "h3",
+"text": "6. treating implant and hardware costs as an afterthought"
+},
+{
+"t": "p",
+"text": "High-cost implants used in joint replacement and fracture fixation represent a significant portion of case revenue and must be itemized and documented separately from the professional service. Gaps in implant documentation are a quiet but expensive leak, especially for practices running high surgical volumes."
+},
+{
+"t": "h3",
+"text": "7. no modifier decision tree for staff"
+},
+{
+"t": "p",
+"text": "Individually, each modifier rule is learnable. The problem is volume: a busy orthopedic practice processes this decision dozens of times a week across multiple providers, and without a simple, repeatable decision path (Is it an E/M or a procedure? Related or unrelated? Planned or a complication?), even trained staff default to guesswork under time pressure."
+},
+{
+"t": "cta",
+"title": "Talk to a billing specialist",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 8,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "what-this-actually-costs-a-practice",
+"text": "What this actually costs a practice"
+},
+{
+"t": "p",
+"text": "The math adds up faster than most practice administrators expect. Consider a mid-sized orthopedic group performing 200 major joint or spine cases a year with a 90-day global period. If billing staff mistakenly submit one standard post-op E/M visit per case without recognizing it’s bundled, that’s roughly 200 denied or overpaid claims a year: a five-figure swing in either lost revenue or audit exposure, depending on which direction the error runs. Multiply that across missed modifier 58 opportunities, under-billed OR returns, and unclaimed unrelated-visit revenue, and the annual impact for a busy practice can run well into six figures."
+},
+{
+"t": "p",
+"text": "This is exactly the kind of leakage a structured [medical billing audit](/services/medical-billing-audits/) is designed to catch by reviewing claims history against global period rules to quantify exactly where revenue is being lost or overbilled, before it becomes a payer audit finding instead of an internal correction."
+},
+{
+"t": "h2",
+"id": "how-orthopedic-practices-can-close-these-gaps",
+"text": "How orthopedic practices can close these gaps"
+},
+{
+"t": "list",
+"items": [
+"**Flag every surgical global period inside the PM system**, so billers see an active alert the moment they touch a post-op claim.",
+"**Build a modifier decision tree** into the coding workflow: E/M or procedure → related or unrelated → planned or complication.",
+"**Require modifier-specific documentation templates** so physicians capture the “unrelated” language a payer needs to see.",
+"**Run quarterly internal audits** specifically on global-period claims, not just denials in general.",
+"**Route denied global-period claims through a dedicated [denial management](/services/denial-management/) process** so root causes get fixed instead of just appealed one at a time.",
+"**Keep AR follow-up active on aging global-period claims** through consistent AR recovery work, since these claims are often eligible for resubmission once the correct modifier is confirmed."
+]
+},
+{
+"t": "p",
+"text": "Before it becomes a bigger compliance problem, it’s worth confirming where your practice currently stands. You can request a free revenue analysis to see exactly which claims are affected."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-protects-your-global-period-revenue",
+"text": "How AffinityCore Billers protects your global period revenue"
+},
+{
+"t": "p",
+"text": "Most in-house teams already know these rules exist. The real challenge is applying them consistently across every provider, every claim, every week, without a system built specifically to catch the gap. That’s where **AffinityCore Billers** come in: our AAPC-certified coders track every patient’s global period status directly inside your existing workflow, apply the correct modifier the first time, and pair that with proactive denial management and AR recovery so claims that do slip through don’t sit unresolved. The result for our orthopedic clients has been a measurably higher clean-claims rate and faster reimbursement on exactly the claim types this article covers."
+},
+{
+"t": "h2",
+"id": "the-bottom-line",
+"text": "The bottom line"
+},
+{
+"t": "p",
+"text": "Global period billing errors are rarely the result of one bad claim. They’re the cumulative effect of unclear modifier rules, missing system flags, and thin documentation, repeated across hundreds of patient encounters a year. The fix isn’t complicated in theory: track the window, apply the right modifier, document the relationship clearly. In practice, doing that consistently at scale is exactly why so many orthopedic groups bring in specialized billing support rather than trying to catch every case manually."
+},
+{
+"t": "cta",
+"title": "Not sure how much global-period revenue you’re missing ?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 4
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is the 90-day global period in orthopedic surgery billing?",
+"It’s the CMS-defined window (technically 92 days, covering one day before surgery, the day of surgery, and 90 days after) during which routine pre- and post-operative care is bundled into the surgical fee and can’t be billed separately without the correct modifier."
+],
+[
+"What is the difference between modifier 24 and modifier 79?",
+"Modifier 24 applies to an unrelated E/M (office visit) during the global period. Modifier 79 applies to an unrelated procedure or surgery during the global period. A simple way to remember it: 24 is for visits, 79 is for procedures."
+],
+[
+"Can you bill an E/M visit during a patient’s global period?",
+"Only if the visit is unrelated to the original surgery and is billed with modifier 24, supported by documentation showing a distinct condition. Routine follow-up related to the surgery itself is already included in the global fee and cannot be billed separately."
+],
+[
+"What’s the difference between modifier 58 and modifier 79?",
+"Modifier 58 is for a staged or more extensive procedure that is related to the original surgery. Modifier 79 is for a procedure that is completely unrelated to the original surgery. Both start a new global period, but the clinical relationship to the first surgery is the deciding factor."
+],
+[
+"How much revenue do orthopedic practices typically lose to global period billing errors?",
+"It varies by practice size and case volume, but even a single missed modifier on routine post-op visits can cost a mid-sized surgical practice tens of thousands of dollars a year in denied or unclaimed reimbursement, before accounting for audit and recoupment risk."
+]
+]
+}
+]

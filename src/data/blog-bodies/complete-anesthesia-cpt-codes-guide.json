@@ -1,0 +1,1512 @@
+[
+{
+"t": "lead",
+"text": "Anesthesia CPT codes are five-digit identifiers in the range 00100 to 01999, organized by body region and surgical procedure type. Unlike standard procedure codes, anesthesia reimbursement is calculated using a formula: (Base Units + Time Units + Modifying Units) x Payer Conversion Factor. Base units reflect procedural complexity and are assigned by the ASA Relative Value Guide. Time units represent 15-minute increments of continuous anesthesia care. Modifiers such as AA, QK, QX, and physical status codes P1 through P6 determine provider role and patient risk. Accurate code selection, time documentation, and modifier pairing are the three pillars of anesthesia billing compliance in 2026."
+},
+{
+"t": "h2",
+"id": "what-are-anesthesia-cpt-codes-and-why-they-matter",
+"text": "What are anesthesia CPT codes and why they matter"
+},
+{
+"t": "p",
+"text": "Anesthesia CPT codes are a specialized subset of the Current Procedural Terminology code set maintained by the American Medical Association (AMA). They span the range 00100 to 01999 and are organized by the surgical procedure being performed and the anatomical region of the body involved, not by the type of anesthesia administered."
+},
+{
+"t": "figure",
+"img": "anesthesia",
+"alt": "Anesthesia practice team at work"
+},
+{
+"t": "p",
+"text": "This is the first concept that distinguishes [anesthesia coding](/services/medical-coding/) from virtually every other medical specialty: the code tells the payer what surgery was happening, not whether general, regional, or monitored anesthesia care was used. The anesthesia type is communicated through modifiers attached to the primary code."
+},
+{
+"t": "p",
+"text": "According to the American Society of Anesthesiologists (ASA), improper coding accounts for nearly 25% of anesthesia claim denials (Nexusio, 2026). That statistic translates directly to revenue: for a practice billing 10,000 claims annually, 2,500 claims in the denial queue means 2,500 opportunities for rework, missed deadlines, and write-offs. Getting the code right is not an administrative technicality. It is the financial foundation of an anesthesia practice."
+},
+{
+"t": "cta",
+"title": "Need help identifying coding denials?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 2
+},
+{
+"t": "h3",
+"text": "Why anesthesia coding requires specialized knowledge"
+},
+{
+"t": "list",
+"items": [
+"Codes are selected based on the surgical procedure, not the anesthesia technique",
+"Reimbursement is time-based, not flat-fee, for most services",
+"Multiple modifier types must be layered onto a single claim",
+"Base unit values, physical status modifiers, and conversion factors all interact",
+"Payer-specific rules vary significantly from Medicare to commercial contracts",
+"Concurrency and medical direction rules add another compliance layer that most generalist billers are not equipped to navigate"
+]
+},
+{
+"t": "p",
+"text": "The complexity is real, and so is the financial exposure when it is not managed correctly."
+},
+{
+"t": "h2",
+"id": "how-anesthesia-billing-differs-from-all-other-specialties",
+"text": "How anesthesia billing differs from all other specialties"
+},
+{
+"t": "p",
+"text": "Most healthcare billing operates on a simple principle: one procedure, one CPT code, one fixed fee schedule amount. Anesthesia billing does not work this way."
+},
+{
+"t": "p",
+"text": "A surgeon performing a knee replacement bills one code and receives a defined reimbursement. An anesthesiologist providing anesthesia for that same surgery bills a code, but the payment depends on how complex the procedure is (base units), how long the case lasted (time units), how sick the patient was (physical status modifying units), and what role the provider played (staffing modifier). A 45-minute case and a three-hour case submitted under the same CPT code pay very differently because time is built into the calculation."
+},
+{
+"t": "p",
+"text": "The formula also means that a small documentation error in any single variable can quietly compress revenue across hundreds of claims without triggering a hard denial. A time documentation discrepancy of one unit on 10,000 claims at an $80 conversion factor represents $800,000 in annual revenue difference. Manual time-tracking errors alone can deflate billable income by up to 20% annually."
+},
+{
+"t": "p",
+"text": "This is why anesthesia [medical coding services](/services/medical-coding/) require specialty-specific expertise rather than generalist billing knowledge."
+},
+{
+"t": "h2",
+"id": "complete-anesthesia-cpt-code-reference-by-body-region",
+"text": "Complete anesthesia CPT code reference by body region"
+},
+{
+"t": "p",
+"text": "Anesthesia CPT codes are organized anatomically. The correct code is selected based on where the surgery occurs and what procedure is being performed. The ASA Crosswalk is the standard tool for matching a surgical CPT code to its corresponding anesthesia code."
+},
+{
+"t": "h3",
+"text": "Head, neck, and neurological"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"00100",
+"Anesthesia for procedures on salivary glands, including biopsy",
+"5"
+],
+[
+"00102",
+"Anesthesia for procedures involving plastic repair of cleft lip",
+"6"
+],
+[
+"00103",
+"Anesthesia for reconstructive procedures of eyelid (e.g., blepharoplasty)",
+"5"
+],
+[
+"00104",
+"Anesthesia for electroconvulsive therapy",
+"4"
+],
+[
+"00120",
+"Anesthesia for procedures on external, middle, and inner ear",
+"5"
+],
+[
+"00124",
+"Anesthesia for otoscopy",
+"3"
+],
+[
+"00160",
+"Anesthesia for procedures on nose and accessory sinuses; not otherwise specified",
+"4"
+],
+[
+"00170",
+"Anesthesia for intraoral procedures, not otherwise specified",
+"5"
+],
+[
+"00190",
+"Anesthesia for procedures on facial bones or skull",
+"8"
+],
+[
+"00210",
+"Anesthesia for intracranial procedures; not otherwise specified",
+"10"
+],
+[
+"00215",
+"Anesthesia for intracranial procedures; procedures on the base of the skull",
+"13"
+]
+]
+},
+{
+"t": "h3",
+"text": "Thorax (chest wall and shoulder girdle)"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"00300",
+"Anesthesia for all procedures on the integumentary system, muscles, and nerves of head, neck, and posterior trunk, not otherwise specified",
+"5"
+],
+[
+"00400",
+"Anesthesia for procedures on the integumentary system on the extremities, anterior trunk, and perineum",
+"3"
+],
+[
+"00402",
+"Anesthesia for procedures on the integumentary system; reconstructive procedures on the breast",
+"5"
+],
+[
+"00404",
+"Anesthesia for procedures on the integumentary system; radical or modified radical mastectomy",
+"5"
+],
+[
+"00450",
+"Anesthesia for procedures on clavicle and scapula",
+"5"
+],
+[
+"00470",
+"Anesthesia for partial rib resection",
+"5"
+],
+[
+"00520",
+"Anesthesia for closed chest procedures; not otherwise specified",
+"5"
+],
+[
+"00522",
+"Anesthesia for closed chest procedures; needle biopsy of pleura",
+"5"
+],
+[
+"00524",
+"Anesthesia for closed chest procedures; pneumocentesis",
+"5"
+],
+[
+"00528",
+"Anesthesia for mediastinoscopy and diagnostic thoracoscopy not utilizing 1-lung ventilation",
+"6"
+],
+[
+"00540",
+"Anesthesia for thoracotomy procedures involving lungs, pleura, diaphragm, and mediastinum; not otherwise specified",
+"8"
+]
+]
+},
+{
+"t": "h3",
+"text": "Upper abdomen"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"00700",
+"Anesthesia for procedures on the upper anterior abdominal wall; not otherwise specified",
+"4"
+],
+[
+"00702",
+"Anesthesia for procedures on the upper anterior abdominal wall; percutaneous liver biopsy",
+"3"
+],
+[
+"00730",
+"Anesthesia for procedures on upper posterior abdominal wall",
+"5"
+],
+[
+"00740",
+"Anesthesia for upper GI endoscopic procedures, endoscope introduced proximal to the duodenum",
+"5"
+],
+[
+"00750",
+"Anesthesia for hernia repairs in upper abdomen; not otherwise specified",
+"4"
+],
+[
+"00752",
+"Anesthesia for hernia repairs in upper abdomen; lumbar and ventral (incisional) hernias",
+"4"
+],
+[
+"00756",
+"Anesthesia for hernia repairs in upper abdomen; transabdominal repair of diaphragmatic hernia",
+"6"
+],
+[
+"00790",
+"Anesthesia for intraperitoneal procedures in upper abdomen including laparoscopy; not otherwise specified",
+"7"
+],
+[
+"00792",
+"Anesthesia for intraperitoneal procedures in upper abdomen; partial hepatectomy or management of liver hemorrhage",
+"13"
+],
+[
+"00794",
+"Anesthesia for intraperitoneal procedures in upper abdomen; pancreatectomy, partial or total",
+"8"
+],
+[
+"00796",
+"Anesthesia for intraperitoneal procedures in upper abdomen; liver transplant (recipient)",
+"13"
+]
+]
+},
+{
+"t": "h3",
+"text": "Lower abdomen"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"00800",
+"Anesthesia for procedures on lower anterior abdominal wall; not otherwise specified",
+"4"
+],
+[
+"00802",
+"Anesthesia for procedures on lower anterior abdominal wall; panniculectomy",
+"4"
+],
+[
+"00810",
+"Anesthesia for lower intestinal endoscopic procedures, endoscope introduced distal to the duodenum",
+"4"
+],
+[
+"00820",
+"Anesthesia for procedures on lower posterior abdominal wall",
+"4"
+],
+[
+"00830",
+"Anesthesia for hernia repairs in lower abdomen",
+"4"
+],
+[
+"00840",
+"Anesthesia for intraperitoneal procedures in lower abdomen; not otherwise specified",
+"5"
+],
+[
+"00842",
+"Anesthesia for intraperitoneal procedures in lower abdomen; amniocentesis",
+"3"
+],
+[
+"00844",
+"Anesthesia for intraperitoneal procedures in lower abdomen; abdominoperineal resection",
+"7"
+],
+[
+"00846",
+"Anesthesia for intraperitoneal procedures in lower abdomen; radical hysterectomy",
+"8"
+],
+[
+"00848",
+"Anesthesia for intraperitoneal procedures in lower abdomen; pelvic exenteration",
+"8"
+],
+[
+"00850",
+"Anesthesia for extraperitoneal procedures in lower abdomen, including urinary tract",
+"5"
+],
+[
+"00860",
+"Anesthesia for extraperitoneal procedures in lower abdomen; not otherwise specified",
+"5"
+],
+[
+"00862",
+"Anesthesia for extraperitoneal procedures in lower abdomen; renal procedures",
+"5"
+],
+[
+"00864",
+"Anesthesia for extraperitoneal procedures in lower abdomen; total cystectomy",
+"6"
+],
+[
+"00865",
+"Anesthesia for extraperitoneal procedures in lower abdomen; radical prostatectomy",
+"7"
+],
+[
+"00866",
+"Anesthesia for extraperitoneal procedures in lower abdomen; adrenalectomy",
+"6"
+],
+[
+"00868",
+"Anesthesia for extraperitoneal procedures in lower abdomen; renal transplant (recipient)",
+"8"
+]
+]
+},
+{
+"t": "h3",
+"text": "Perineum"
+},
+{
+"t": "codes",
+"title": "Perineum",
+"items": [
+{
+"code": "00900",
+"label": "Anesthesia for procedures on perineum; not otherwise specified",
+"note": "5"
+},
+{
+"code": "00902",
+"label": "Anesthesia for procedures on perineum; anorectal procedures",
+"note": "5"
+},
+{
+"code": "00906",
+"label": "Anesthesia for procedures on perineum; vulvectomy",
+"note": "5"
+},
+{
+"code": "00908",
+"label": "Anesthesia for procedures on perineum; perineal prostatectomy",
+"note": "6"
+},
+{
+"code": "00910",
+"label": "Anesthesia for transurethral procedures (including urethrocystoscopy); not otherwise specified",
+"note": "3"
+},
+{
+"code": "00912",
+"label": "Anesthesia for transurethral procedures; transurethral resection of prostate",
+"note": "5"
+},
+{
+"code": "00914",
+"label": "Anesthesia for transurethral procedures; transurethral resection of bladder tumor(s)",
+"note": "3"
+}
+]
+},
+{
+"t": "h3",
+"text": "Pelvis (except hip)"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"01000",
+"Anesthesia for procedures on the integumentary system of the trunk",
+"3"
+],
+[
+"01002",
+"Anesthesia for procedures involving the integumentary system of extremities and trunk",
+"3"
+]
+]
+},
+{
+"t": "h3",
+"text": "Upper leg and knee"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"01200",
+"Anesthesia for all closed procedures involving hip joint",
+"7"
+],
+[
+"01202",
+"Anesthesia for arthroscopic procedures of hip joint",
+"4"
+],
+[
+"01210",
+"Anesthesia for open procedures involving hip joint; not otherwise specified",
+"7"
+],
+[
+"01212",
+"Anesthesia for open procedures involving hip joint; hip disarticulation",
+"10"
+],
+[
+"01214",
+"Anesthesia for open procedures involving hip joint; total hip arthroplasty",
+"8"
+],
+[
+"01215",
+"Anesthesia for open procedures involving hip joint; revision of total hip arthroplasty",
+"8"
+],
+[
+"01232",
+"Anesthesia for amputation at the hip",
+"8"
+],
+[
+"01250",
+"Anesthesia for all procedures on nerves, muscles, tendons, fascia, and bursae of upper leg and knee",
+"4"
+],
+[
+"01260",
+"Anesthesia for all procedures involving veins of upper leg, including stripping",
+"4"
+],
+[
+"01270",
+"Anesthesia for procedures involving arteries of upper leg",
+"8"
+],
+[
+"01272",
+"Anesthesia for procedures involving arteries of upper leg; femoral artery ligation",
+"4"
+],
+[
+"01274",
+"Anesthesia for procedures involving arteries of upper leg; femoral artery repair",
+"8"
+],
+[
+"01320",
+"Anesthesia for all procedures on nerves, muscles, tendons, fascia, and bursae of knee and popliteal area",
+"3"
+],
+[
+"01340",
+"Anesthesia for all closed procedures on lower one-third of femur",
+"4"
+],
+[
+"01360",
+"Anesthesia for all open procedures on lower one-third of femur",
+"5"
+],
+[
+"01380",
+"Anesthesia for all closed procedures on knee joint",
+"3"
+],
+[
+"01382",
+"Anesthesia for diagnostic arthroscopic procedures of the knee joint",
+"4"
+],
+[
+"01390",
+"Anesthesia for all closed procedures on upper ends of tibia, fibula, and patella",
+"4"
+],
+[
+"01392",
+"Anesthesia for all open procedures on upper ends of tibia, fibula, and patella",
+"7"
+],
+[
+"01400",
+"Anesthesia for open or surgical arthroscopic procedures on knee joint",
+"5"
+],
+[
+"01402",
+"Anesthesia for open or surgical arthroscopic procedures on knee joint; total knee arthroplasty",
+"7"
+],
+[
+"01404",
+"Anesthesia for open or surgical arthroscopic procedures on knee joint; disarticulation at knee",
+"9"
+]
+]
+},
+{
+"t": "h3",
+"text": "Lower leg, ankle, and foot"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"01420",
+"Anesthesia for all cast applications, removal, or repair involving knee joint",
+"3"
+],
+[
+"01430",
+"Anesthesia for procedures on nerves, muscles, tendons, fascia, and bursae of lower leg, ankle, and foot",
+"3"
+],
+[
+"01432",
+"Anesthesia for procedures on nerves, muscles, tendons, fascia, and bursae of lower leg, ankle, and foot; tendon repair",
+"3"
+],
+[
+"01440",
+"Anesthesia for procedures on veins of lower leg and ankle; not otherwise specified",
+"3"
+],
+[
+"01442",
+"Anesthesia for procedures on arteries of lower leg, including bypass graft; not otherwise specified",
+"7"
+],
+[
+"01444",
+"Anesthesia for procedures on arteries of lower leg, including bypass graft; popliteal thromboendarterectomy",
+"8"
+],
+[
+"01462",
+"Anesthesia for all closed procedures on lower leg, ankle, and foot",
+"3"
+],
+[
+"01464",
+"Anesthesia for arthroscopic procedures of the ankle and/or foot",
+"3"
+],
+[
+"01470",
+"Anesthesia for procedures on nerves, muscles, tendons, and fascia of lower leg, ankle, and foot; not otherwise specified",
+"3"
+],
+[
+"01472",
+"Anesthesia for procedures on nerves, muscles, tendons, and fascia of lower leg, ankle, and foot; repair of ruptured Achilles tendon",
+"5"
+],
+[
+"01474",
+"Anesthesia for all open procedures on lower leg, ankle, and foot",
+"5"
+],
+[
+"01480",
+"Anesthesia for open procedures on bones of lower leg, ankle, and foot; not otherwise specified",
+"4"
+],
+[
+"01482",
+"Anesthesia for open procedures on bones of lower leg, ankle, and foot; ankle fusion",
+"5"
+],
+[
+"01484",
+"Anesthesia for open procedures on bones of lower leg, ankle, and foot; total ankle replacement",
+"7"
+],
+[
+"01486",
+"Anesthesia for all procedures on ankle and foot; amputation of foot",
+"7"
+],
+[
+"01490",
+"Anesthesia for lower leg cast application, removal, or repair",
+"3"
+]
+]
+},
+{
+"t": "h3",
+"text": "Shoulder and upper arm"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"01600",
+"Anesthesia for procedures on the integumentary system and vessels of the shoulder and axilla",
+"5"
+],
+[
+"01610",
+"Anesthesia for all procedures on nerves, muscles, tendons, fascia, and bursae of shoulder and axilla",
+"5"
+],
+[
+"01620",
+"Anesthesia for all closed procedures on humerus and elbow",
+"4"
+],
+[
+"01622",
+"Anesthesia for diagnostic arthroscopic procedures of the shoulder joint",
+"4"
+],
+[
+"01630",
+"Anesthesia for open or surgical arthroscopic procedures on humerus and elbow; not otherwise specified",
+"5"
+],
+[
+"01634",
+"Anesthesia for open or surgical arthroscopic procedures on humerus and elbow; shoulder disarticulation",
+"8"
+],
+[
+"01636",
+"Anesthesia for open or surgical arthroscopic procedures on humerus and elbow; interthoracoscapular amputation",
+"12"
+],
+[
+"01638",
+"Anesthesia for open or surgical arthroscopic procedures on humerus and elbow; total elbow replacement",
+"7"
+],
+[
+"01650",
+"Anesthesia for procedures on arteries of shoulder and axilla; not otherwise specified",
+"8"
+],
+[
+"01652",
+"Anesthesia for procedures on arteries of shoulder and axilla; axillary-brachial aneurysm",
+"9"
+],
+[
+"01654",
+"Anesthesia for procedures on arteries of shoulder and axilla; bypass graft",
+"9"
+],
+[
+"01656",
+"Anesthesia for procedures on arteries of shoulder and axilla; axillary-femoral bypass graft",
+"10"
+]
+]
+},
+{
+"t": "h3",
+"text": "Forearm, wrist, and hand"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"01710",
+"Anesthesia for procedures on nerves, muscles, tendons, fascia, and bursae of forearm, wrist, and hand; not otherwise specified",
+"3"
+],
+[
+"01712",
+"Anesthesia for procedures on tendons of forearm, wrist, and hand; primary repair",
+"3"
+],
+[
+"01714",
+"Anesthesia for procedures on tendons of forearm, wrist, and hand; secondary repair",
+"3"
+],
+[
+"01716",
+"Anesthesia for procedures on tendons of forearm, wrist, and hand; tenotomy",
+"3"
+],
+[
+"01730",
+"Anesthesia for all closed procedures on radius, ulna, wrist, or hand bones",
+"3"
+],
+[
+"01732",
+"Anesthesia for all open procedures on radius and ulna",
+"3"
+],
+[
+"01740",
+"Anesthesia for all open procedures on bones of the wrist and hand",
+"3"
+],
+[
+"01742",
+"Anesthesia for osteotomy of the radius and ulna",
+"4"
+],
+[
+"01744",
+"Anesthesia for repair of nonunion or malunion of radius and ulna",
+"4"
+],
+[
+"01756",
+"Anesthesia for all open procedures on bones of the elbow",
+"5"
+],
+[
+"01758",
+"Anesthesia for excision of ganglion cyst, wrist or hand",
+"3"
+],
+[
+"01760",
+"Anesthesia for all open procedures on joints of forearm, wrist, and hand",
+"3"
+],
+[
+"01770",
+"Anesthesia for procedures on arteries of forearm, wrist, and hand; not otherwise specified",
+"8"
+],
+[
+"01772",
+"Anesthesia for procedures on arteries of forearm, wrist, and hand; embolectomy",
+"8"
+],
+[
+"01780",
+"Anesthesia for procedures on veins of forearm, wrist, and hand",
+"3"
+]
+]
+},
+{
+"t": "h3",
+"text": "Spine and spinal cord"
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"00600",
+"Anesthesia for procedures on cervical spine and cord; not otherwise specified",
+"10"
+],
+[
+"00604",
+"Anesthesia for procedures on cervical spine and cord; procedures with patient in sitting position",
+"12"
+],
+[
+"00620",
+"Anesthesia for procedures on thoracic spine and cord; not otherwise specified",
+"8"
+],
+[
+"00625",
+"Anesthesia for procedures on the thoracic spine and cord, via thoracotomy with or without one-lung ventilation",
+"10"
+],
+[
+"00626",
+"Anesthesia for procedures on the thoracic spine and cord, via thoracotomy with one-lung ventilation",
+"13"
+],
+[
+"00630",
+"Anesthesia for procedures on lumbar spine and cord; not otherwise specified",
+"8"
+],
+[
+"00632",
+"Anesthesia for procedures on lumbar spine and cord; lumbar sympathectomy",
+"8"
+],
+[
+"00635",
+"Anesthesia for procedures on lumbar spine and cord; diagnostic or therapeutic lumbar puncture",
+"3"
+],
+[
+"00640",
+"Anesthesia for manipulation of lumbar spine",
+"4"
+],
+[
+"00670",
+"Anesthesia for extensive spine and spinal cord procedures",
+"15"
+]
+]
+},
+{
+"t": "h2",
+"id": "specialized-and-high-acuity-anesthesia-cpt-codes",
+"text": "Specialized and high-acuity anesthesia CPT codes"
+},
+{
+"t": "p",
+"text": "Some procedures involve significantly higher patient risk, longer case duration, or greater technical complexity. These codes carry higher base unit values and require more detailed documentation to withstand payer audit scrutiny."
+},
+{
+"t": "h3",
+"text": "00561 | anesthesia for heart procedures with pump oxygenator"
+},
+{
+"t": "p",
+"text": "This is one of the highest-acuity codes in the anesthesia range, carrying a base unit value of 15. It applies to open-heart surgeries and advanced cardiac catheterizations that require extracorporeal circulation. Documentation must capture precise pump start and stop times, anesthesia induction through emergence, and any qualifying circumstances."
+},
+{
+"t": "h3",
+"text": "00562 | anesthesia for heart procedures with pump oxygenator; age 1 year and older"
+},
+{
+"t": "p",
+"text": "Base units: 15. For pediatric patients over 1 year old undergoing pump-assisted cardiac surgery. Physical status documentation and qualifying circumstance codes for extreme age often accompany this code."
+},
+{
+"t": "h3",
+"text": "00563 | anesthesia for heart procedures with pump oxygenator; hypothermic circulatory arrest"
+},
+{
+"t": "p",
+"text": "Base units: 15. The additional risk of hypothermic circulatory arrest is captured through qualifying circumstance add-on code 99135, which may add additional unit values depending on payer policy."
+},
+{
+"t": "h3",
+"text": "00566 | anesthesia for open or closed-chest procedures on heart; without pump oxygenator"
+},
+{
+"t": "p",
+"text": "Base units: 12. Used when cardiac surgery is performed without extracorporeal circulation, such as off-pump coronary artery bypass grafting (OPCAB)."
+},
+{
+"t": "h3",
+"text": "00567 | anesthesia for direct coronary artery bypass grafting without pump oxygenator"
+},
+{
+"t": "p",
+"text": "Base units: 12. Distinct from 00566 in that it is specific to direct CABG procedures."
+},
+{
+"t": "h3",
+"text": "00580 | anesthesia for heart transplant or heart/lung transplant"
+},
+{
+"t": "p",
+"text": "Base units: 20. The highest base unit value in the anesthesia code set, reflecting the extraordinary complexity, duration, and risk involved."
+},
+{
+"t": "h3",
+"text": "01996 | daily hospital management of continuous epidural or subarachnoid drug administration"
+},
+{
+"t": "p",
+"text": "This code is billed differently from all other anesthesia services. It represents a flat-fee daily management service for post-operative pain control via epidural or spinal catheter. Time units are not calculated because the work is defined by the management event, not the duration. One unit is billed per day, and documentation must support a physician evaluation and review of the drug administration each day the code is reported."
+},
+{
+"t": "h2",
+"id": "obstetric-anesthesia-cpt-codes",
+"text": "Obstetric anesthesia CPT codes"
+},
+{
+"t": "p",
+"text": "Obstetric anesthesia has its own distinct codes that must be matched carefully to the clinical scenario. Billing under the wrong obstetric code is a common and expensive error."
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Base Units"
+],
+"rows": [
+[
+"01958",
+"Anesthesia for external cephalic version procedure",
+"3"
+],
+[
+"01960",
+"Anesthesia for vaginal delivery only",
+"5"
+],
+[
+"01961",
+"Anesthesia for cesarean section following neuraxial labor analgesia/anesthesia",
+"5"
+],
+[
+"01962",
+"Anesthesia for urgent hysterectomy following delivery",
+"7"
+],
+[
+"01963",
+"Anesthesia for cesarean hysterectomy without any labor analgesia/anesthesia services",
+"7"
+],
+[
+"01965",
+"Anesthesia for incomplete or missed abortion procedures",
+"3"
+],
+[
+"01966",
+"Anesthesia for induced abortion procedures",
+"5"
+],
+[
+"01967",
+"Neuraxial labor analgesia/anesthesia for planned vaginal delivery",
+"5"
+],
+[
+"01968",
+"Anesthesia for cesarean section following neuraxial labor analgesia/anesthesia",
+"3"
+],
+[
+"01969",
+"Anesthesia for cesarean section and/or hysterectomy following neuraxial analgesia/anesthesia",
+"8"
+]
+]
+},
+{
+"t": "h3",
+"text": "Important distinction"
+},
+{
+"t": "p",
+"text": "CPT 01967 for neuraxial labor analgesia is one of the codes that can be billed on a flat-fee basis without time units depending on payer policy. This is different from the time-based approach that governs most other codes. Coders must confirm payer-specific rules before billing obstetric epidural analgesia to avoid both underbilling and compliance exposure."
+},
+{
+"t": "h2",
+"id": "physical-status-modifiers-p1-through-p6",
+"text": "Physical status modifiers P1 through P6"
+},
+{
+"t": "p",
+"text": "Physical status modifiers describe the patient’s overall health at the time of the anesthesia service. They are appended to the anesthesia CPT code and play a significant role in reimbursement under many commercial payer contracts."
+},
+{
+"t": "table",
+"head": [
+"Modifier",
+"Patient Classification",
+"Description"
+],
+"rows": [
+[
+"**P1**",
+"Normal healthy patient",
+"No systemic disease; elective surgery only"
+],
+[
+"**P2**",
+"Mild systemic disease",
+"Well-controlled chronic conditions (e.g., controlled hypertension, type 2 diabetes without complications)"
+],
+[
+"**P3**",
+"Severe systemic disease",
+"Substantive functional limitation; poorly controlled conditions (e.g., uncontrolled COPD, morbid obesity BMI >40, active hepatitis)"
+],
+[
+"**P4**",
+"Severe systemic disease that is a constant threat to life",
+"End-stage disease; examples include MI or stroke within 3 months, ongoing cardiac ischemia, sepsis"
+],
+[
+"**P5**",
+"Moribund patient not expected to survive without the operation",
+"Ruptured abdominal aortic aneurysm, massive trauma, intracranial bleed with significant midline shift"
+],
+[
+"**P6**",
+"Brain-dead patient, organs being removed for donor purposes",
+"No anesthesia reimbursement applies in the traditional sense"
+]
+]
+},
+{
+"t": "h3",
+"text": "CMS position"
+},
+{
+"t": "p",
+"text": "Medicare does not add additional base units for physical status modifiers. The modifier is still required for documentation accuracy and compliance but does not change the Medicare payment calculation."
+},
+{
+"t": "h3",
+"text": "Commercial payer position"
+},
+{
+"t": "p",
+"text": "Many commercial payers add modifying units for P3, P4, and P5 patients, commonly: P3 = +1 unit, P4 = +2 units, P5 = +3 units. Failing to append the appropriate physical status modifier on commercial claims is both a compliance gap and a revenue loss when the payer policy allows additional units."
+},
+{
+"t": "p",
+"text": "The modifier must be supported by documentation in the pre-anesthesia evaluation and the anesthesia record. An unsupported physical status modifier is an audit risk regardless of the payment implication."
+},
+{
+"t": "h2",
+"id": "provider-role-modifiers-aa-qk-qx-qy-qz-and-qs",
+"text": "Provider role modifiers AA, QK, QX, QY, QZ, and QS"
+},
+{
+"t": "p",
+"text": "Provider role modifiers communicate who delivered the anesthesia service and under what supervisory arrangement. These modifiers determine both compliance and reimbursement rates. Using the wrong modifier is one of the most expensive billing errors in anesthesia."
+},
+{
+"t": "table",
+"head": [
+"Modifier",
+"Provider Type",
+"Description"
+],
+"rows": [
+[
+"**AA**",
+"Anesthesiologist personally performed",
+"The anesthesiologist personally administered and maintained the anesthesia throughout the case with no CRNA involvement"
+],
+[
+"**QK**",
+"Medical direction of 2-4 CRNAs",
+"The anesthesiologist supervised between two and four concurrent CRNA cases simultaneously"
+],
+[
+"**QX**",
+"CRNA under medical direction",
+"The CRNA performed the case under the direction of an anesthesiologist billing modifier QK"
+],
+[
+"**QY**",
+"Anesthesiologist medically directing a single CRNA",
+"One anesthesiologist directing exactly one CRNA; different reimbursement rules than QK in some contexts"
+],
+[
+"**QZ**",
+"CRNA without medical direction",
+"The CRNA operated independently without anesthesiologist supervision"
+],
+[
+"**QS**",
+"Monitored anesthesia care",
+"Indicates the service was MAC rather than general or regional anesthesia; can be billed by either an anesthesiologist or a CRNA"
+],
+[
+"**AD**",
+"Medical supervision of more than 4 concurrent cases",
+"Reimbursement is limited; different documentation requirements than medical direction"
+]
+]
+},
+{
+"t": "h3",
+"text": "The medical direction requirement"
+},
+{
+"t": "p",
+"text": "For a physician billing modifier QK (directing 2-4 CRNAs), Medicare requires seven specific documentation elements to be present. These include: performing the pre-anesthesia examination, prescribing the anesthesia plan, being present for induction, being available throughout the case, remaining immediately available for emergencies, providing post-anesthesia care, and not concurrently directing more than four cases. Missing any one of these elements converts the service from medical direction to medical supervision, which reimburses at a significantly lower rate."
+},
+{
+"t": "h3",
+"text": "Concurrency rules"
+},
+{
+"t": "p",
+"text": "The number of concurrent cases an anesthesiologist is directing determines which modifiers apply. An anesthesiologist directing one case uses AA. Directing two to four cases simultaneously uses QK on the physician’s claim and QX on each CRNA’s claim. Directing five or more cases triggers modifier AD and a different, lower reimbursement structure. Accurate concurrency documentation is one of the most audit-vulnerable areas in anesthesia billing."
+},
+{
+"t": "h2",
+"id": "qualifying-circumstance-codes-99100-to-99140",
+"text": "Qualifying circumstance codes 99100 to 99140"
+},
+{
+"t": "p",
+"text": "Qualifying circumstance codes are CPT add-on codes that are appended to the primary anesthesia code when specific challenging conditions are present. They exist to capture the increased difficulty and risk that base units alone do not account for. These are not modifiers; they are separate CPT codes billed in addition to the primary anesthesia code."
+},
+{
+"t": "table",
+"head": [
+"CPT Code",
+"Description",
+"Application"
+],
+"rows": [
+[
+"**99100**",
+"Anesthesia for patient of extreme age, younger than 1 year and older than 70",
+"Added when patient is under 1 year old or over 70 years old"
+],
+[
+"**99116**",
+"Utilization of total body hypothermia",
+"Added for procedures requiring induced hypothermia"
+],
+[
+"**99135**",
+"Controlled hypotension",
+"Added when deliberate hypotension is induced during the procedure"
+],
+[
+"**99140**",
+"Emergency conditions",
+"Added when a delay in treatment would lead to significant deterioration in patient condition"
+]
+]
+},
+{
+"t": "p",
+"text": "These codes are add-on codes marked with a “+” designation, meaning they can never be billed alone. They must always accompany a primary anesthesia code. Some payers recognize these codes for additional payment; others include the risk in the base unit value. Confirming payer-specific policy before billing qualifying circumstance codes prevents denials based on payer non-recognition."
+},
+{
+"t": "h2",
+"id": "time-reporting-rules-and-common-documentation-errors",
+"text": "Time reporting rules and common documentation errors"
+},
+{
+"t": "p",
+"text": "Time documentation is the most financially sensitive element of anesthesia billing. A small time discrepancy on a high-volume practice affects revenue far more than an occasional code selection error."
+},
+{
+"t": "h3",
+"text": "CMS definition of anesthesia time"
+},
+{
+"t": "p",
+"text": "Anesthesia time begins when the anesthesia practitioner starts preparing the patient for anesthesia care in the operating room or equivalent area and ends when the practitioner is no longer in personal attendance, meaning the patient has been safely placed under post-anesthesia supervision (CMS Anesthesiologists Center, 2026)."
+},
+{
+"t": "p",
+"text": "This definition is precise. Time does not begin at patient transport or end at incision closure. The clock runs from active anesthesia preparation through safe handoff to recovery personnel."
+},
+{
+"t": "h3",
+"text": "15-Minute vs. 10-minute increment rules"
+},
+{
+"t": "p",
+"text": "Most Medicare and commercial payer contracts calculate time in 15-minute increments. Some commercial payers and certain state Medicaid programs use 10-minute increments. Using the wrong denominator produces a systematic underpayment. For example, a 45-minute case calculated in 15-minute increments yields 3 time units. The same case calculated in 10-minute increments yields 4.5 time units (typically rounded to 4 or 5 depending on the contract’s rounding rule). Confirming the correct increment in each payer contract at enrollment prevents this silent revenue loss."
+},
+{
+"t": "h3",
+"text": "Rounding rules"
+},
+{
+"t": "p",
+"text": "Medicare rounds anesthesia time to the nearest time unit. Commercial payers vary; some round up from any partial unit, others require at least 50% of the unit to count. Billing teams must maintain payer-specific rounding tables."
+},
+{
+"t": "checklist",
+"title": "Common Time Documentation Errors",
+"items": [
+"Start and stop times not recorded in the anesthesia record, only in the operative note",
+"Start time based on patient transport to the OR rather than active preparation",
+"Stop time recorded as incision closure rather than safe handoff to recovery",
+"Concurrent case times overlapping in ways that do not align with provider availability records",
+"Manual time calculations introduced into billing systems without cross-checking against the electronic anesthesia record"
+]
+},
+{
+"t": "h3",
+"text": "The financial impact"
+},
+{
+"t": "p",
+"text": "As noted in research from the anesthesia billing field, manual time-tracking errors can deflate billable income by up to 20% annually (AnnexMed, 2026). For a group billing $5 million in annual anesthesia services, that represents $1 million in recoverable revenue sitting in documentation gaps. Automated time capture integrated with the anesthesia information management system (AIMS) is the most reliable solution for practices with volume above 3,000 cases per year."
+},
+{
+"t": "h2",
+"id": "medical-direction-and-concurrency-rules",
+"text": "Medical direction and concurrency rules"
+},
+{
+"t": "p",
+"text": "Medical direction is one of the most complex compliance areas in anesthesia billing and one of the most frequent targets of CMS audits and commercial payer reviews."
+},
+{
+"t": "h3",
+"text": "What is medical direction?"
+},
+{
+"t": "p",
+"text": "Medical direction occurs when an anesthesiologist concurrently supervises between two and four qualified anesthesia providers (CRNAs, anesthesiology assistants) who are each delivering care to different patients. The anesthesiologist bills modifier QK; each supervised provider bills QX. Both claims are required for proper reimbursement under the medical direction model."
+},
+{
+"t": "h3",
+"text": "The seven documentation requirements for Medicare medical direction"
+},
+{
+"t": "p",
+"text": "CMS requires documentation that the anesthesiologist performed or was present for all of the following:"
+},
+{
+"t": "list",
+"items": [
+"Performed a pre-anesthesia examination and evaluation",
+"Prescribed the anesthesia plan",
+"Personally participated in the most demanding aspects of the anesthesia plan, including induction and emergence where applicable",
+"Ensured that any procedures performed were personally performed or performed by a qualified person",
+"Monitored the course of anesthesia administration at frequent intervals",
+"Remained physically present and available for immediate diagnosis and treatment of emergencies",
+"Provided indicated post-anesthesia care"
+]
+},
+{
+"t": "p",
+"text": "If the anesthesiologist fails to document any one of these seven elements, the claim does not qualify for medical direction reimbursement and must be rebilled at the medical supervision rate under modifier AD, which carries significantly lower payment."
+},
+{
+"t": "h3",
+"text": "Concurrency thresholds and their modifiers"
+},
+{
+"t": "list",
+"items": [
+"1 case personally performed: modifier AA",
+"2 to 4 concurrent cases medically directed: modifier QK (anesthesiologist) / QX (CRNA)",
+"1 case medically directed alongside other cases: modifier QY may apply",
+"5 or more cases simultaneously: modifier AD, limited reimbursement",
+"CRNA operating independently: modifier QZ"
+]
+},
+{
+"t": "h3",
+"text": "Overlapping and concurrent case audits"
+},
+{
+"t": "p",
+"text": "CMS has significantly increased audit activity targeting overlapping case documentation (medheave.com, 2026). When an anesthesiologist’s start and stop times for multiple concurrent cases show overlap, the medical record must demonstrate that each patient had appropriate supervision and that induction was complete before the physician left the room for the next case. Gaps in this documentation trail are among the most common findings in anesthesia compliance audits."
+},
+{
+"t": "h2",
+"id": "new-2026-cpt-code-updates-affecting-anesthesia",
+"text": "New 2026 CPT code updates affecting anesthesia"
+},
+{
+"t": "p",
+"text": "The AMA CPT 2026 code set, which added 288 new codes across all medical specialties, included meaningful changes relevant to anesthesia practices."
+},
+{
+"t": "h3",
+"text": "New regional anesthesia codes for fascial plane blocks"
+},
+{
+"t": "p",
+"text": "The 2026 update added specific CPT codes for fascial plane blocks, including procedures that were previously billed under the unlisted anesthesia procedure code 01999 (Kim et al., 2025, as reported in medheave.com). Specific codes reimburse more predictably and reduce the manual review burden that accompanies unlisted code submissions. Practices that were billing 01999 for fascial plane blocks should immediately review whether a specific 2026 code now applies to each procedure type they perform."
+},
+{
+"t": "h3",
+"text": "NCCI 2026 Chapter 2 updates"
+},
+{
+"t": "p",
+"text": "CMS NCCI 2026 Chapter 2 is the current policy anchor for anesthesia code pairs and unbundling rules. Several anesthesia code pairs have been added or modified in the 2026 NCCI edits, affecting what procedures can be billed separately alongside anesthesia services and which must be bundled. Practices should review updated NCCI edit tables against their most common procedure combinations before the next claim submission cycle."
+},
+{
+"t": "h3",
+"text": "Base units unchanged"
+},
+{
+"t": "p",
+"text": "Base units across the core anesthesia CPT code range (00100 to 01999) are unchanged for CY 2026 (CMS, 2026). This provides stability in the base unit component of the payment formula, but the conversion factor values have been updated and are available in the December 2025 CMS Anesthesia Conversion Factor update file."
+},
+{
+"t": "h3",
+"text": "Increased audit activity"
+},
+{
+"t": "p",
+"text": "While not a code change, the 2026 regulatory environment has seen increased CMS audit activity targeting medical direction documentation and overlapping time claims. Payers are also adopting automated claim review tools that flag modifier inconsistencies in real time. This makes pre-submission claim review more important than ever for anesthesia practices."
+},
+{
+"t": "h2",
+"id": "top-5-anesthesia-billing-challenges-and-how-to-fix-them",
+"text": "Top 5 anesthesia billing challenges and how to fix them"
+},
+{
+"t": "h3",
+"text": "1. time unit calculation errors"
+},
+{
+"t": "p",
+"text": "This is the highest-volume, lowest-visibility billing error in anesthesia. Small miscalculations across thousands of claims produce large revenue gaps without generating hard denials. The claim is paid, just for less than it should be."
+},
+{
+"t": "p",
+"text": "**Solution**: Integrate AIMS time capture directly with your billing system to eliminate manual re-entry. Implement a pre-submission audit that compares billed time units against the anesthesia record for every claim before submission."
+},
+{
+"t": "h3",
+"text": "2. modifier misuse"
+},
+{
+"t": "p",
+"text": "Applying AA when QK is correct, or QX when QZ applies, produces either denied claims or compliance exposure. This is especially common in group practices where provider staffing arrangements change case by case."
+},
+{
+"t": "p",
+"text": "**Solution**: Build a modifier selection matrix that maps each staffing scenario to the correct modifier combination. Train billing staff to verify the actual case staffing rather than defaulting to a standard modifier."
+},
+{
+"t": "h3",
+"text": "3. missing or unsupported physical status modifiers"
+},
+{
+"t": "p",
+"text": "A physical status modifier that does not appear in the pre-anesthesia evaluation is an unsupported modifier. For commercial payers that add units for P3, P4, or P5, missing or incorrect physical status documentation translates directly to underpayment."
+},
+{
+"t": "p",
+"text": "**Solution**: Integrate physical status documentation into the pre-anesthesia evaluation template as a required field. Add a billing check that flags claims where the physical status modifier does not match the documented pre-anesthesia assessment."
+},
+{
+"t": "h3",
+"text": "4. medical direction documentation gaps"
+},
+{
+"t": "p",
+"text": "Missing any of the seven CMS documentation requirements for medical direction converts the service to medical supervision billing retroactively during an audit. For high-volume groups, this can represent significant recoupment exposure."
+},
+{
+"t": "p",
+"text": "**Solution**: Implement a medical direction compliance checklist embedded in the anesthesia record workflow. Each of the seven elements should be individually documented and time-stamped, not captured in a general narrative note."
+},
+{
+"t": "h3",
+"text": "5. billing 01999 when a specific code now exists"
+},
+{
+"t": "p",
+"text": "With the 2026 addition of specific fascial plane block codes, practices that have not updated their charge description master may still be billing unlisted code 01999 for procedures that now have a specific reportable code."
+},
+{
+"t": "p",
+"text": "**Solution**: Conduct an immediate review of all procedures currently billed under 01999. Cross-reference against the 2026 CPT additions for fascial plane blocks. Update the charge master before the next billing cycle."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps-anesthesia-practices-protect",
+"text": "How AffinityCore Billers helps anesthesia practices protect revenue"
+},
+{
+"t": "p",
+"text": "Anesthesia billing errors rarely announce themselves loudly. They accumulate quietly through underpayments, soft denials, and documentation gaps that only surface months later during an audit or when a payer requests recoupment. AffinityCore Billers’ revenue cycle management services are designed specifically to catch these issues before they cost your practice revenue. Our certified coders bring specialty-specific anesthesia expertise, validated against current ASA Relative Value Guide assignments, CMS NCCI 2026 Chapter 2 rules, and payer-specific modifier and conversion factor requirements."
+},
+{
+"t": "p",
+"text": "Every claim that leaves AffinityCore Billers’ workflow has been checked for code accuracy, time unit calculation, modifier pairing, and documentation completeness before it reaches the payer. Our [denial management services](/services/denial-management/) track every denied anesthesia claim to its root cause, file appeals within payer deadlines, and feed denial patterns back into upstream workflows to prevent recurrence."
+},
+{
+"t": "p",
+"text": "For practices with aging AR from unresolved anesthesia claim denials, our [AR recovery services](/services/ar-recovery/) work historical queues systematically before deadlines expire. AffinityCore Billers also provides periodic [medical billing audits](/services/medical-billing-audits/) that examine modifier accuracy, physical status documentation, time reporting consistency, and medical direction compliance, giving your practice an objective view of where revenue is at risk before a payer audit finds it first."
+},
+{
+"t": "cta",
+"title": "Request a free anesthesia billing audit from AffinityCore Billers",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 7,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What are anesthesia CPT codes?",
+"Anesthesia CPT codes (00100–01999) are standardized five-digit identifiers used to bill anesthesia services. They are selected based on the surgical procedure and body region, not the anesthesia type administered."
+],
+[
+"How are anesthesia base units determined?",
+"Base units are assigned by the ASA Relative Value Guide based on procedural complexity. CMS publishes its own base unit values annually, which most payers follow with minor variations."
+],
+[
+"What modifier is used when an anesthesiologist personally performs a case?",
+"Modifier AA is used when the anesthesiologist personally performs the entire anesthesia service without CRNA involvement. Modifier QK applies when directing two to four concurrent CRNA cases."
+],
+[
+"Does physical status affect anesthesia reimbursement?",
+"Medicare does not add units for physical status modifiers. However, many commercial payers add one to three modifying units for P3, P4, and P5 patients, directly increasing reimbursement."
+],
+[
+"What changed in anesthesia CPT codes for 2026?",
+"The 2026 update added specific CPT codes for fascial plane blocks previously billed under unlisted code 01999. Base unit values across 00100–01999 remain unchanged from prior years."
+],
+[
+"What is the anesthesia code for a cholecystectomy?",
+"Cholecystectomy anesthesia is typically billed with 00790, which covers intraperitoneal procedures in the upper abdomen, including laparoscopic procedures. Total payment equals base units plus time units, multiplied by the conversion factor."
+]
+]
+}
+]

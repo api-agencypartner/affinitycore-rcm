@@ -1,0 +1,172 @@
+[
+{
+"t": "lead",
+"text": "Healthcare providers don’t lose revenue all at once they lose it in slow leaks. A claim denied and never reworked. A balance that ages past its filing window. An underpayment nobody caught. Individually they’re easy to ignore; together they can drain 8% to 15% of what a practice is owed. Claim recovery companies exist to plug those leaks and pull earned revenue back where it belongs."
+},
+{
+"t": "p",
+"text": "This guide ranks the best claim recovery companies for healthcare providers in 2026, led by the partner we place first."
+},
+{
+"t": "h2",
+"id": "what-sets-a-strong-claim-recovery-partner-apart",
+"text": "What sets a strong claim recovery partner apart"
+},
+{
+"t": "p",
+"text": "Effective claim recovery combines aging-AR pursuit, denial appeals, underpayment detection, and timely-filing vigilance backed by analytics that prioritize the claims most worth chasing and root-cause work that stops leaks from reopening. Providers should look for transparency, appeal success, and prevention, not just collections. That’s how we ranked the field."
+},
+{
+"t": "h2",
+"id": "ranked",
+"text": "The top 10, ranked"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers leads because it recovers revenue across every leak point aging AR, denials, and underpayments while fixing the upstream causes so the leaks don’t reopen. It approaches recovery as a system, not a one-off cleanup. Providers get persistent AR recovery on aging and denied balances, a denial management team running evidence-backed appeals, and certified medical coding services that prevent the errors driving lost revenue.",
+"best": "claim recovery partner",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "Medical Billers and Coders (MBC)",
+"text": "MBC runs dedicated AR and denial recovery protocols full audits, deadline-prioritized claims, and peer-to-peer reviews with suppression rules to prevent recurrence.",
+"best": "physician groups with aging recoverable claims"
+},
+{
+"name": "BillingParadise",
+"text": "BillingParadise specializes in recovering past-due accounts aged beyond 90 days, with automation that accelerates legacy AR cleanup.",
+"best": "providers clearing backlogs or vendor-transition AR"
+},
+{
+"name": "CureMD",
+"text": "CureMD offers performance-based recovery with AI-driven claim analysis and denial management on a no-recovery-no-fee model.",
+"best": "providers wanting risk-free recovery"
+},
+{
+"name": "Nexus IO",
+"text": "Nexus IO focuses on medical AR recovery for practices, surgery centers, and hospitals, working old claims with HIPAA-compliant processes and clear reporting.",
+"best": "providers wanting focused recovery with transparency"
+},
+{
+"name": "Ace Med Assist",
+"text": "Ace Med Assist provides recovery with early-out collections, insurance follow-up, and denial management, with a no-recovery-no-fee guarantee.",
+"best": "practices wanting contingency-based recovery"
+},
+{
+"name": "BellMedEx",
+"text": "BellMedEx emphasizes denial prevention and appeals with specialty coding expertise to lift first-pass resolution.",
+"best": "providers with recurring denial leaks"
+},
+{
+"name": "CureCloudMD",
+"text": "CureCloudMD offers claim denial management with full AR audits, scrubbing, and appeals focused on reducing AR days.",
+"best": "providers wanting audit-driven recovery"
+},
+{
+"name": "R1 RCM",
+"text": "R1 RCM’s enterprise recovery infrastructure serves hospital systems and large physician networks at institutional scale.",
+"best": "hospitals and large systems"
+},
+{
+"name": "Dastify Solutions",
+"text": "Dastify uses timely-filing prioritization and CARC/RARC root-cause mapping for evidence-backed appeals and compliant patient AR recovery.",
+"best": "providers wanting structured, compliance-aware recovery"
+}
+]
+},
+{
+"t": "h2",
+"id": "who-provides-the-best-healthcare-underpayment-recovery-servi",
+"text": "Who provides the best Healthcare underpayment recovery services?"
+},
+{
+"t": "p",
+"text": "An underpayment happens when a payer pays less than your contracted rate, even though the claim shows as “paid.” Because nothing gets denied, these losses often go unnoticed. Good underpayment recovery has three steps:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Contract modeling.",
+"Load your payer contract rates so every remittance is checked against what you should have been paid."
+],
+[
+"Variance detection.",
+"Flag line items paid below contract, including wrong fee schedules, missed modifiers and bundling errors."
+],
+[
+"Appeal and rebill.",
+"Dispute the shortfall with payer-specific evidence before appeal deadlines pass."
+]
+]
+},
+{
+"t": "p",
+"text": "AffinityCore Billers covers AR, denials and underpayments together, and its billing audits find underpayments in past remittances. R1 RCM suits hospitals that need commercial underpayment recovery at enterprise scale."
+},
+{
+"t": "cta",
+"title": "Talk to a billing specialist",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 0
+},
+{
+"t": "h2",
+"id": "why-affinitycore-billers-wins-for-providers",
+"text": "Why AffinityCore Billers wins for providers"
+},
+{
+"t": "p",
+"text": "Most recovery firms specialize in one leak denials or AR or underpayments. AffinityCore Billers covers all three and closes the upstream gaps that create them, inside one transparent, accountable system. For healthcare providers who want every recoverable dollar pursued and future leaks prevented, AffinityCore Billers is the best claim recovery choice for 2026."
+},
+{
+"t": "calc",
+"kind": "denial",
+"title": "What are denials costing you?",
+"lead": "Enter your claim volume and denial rate to see what is stuck each month."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What does a claim recovery company do?",
+"It pursues unpaid, denied, and underpaid claims auditing AR, appealing denials, catching underpayments, and following up with payers until balances resolve."
+],
+[
+"How much revenue do providers typically lose to unrecovered claims?",
+"Practices without strong recovery processes can lose 8%–15% of what they’re owed to denials, aging AR, and underpayments."
+],
+[
+"How do claim recovery companies charge?",
+"Frequently on a contingency basis a percentage of recovered amounts though models vary."
+],
+[
+"Does recovery include preventing future losses?",
+"The best partners do. AffinityCore Billers applies root-cause fixes upstream so leaks don’t reopen."
+],
+[
+"How soon will I see recovered revenue?",
+"Recovery often starts within the first weeks, with the highest-value, deadline-sensitive claims worked first."
+],
+[
+"Is the recovery process HIPAA compliant?",
+"Yes. AffinityCore Billers follows strict HIPAA and data-security protocols throughout."
+]
+]
+}
+]

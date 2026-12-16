@@ -1,0 +1,591 @@
+[
+{
+"t": "lead",
+"text": "Palliative care teams spend their time on conversations, symptom control and complex decisions with patients and families. Billing is rarely the focus, which is exactly why denials pile up. A claim can be clinically perfect and still come back unpaid because of a missing modifier, a note that does not support the visit level, or a hospice election date nobody checked."
+},
+{
+"t": "p",
+"text": "The good news is that most palliative care claim denials fall into a short list of repeatable causes. This guide walks through the seven that matter most, shows the denial codes you will usually see on the remittance, and explains how to prevent each one before the claim is submitted."
+},
+{
+"t": "quote",
+"text": "Quick answer: The seven most common palliative care claim denials are insufficient medical necessity documentation, incorrect E/M level, modifier errors (especially GV and GW), bundling and NCCI edit conflicts, hospice versus palliative pathway confusion, incomplete time documentation, and a missing or incorrect place of service. Almost all of them are preventable with front-end checks, documentation prompts and a monthly review of denial reason codes.",
+"who": "Client feedback, AffinityCore Billers"
+},
+{
+"t": "h2",
+"id": "why-palliative-care-claims-face-higher-denial-rates",
+"text": "Why palliative care claims face higher denial rates"
+},
+{
+"t": "p",
+"text": "[Palliative care](/specialties/palliative-care-billing/) sits at the crossroads of several billing rules at once. One visit can involve an E/M code, a time-based advance care planning code, a possible procedure, a hospice status question and a place of service that changes from week to week. Each of those is a place where a claim can fail."
+},
+{
+"t": "figure",
+"img": "palliative-care-billing",
+"alt": "Palliative care practice team at work"
+},
+{
+"t": "p",
+"text": "A few features of the specialty make denials more likely:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Complex patients, complex notes.",
+"Serious illness means many problems, many medications and long conversations. Notes that try to capture everything often fail to show what was actually done and why it was necessary."
+],
+[
+"A moving payer picture.",
+"Patients can move between palliative care and hospice, between home and a facility, and between payers. Each change affects how a claim must be built."
+],
+[
+"Time-based services.",
+"Advance care planning and time-selected E/M visits depend on minutes that must be documented."
+],
+[
+"Generic documentation habits.",
+"Templates and copied-forward text make visits look alike, which reviewers notice."
+]
+]
+},
+{
+"t": "p",
+"text": "Published Medicare contractor review results for hospice claims point the same direction: documentation, not coding, is behind many denials. Missing physician narratives, invalid election statements and absent plans of care show up repeatedly. Those findings are about hospice agencies, but the lesson carries over to palliative practices that bill professional claims: payers pay for what the record supports."
+},
+{
+"t": "h3",
+"text": "Denial codes at a glance"
+},
+{
+"t": "p",
+"text": "These are the codes and messages you are most likely to see on a remittance advice for each denial. Group and reason codes follow the standard Claim Adjustment Reason Codes (CARC)."
+},
+{
+"t": "table",
+"head": [
+"#",
+"Denial",
+"Typical code or message",
+"First fix"
+],
+"rows": [
+[
+"1",
+"Medical necessity documentation",
+"CO-50",
+"Link the diagnosis, assessment and plan to each service"
+],
+[
+"2",
+"Incorrect E/M level",
+"Level reduced, or CO-50 on review",
+"Select the level by MDM or total time, and support it"
+],
+[
+"3",
+"Modifier errors",
+"CO-4",
+"Verify GV, GW, 25 and 33 before submission"
+],
+[
+"4",
+"Bundling and NCCI edits",
+"CO-97",
+"Check the edit and its modifier indicator"
+],
+[
+"5",
+"Hospice vs palliative confusion",
+"Hospice-status denial or rejection",
+"Verify hospice status at three points"
+],
+[
+"6",
+"Time documentation",
+"CO-50 or CO-16",
+"Record start and stop times and total time"
+],
+[
+"7",
+"Place of service",
+"CO-5, CO-58",
+"Match the place of service to where the patient was seen"
+]
+]
+},
+{
+"t": "stats",
+"items": [
+{
+"value": "86%",
+"label": "of claim denials are potentially avoidable",
+"source": "Change Healthcare, Denials Index 2020"
+},
+{
+"value": "65%",
+"label": "of denied claims are never resubmitted",
+"source": "Change Healthcare, Denials Index 2020"
+},
+{
+"value": "40%",
+"label": "of providers have 10% or more of claims denied",
+"source": "Experian Health, State of Claims 2026"
+}
+]
+},
+{
+"t": "h2",
+"id": "denial-1-insufficient-medical-necessity-documentation",
+"text": "Denial #1 – insufficient medical necessity documentation"
+},
+{
+"t": "p",
+"text": "Medical necessity is the most common reason payers refuse to pay for a service, and it is usually reported with CARC 50, which means the service is not deemed medically necessary by the payer. For palliative care, the problem is rarely that the care was unnecessary. The problem is that the note does not show why it was needed."
+},
+{
+"t": "h3",
+"text": "What triggers it"
+},
+{
+"t": "list",
+"items": [
+"A note that lists symptoms but not the assessment, the clinical reasoning or the plan.",
+"A diagnosis code that does not match the services billed. Z51.5, the encounter for palliative care code, does not stand alone. The underlying serious illness and the symptoms being managed need to be on the claim and in the record.",
+"Goals-of-care discussions documented in general terms with no link to decisions or changes in treatment.",
+"Copied-forward text that does not reflect the patient’s current condition."
+]
+},
+{
+"t": "h3",
+"text": "How to prevent it"
+},
+{
+"t": "list",
+"items": [
+"Write every note so a reviewer who has never met the patient understands the condition, what was done and why.",
+"Document a medically appropriate history and exam, as the CPT E/M guidelines require, and tie each billed service to a problem addressed during the visit.",
+"Make sure the diagnosis codes on the claim support each service, and sequence the underlying illness along with Z51.5.",
+"Record changes: new symptoms, medication adjustments, decisions made and the plan for follow-up."
+]
+},
+{
+"t": "p",
+"text": "Strong medical necessity documentation for palliative billing is also the foundation of every appeal. If the record is thin, even a well-argued appeal will fail."
+},
+{
+"t": "cta",
+"title": "Tired of reworking the same palliative claims?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 0
+},
+{
+"t": "h2",
+"id": "denial-2-incorrect-e-m-level-selection",
+"text": "Denial #2 – incorrect E/M level selection"
+},
+{
+"t": "p",
+"text": "Payers deny or reduce claims when the billed E/M level is not supported by the note. In palliative care, this goes both ways. Some practices over-code long visits because they feel complex, and others under-code because they do not capture the medical decision-making involved."
+},
+{
+"t": "p",
+"text": "Since 2021, office and outpatient E/M levels are selected by either medical decision making (MDM) or total time on the date of the encounter. The 2023 revisions extended that approach to home or residence services, nursing facility services and other settings, and merged the old domiciliary and rest home codes into the home or residence codes 99341 to 99350. For a refresher on the basics, see our [CPT 99213 billing guide](/blog/cpt-code-99213-billing-guide/)."
+},
+{
+"t": "h3",
+"text": "Common palliative mistakes"
+},
+{
+"t": "list",
+"items": [
+"Choosing the level by time without documenting total time on the date of the encounter.",
+"Counting the same minutes toward both an E/M visit and advance care planning.",
+"Billing a high-level visit without documenting the elements that support high MDM.",
+"Missing MDM that is genuinely high. In the AMA’s risk table, for example, a decision not to resuscitate or to de-escalate care because of poor prognosis is an example of high risk. Palliative teams make these decisions often and sometimes fail to document them in a way that supports the level.",
+"Reporting prolonged services with the wrong code. Medicare uses its own HCPCS add-on codes for prolonged office and home visits instead of the CPT prolonged code, so check payer rules."
+]
+},
+{
+"t": "h3",
+"text": "How to prevent it"
+},
+{
+"t": "list",
+"items": [
+"Train clinicians to state whether the level is based on MDM or total time.",
+"Include a short MDM summary: problems addressed, data reviewed and risk of management.",
+"Audit a sample of E/M levels monthly against the documentation."
+]
+},
+{
+"t": "cta",
+"title": "Do your E/M levels match your notes?",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 5,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "denial-3-modifier-errors-especially-gv-gw",
+"text": "Denial #3 – modifier errors (especially GV/GW)"
+},
+{
+"t": "p",
+"text": "A missing or inconsistent modifier is reported with CARC 4, meaning the procedure code is inconsistent with the modifier used or a required modifier is missing. Medicare treats many of these as unprocessable, which means the claim must be corrected and resubmitted, not appealed."
+},
+{
+"t": "p",
+"text": "For palliative practices, modifier problems cluster around a few areas:"
+},
+{
+"t": "list",
+"items": [
+"**GV and GW.** When a patient has elected hospice, GV signals that you are the designated attending, not employed or paid by the hospice, and the service relates to the terminal illness. GW signals that the service is unrelated to the terminal condition. Teams often default to one modifier for every hospice patient, or leave both off.",
+"**Modifier 25.** It identifies a significant, separately identifiable E/M visit on the same day as a procedure. Using it when the E/M is not distinct invites denial, and Medicare does not pay G2211 when the E/M carries modifier 25, with limited exceptions.",
+"**Modifier 33.** When advance care planning is furnished with a covered annual wellness visit, modifier 33 on the ACP code waives patient cost sharing. Leaving it off leads to incorrect patient bills.",
+"**Telehealth modifiers and place of service.** Payers have specific requirements for how telehealth visits are reported, and they change."
+]
+},
+{
+"t": "p",
+"text": "**How to prevent it:** build modifier logic into your claim scrubber. Flag any claim for a patient with a hospice indicator for human review, require a documented reason for GV or GW, and keep a payer-by-payer modifier reference that is reviewed whenever rules change."
+},
+{
+"t": "h2",
+"id": "denial-4-bundling-and-ncci-edit-issues",
+"text": "Denial #4 – bundling and NCCI edit issues"
+},
+{
+"t": "p",
+"text": "The National Correct Coding Initiative (NCCI) edits prevent payment for code pairs that should not be billed together by the same provider for the same patient on the same date. When they fire, the usual message is CARC 97: the benefit for this service is included in the payment for another service already adjudicated."
+},
+{
+"t": "p",
+"text": "Not every bundling denial is wrong. Many are correct, and the right response is to accept the adjustment. The error is billing codes together without checking the edit or without a clinically supported reason to override it."
+},
+{
+"t": "p",
+"text": "For palliative care, bundling questions often come up when:"
+},
+{
+"t": "list",
+"items": [
+"An E/M visit and a minor procedure, such as a drainage or an injection, are performed on the same day. Medicare NCCI policy allows a significant, separately identifiable E/M service to be reported with modifier 25 in appropriate cases, but the E/M cannot include work inherent in the procedure.",
+"A modifier is used to bypass an edit even though the services were not distinct.",
+"Units of service exceed Medically Unlikely Edit limits."
+]
+},
+{
+"t": "p",
+"text": "Each NCCI edit has a modifier indicator. A 0 means no modifier can bypass the edit. A 1 means an NCCI-associated modifier, such as 25 or 59, may be used if clinically appropriate. A modifier should never be added just to get a claim paid."
+},
+{
+"t": "h3",
+"text": "How to prevent it"
+},
+{
+"t": "list",
+"items": [
+"Run claims through an NCCI-aware scrubber before submission. Document, in the note, why the E/M or second service was separate. Review CO-97 denials monthly. If the same pair keeps denying, the cause is a workflow problem, not bad luck."
+]
+},
+{
+"t": "cta",
+"title": "Seeing any of these denial codes repeatedly?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 1
+},
+{
+"t": "h2",
+"id": "denial-5-hospice-vs-palliative-pathway-confusion",
+"text": "Denial #5 – hospice vs palliative pathway confusion"
+},
+{
+"t": "p",
+"text": "This is the denial most specific to the specialty. [Palliative care and hospice](/blog/palliative-care-billing-vs-hospice-billing/) follow different billing rules, and a patient can move from one to the other between a visit and the claim. If a hospice election is in place, services related to the terminal illness are generally the hospice’s responsibility, and professional claims must follow hospice rules."
+},
+{
+"t": "h3",
+"text": "What triggers it"
+},
+{
+"t": "list",
+"items": [
+"Billing a related service after the hospice effective date without checking status.",
+"Using GV when GW is correct, or the reverse, or leaving the modifier off.",
+"Treating a patient as a palliative patient when a hospice election has already started.",
+"Not knowing who the designated attending physician is.",
+"Late hospice Notice of Election filing. CMS requires the hospice to file within 5 calendar days of admission, and days before acceptance of a late notice are the hospice’s liability, which can leave your claims out of step with what the system shows."
+]
+},
+{
+"t": "h3",
+"text": "How to prevent it"
+},
+{
+"t": "list",
+"items": [
+"Verify hospice status at scheduling, on the date of service and before claim submission.",
+"Record who the designated attending is for every hospice patient.",
+"Document whether each service is related or unrelated to the terminal illness.",
+"Use a transition checklist when a patient moves from palliative care to hospice, and again when a patient revokes hospice, which a patient can do at any time in writing."
+]
+},
+{
+"t": "p",
+"text": "Medicare Advantage plans add another layer: once a member elects hospice, Original Medicare pays for hospice care, while the plan may still cover other services under its own rules."
+},
+{
+"t": "h2",
+"id": "denial-6-incomplete-or-inaccurate-time-documentation",
+"text": "Denial #6 – incomplete or inaccurate time documentation"
+},
+{
+"t": "p",
+"text": "Palliative care is time-intensive, and several of its most important codes depend on time: [advance care planning (99497 and 99498)](/blog/acp-billing-99497-99498-g2211-palliative-care/), time-selected E/M visits and prolonged services. When time is missing, vague or implausible, payers deny or recoup."
+},
+{
+"t": "h3",
+"text": "What triggers it"
+},
+{
+"t": "list",
+"items": [
+"ACP billed with no minutes recorded. The base code requires at least 16 minutes of face-to-face ACP, and the add-on requires at least 46 minutes in total.",
+"E/M level chosen by time with no statement of total time on the date of the encounter.",
+"The same minutes counted twice, once for E/M and once for ACP.",
+"Identical times on every visit, such as 30 minutes every time, which looks like templated documentation.",
+"Time spent by other staff counted toward the billing practitioner’s time."
+]
+},
+{
+"t": "h3",
+"text": "How to prevent it"
+},
+{
+"t": "list",
+"items": [
+"Add a labeled time field to the note: start, stop and total minutes for each timed service.",
+"Require a statement that ACP minutes were excluded from the E/M level when both are billed.",
+"Audit a sample of time-based claims each month for repeated patterns.",
+"Use EHR prompts that ask whether ACP occurred, how long it lasted and who was present."
+]
+},
+{
+"t": "h2",
+"id": "denial-7-missing-or-incorrect-place-of-service",
+"text": "Denial #7 – missing or incorrect place of service"
+},
+{
+"t": "p",
+"text": "The place of service (POS) code tells the payer where the patient was when the service was furnished. A mismatch between the POS and the procedure code often produces CARC 5, meaning the procedure code or bill type is inconsistent with the place of service, or CARC 58, meaning the treatment was rendered in an inappropriate or invalid place of service."
+},
+{
+"t": "p",
+"text": "Palliative patients move. A single patient may be seen at home, in an assisted living facility, in a nursing facility, in an office and by telehealth within a few weeks. Each setting has its own POS code, and the right CPT code family usually depends on it."
+},
+{
+"t": "h3",
+"text": "What triggers it"
+},
+{
+"t": "list",
+"items": [
+"Reporting an office POS for a visit that happened at the patient’s home or residence.",
+"Using a home or residence E/M code with a POS that does not match.",
+"Using the hospice POS (34) for patients who are receiving hospice care at home or in a nursing facility, when the code is meant for a hospice facility.",
+"Telehealth claims with the wrong POS or missing modifier.",
+"Facility versus non-facility payment errors, since the POS affects which rate applies."
+]
+},
+{
+"t": "h3",
+"text": "How to prevent it"
+},
+{
+"t": "list",
+"items": [
+"Capture the patient’s physical location at each visit, not just their address on file.",
+"Map each code family to the settings it can be used in, and block mismatches in the scrubber.",
+"Check payer rules for telehealth POS and modifiers regularly.",
+"Review CO-5 and CO-58 denials by clinician and location to find pattern errors."
+]
+},
+{
+"t": "h2",
+"id": "proactive-strategies-that-dramatically-reduce-denials",
+"text": "Proactive strategies that dramatically reduce denials"
+},
+{
+"t": "p",
+"text": "Prevention works better than appeals. Practices that cut denials in this specialty tend to do a few simple things consistently."
+},
+{
+"t": "h3",
+"text": "At scheduling and eligibility"
+},
+{
+"t": "list",
+"items": [
+"Verify coverage and hospice status.",
+"Confirm prior authorization requirements for Medicare Advantage and commercial plans.",
+"Record the patient’s location and the designated attending when relevant."
+]
+},
+{
+"t": "h3",
+"text": "At documentation"
+},
+{
+"t": "list",
+"items": [
+"Use templates that prompt for medical necessity, MDM or total time, ACP minutes and relatedness to the terminal illness.",
+"Train clinicians with real denial examples from your own remittances."
+]
+},
+{
+"t": "h3",
+"text": "At claim creation"
+},
+{
+"t": "list",
+"items": [
+"Run a scrubber with NCCI, modifier and place of service rules.",
+"Hold claims with a hospice indicator for human review."
+]
+},
+{
+"t": "h3",
+"text": "After submission"
+},
+{
+"t": "list",
+"items": [
+"Work denials by reason code every week, and trend them by payer, clinician and location.",
+"Use the table below to decide whether to correct, appeal or write off."
+]
+},
+{
+"t": "table",
+"head": [
+"Situation",
+"Usual action"
+],
+"rows": [
+[
+"Missing information or a modifier error (CO-4, CO-16)",
+"Correct the claim and resubmit"
+],
+[
+"Valid bundling with no appropriate modifier (CO-97)",
+"Accept the adjustment"
+],
+[
+"Bundling where the services were distinct and documented",
+"Resubmit with the correct modifier and records"
+],
+[
+"Medical necessity denial with a supportive record (CO-50)",
+"Appeal with the full documentation"
+],
+[
+"Medical necessity denial with a thin record",
+"Fix the documentation process; appeal only if the record supports it"
+],
+[
+"Hospice status conflict",
+"Verify the election date and attending, then correct or appeal"
+]
+]
+},
+{
+"t": "p",
+"text": "Deadlines matter. Medicare fee-for-service claims generally have to be filed within 12 months of the date of service, and Medicare redetermination requests are due within 120 days of the initial determination. Other payers set their own limits, so confirm each one in your contract or provider manual. For more help reading the codes on a remittance, see our guide to [EOB denial reasons](/blog/eob-denial-reason/)."
+},
+{
+"t": "h2",
+"id": "how-a-specialized-billing-partner-prevents-these-problems",
+"text": "How a specialized billing partner prevents these problems"
+},
+{
+"t": "p",
+"text": "Most palliative practices do not have a dedicated billing analyst who understands hospice election rules, time-based codes and modifier logic at the same time. A specialized partner supplies that depth and a consistent process."
+},
+{
+"t": "p",
+"text": "AffinityCore Billers is a Plano, Texas-based medical billing and revenue cycle management company, and this is how our team approaches palliative care denial management:"
+},
+{
+"t": "list",
+"items": [
+"**Front-end checks.** Eligibility, hospice status and place of service are verified before claims are built.",
+"**Coding and documentation review.** Our [medical coding](/services/medical-coding/) work checks E/M levels, ACP time, modifiers and diagnosis support against the note.",
+"**Scrubber rules built for the specialty.** NCCI, GV and GW, modifier 25 and time-based code logic flag problems before submission.",
+"**Denial management.** Each denial is worked by reason code, corrected or appealed with the right records, and fed back into the process so it does not repeat.",
+"**Clinician feedback.** We share short, specific documentation tips drawn from your own denials.",
+"**Reporting.** You see denial rates by reason, payer and provider, and days in A/R, without waiting for a monthly summary."
+]
+},
+{
+"t": "p",
+"text": "The aim is simple: fewer denials at the source, faster resolution of the ones that remain, and a team that can focus on patients."
+},
+{
+"t": "calc",
+"kind": "denial",
+"title": "What are denials costing you?",
+"lead": "Enter your claim volume and denial rate to see what is stuck each month."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is the most common reason palliative claims are denied?",
+"Medical necessity and documentation gaps are the most common, followed by hospice status conflicts, modifier errors and bundling. The exact mix varies by payer and practice, so review your own remittance data by reason code."
+],
+[
+"How can better documentation reduce medical necessity denials?",
+"Document why the visit was needed, the patient’s condition, what was assessed and the plan, then tie each code to that record. Specific, patient-unique notes give reviewers what they need and make appeals winnable."
+],
+[
+"Are GV and GW modifier errors still a major problem?",
+"Yes. They depend on hospice status that can change between the visit and the claim, so they are easy to miss. Reversed or missing modifiers trigger denials or rejections, so check status before every claim."
+],
+[
+"How quickly can denial rates improve with specialized support?",
+"It varies. Front-end fixes like eligibility checks, modifier edits and documentation prompts can reduce new denials within weeks, while clearing aged backlog takes longer. Track denial rate by reason code to see progress."
+],
+[
+"Should we appeal every palliative care denial?",
+"No. Correct and resubmit unprocessable errors, accept valid bundling, and appeal when the record supports payment. Medicare redeterminations are due within 120 days of the initial determination, so triage quickly."
+],
+[
+"What is the difference between a rejection and a denial?",
+"A rejection is returned before processing because of missing or invalid data, and it is corrected and resubmitted. A denial is processed and refused with a reason code and can be appealed. Medicare calls rejected claims unprocessable."
+],
+[
+"Which denial codes should palliative practices watch?",
+"Watch CO-50 for medical necessity, CO-97 for bundling, CO-4 for modifiers, CO-16 for missing information, and CO-5 or CO-58 for place of service. Trend them monthly by payer, clinician and location."
+],
+[
+"How long do we have to correct or appeal a denial?",
+"Medicare fee-for-service claims generally must be filed within 12 months of the date of service, and redeterminations are due within 120 days of the initial determination. Other payers set their own limits, so check each contract."
+],
+[
+"Does Medicare Advantage handle palliative denials differently?",
+"Often yes. Plans set their own prior authorization, appeal timelines and documentation rules, while hospice care is paid by Original Medicare once a member elects it. Check each plan’s provider manual."
+]
+]
+}
+]

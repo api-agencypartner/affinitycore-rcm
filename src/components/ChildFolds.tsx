@@ -103,7 +103,7 @@ function pick(s: SpecialtyFull): Article[] {
     if ((s.auth || s.leak?.leaks.some((l) => /auth|approval/i.test(l.label))) && a.topic === 'Prior auth') v += 3;
     if (behavioral && /telehealth|90837/i.test(text + (c?.code ?? ''))) v += 4;
     if (a.topic === 'Denials' || a.topic === 'Coding') v += 1;
-    if (a.body) v += 10; // published articles first
+    if (a.body || a.ext) v += 10; // published articles first
     return v;
   };
   return [...ARTICLES].sort((a, b) => score(b) - score(a)).slice(0, 3);

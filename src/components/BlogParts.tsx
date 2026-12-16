@@ -16,6 +16,23 @@ import { useMotionOff } from '../motionPref';
 import { subscribe } from '../data/lead';
 import type { Article, Block } from '../data/insights';
 import type { Author } from '../data/blog-posts';
+
+/** Inline text from the CMS: **bold** and [label](/path/ or https://…). Internal paths use the site router. */
+const LINK = '[color:var(--purple)] [text-decoration:underline] [text-decoration-color:#cfc3fb] [text-underline-offset:0.3rem] [transition:text-decoration-color_0.3s] [&:hover]:[text-decoration-color:var(--purple)]';
+export function rt(text: string): ReactNode {
+  if (!/\*\*|\]\(/.test(text)) return text;
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
+    const b = /^\*\*([^*]+)\*\*$/.exec(part);
+    if (b) return <strong key={i} className="[font-weight:600] [color:var(--ink-2)]">{b[1]}</strong>;
+    const l = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+    if (l) return l[2].startsWith('/')
+      ? <Link key={i} to={l[2]} className={LINK}>{l[1]}</Link>
+      : <a key={i} href={l[2]} target="_blank" rel="noopener noreferrer" className={LINK}>{l[1]}</a>;
+    return part;
+  });
+}
+/** the same text without markup (JSON-LD, meta) */
+export const plainText = (t: string) => t.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 import person1 from '../assets/person-1.webp';
 import person2 from '../assets/person-2.webp';
 import person3 from '../assets/person-3.webp';
@@ -97,7 +114,7 @@ function Faq({ b }: { b: Extract<Block, { t: 'faq' }> }) {
           <summary className="[list-style:none] [display:flex] [align-items:center] [justify-content:space-between] [gap:2rem] [padding:2.2rem_0] [cursor:pointer] [font-weight:500] [font-size:max(1.9rem,16px)] [line-height:1.35] [color:var(--ink-2)]">
             {q}<span className="bp-faq__ico [flex:none] [display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:50%] [background:#f1edff] [color:var(--purple)] [transition:transform_0.35s,background_0.35s,color_0.35s]" aria-hidden><Plus size={18} /></span>
           </summary>
-          <p className="[padding:0_6rem_2.4rem_0] [font-size:max(1.7rem,15px)] [line-height:1.7] [color:#4a4f63] [margin:0]!">{a}</p>
+          <p className="[padding:0_6rem_2.4rem_0] [font-size:max(1.7rem,15px)] [line-height:1.7] [color:#4a4f63] [margin:0]!">{rt(a)}</p>
         </details>
       ))}
     </div>
@@ -331,14 +348,14 @@ function Ranked({ b }: { b: Extract<Block, { t: 'ranked' }> }) {
       {b.title && <p className={`${H3} [margin:0]!`}>{b.title}</p>}
       <ol className="[list-style:none] [margin:0]! [padding:0]! [display:flex] [flex-direction:column] [gap:1.6rem]">
         {b.items.map((x, i) => (
-          <li key={x.name} className={`[margin:0]! [position:relative] [display:grid] [grid-template-columns:5.6rem_minmax(0,_1fr)] [gap:2rem] [padding:2.8rem] [border-radius:2.4rem] [&::before]:[display:none]! [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[padding:2.4rem_2rem] ${x.ours ? `${GRAD} [color:#fff]` : '[background:#fff] [border:1px_solid_#ece8f7]'}`}>
+          <li key={i} className={`[margin:0]! [position:relative] [display:grid] [grid-template-columns:5.6rem_minmax(0,_1fr)] [gap:2rem] [padding:2.8rem] [border-radius:2.4rem] [&::before]:[display:none]! [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[padding:2.4rem_2rem] ${x.ours ? `${GRAD} [color:#fff]` : '[background:#fff] [border:1px_solid_#ece8f7]'}`}>
             <span className={`[display:grid] [place-items:center] [width:5.6rem] [height:5.6rem] [border-radius:1.6rem] [font-weight:600] [font-size:max(2.2rem,18px)] [font-variant-numeric:tabular-nums] ${x.ours ? '[background:rgba(255,_255,_255,_0.18)] [color:#fff]' : '[background:#f1edff] [color:var(--purple)]'}`} aria-hidden>{x.ours ? <Award size={24} /> : i + 1}</span>
             <div className="[display:flex] [flex-direction:column] [gap:0.8rem]">
               <div className="[display:flex] [flex-wrap:wrap] [align-items:center] [gap:0.8rem_1.2rem]">
                 <b className={`[font-weight:600] [font-size:max(2.2rem,18px)] [line-height:1.25] ${x.ours ? '[color:#fff]' : '[color:var(--ink-2)]'}`}><span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0,0,0,0)]">{i + 1}. </span>{x.name}</b>
-                <span className={`[padding:0.4rem_1rem] [border-radius:999px] [font-size:max(1.3rem,12px)] [font-weight:500] ${x.ours ? '[background:#fff] [color:var(--purple)]' : '[background:#f1edff] [color:var(--purple)]'}`}>Best for {x.best}</span>
+                {x.best && <span className={`[padding:0.4rem_1rem] [border-radius:999px] [font-size:max(1.3rem,12px)] [font-weight:500] ${x.ours ? '[background:#fff] [color:var(--purple)]' : '[background:#f1edff] [color:var(--purple)]'}`}>Best for {x.best}</span>}
               </div>
-              <p className={`[margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.6] ${x.ours ? '[color:rgba(255,_255,_255,_0.9)]' : '[color:#4a4f63]'}`}>{x.text}</p>
+              {x.text && <p className={`[margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.6] ${x.ours ? '[color:rgba(255,_255,_255,_0.9)]' : '[color:#4a4f63]'}`}>{x.text}</p>}
               {x.points && x.points.length > 0 && (
                 <ul className="[list-style:none] [margin:0.4rem_0_0]! [padding:0]! [display:flex] [flex-wrap:wrap] [gap:0.8rem]">
                   {x.points.map((pt) => <li key={pt} className={`[margin:0]! [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:999px] [font-size:max(1.4rem,13px)] [&::before]:[display:none]! ${x.ours ? '[background:rgba(255,_255,_255,_0.16)] [color:#fff]' : '[background:var(--panel)] [color:#4a4f63] [border:1px_solid_#ece8f7]'}`}><Check size={13} strokeWidth={3} aria-hidden />{pt}</li>)}
@@ -451,7 +468,7 @@ export function BlockPart({ b }: { b: Block }) {
       <aside className="bp-keys [position:relative] [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#e6dfff] [@media(max-width:_640px)]:[padding:2.4rem_2rem]" aria-label="Key takeaways">
         <p className="[margin:0]! [display:flex] [align-items:center] [gap:1rem] [font-weight:600] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]"><span className="[display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [background:var(--purple)] [color:#fff]" aria-hidden><Lightbulb size={18} /></span>Key takeaways</p>
         <ul className="[list-style:none] [margin:2rem_0_0]! [padding:0]! [display:flex] [flex-direction:column] [gap:1.2rem]">
-          {b.items.map((t) => <li key={t} className="[display:flex] [gap:1.2rem] [margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.55] [&::before]:[display:none]!"><Check size={18} strokeWidth={2.6} className="[flex:none] [margin-top:0.4rem] [color:var(--purple)]" aria-hidden />{t}</li>)}
+          {b.items.map((t, i) => <li key={i} className="[display:flex] [gap:1.2rem] [margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.55] [&::before]:[display:none]!"><Check size={18} strokeWidth={2.6} className="[flex:none] [margin-top:0.4rem] [color:var(--purple)]" aria-hidden />{t}</li>)}
         </ul>
       </aside>
     );
@@ -466,11 +483,11 @@ export function BlockPart({ b }: { b: Block }) {
       </figure>
     );
     case 'cols': return (
-      <div className="bp-cols [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1px] [background:#ece8f7] [border:1px_solid_#ece8f7] [border-radius:2.4rem] [overflow:hidden] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
-        {b.items.map(([h, p]) => (
-          <div key={h} className="[padding:2.4rem_2.8rem] [background:#fff]">
+      <div className="bp-cols [display:grid] [&>div:last-child:nth-child(odd)]:[grid-column:1_/_-1] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1px] [background:#ece8f7] [border:1px_solid_#ece8f7] [border-radius:2.4rem] [overflow:hidden] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
+        {b.items.map(([h, p], i) => (
+          <div key={i} className="[padding:2.4rem_2.8rem] [background:#fff]">
             <p className="[margin:0]! [font-weight:600] [font-size:max(1.8rem,16px)] [line-height:1.3] [color:var(--ink-2)]">{h}</p>
-            <p className={`${SMALL} [margin-top:0.8rem]!`}>{p}</p>
+            <p className={`${SMALL} [margin-top:0.8rem]!`}>{rt(p)}</p>
           </div>
         ))}
       </div>
@@ -478,12 +495,12 @@ export function BlockPart({ b }: { b: Block }) {
     case 'steps': return (
       <ol className="bp-steps [list-style:none] [margin:0] [padding:0]! [display:flex] [flex-direction:column] [counter-reset:none]">
         {b.items.map(([h, p], i) => (
-          <li key={h} className="[position:relative] [display:grid] [grid-template-columns:4.4rem_minmax(0,_1fr)] [gap:2rem] [margin:0]! [padding-bottom:3.2rem] [&:last-child]:[padding-bottom:0] [&::before]:[display:none]!">
+          <li key={i} className="[position:relative] [display:grid] [grid-template-columns:4.4rem_minmax(0,_1fr)] [gap:2rem] [margin:0]! [padding-bottom:3.2rem] [&:last-child]:[padding-bottom:0] [&::before]:[display:none]!">
             {i < b.items.length - 1 && <span aria-hidden className="[position:absolute] [left:2.2rem] [top:4.8rem] [bottom:0.4rem] [width:1px] [background:#d9cfff]" />}
             <span className="[display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#f1edff] [color:var(--purple)]" aria-hidden><Check size={18} strokeWidth={2.4} /></span>
             <div className="[padding-top:0.6rem]">
               <p className="[margin:0]! [font-weight:600] [font-size:max(1.9rem,16px)] [line-height:1.3] [color:var(--ink-2)]">{h}</p>
-              <p className="[margin-top:0.6rem]! [font-size:max(1.7rem,15px)] [line-height:1.65] [color:#4a4f63]">{p}</p>
+              <p className="[margin-top:0.6rem]! [font-size:max(1.7rem,15px)] [line-height:1.65] [color:#4a4f63]">{rt(p)}</p>
             </div>
           </li>
         ))}

@@ -10,6 +10,9 @@ import { Eyebrow } from '../components/ui';
 import { Body, AR_BODY, Card, SplitCover } from './Blog';
 import { SideCta, ShareBar, AuthorCard, Newsletter, PEOPLE } from '../components/BlogParts';
 import { ARTICLES, type Article, type Block } from '../data/insights';
+import { NEW_SOON } from '../data/blog-posts';
+import { BLOCK_USE } from '../data/blog-usage';
+import { Link } from '../router';
 import { AUTHORS } from '../data/blog-posts';
 import { u } from '../router';
 
@@ -88,6 +91,16 @@ export function BlogComponentsPage() {
       </Head>
       <div className={`${WRAP} [margin-top:6rem]`}>
         {SPECS.map((s) => <Row key={s.name} s={s} />)}
+        <section id="usage" className="[padding:6.4rem_0] [border-top:1px_solid_#ece8f7]">
+          <h2 className="[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]">Where they’re used</h2>
+          <p className="[margin-top:1rem] [max-width:72rem] [font-size:max(1.7rem,15px)] [line-height:1.6] [color:#4a4f63]">Across the {ARTICLES.filter((a) => a.ext).length} articles imported from the old blog. Open an example to see a block in a real article.</p>
+          <div className="[margin-top:2.4rem] [overflow-x:auto] [border-radius:1.6rem] [border:1px_solid_#ece8f7]">
+            <table className="[width:100%] [border-collapse:collapse] [font-size:max(1.5rem,14px)] [&_th]:[text-align:left] [&_th]:[padding:1.2rem_1.6rem] [&_th]:[background:var(--panel)] [&_th]:[font-weight:500] [&_th]:[color:#6b6f7c] [&_td]:[padding:1.2rem_1.6rem] [&_td]:[border-top:1px_solid_#ece8f7] [&_td]:[vertical-align:top] [&_code]:[font-family:var(--f-mono)] [&_code]:[color:var(--purple)] [&_a]:[color:var(--purple)] [&_a]:[text-decoration:underline]">
+              <thead><tr><th>Block</th><th>Uses</th><th>Articles</th><th>Examples</th></tr></thead>
+              <tbody>{BLOCK_USE.map(([k, n, p, ex]) => <tr key={k}><td><code>{k}</code></td><td>{n}</td><td>{p}</td><td>{ex.map((s, i) => <span key={s}>{i ? ', ' : ''}<Link to={`/blog/${s}/`}>{s}</Link></span>)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
         <section id="article-chrome" className="[padding:6.4rem_0] [border-top:1px_solid_#ece8f7] [display:flex] [flex-direction:column] [gap:4rem]">
           <h2 className="[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]">Around the article</h2>
           <div className="[display:grid] [grid-template-columns:repeat(auto-fill,_minmax(30rem,_1fr))] [gap:3.2rem]">
@@ -114,7 +127,7 @@ export function BlogComponentsPage() {
 }
 
 export function BlogThumbnailsPage() {
-  const withWidget = ARTICLES.filter((a) => a.widget);
+  const withWidget = [...ARTICLES, ...NEW_SOON].filter((a) => a.widget);
   const feat = withWidget[0];
   return (
     <main className="dst [padding-bottom:12rem]">

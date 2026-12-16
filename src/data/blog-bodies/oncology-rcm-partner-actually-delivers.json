@@ -1,0 +1,192 @@
+[
+{
+"t": "lead",
+"text": "Every billing vendor claims to improve collections. Far fewer can show you the numbers that actually prove it. For oncology practices evaluating a revenue cycle management partner or auditing an existing one the gap between marketing language and measurable performance is where real financial risk hides."
+},
+{
+"t": "p",
+"text": "This article breaks down the specific metrics that define strong [oncology revenue cycle management](/services/revenue-cycle-management/), what “good” actually looks like for each one, and how to read your own practice’s numbers to know whether your current billing process is helping or quietly costing you money."
+},
+{
+"t": "h2",
+"id": "why-metrics-matter-more-in-oncology-than-almost-any-other-sp",
+"text": "Why metrics matter more in oncology than almost any other specialty"
+},
+{
+"t": "p",
+"text": "Oncology claims carry higher dollar values, more coding complexity, and more payer scrutiny than most other specialties. That means small performance gaps a few percentage points in denial rate, a slightly longer A/R cycle translate into significantly larger dollar amounts than they would in a lower-complexity specialty."
+},
+{
+"t": "figure",
+"img": "oncology",
+"alt": "Oncology practice team at work"
+},
+{
+"t": "p",
+"text": "A general practice with a 6% denial rate and a $150 average claim value loses far less annually than an oncology practice with the same 6% denial rate and a $1,200 average claim value tied to infusion and chemotherapy services. This is exactly why tracking the right numbers and understanding what they reveal matters so much for oncology specifically."
+},
+{
+"t": "cta",
+"title": "See what your numbers are really telling you!",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 5
+},
+{
+"t": "h2",
+"id": "the-core-metrics-that-define-strong-oncology-rcm",
+"text": "The core metrics that define strong oncology RCM"
+},
+{
+"t": "h3",
+"text": "1. clean claims rate"
+},
+{
+"t": "p",
+"text": "This measures the percentage of claims submitted without errors that require rework or resubmission. A strong **oncology rcm** partner should consistently produce clean claims rates in the mid-to-high 90s. Anything meaningfully lower suggests front-end coding or eligibility checks aren’t catching issues before submission meaning your practice is absorbing avoidable delays on a regular basis."
+},
+{
+"t": "h3",
+"text": "2. first-pass resolution rate"
+},
+{
+"t": "p",
+"text": "Related to clean claims but distinct: this tracks how many claims are paid correctly on the first submission, without appeal or resubmission. A high first-pass rate (generally 90%+ is a strong benchmark) means fewer claims are stuck in rework cycles which directly shortens the time between service delivery and payment."
+},
+{
+"t": "h3",
+"text": "3. days in accounts receivable (A/R)"
+},
+{
+"t": "p",
+"text": "This measures how long, on average, it takes to collect payment after a claim is submitted. For oncology, where claim complexity naturally extends processing time, a strong target is under 30–35 days. Practices seeing 45, 60, or more days in A/R are likely dealing with either slow follow-up on aging claims or a higher-than-average denial rate requiring rework."
+},
+{
+"t": "h3",
+"text": "4. collection ratio"
+},
+{
+"t": "p",
+"text": "This reflects the percentage of allowed charges actually collected a direct measure of how much revenue is being captured versus left on the table. Strong oncology billing operations typically maintain collection ratios in the 95%+ range. Lower ratios often point to underpayments going unnoticed, contractual write-offs that aren’t being reconciled, or claims that are denied and never successfully appealed."
+},
+{
+"t": "h3",
+"text": "5. denial rate by category"
+},
+{
+"t": "p",
+"text": "Aggregate denial rate tells you something is wrong; denial rate by category tells you what. Strong oncology billing management includes granular tracking separating denials by cause (authorization, coding, eligibility, documentation) so the practice and billing partner can address root causes instead of treating every denial the same way."
+},
+{
+"t": "h3",
+"text": "6. time to resolve denials"
+},
+{
+"t": "p",
+"text": "When denials do occur, how quickly are they being worked and appealed? Claims left unworked past 30 days become significantly harder to recover. A strong RCM partner tracks and reports average denial resolution time as its own metric not folded silently into overall A/R days."
+},
+{
+"t": "h2",
+"id": "what-these-numbers-look-like-in-a-weak-rcm-relationship",
+"text": "What these numbers look like in a weak RCM relationship"
+},
+{
+"t": "p",
+"text": "Practices working with an underperforming billing partner often see a familiar pattern: denial rates creeping above 10%, A/R days stretching past 45–60, and collection ratios sitting in the high 80s instead of the mid-90s. Individually, each number might seem tolerable. Together, they usually represent tens or hundreds of thousands of dollars in annual revenue that’s delayed, reduced, or lost outright often without practice leadership realizing the scale until a deeper audit is done."
+},
+{
+"t": "p",
+"text": "The deeper issue is usually reporting itself. Weak RCM partners tend to provide infrequent, high-level summaries rather than ongoing visibility into these metrics which means problems compound for months before anyone notices the trend."
+},
+{
+"t": "h3",
+"text": "How to read your own practice’s numbers"
+},
+{
+"t": "p",
+"text": "If you’re evaluating your current billing performance, start with three questions:"
+},
+{
+"t": "steps",
+"items": [
+[
+"Is our clean claims rate above 95%?",
+"If not, front-end accuracy is likely the issue."
+],
+[
+"Are our days in A/R under 35?",
+"If not, either denial volume or follow-up speed needs attention."
+],
+[
+"Is our collection ratio above 95%?",
+"If not, underpayments or unresolved denials are likely eating into revenue without a clear paper trail."
+]
+]
+},
+{
+"t": "p",
+"text": "If your billing vendor can’t produce these numbers on request or produces them only in a vague, non-specific format that itself is a meaningful signal about the maturity of their reporting and, likely, their underlying process."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-delivers-on-these-numbers",
+"text": "How AffinityCore Billers delivers on these numbers"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers‘s approach to oncology revenue cycle management services is built around exactly these metrics not as after-the-fact reporting, but as the operational targets that shape how claims are handled from intake through collection. Our clients typically see clean claims rates in the high 90s, first-pass resolution rates above 95%, and days in A/R well under industry averages, driven by front-end eligibility and coding accuracy checks rather than after-the-fact cleanup."
+},
+{
+"t": "p",
+"text": "Just as importantly, practices get ongoing, transparent access to these numbers clean claims rate, denial trends by category, A/R aging, and collection ratio instead of a single opaque report once a quarter. That visibility is what allows problems to be caught and corrected in weeks rather than months, and it’s what separates a true oncology rcm partner from a vendor that simply processes claims and reports results after the fact. You can see how this operates in practice on our **[oncology billing services](/specialties/oncology/)** page."
+},
+{
+"t": "h2",
+"id": "numbers-don-t-lie-but-they-do-get-hidden",
+"text": "Numbers don’t lie but they do get hidden"
+},
+{
+"t": "p",
+"text": "The uncomfortable truth for many oncology practices is that their current billing performance is quietly below benchmark, and no one has looked closely enough to notice. Denial rates get absorbed into “normal” operations. Slow A/R becomes the expected pace. Underpayments go unreconciled because no one is specifically checking for them."
+},
+{
+"t": "p",
+"text": "A strong RCM partner doesn’t just process claims faster they make these numbers visible, explainable, and improvable on an ongoing basis. That’s the real difference between a vendor and a partner."
+},
+{
+"t": "calc",
+"kind": "ar",
+"title": "How much cash is sitting in A/R?",
+"lead": "Enter your monthly charges and days in A/R to see what is waiting to be collected."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is a good clean claims rate for oncology billing?",
+"A strong oncology billing operation typically maintains a clean claims rate in the mid-to-high 90s. Rates meaningfully below that suggest front-end coding or eligibility issues are going uncaught before submission."
+],
+[
+"What does “days in A/R” mean, and what’s a healthy target for oncology practices?",
+"Days in A/R measures the average time between claim submission and payment. For oncology, a healthy target is under 30–35 days; anything beyond 45–60 days often signals denial or follow-up issues."
+],
+[
+"Why is collection ratio an important metric for oncology practices?",
+"Collection ratio shows the percentage of allowed charges actually collected. Oncology practices should aim for 95%+; lower ratios often indicate unnoticed underpayments or unresolved denials."
+],
+[
+"How often should an oncology practice review its RCM metrics?",
+"Ideally, key metrics like clean claims rate, A/R days, and denial trends should be reviewed monthly — not quarterly — so issues can be caught and corrected before they compound."
+],
+[
+"What’s the difference between a billing vendor and a true RCM partner?",
+"A billing vendor processes claims and reports results after the fact. A true RCM partner actively tracks performance metrics, provides ongoing transparency, and works to prevent denials before they happen."
+]
+]
+}
+]

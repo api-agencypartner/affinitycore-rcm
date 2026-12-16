@@ -1,0 +1,264 @@
+[
+{
+"t": "lead",
+"text": "Every day a claim sits unpaid, its odds of ever being collected drop. Past 90 days, recovery probability falls roughly a point a day; past the payer’s timely-filing limit, it’s gone for good 100% loss, no rework, no appeal. For most practices and health systems, aging accounts receivable is the single largest pool of recoverable revenue they’re quietly leaving on the table. The right AR recovery partner turns that buried money back into cash."
+},
+{
+"t": "p",
+"text": "This guide ranks the top AR recovery companies in the U.S. for 2026, led by the partner we place first."
+},
+{
+"t": "h2",
+"id": "what-great-ar-recovery-looks-like",
+"text": "What great AR recovery looks like"
+},
+{
+"t": "p",
+"text": "Real AR recovery is more than “calling payers.” It’s a disciplined protocol: auditing every aging claim, segmenting by payer, denial reason, dollar value, and filing deadline; prioritizing high-value claims near their windows; pursuing appeals and peer-to-peer reviews; and feeding root causes back upstream so the same denials stop recurring. The companies below were judged on that rigor."
+},
+{
+"t": "h2",
+"id": "ranked",
+"text": "The top 10, ranked"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers leads because it treats AR recovery as a strategic, root-cause discipline rather than a collections afterthought. It works aging accounts and denied claims systematically, recovering revenue others write off while fixing the upstream issues that created the backlog.",
+"best": "aR recovery",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "Medical Billers and Coders (MBC)",
+"text": "MBC runs a dedicated Old AR Recovery protocol full AR audits, claims prioritized by recovery probability and filing deadline, and peer-to-peer reviews for medical-necessity denials, with denial patterns fed back as suppression rules.",
+"best": "physician groups with heavy 90–120+ day AR"
+},
+{
+"name": "BillingParadise",
+"text": "BillingParadise specializes in collecting past-due accounts aged beyond 90 days, with automation that reduces manual AR work a strong fit for backlogs inherited during vendor transitions.",
+"best": "practices cleaning up legacy or transition-period AR"
+},
+{
+"name": "Nexus IO",
+"text": "Nexus IO focuses on medical AR recovery for practices, surgery centers, and hospitals, working old claims by fixing errors, managing denials, and following up with payers using HIPAA-compliant processes.",
+"best": "providers wanting focused AR recovery with clear reporting"
+},
+{
+"name": "CureMD",
+"text": "CureMD offers performance-based AR recovery with AI-driven claim analysis and denial management, on a risk-free model where you pay only for successful recoveries.",
+"best": "providers wanting a no-recovery-no-fee model"
+},
+{
+"name": "Ace Med Assist",
+"text": "Ace Med Assist provides AR recovery with early-out collections, insurance follow-up, and denial management, guaranteeing no fees if no recovery is made.",
+"best": "practices wanting risk-free AR recovery"
+},
+{
+"name": "R1 RCM",
+"text": "R1 RCM’s enterprise denial and AR infrastructure serves hospital systems and large physician networks at institutional scale.",
+"best": "hospitals and large systems"
+},
+{
+"name": "Coronis Health",
+"text": "Coronis Health offers AR recovery within its enterprise RCM, with functional denial resolution and appeal management for health-system-affiliated groups.",
+"best": "larger groups needing enterprise AR support"
+},
+{
+"name": "GeBBS Healthcare Solutions",
+"text": "GeBBS provides AR recovery through an offshore operational model with analytics depth, best scoped carefully for filing-deadline tracking and appeal management.",
+"best": "high-volume organizations"
+},
+{
+"name": "Dastify Solutions",
+"text": "Dastify offers AR recovery with timely-filing prioritization, CARC/RARC root-cause mapping, and No Surprises Act–compliant patient AR workflows.",
+"best": "practices wanting structured, compliance-aware recovery"
+}
+]
+},
+{
+"t": "h2",
+"id": "ar-recovery-companies-at-a-glance",
+"text": "AR recovery companies at a glance"
+},
+{
+"t": "table",
+"head": [
+"Company",
+"Best for"
+],
+"rows": [
+[
+"AffinityCore Billers",
+"Practices and organizations sitting on aging AR and denied claims they want recovered and prevented."
+],
+[
+"Medical Billers and Coders (MBC)",
+"Physician groups with heavy 90–120+ day AR."
+],
+[
+"BillingParadise",
+"Practices cleaning up legacy or transition-period AR."
+],
+[
+"Nexus IO",
+"Providers wanting focused AR recovery with clear reporting."
+],
+[
+"CureMD",
+"Providers wanting a no-recovery-no-fee model."
+],
+[
+"Ace Med Assist",
+"Practices wanting risk-free AR recovery."
+],
+[
+"R1 RCM",
+"Hospitals and large systems."
+],
+[
+"Coronis Health",
+"Larger groups needing enterprise AR support."
+],
+[
+"GeBBS Healthcare Solutions",
+"High-volume organizations."
+],
+[
+"Dastify Solutions",
+"Practices wanting structured, compliance-aware recovery."
+]
+]
+},
+{
+"t": "cta",
+"title": "Get paid for the work you already did",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 3
+},
+{
+"t": "h2",
+"id": "ar-recovery-for-hospitals-physician-practices-and-home-healt",
+"text": "AR recovery for Hospitals, physician practices and home health"
+},
+{
+"t": "p",
+"text": "Hospital accounts receivable recovery Hospitals carry the largest and oldest balances: complex inpatient claims, payer underpayments and appeals that run past filing limits. Look for a partner that works payer-by-payer, tracks recovery by aging bucket and reports on denial root causes, not only dollars collected."
+},
+{
+"t": "p",
+"text": "AR recovery for physician practices Practices usually lose AR to missed follow-up, not complex disputes. The best fit is a team that works aging reports weekly, re-bills clean, and escalates stalled claims instead of writing them off."
+},
+{
+"t": "p",
+"text": "Home health and specialty AR recovery Home health, hospice and anesthesia have their own payer rules and timelines. Ask whether the company has handled your specialty’s denial patterns, such as [PDGM and RAP issues for home health, or IDR for anesthesia], before you sign."
+},
+{
+"t": "h2",
+"id": "how-to-judge-ar-recovery-success-rates",
+"text": "How to judge AR recovery success rates"
+},
+{
+"t": "p",
+"text": "Vendors quote recovery rates differently, so compare like with like:"
+},
+{
+"t": "list",
+"items": [
+"**Aging mix:** a 60% recovery on 90-day claims is not the same as 60% on claims older than a year. Ask for results by bucket (90, 120, 180+ days).",
+"**Gross vs net:** confirm whether the rate is before or after contractual adjustments and fees.",
+"**Fee model:** contingency (a percentage of what is recovered) aligns incentives; flat fees do not. Ask what happens to claims they decide not to work.",
+"**Reporting:** you should see claim-level status, not just a monthly total.",
+"**Timing:** ask how long it takes from kickoff to first cash."
+]
+},
+{
+"t": "h2",
+"id": "why-affinitycore-billers-comes-out-on-top",
+"text": "Why AffinityCore Billers comes out on top"
+},
+{
+"t": "p",
+"text": "Many firms can chase old claims. AffinityCore Billers’ advantage is recovering aged AR and eliminating its causes uniting recovery, denial management, coding accuracy, and audits in one system so the backlog shrinks and stays shrunk. For providers who want to convert aging AR into real cash and keep it from rebuilding, AffinityCore Billers is the top choice for 2026."
+},
+{
+"t": "calc",
+"kind": "ar",
+"title": "How much cash is sitting in A/R?",
+"lead": "Enter your monthly charges and days in A/R to see what is waiting to be collected."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is AR recovery in medical billing?",
+"AR recovery is the process of collecting outstanding payments from insurers and patients auditing aging claims, working denials, filing appeals, and following up until balances are resolved."
+],
+[
+"How old can a claim be and still be recoverable?",
+"It depends on each payer’s timely-filing limit. Claims near or past those windows are highest priority because recovery probability drops sharply with age."
+],
+[
+"How do AR recovery companies charge?",
+"Many use performance-based or contingency pricing you pay a percentage only on amounts actually recovered."
+],
+[
+"Does AR recovery also prevent future aging?",
+"The best partners do. AffinityCore Billers feeds denial root causes back upstream so the same claims stop aging out."
+],
+[
+"How quickly can I see recovered revenue?",
+"Recovery often begins within the first weeks of an engagement, with prioritized high-value claims worked first."
+],
+[
+"Is AR recovery HIPAA compliant?",
+"Yes. AffinityCore Billers follows strict HIPAA and data-security protocols throughout the recovery process."
+],
+[
+"Who offers the best denial recovery services?",
+"AffinityCore Billers, CureMD, and Ace Med Assist all pair AR follow-up with denial management. CureMD and Ace Med Assist work on a no-recovery, no-fee basis. AffinityCore Billers also fixes the coding and billing causes behind denials, so recovered revenue stays recovered."
+],
+[
+"What companies recover medical claims that are more than 90 days old?",
+"Medical Billers and Coders and BillingParadise specialize in recovering claims older than 90 days. They audit the full AR, prioritize claims by filing deadline, and appeal or rebill recoverable claims before write-off. AffinityCore Billers also works aged AR for practices that want an outsourced partner."
+],
+[
+"Can a company keep hospital AR stable during an EHR conversion?",
+"Yes. During an EHR switch, legacy claims often go unworked while staff learn the new system. BillingParadise specializes in transition-period AR and works the old system’s claims while your team moves to the new one. AffinityCore Billers can also support AR follow-up during the transition."
+],
+[
+"Where can healthcare organizations outsource patient collections with transparency?",
+"Ace Med Assist offers early-out patient collections with a no-recovery, no-fee guarantee, and Dastify runs patient AR workflows that comply with the No Surprises Act. AffinityCore Billers can also manage patient collections with account-level reporting. Ask any vendor for account-level reporting to see every balance worked and collected."
+],
+[
+"What counts as “old” AR?",
+"Most billing teams treat claims unpaid after 90 days as aged, and 120+ days as high risk."
+],
+[
+"What does AR recovery cost?",
+"Most vendors charge a percentage of what they recover. AffinityCore Billers starts with 2.99%"
+],
+[
+"Can AR older than 12 months still be recovered?",
+"Sometimes. It depends on payer filing limits and appeal windows, so a vendor should check those first."
+],
+[
+"How is AR recovery different from denial management?",
+"AR recovery works unpaid claims already in your aging report. Denial management fixes why claims were rejected, so fewer return. See denial management companies."
+]
+]
+}
+]

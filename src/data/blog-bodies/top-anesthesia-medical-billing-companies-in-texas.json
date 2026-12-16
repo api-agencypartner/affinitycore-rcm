@@ -1,0 +1,233 @@
+[
+{
+"t": "lead",
+"text": "The top anesthesia medical billing companies in Texas for 2026 include AffinityCore Billers, Ventra Health, MedHealth RCM, Talisman Solutions, Texas Medical Billing, 24/7 Medical Billing Services, Eminence RCM, Plutus Health, Capline Healthcare Management, and Transcure. Anesthesia billing is one of the most complex specialties in healthcare revenue cycle management because reimbursement depends on time units, base units, physical status modifiers, and concurrency rules rather than a flat fee per procedure. For Texas anesthesiologists, CRNAs, and hospital-based groups, choosing a billing partner that understands ASA coding, payer-specific rules, and state Medicaid requirements can be the difference between a 5% denial rate and a 20% one."
+},
+{
+"t": "p",
+"text": "This guide breaks down what anesthesia medical billing actually involves, why Texas practices face unique revenue cycle challenges, what to look for in a billing partner, and a detailed comparison of the top companies serving the state in 2026."
+},
+{
+"t": "h2",
+"id": "what-is-anesthesia-medical-billing-and-why-is-it-so-complex",
+"text": "What is anesthesia medical billing and why is it so complex"
+},
+{
+"t": "p",
+"text": "Anesthesia billing does not work like billing for a typical office visit or surgical procedure. Instead of one CPT code and one fee, anesthesia claims are calculated using a formula: base units plus time units plus modifying factors, multiplied by a conversion factor set by the payer. Every minute of anesthesia care, documented from the start of anesthesia to the point the patient is safely handed off, has to be captured accurately in the anesthesia record and translated into billable time units. Our [anesthesia CPT code cheat sheet](https://affinitycore.co/anesthesia-cpt-codes-with-cheat-sheet/) breaks down these codes in more detail if you want the full reference."
+},
+{
+"t": "figure",
+"img": "anesthesia",
+"alt": "Anesthesia practice team at work"
+},
+{
+"t": "p",
+"text": "On top of time-based billing, coders must apply the correct ASA physical status modifiers (P1 through P6), qualifying circumstance codes, and concurrency modifiers when an anesthesiologist is medically directing or supervising CRNAs across multiple rooms. A single missed modifier, a mismatched start or stop time, or a documentation gap around medical necessity for monitored anesthesia care (MAC) can trigger an outright denial. Industry benchmarks show anesthesia denial rates commonly range between 15% and 20% for practices without optimized workflows, compared to under 5% for practices working with a specialized anesthesia billing partner."
+},
+{
+"t": "cta",
+"title": "Get a free anesthesia billing audit from AffinityCore Billers → contact now",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 2
+},
+{
+"t": "h2",
+"id": "why-texas-anesthesia-practices-need-a-specialized-billing-pa",
+"text": "Why Texas anesthesia practices need a specialized billing partner"
+},
+{
+"t": "p",
+"text": "Texas is home to one of the largest and most fragmented healthcare markets in the country, with anesthesia groups operating across Houston, Dallas Fort Worth, Austin, San Antonio, and dozens of surgical centers in between. This creates a few state-specific pressures that generic billing vendors often miss."
+},
+{
+"t": "cols",
+"items": [
+[
+"Payer diversity",
+"Texas practices deal with a wide mix of commercial carriers, Texas Medicaid, TRICARE (given the state’s large military and veteran population), and self-funded employer plans, each with different anesthesia conversion factors and documentation rules."
+],
+[
+"High case volume",
+"Metro hospital systems and ambulatory surgical centers generate hundreds of anesthesia cases weekly, which means even a small error rate compounds into significant lost revenue."
+],
+[
+"Concurrency and supervision rules",
+"Texas anesthesia groups frequently use a medical direction model with CRNAs, which requires precise documentation to avoid the denials outlined in payer bulletins around split billing and overlapping time."
+],
+[
+"Credentialing delays",
+"New anesthesiologists and CRNAs joining a Texas group cannot bill payers until they are properly credentialed, and delays here directly stall cash flow, which is why credentialing is often bundled with anesthesia billing support."
+]
+]
+},
+{
+"t": "p",
+"text": "Because of these factors, generalist billing vendors without anesthesia-specific expertise tend to underperform on this specialty compared to teams that live in ASA coding every day."
+},
+{
+"t": "h2",
+"id": "what-to-look-for-in-an-anesthesia-medical-billing-company",
+"text": "What to look for in an anesthesia medical billing company"
+},
+{
+"t": "p",
+"text": "Before comparing vendors, it helps to know which criteria actually move the needle on collections. Use this checklist when evaluating any anesthesia billing partner in Texas, or see our full walkthrough on [how to choose an anesthesia billing company](/blog/how-to-choose-anesthesia-billing-company/) for more detail."
+},
+{
+"t": "steps",
+"items": [
+[
+"AAPC or AHIMA-certified anesthesia coders",
+"Who understand time unit calculation, base units, and modifier stacking."
+],
+[
+"A documented clean claim rate",
+"Ideally above 95%, since this is the clearest sign of coding and submission accuracy."
+],
+[
+"Proactive denial management",
+"Rather than reactive resubmission, meaning the vendor identifies root causes and fixes upstream workflow issues."
+],
+[
+"End-to-end revenue cycle management",
+"Covering eligibility verification, charge entry, coding, claims, payment posting, and AR follow-up under one roof instead of fragmented vendors."
+],
+[
+"HIPAA-compliant systems and transparent reporting",
+"So your practice always has visibility into claim status, denial trends, and collection ratios."
+],
+[
+"Texas payer experience",
+"Including familiarity with Texas Medicaid, regional commercial carriers, and local surgical center workflows."
+],
+[
+"Credentialing and enrollment support",
+"To avoid revenue gaps whenever a new provider joins the group."
+]
+]
+},
+{
+"t": "h2",
+"id": "top-anesthesia-medical-billing-companies-in-texas-2026",
+"text": "Top anesthesia medical billing companies in Texas (2026)"
+},
+{
+"t": "p",
+"text": "Below is a detailed look at the leading anesthesia billing companies serving Texas practices this year, based on specialty focus, reported performance metrics, and service scope. For a side-by-side breakdown against national anesthesia-only vendors, see our related post on the [best anesthesia billing companies](/blog/best-anesthesia-billing-companies/)."
+},
+{
+"t": "h2",
+"id": "ranked",
+"text": "The top 10, ranked"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers is a Plano, Texas-based revenue cycle management company built specifically to handle the complexity of specialty billing, including anesthesia. Its anesthesia billing services are staffed by AAPC-certified coders who specialize in time-based billing, base units, modifiers, and qualifying circumstances, backed by a reported 98% clean claim rate and over 90% collection rate.",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "Ventra Health",
+"text": "Headquartered in Dallas, Ventra Health is one of the largest anesthesia-focused RCM companies in the country, processing millions of anesthesia claims annually across private practices, hospital systems, and ambulatory surgical centers. Its proprietary revenue intelligence platform is built for large, multi-site anesthesia groups that need enterprise-level automation and reporting."
+},
+{
+"name": "MedHealth RCM (MHRCM)",
+"text": "MedHealth RCM positions itself as a full revenue cycle management and anesthesia billing partner for Texas providers, with dedicated teams tracking payer-specific submission requirements and generating multi-variate AR reports. It is a reasonable fit for mid-sized anesthesia groups that want specialty-specific reporting."
+},
+{
+"name": "Talisman Solutions",
+"text": "Based in Texas, Talisman Solutions focuses heavily on anesthesiology and hospital billing, emphasizing ASA and ICD-10 coding accuracy, insurance verification, and real-time claim status reporting. The company markets itself around local Texas payer knowledge paired with national service capacity."
+},
+{
+"name": "Texas Medical Billing",
+"text": "As the name suggests, Texas Medical Billing has built its reputation specifically around anesthesia revenue cycle management for anesthesiologists in the state, offering dedicated coding, claims submission, and follow-up teams built around anesthesia workflows."
+},
+{
+"name": "24/7 Medical Billing Services (Dallas)",
+"text": "With over a decade of experience, this Dallas-based provider offers anesthesia billing alongside broader multi-specialty RCM. Its appeal is largely around outsourcing flexibility for solo anesthesiologists and small multi-specialty groups that do not need a fully dedicated anesthesia team."
+},
+{
+"name": "Eminence RCM",
+"text": "Based in McKinney, Eminence RCM focuses on revenue cycle management for anesthesia and cardiology practices across the Dallas Fort Worth area, with a reputation built around resolving recurring denial loops for high-volume specialty practices."
+},
+{
+"name": "Plutus Health",
+"text": "A Dallas-based RCM firm with more than 1,600 employees, Plutus Health runs a proprietary automation platform with dozens of RPA bots across coding, denial management, and prior authorization workflows. It suits larger anesthesia groups looking for automation-heavy processing at scale."
+},
+{
+"name": "Capline Healthcare Management",
+"text": "Capline serves Texas anesthesia and multi-specialty practices with a broad RCM offering that includes credentialing, coding, and AR recovery, making it a workable option for practices wanting a generalist vendor with anesthesia experience on staff."
+},
+{
+"name": "Transcure",
+"text": "Transcure offers anesthesia and multi-specialty billing support with an emphasis on EHR integration and claims automation, appealing to Texas groups that prioritize software compatibility alongside billing services."
+}
+]
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps",
+"text": "How AffinityCore Billers helps"
+},
+{
+"t": "p",
+"text": "Choosing between ten capable vendors comes down to which one treats your anesthesia group as a long-term revenue partner instead of a transactional claims processor. AffinityCore Billers approaches anesthesia billing as a full revenue cycle management discipline, not a standalone task, which is why anesthesia time units, modifiers, and qualifying circumstances are validated before submission rather than corrected after a denial arrives. The team pairs AAPC-certified [medical coding services](/services/medical-coding/) with proactive denial management, fast provider credentialing, and transparent reporting on collection ratios, clean claims rate, first pass ratio, and days in AR, so Texas anesthesia practices always know exactly where their revenue stands. For groups tired of stitching together multiple vendors for coding, credentialing, AR recovery, and audits, AffinityCore Billers consolidates the entire anesthesia revenue cycle under one accountable, HIPAA-compliant team."
+},
+{
+"t": "h2",
+"id": "conclusion",
+"text": "Conclusion"
+},
+{
+"t": "p",
+"text": "Anesthesia billing is too specialized, and too easy to get wrong, to hand off to a generalist vendor or manage without dedicated expertise. [Texas anesthesia practices](/medical-billing-for-large-practices/) lose real revenue every month to denied MAC claims, mismatched time units, and credentialing delays, and the gap between an average billing partner and a specialized one often shows up directly in AR days and collection ratios. Whether you are comparing AffinityCore Billers, Ventra Health, or any of the other companies listed above, prioritize certified anesthesia coders, a proven clean claim rate, and full revenue cycle accountability over price alone."
+},
+{
+"t": "cta",
+"title": "Find what your claims are leaving behind",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 7,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"How is anesthesia billing different from other medical billing?",
+"Anesthesia billing uses a time-based formula of base units plus time units plus modifiers, multiplied by a payer-specific conversion factor, instead of a flat fee per procedure. This makes accurate documentation of start and stop times, ASA physical status modifiers, and concurrency rules essential to getting paid correctly the first time."
+],
+[
+"What is a good clean claim rate for anesthesia billing companies?",
+"A strong anesthesia billing partner should maintain a clean claim rate above 95%, since anesthesia claims are more error-prone than standard specialty claims. AffinityCore Billers reports a 98% clean claim rate on anesthesia claims by validating time units and modifiers before submission."
+],
+[
+"How much does it cost to outsource anesthesia medical billing in Texas?",
+"Most anesthesia billing companies charge a percentage of monthly collections, typically ranging between 4% and 9% depending on claim volume, complexity, and the scope of services included, such as credentialing or audits. Outsourcing generally costs less than maintaining an in-house billing team once staffing, software, and training expenses are factored in."
+],
+[
+"Why do anesthesia claims get denied so often?",
+"The most common reasons are missing or inconsistent time documentation, incorrect or missing modifiers, lack of medical necessity documentation for monitored anesthesia care, and concurrency errors between anesthesiologists and CRNAs. Industry data shows unoptimized practices see denial rates of 15% to 20%, while specialized billing partners keep that figure closer to 5%."
+],
+[
+"How do I choose the best anesthesia billing company for my Texas practice?",
+"Look for AAPC-certified anesthesia coders, a documented clean claim rate above 95%, proactive denial management, Texas payer experience, and end-to-end revenue cycle management that includes credentialing and AR recovery. Request references or case studies from similarly sized anesthesia groups before signing a contract."
+]
+]
+}
+]

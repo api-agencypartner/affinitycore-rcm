@@ -1,0 +1,369 @@
+[
+{
+"t": "lead",
+"text": "Urgent care CPT codes cover four main categories: E/M visit codes (99202 to 99215), procedure codes for wound repair and drainage (12001 to 20553), on-site diagnostic codes (71045, 80061, 87804), and injection or vaccine administration codes (96372, 96374, 90471 to 90472). Urgent care centers also use HCPCS S-codes (S9083, S9088) for select commercial payers, and 2026 added new telehealth codes (98000 to 98016) alongside AI-assisted diagnostic codes. The single biggest source of denials is a missing modifier 25 when an E/M visit and a procedure are billed on the same encounter. This guide breaks down every code family, when to use modifier 25 versus 59, and the documentation payers actually expect."
+},
+{
+"t": "h2",
+"id": "why-urgent-care-coding-is-different-from-other-specialties",
+"text": "Why urgent care coding is different from other specialties"
+},
+{
+"t": "p",
+"text": "Urgent care does not have its own CPT code set. It uses the same Category I codes as every other outpatient provider. What makes it distinct is the volume and combination of services billed from a single, short visit. A patient can walk in with a laceration, receive an E/M evaluation, a wound repair, a tetanus shot, and an X-ray, all inside a 20 to 30 minute encounter. That single visit can generate four or five separate billing line items, and each one has its own documentation requirement."
+},
+{
+"t": "figure",
+"img": "urgent-care",
+"alt": "Urgent care practice team at work"
+},
+{
+"t": "p",
+"text": "Add to that the pace of the setting. Unlike primary care, urgent care providers rarely have time to run eligibility checks or secure prior authorization before treating a patient. Payers know this, and they apply extra scrutiny to same-day E/M-plus-procedure claims as a result. That combination, high line-item volume plus inconsistent payer interpretation, is exactly why urgent care claim denial rates run higher than most other outpatient specialties."
+},
+{
+"t": "cta",
+"title": "Not sure your current coding is capturing what it should?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 3
+},
+{
+"t": "h2",
+"id": "the-core-urgent-care-cpt-code-list",
+"text": "The core urgent care CPT code list"
+},
+{
+"t": "p",
+"text": "CPT codes are what make any of this billable in the first place, since they translate the clinical service into the standardized language every payer’s system reads. For a deeper look at why this code set carries so much weight across the entire revenue cycle, not just urgent care, see AffinityCore Billers’ breakdown of the [importance of CPT codes in medical billing](/blog/importance-of-cpt-codes-in-medical-billing/)."
+},
+{
+"t": "table",
+"head": [
+"Category",
+"CPT / HCPCS Codes",
+"Description",
+"2026 Status"
+],
+"rows": [
+[
+"E/M Visits (New Patient)",
+"99202 to 99205",
+"Office or outpatient evaluation, MDM or time-based",
+"Standard"
+],
+[
+"E/M Visits (Established Patient)",
+"99212 to 99215",
+"Office or outpatient evaluation, MDM or time-based",
+"Standard"
+],
+[
+"Wound Repair",
+"12001 to 12018",
+"Superficial closures: trunk/extremity and facial/complex sites",
+"Standard"
+],
+[
+"Incision & Drainage",
+"10060 to 10180",
+"Abscess and cyst drainage",
+"Standard"
+],
+[
+"Foreign Body Removal",
+"20525 to 20553",
+"Embedded object removal from tissue or joints",
+"Standard"
+],
+[
+"Splints & Casts",
+"29000 to 29799",
+"Musculoskeletal stabilization",
+"Standard"
+],
+[
+"Chest X-ray",
+"71045",
+"Single-view imaging",
+"Standard"
+],
+[
+"Lipid Panel",
+"80061",
+"Cholesterol / lipid testing",
+"Standard"
+],
+[
+"Rapid Strep Test",
+"87804",
+"Group A Streptococcus antigen detection",
+"Standard"
+],
+[
+"Injections",
+"96372, 96374",
+"IM/SC injection; IV push administration",
+"Standard"
+],
+[
+"Vaccines",
+"90471 to 90472",
+"First and each additional vaccine administered",
+"Standard"
+],
+[
+"Telemedicine (Video)",
+"98000 to 98007",
+"Audio-video visits, new and established patients",
+"New in 2026"
+],
+[
+"Telemedicine (Audio)",
+"98008 to 98015",
+"Audio-only visits, new and established patients",
+"New in 2026"
+],
+[
+"Telemedicine (Check-in)",
+"98016",
+"Virtual check-in",
+"New in 2026"
+],
+[
+"AI Chest Imaging",
+"0877T to 0880T",
+"AI-assisted analysis, requires physician interpretation",
+"New, Category III"
+],
+[
+"AI ECG",
+"0902T, 0932T",
+"AI-assisted measurements, with/without interpretation",
+"New, Category III"
+],
+[
+"RTM Digital Therapy",
+"98975 to 98978",
+"Digital therapeutic interventions, data access/transmission",
+"Revised"
+],
+[
+"Deleted / Replaced",
+"99441 to 99443",
+"Legacy telephone E/M codes, replaced by 98000-series",
+"Deleted"
+],
+[
+"S-Codes (select payers)",
+"S9083, S9088",
+"Global urgent care fee; urgent care setting flag",
+"HCPCS Level II, not Medicare"
+]
+]
+},
+{
+"t": "h3",
+"text": "Evaluation and management (E/M) codes"
+},
+{
+"t": "p",
+"text": "E/M codes carry the visit itself and are selected using either Medical Decision Making (MDM) or total provider time on the date of service."
+},
+{
+"t": "p",
+"text": "99212 covers a single, self-limited problem such as a minor insect bite or a medication refill. 99213, the most frequently billed urgent care code, covers two or more self-limited problems or one acute uncomplicated illness. 99214 covers an acute illness with systemic symptoms, or a chronic condition with mild exacerbation, and national data suggests this level is consistently under-billed relative to actual visit complexity. 99215 is reserved for problems that pose a threat to life or bodily function."
+},
+{
+"t": "p",
+"text": "One code that does not belong in a freestanding urgent care claim is **99283**, an emergency department E/M code. Only hospital-based urgent care facilities operating under dedicated ED status can bill it. A freestanding center with a high-complexity visit should use 99205 or 99215 instead."
+},
+{
+"t": "h3",
+"text": "Telehealth and emerging technology codes (2026 update)"
+},
+{
+"t": "p",
+"text": "The AMA’s 2026 code set expanded telehealth reporting well beyond the older CPT 99441-99443 range, which has been deleted and replaced by the 98000-series codes shown in the table above. The same update cycle added nearly 288 new codes overall, many tied to digital health and AI-assisted diagnostics. Codes most relevant to urgent care and its referral network include AI-assisted chest imaging analysis (0877T to 0880T), AI-assisted ECG measurement (0902T, 0932T), and updated remote therapeutic monitoring codes (98975 to 98978). These are Category III, temporary codes, and most require physician interpretation documented separately from the AI output before a claim will hold up."
+},
+{
+"t": "h3",
+"text": "S-Codes: S9083 and S9088 explained"
+},
+{
+"t": "p",
+"text": "Outside the standard CPT set, urgent care centers sometimes use two HCPCS Level II codes:"
+},
+{
+"t": "cols",
+"items": [
+[
+"S9083",
+"A global flat-rate fee meant to cover every service delivered during a single urgent care visit, regardless of how many procedures or tests were performed."
+],
+[
+"S9088",
+"An additional code some payers require to flag that a service was rendered specifically in an urgent care setting, billed alongside an E/M code."
+]
+]
+},
+{
+"t": "p",
+"text": "These are not CPT codes, and Medicare does not recognize either one. Whether a commercial payer accepts them varies widely, so confirm S-code acceptance with each payer’s contract before using them. When in doubt, standard E/M and procedure codes are the safer default."
+},
+{
+"t": "cta",
+"title": "Find what your claims are leaving behind",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 8,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "modifiers-that-make-or-break-urgent-care-claims",
+"text": "Modifiers that make or break urgent care claims"
+},
+{
+"t": "h3",
+"text": "Modifier 25: the most important one"
+},
+{
+"t": "p",
+"text": "Modifier 25 gets appended to an E/M code when a significant, separately identifiable evaluation is performed on the same day as a procedure by the same provider. This is the modifier most often missing from [denied urgent care claims](/services/denial-management/), and it is also the one payers scrutinize hardest when it appears too frequently. A useful benchmark: if modifier 25 shows up on more than 30 percent of a provider’s procedural encounters, expect payers like BCBS or Cigna to start reviewing those claims more closely."
+},
+{
+"t": "p",
+"text": "Two things to keep in mind. First, a different diagnosis code is not required to justify modifier 25, despite being one of the most common misconceptions in outpatient coding; CMS and the NCCI Policy Manual both confirm this directly. Second, the documentation has to show the E/M work went beyond the pre-service and post-service work normally bundled into the procedure itself, ideally with its own history, exam findings, and medical decision making captured in a distinct part of the note."
+},
+{
+"t": "h3",
+"text": "Modifier 59 and the X-modifiers"
+},
+{
+"t": "p",
+"text": "Modifier 59 indicates that two procedures performed on the same date, which would normally be bundled together, were actually distinct services. Where a more specific option exists, the X-modifier set (XE, XP, XS, XU) is the preferred, more precise alternative to 59."
+},
+{
+"t": "h3",
+"text": "Modifier 95"
+},
+{
+"t": "p",
+"text": "Used when a service was delivered through real-time audio-video telemedicine. It is not needed when the visit is already billed with a 98000-series telehealth code, since those codes report the modality directly."
+},
+{
+"t": "h3",
+"text": "Place of service 20"
+},
+{
+"t": "p",
+"text": "Freestanding urgent care centers report **Place of Service (POS) 20** on nearly every claim. Getting this field wrong, or submitting it inconsistently with the billed CPT codes, is one of the quieter ways a clean claim turns into a denial."
+},
+{
+"t": "h2",
+"id": "common-urgent-care-billing-mistakes-to-avoid",
+"text": "Common urgent care billing mistakes to avoid"
+},
+{
+"t": "list",
+"items": [
+"**CPT-ICD-10 mismatch.** A wound repair or drainage code has to be paired with a diagnosis that clinically justifies it, a laceration repair linked to an injury diagnosis, not a routine wellness code. Payers run automated crosswalk checks, and a pairing that doesn’t hold up gets denied before a human reviewer ever sees it. AffinityCore Billers’ guide on [CPT vs. ICD-10 differences in medical billing](/blog/cpt-vs-icd-10-differences-medical-billing/) breaks down exactly how this pairing logic works and why it’s the single most common cause of medical necessity denials.",
+"**Missing modifier 25** on same-day E/M-plus-procedure claims, still one of the most frequent causes of denial.",
+"**Under-leveling E/M visits**, particularly billing 99213 when documentation actually supports 99214.",
+"**Billing 99283** from a freestanding center without dedicated ED status.",
+"**Using S-codes with payers who don’t accept them**, including Medicare, which recognizes neither S9083 nor S9088.",
+"**Incomplete documentation for AI-assisted or Category III codes**, where physician interpretation must be recorded separately from the automated output.",
+"**Inconsistent POS coding** that doesn’t match the billed service type."
+]
+},
+{
+"t": "p",
+"text": "Accurate [medical coding services](/services/medical-coding/) catch most of these before a claim ever leaves the building, which is far cheaper than fighting a denial after the fact."
+},
+{
+"t": "h2",
+"id": "documentation-standards-payers-actually-expect",
+"text": "Documentation standards payers actually expect"
+},
+{
+"t": "p",
+"text": "Proper documentation for E/M codes 99202 to 99215 should cover the number and complexity of problems addressed, the amount and complexity of data reviewed (labs, imaging, outside records), the risk of complications, and total face-to-face time when time is used as the basis for code selection. For telehealth codes 98000 to 98016, payers require the platform used, patient consent, and confirmation of audio-video quality to be documented. For AI-assisted codes, record the software used along with the physician’s independent interpretation, clearly separate from the AI-generated output."
+},
+{
+"t": "p",
+"text": "A weekly internal audit of a sample of charts, checking that MDM elements actually support the billed level and that modifier 25 is used correctly, catches most coding drift before it becomes a denial pattern. Practices that skip this step tend to find out about the gap only after a payer audit does it for them, which is a much more expensive way to learn the same lesson."
+},
+{
+"t": "p",
+"text": "Building this level of internal review takes time most front-desk and billing teams don’t have. Structured [medical billing audits](/services/medical-billing-audits/) built specifically around urgent care coding patterns catch the drift early and keep reimbursement on track without pulling clinical staff away from patient care."
+},
+{
+"t": "h2",
+"id": "in-house-coding-vs-outsourced-urgent-care-billing",
+"text": "In-House coding vs outsourced urgent care billing"
+},
+{
+"t": "p",
+"text": "A single-location urgent care with a dedicated, certified coder hitting a 95 percent-plus clean claim rate may not need to change anything. But most multi-location and high-volume urgent care groups reach a point where the sheer number of same-day code combinations, modifier decisions, and payer-specific rules outpaces what an in-house team can track consistently. At that point, a specialized [medical billing services](/services/medical-billing/) partner with dedicated urgent care experience tends to hold clean claim rates higher and recover denied claims faster than a stretched internal team, particularly once denial volume from missing modifier 25 or under-leveled E/M codes starts adding up."
+},
+{
+"t": "cta",
+"title": "Talk to a billing specialist",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 4
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps",
+"text": "How AffinityCore Billers helps"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers treats urgent care coding as a discipline of its own rather than a generic E/M workflow. The team applies certified medical coding services that correctly level every visit against MDM and time criteria, apply modifier 25 and 59 only where documentation supports it, and keep S-code usage limited to payers who actually accept them. Behind that, [charge entry services](/services/charge-entry/) capture every line item from a single encounter, whether it’s an E/M visit, a wound repair, or an on-site diagnostic test, so nothing gets left off the claim. When a claim is denied anyway, proactive denial management services identify the root cause and get it corrected and resubmitted quickly instead of letting it sit in a queue, while [AR recovery services](/services/ar-recovery/) chase down aging claims before they turn into lost revenue."
+},
+{
+"t": "h2",
+"id": "final-thoughts",
+"text": "Final thoughts"
+},
+{
+"t": "p",
+"text": "[Urgent care billing](/specialties/urgent-care/) is not complicated because the codes are unusual. It is complicated because a single visit routinely combines an E/M code, a procedure code, and a diagnostic code, each with its own documentation standard, and payers are watching that combination closely. Getting modifier 25 right, leveling E/M visits accurately, and keeping S-code usage limited to payers who accept them will resolve the majority of urgent care denials before they happen. For everything else, from telehealth coding to the newer AI-assisted Category III codes, staying current with each year’s [revenue cycle management](/services/revenue-cycle-management/) updates is what keeps reimbursement steady."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What are the CPT codes for urgent care?",
+"The most common are E/M codes 99202–99215, plus S9083 or S9088 (urgent care center codes some payers accept) and 99051 for after-hours services. Payers differ, so check each contract."
+],
+[
+"What are the most common CPT codes used in urgent care?",
+"The most frequently billed codes are E/M visit codes 99202 to 99205 for new patients and 99212 to 99215 for established patients, wound repair codes 12001 to 12018, incision and drainage codes 10060 to 10180, and diagnostic codes like 71045 (chest X-ray) and 87804 (rapid strep test). CPT 99213 is typically the single most billed urgent care code."
+],
+[
+"When should modifier 25 be used in urgent care billing?",
+"Modifier 25 should be appended to an E/M code when a significant, separately identifiable evaluation is performed on the same day as a procedure by the same provider. A different diagnosis is not required to justify it, but the documentation must show the E/M work went beyond the routine pre- and post-procedure work already bundled into the procedure code."
+],
+[
+"What is the difference between CPT codes and S-codes like S9083 in urgent care?",
+"CPT codes are standardized, AMA-maintained codes recognized by nearly all payers, including Medicare. S9083 and S9088 are HCPCS Level II codes used by some commercial payers as a flat-rate or setting-identifier alternative to itemized CPT billing. Medicare does not recognize either S-code, so payer acceptance must be confirmed before using them."
+],
+[
+"Can a freestanding urgent care center bill CPT 99283?",
+"No. CPT 99283 is an emergency department E/M code, and only hospital-based urgent care facilities operating under dedicated ED status can bill it. Freestanding urgent care centers should use 99205 or 99215 for their highest-complexity visits instead."
+],
+[
+"Why does Place of Service (POS) 20 matter for urgent care claims?",
+"POS 20 identifies the claim as coming from a freestanding urgent care facility, and payers use it alongside the billed CPT codes to apply the correct urgent care fee schedule and coverage rules. An incorrect or inconsistent POS code is a common, easily avoidable reason a clean claim gets denied."
+]
+]
+}
+]

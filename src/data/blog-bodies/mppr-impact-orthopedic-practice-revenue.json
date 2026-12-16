@@ -1,0 +1,202 @@
+[
+{
+"t": "lead",
+"text": "Multi-procedure payment reductions (MPPR) cut reimbursement on every surgical or procedural CPT code billed after the primary one in the same session, typically to 50% of the allowable amount, sometimes lower. For orthopedic practices, where a single encounter can involve four or five billed procedures (arthroscopy, hardware removal, injections, imaging), this single payer rule is one of the largest hidden drains on surgical revenue. Get the sequencing, modifier, or documentation wrong, and the reduction compounds, turning a fully collectible claim into a permanent underpayment that most practices never catch."
+},
+{
+"t": "h2",
+"id": "what-is-a-multi-procedure-payment-reduction-mppr",
+"text": "What is a multi-procedure payment reduction (MPPR)?"
+},
+{
+"t": "p",
+"text": "MPPR is a standard payment adjustment rule used by [Medicare](https://www.medicare.gov/) and most commercial payers. Multiple procedures performed during the same service session by the same provider are designated using a modifier, -51, multiple procedures, and even if the modifier is not used, MPPR can be applied for services performed on the same date of service."
+},
+{
+"t": "figure",
+"img": "orthopedics",
+"alt": "Orthopedics practice team at work"
+},
+{
+"t": "p",
+"text": "The logic behind it: surgical and medical services often include work required prior to and after a procedure, and when there are multiple procedures done by the same physician, group, or another qualified healthcare professional on the same day, the pre- and post-work is only required once, so payers reduce the “extra” procedures rather than paying each one at full value."
+},
+{
+"t": "cta",
+"title": "Get a comprehensive billing review to identify reimbursement losses. contact now",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 8
+},
+{
+"t": "h3",
+"text": "Here’s how the math actually plays out on a claim"
+},
+{
+"t": "list",
+"items": [
+"The procedure with the highest RVU is listed first, and modifier 51 is appended to the subsequent, lower-RVU service(s).",
+"Per Medicare’s MPPR policy, surgeons can expect to be reimbursed 100 percent for the first procedure and 50 percent for the second through fifth procedures.",
+"Some commercial insurers pay only 50% for the first additional procedure and 25% for each procedure after two, meaning your reduction schedule can vary significantly payer to payer.",
+"If a surgeon performs more than five procedures in a single session, an operative report must be filed and Medicare will decide if additional reimbursement is allowed."
+]
+},
+{
+"t": "p",
+"text": "This isn’t a coding error or a denial in the traditional sense. It’s a built-in payment discount, which is exactly why it’s so easy to miss on a remittance advice and so easy to apply incorrectly on a claim."
+},
+{
+"t": "h2",
+"id": "why-orthopedics-gets-hit-harder-than-almost-any-other-specia",
+"text": "Why orthopedics gets hit harder than almost any other specialty"
+},
+{
+"t": "p",
+"text": "Orthopedic care is structurally built for multi-procedure encounters. The specialty’s high volume of multiple procedures, imaging services, injections, and joint replacements in a single encounter creates many opportunities for coding or documentation errors that trigger denials. A shoulder arthroscopy with a rotator cuff repair, subacromial decompression, and distal clavicle excision in one operative session is routine, and each of those additional codes is a candidate for MPPR."
+},
+{
+"t": "p",
+"text": "The financial exposure is compounding on top of an already-declining reimbursement environment. Orthopedic surgery payments saw a 26.2% decrease from 2016 to 2024, with a 39% reduction in total hip arthroplasty reimbursement since 2017 alone. Layer MPPR miscalculations on top of that baseline decline, and margins compress fast."
+},
+{
+"t": "p",
+"text": "Physical therapy adds another layer most orthopedic groups underestimate. MPPR rules significantly impact PT revenue, particularly in orthopedic practices where patients often receive multiple therapy services per visit, with [small practices](/medical-billing-for-small-practices/) risking losing 15-25% or more of PT revenue due to improper multiple procedure payment reduction handling."
+},
+{
+"t": "h2",
+"id": "the-most-common-mistake-modifier-51-on-add-on-codes",
+"text": "The most common mistake: modifier 51 on add-on codes"
+},
+{
+"t": "p",
+"text": "The single most expensive and most frequent MPPR-related error in [orthopedic billing](/specialties/orthopedics/) is applying modifier 51 where it doesn’t belong. Applying Modifier 51 to an add-on code generates a secondary payment reduction on top of the already-reduced add-on reimbursement, resulting in systematic underpayment that compounds across every multi-procedure case where the error occurs."
+},
+{
+"t": "p",
+"text": "Add-on codes are already priced to reflect that they’re performed alongside a primary procedure. By definition, add-on codes are always performed with a primary procedure and are never subject to MPPR (examples include codes like +11001 for additional skin debridement or +99292 for additional critical care time). These codes are identifiable in the CPT codebook with a circle-with-a-dot symbol or the explicit notation “Modifier 51 Exempt.” Also exempt: the entire E/M code family (99202-99499), which has its own rules governed by Modifier 25 instead."
+},
+{
+"t": "p",
+"text": "Other frequent triggers of lost revenue in orthopedic claims include:"
+},
+{
+"t": "list",
+"items": [
+"**Incorrect procedure sequencing.** In orthopedic trauma and reconstructive surgery, incorrect procedure ranking often reduces reimbursement. If the lower-value code is listed as primary, the payer’s system may apply the reduction to the wrong line.",
+"**Modifier 59 misuse instead of 51.** Modifier 59 is the override mechanism for NCCI bundling edits, which bundle [CPT code](/blog/cpt-vs-icd-10-differences-medical-billing/) pairs typically performed together, preventing separate reimbursement for each code in the pair. Confusing 51 and 59 either triggers an unnecessary reduction or an inappropriate unbundling flag.",
+"**Missing bilateral and laterality modifiers.** Incorrect use of modifiers accounts for about 10% of all orthopedic claim denials, with the most frequent errors involving missing laterality (LT/RT) or wrong use of Modifier 59, and improperly applying Modifier 51 on cases with many procedures also leading to quick rejections.",
+"**Site-of-service mismatches**, which compound MPPR issues in outpatient and ASC settings. MGMA data shows site-of-service mismatches are one of the most common reasons for delayed or reduced payments in multi-setting orthopedic practices."
+]
+},
+{
+"t": "h2",
+"id": "what-this-costs-orthopedic-practices-in-real-numbers",
+"text": "What this costs orthopedic practices in real numbers"
+},
+{
+"t": "p",
+"text": "The scale of the leakage is significant across the specialty:"
+},
+{
+"t": "list",
+"items": [
+"Orthopedic practices typically recover 15-25% more revenue when specialized billing expertise identifies and corrects systematic modifier and payment-reduction issues.",
+"Industry reports estimate that nearly 7%-11% of orthopedic claims are underpaid annually without proactive payment analysis.",
+"On the [physical therapy](/specialties/physical-therapy-billing/) side, documentation deficiencies can result in claim downgrades that reduce collections by 20% or more per claim, and PT claims requiring rework can sit in accounts receivable for 60 days or more, severely impacting cash flow.",
+"A single surgical denial in orthopedics can cost a practice fifty thousand dollars in lost revenue when a high-value multi-procedure claim is mishandled and disputed."
+]
+},
+{
+"t": "p",
+"text": "And it’s compounding with broader 2026 reimbursement pressure. Under CMS’ proposed multiple-service payment policy, Medicare would pay the highest-valued service at 100% while reducing payment for all other surgical or E/M services performed the same day by 50%, applying whenever an E/M visit is billed with a procedure carrying a zero-, 10-, or 90-day global period. This maps almost exactly onto the common orthopedic sequence of exam-plus-injection or exam-plus-reduction in a single visit. CMS’ specialty-level analysis estimates orthopedic surgery payments could decline an additional 7% under proposed RVU changes, with facility-based services facing an estimated 8% reduction and nonfacility services falling 5%."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 4,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "how-to-protect-revenue-against-mppr-losses",
+"text": "How to protect revenue against MPPR losses"
+},
+{
+"t": "p",
+"text": "Practices that consistently capture full, correct reimbursement on multi-procedure claims share a few habits:"
+},
+{
+"t": "steps",
+"items": [
+[
+"Rank procedures by RVU before submission",
+"Not by the order they occurred clinically, so the reduction lands only where it should."
+],
+[
+"Flag add-on and modifier-51-exempt codes in the encoder or PM system",
+"So staff and coders don’t manually apply 51 out of habit."
+],
+[
+"Run pre-submission claim scrubbing against current NCCI edits",
+"So bundling issues are caught before the claim leaves the building, not after a denial comes back."
+],
+[
+"Audit remittance data against expected reimbursement",
+"Since MPPR-related underpayments rarely trigger a denial; they simply pay less, quietly, and are easy to miss without a systematic comparison."
+],
+[
+"Keep coders current on payer-specific MPPR schedules",
+"Since managed care contracts vary in how much they reduce secondary procedures, and these rules should be reviewed before signing any contract."
+],
+[
+"Review global period and site-of-service rules together with MPPR",
+"Since these issues frequently overlap on the same complex encounter and compound each other’s revenue impact."
+]
+]
+},
+{
+"t": "p",
+"text": "None of this is a one-time fix. Payer MPPR schedules, CMS RVU tables, and NCCI edits update regularly, which is why ongoing monitoring matters as much as the initial correction."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps-orthopedic-practices-recover",
+"text": "How AffinityCore Billers helps orthopedic practices recover this revenue"
+},
+{
+"t": "p",
+"text": "Catching multi-procedure payment reduction errors before a claim goes out, and finding the ones already sitting quietly in your AR, takes coders who work orthopedic claims every day, not general billers applying generic rules. AffinityCore Billers‘s orthopedic medical billing services are built around exactly this problem: AAPC-certified coders sequence multi-procedure claims correctly, apply modifier 51 and its exemptions accurately, and run every claim through pre-submission scrubbing against current NCCI edits before it reaches the payer. Beyond new claims, our [medical billing audits](/services/medical-billing-audits/) compare your remittance data against expected reimbursement to surface exactly where MPPR and modifier errors have already reduced payment, and our denial management services and AR recovery services work those underpaid and unresolved claims until the revenue is actually recovered, not just resubmitted."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is a multi-procedure payment reduction (MPPR) in medical billing?",
+"MPPR is a payer rule that pays the highest-valued procedure at 100% of the fee schedule and reduces payment (typically to 50%, sometimes less with commercial payers) on every additional procedure billed by the same provider in the same session, since shared pre- and post-procedure work doesn’t need to be paid for multiple times."
+],
+[
+"Does modifier 51 apply to every additional CPT code in an orthopedic surgery?",
+"No. Modifier 51 does not apply to add-on codes (marked with a “+”), E/M codes, physical medicine and rehabilitation codes, or any code the CPT manual designates as “Modifier 51 Exempt.” Applying it to an already-exempt add-on code creates a double reduction and underpays the claim."
+],
+[
+"How much revenue can orthopedic practices lose to MPPR errors?",
+"Estimates vary by source, but industry data points to roughly 7-11% of orthopedic claims being underpaid annually without proactive payment analysis, and specialized billing correction typically recovering 15-25% more revenue once modifier and sequencing errors are fixed."
+],
+[
+"Is MPPR the same as a claim denial?",
+"No. A denial is a rejected claim requiring resubmission or appeal. MPPR is a payment adjustment; the claim gets paid, just at a reduced rate on secondary procedures. That’s exactly why it’s so easy to miss: it doesn’t show up as a problem on a denial report."
+],
+[
+"How can an orthopedic practice tell if it’s losing revenue to MPPR?",
+"The only reliable way is to compare actual remittance amounts against expected reimbursement for every multi-procedure claim, procedure by procedure, through a manual line-item audit or an automated payment-variance review, since MPPR losses don’t generate a denial code or rejection flag."
+]
+]
+}
+]

@@ -1,0 +1,406 @@
+[
+{
+"t": "lead",
+"text": "If you are looking for a behavioral health billing company, you are choosing between very different kinds of partner: full-service billing teams, technology platforms and enterprise RCM providers. This guide compares six options by who they serve best, so you can shortlist the right type for your practice."
+},
+{
+"t": "p",
+"text": "That’s why so many practices are now searching for behavioral health revenue cycle solutions built specifically for their specialty, rather than trying to force generic [medical billing](/services/medical-billing/) software to handle the nuances of mental health claims. This guide breaks down what separates the best behavioral health revenue cycle management companies from generalist billing vendors, the trends shaping behavioral healthcare RCM in 2026, and the questions worth asking before you sign with a partner."
+},
+{
+"t": "h2",
+"id": "why-behavioral-health-billing-is-harder-than-standard-medica",
+"text": "Why behavioral health billing is harder than standard medical billing"
+},
+{
+"t": "p",
+"text": "Most revenue cycle problems in behavioral health don’t come from bad billers they come from billing behavioral health claims the same way a general practice bills an office visit. The two are not interchangeable."
+},
+{
+"t": "figure",
+"img": "psychology-billing",
+"alt": "Psychology practice team at work"
+},
+{
+"t": "p",
+"text": "A behavioral health-specific partner needs working knowledge of:"
+},
+{
+"t": "list",
+"items": [
+"Time-based CPT codes for psychotherapy (90832, 90834, 90837) and add-on codes for crisis or interactive complexity",
+"Payer “carve-outs,” where a health plan routes behavioral health claims to a separate managed care entity with its own rules",
+"Prior authorization requirements that often apply to ongoing therapy, not just the first visit",
+"Documentation standards for psychotherapy notes, which are held to a stricter federal privacy standard than general medical notes",
+"Telehealth billing rules, which still vary by payer and by state even after years of expansion",
+"Credentialing timelines for behavioral health providers, which frequently lag physical health credentialing"
+]
+},
+{
+"t": "p",
+"text": "A single mismatch between a CPT code and documented session length, or a lapsed authorization on session four of an ongoing treatment plan, is enough to trigger a denial. At scale, across dozens of providers, those small gaps compound into real revenue loss."
+},
+{
+"t": "cta",
+"title": "Contact us today. 214-851-2698 AffinityCore Billers",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 0
+},
+{
+"t": "h2",
+"id": "current-trends-in-behavioral-healthcare-rcm",
+"text": "Current trends in behavioral Healthcare RCM"
+},
+{
+"t": "p",
+"text": "The way practices manage behavioral health revenue cycle management is shifting quickly. A few trends stand out heading into the rest of 2026:"
+},
+{
+"t": "list",
+"items": [
+"**AI-assisted claim scrubbing** is catching coding and documentation mismatches before submission, not after denial.",
+"**Real-time reporting dashboards** are becoming the baseline expectation, not a premium add-on, so practice leaders can see days in AR and denial trends without waiting on a monthly report.",
+"**Predictive denial analytics** are helping billing teams flag claims likely to be rejected before they’re ever sent to the payer.",
+"**Value-based and bundled payment models** are extending into behavioral health, requiring RCM partners who understand both fee-for-service and value-based reconciliation.",
+"**Increased payer audits** of behavioral health claims are pushing documentation and compliance further into the billing conversation, not just the clinical one."
+]
+},
+{
+"t": "p",
+"text": "Together, these trends mean outsourcing behavioral health revenue cycle management has moved from a cost-cutting decision to a strategic one. Practices aren’t just looking for someone to submit claims they want a partner who can show, in real time, where revenue is being protected or lost."
+},
+{
+"t": "h3",
+"text": "What to look for in the best behavioral health revenue cycle management companies"
+},
+{
+"t": "p",
+"text": "Before comparing vendors, it helps to have a clear checklist. The strongest **behavioral health revenue cycle solutions** tend to share the same core capabilities: specialty-specific coding knowledge, clean EHR and practice management integration, transparent real-time reporting, proactive (not just reactive) denial management, active credentialing support, and pricing that’s easy to understand upfront with no long-term lock-in traps. The companies below are evaluated against those same criteria."
+},
+{
+"t": "h2",
+"id": "top-behavioral-health-revenue-cycle-management-companies",
+"text": "Top behavioral health revenue cycle management companies"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers is built as a full-spectrum healthcare performance engine, covering data analytics, data management, and revenue cycle management for providers, payers, and MedTech organizations. Our behavioral health revenue cycle management services apply that same end-to-end approach to mental health and behavioral healthcare practices specifically, rather than treating it as an add-on to general medical billing.",
+"best": "full-spectrum behavioral health RCM",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+}
+]
+},
+{
+"t": "h3",
+"text": "What we offer"
+},
+{
+"t": "list",
+"items": [
+"**Full-service behavioral health RCM billing**, from insurance verification and eligibility checks through claims submission, payment posting, and denial management",
+"**Medical coding built for behavioral health**, so time-based and specialty CPT codes are captured accurately the first time",
+"**Proactive denial management**, addressing the authorization gaps and documentation issues that drive most behavioral health denials",
+"**Real-time revenue cycle analytics**, giving practice leaders visibility into collection ratios, clean claims rate, first pass ratio, and days in AR as they happen, not weeks later",
+"**Scalable support**, from solo practitioners and group practices to hospital-affiliated behavioral health departments and laboratories"
+]
+},
+{
+"t": "p",
+"text": "Behavioral health is one specialty within a broader set of billing services AffinityCore Billers supports, alongside [medical billing](/services/medical-billing/), [credentialing](/services/credentialing/), [AR recovery](/services/ar-recovery/), payment posting, and [medical billing audits](/services/medical-billing-audits/) so practices that treat both physical and behavioral health, or that plan to expand service lines, aren’t managing multiple disconnected vendors."
+},
+{
+"t": "p",
+"text": "**Best for:** Practices and health systems that want one partner handling billing, coding, credentialing, and analytics together instead of stitching together several vendors."
+},
+{
+"t": "h3",
+"text": "2. AnnexMed: technology-driven behavioral health billing"
+},
+{
+"t": "p",
+"text": "AnnexMed positions itself around technology-driven, compliance-focused billing built specifically for behavioral health documentation standards. Its stack emphasizes automated claim scrubbing and insurance verification support aimed at reducing the coding errors that are common in mental health claims."
+},
+{
+"t": "p",
+"text": "**Best for:** Practices that want a heavier technology layer built into day-to-day billing operations."
+},
+{
+"t": "h3",
+"text": "3. credex Healthcare: boutique behavioral health RCM specialist"
+},
+{
+"t": "p",
+"text": "Credex Healthcare focuses exclusively on behavioral and mental health billing, working with therapists, psychiatrists, psychiatric nurse practitioners, and addiction specialists. The company emphasizes teletherapy billing experience across all 50 states and familiarity with psychiatric drug management and substance abuse treatment billing."
+},
+{
+"t": "p",
+"text": "**Best for:** Independent therapy practices or small group clinics wanting a specialist rather than a generalist vendor."
+},
+{
+"t": "h3",
+"text": "4. med USA: long-standing full-service RCM provider"
+},
+{
+"t": "p",
+"text": "Med USA is a longer-established RCM company offering end-to-end revenue cycle management, credentialing, and real-time analytics across specialties, including dedicated behavioral health billing workflows built around DSM-5-to-ICD-10 coding accuracy."
+},
+{
+"t": "p",
+"text": "**Best for:** Practices that value a vendor with a long operating history and a broad, multi-specialty service menu."
+},
+{
+"t": "h3",
+"text": "5. netsmart: behavioral health-native enterprise platform"
+},
+{
+"t": "p",
+"text": "Netsmart has deep roots specifically in behavioral health and human services technology, and its RCM division serves larger organizations such as community mental health centers and substance use treatment programs, with particular strength in Medicaid managed care billing."
+},
+{
+"t": "p",
+"text": "**Best for:** Larger behavioral health organizations and community mental health centers rather than solo or small group practices."
+},
+{
+"t": "h3",
+"text": "6. R1 RCM: enterprise-scale revenue cycle management"
+},
+{
+"t": "p",
+"text": "R1 RCM operates at the health-system level, providing enterprise revenue cycle infrastructure for hospitals and specialty practice groups, including behavioral health service lines within larger health systems."
+},
+{
+"t": "p",
+"text": "**Best for:** Hospital-affiliated behavioral health departments and large multi-site health systems needing enterprise-scale RCM infrastructure."
+},
+{
+"t": "h2",
+"id": "behavioral-health-billing-company-vs-rcm-platform-vs-enterpr",
+"text": "Behavioral health billing company vs RCM platform vs enterprise provider"
+},
+{
+"t": "table",
+"head": [
+"Company",
+"Type of partner",
+"Best for"
+],
+"rows": [
+[
+"AffinityCore Billers",
+"Full-spectrum behavioral health RCM",
+"Practices that want billing plus credentialing, denial and AR support"
+],
+[
+"AnnexMed",
+"Technology-driven billing",
+"Practices that want technology-led behavioral health billing"
+],
+[
+"Credex Healthcare",
+"Boutique behavioral health specialist",
+"Practices that want a focused, smaller team"
+],
+[
+"Med USA",
+"Long-standing full-service RCM provider",
+"Practices that want an established full-service provider"
+],
+[
+"Netsmart",
+"Behavioral health-native enterprise platform",
+"Larger organizations that want a platform with behavioral health built in"
+],
+[
+"R1 RCM",
+"Enterprise-scale RCM",
+"Large systems that need enterprise scale"
+]
+]
+},
+{
+"t": "h3",
+"text": "Fee structures: percentage-based vs. per-claim"
+},
+{
+"t": "p",
+"text": "Most behavioral health RCM partners price their services one of two ways:"
+},
+{
+"t": "table",
+"head": [
+"Feature",
+"Percentage-Based Model",
+"Per-Claim Model"
+],
+"rows": [
+[
+"Cost Structure",
+"Percentage of collections",
+"Fixed fee per claim"
+],
+[
+"Scalability",
+"Scales with practice growth",
+"Better suited to steady, lower volume"
+],
+[
+"Incentive Alignment",
+"Vendor is motivated by your collections",
+"Vendor is paid regardless of outcome"
+],
+[
+"Best For",
+"Growing or multi-provider practices",
+"Small, stable-volume clinics"
+]
+]
+},
+{
+"t": "p",
+"text": "Neither model is inherently better the right fit depends on practice size, claim volume, and growth trajectory. What matters most is that the pricing is disclosed clearly before signing."
+},
+{
+"t": "h3",
+"text": "Red flags when evaluating a behavioral health RCM partner"
+},
+{
+"t": "p",
+"text": "A few warning signs are worth watching for during vendor evaluation:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Vague pricing",
+"Or contracts that lock a practice in for multiple years without an exit clause"
+],
+[
+"No behavioral health-specific experience",
+"Evidenced by unfamiliarity with carve-outs or time-based coding during the sales conversation"
+],
+[
+"No real-time reporting",
+"Meaning the practice only finds out about a denial trend well after it’s cost real revenue"
+],
+[
+"Slow claim follow-up",
+"Since aging AR quietly erodes cash flow even when the initial claim volume looks healthy"
+]
+]
+},
+{
+"t": "h3",
+"text": "Getting started: moving to a New behavioral health RCM partner"
+},
+{
+"t": "p",
+"text": "Practices considering a switch typically follow a similar transition path:"
+},
+{
+"t": "list",
+"items": [
+"Review current denial rates and days in AR to establish a baseline",
+"Compare pricing models and confirm what’s included versus billed separately",
+"Confirm EHR and practice management system compatibility",
+"Run a pilot period on a subset of claims before a full transition",
+"Track AR days, clean claims rate, and denial recovery closely in the first 90 days"
+]
+},
+{
+"t": "h2",
+"id": "behavioral-health-rcm-alternatives-how-the-options-differ",
+"text": "Behavioral health RCM alternatives: how the options differ"
+},
+{
+"t": "p",
+"text": "If you are comparing alternatives to a single vendor, line them up on the same questions:"
+},
+{
+"t": "list",
+"items": [
+"**Service model:** do they provide a billing team, a software platform or both?",
+"**Behavioral health focus:** is behavioral health their core business or one of several specialties?",
+"**Credentialing:** do they handle provider enrollment, or only claims?",
+"**Size fit:** does their typical client look like your practice?",
+"**Pricing:** percentage of collections, flat fee or software subscription?",
+"**Reporting:** what do you see each month, and how detailed is it?"
+]
+},
+{
+"t": "h2",
+"id": "final-thoughts",
+"text": "Final thoughts"
+},
+{
+"t": "p",
+"text": "The complexity of behavioral health billing isn’t going away if anything, payer scrutiny and documentation requirements are increasing. Choosing among the best behavioral health revenue cycle management companies comes down to finding a partner who understands the specialty’s specific coding and compliance demands, offers real transparency into performance, and can scale alongside the practice."
+},
+{
+"t": "p",
+"text": "For providers evaluating [behavioral healthcare RCM](/specialties/mental-health/) partners, it’s worth looking closely at how a vendor handles denial management and reporting specifically for behavioral health claims, not just billing in general. Learn more about AffinityCore Billers’ behavioral health revenue cycle management services or request an audit to see how your current denial and AR trends compare."
+},
+{
+"t": "cta",
+"title": "Talk to a billing specialist",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 5,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"Who are the best behavioral health revenue cycle management companies?",
+"AffinityCore Billers, AnnexMed, Credex Healthcare, Med USA, Netsmart, and R1 RCM each bring different strengths, ranging from full-service specialization to enterprise-scale infrastructure. The right fit depends on practice size, service model, and whether you need a single vendor for billing, coding, and credentialing together."
+],
+[
+"What makes behavioral health billing different from general medical billing?",
+"Behavioral health billing relies on time-based CPT codes, insurance carve-outs, frequent prior authorizations, and stricter documentation standards for psychotherapy notes, none of which apply the same way to standard medical billing."
+],
+[
+"What should I look for in a behavioral health revenue cycle management company?",
+"Specialty-specific coding knowledge, real-time reporting, proactive denial management, credentialing support, and transparent pricing without long-term lock-in."
+],
+[
+"How much do behavioral health RCM services typically cost?",
+"Most vendors charge either a percentage of monthly collections or a fixed per-claim fee. The right structure depends on practice size and claim volume."
+],
+[
+"Can small therapy practices benefit from outsourcing RCM?",
+"Yes. Outsourcing reduces the administrative burden on clinical staff and typically improves cash flow through faster, cleaner claim submission."
+],
+[
+"How long does it take to switch behavioral health billing partners?",
+"Most transitions include a pilot period before a full switch, and can typically be completed within one to two billing cycles depending on claim volume and EHR complexity."
+],
+[
+"What is a behavioral health billing company?",
+"It is a company that handles claims, payment posting and follow-up for mental health, psychiatry and substance use providers. Many also handle credentialing, authorizations and reporting."
+],
+[
+"What is the difference between a behavioral health billing company and RCM?",
+"Billing focuses on submitting claims and posting payments. RCM covers the whole cycle, including eligibility, authorization, coding review, denial management, AR follow-up and reporting."
+],
+[
+"Which behavioral health billing company is best for a small practice?",
+"It depends on whether you want a service team or software. Small practices often do best with a team that handles credentialing and denials, not just claims. Compare two or three on service scope and written pricing."
+]
+]
+}
+]

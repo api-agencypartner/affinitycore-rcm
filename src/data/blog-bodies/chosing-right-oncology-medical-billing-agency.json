@@ -1,0 +1,201 @@
+[
+{
+"t": "lead",
+"text": "Outsourcing oncology billing is one of the highest-leverage decisions a practice can make but it’s also one of the easiest to get wrong. Not every medical billing agency understands the coding complexity, payer scrutiny, and compliance burden specific to oncology. A vendor that performs well for a general internal medicine practice may struggle badly with chemotherapy units billing, prior authorization tracking, or infusion-specific documentation requirements."
+},
+{
+"t": "p",
+"text": "Choosing the wrong partner doesn’t just mean mediocre results it means denied claims, compliance exposure, and revenue that quietly disappears month after month. This guide walks through exactly what to evaluate before signing with an oncology billing agency, so you can make the decision with confidence rather than guesswork."
+},
+{
+"t": "h2",
+"id": "why-generalist-billing-agencies-often-fall-short-in-oncology",
+"text": "Why generalist billing agencies often fall short in oncology"
+},
+{
+"t": "p",
+"text": "Most billing agencies are built to handle a wide range of specialties with a standardized process. That works fine for straightforward E/M billing. Oncology, however, involves layers of complexity that a generalist workflow simply isn’t designed for:"
+},
+{
+"t": "figure",
+"img": "oncology",
+"alt": "Oncology practice team at work"
+},
+{
+"t": "list",
+"items": [
+"Drug-specific HCPCS and NDC coding for chemotherapy and infusion services",
+"Units-based billing tied precisely to dosage administered, with wastage documentation",
+"Prior authorizations that change as treatment plans evolve",
+"High claim values that draw more payer scrutiny and audit risk",
+"Site-of-care distinctions between hospital-based and freestanding infusion centers"
+]
+},
+{
+"t": "p",
+"text": "An agency without dedicated oncology experience may not catch these nuances until claims start getting denied and by then, the practice has already absorbed weeks or months of delayed revenue while the vendor learns on the job."
+},
+{
+"t": "cta",
+"title": "Comparing billing partners?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 7
+},
+{
+"t": "h2",
+"id": "what-to-look-for-in-an-oncology-billing-agency",
+"text": "What to look for in an oncology billing agency"
+},
+{
+"t": "h3",
+"text": "1. oncology-specific coding experience"
+},
+{
+"t": "p",
+"text": "This is the single most important factor. Ask directly: does the team have certified coders (AAPC or AHIMA) with documented oncology experience, or is oncology treated as one specialty among dozens? A vendor with dedicated oncology coders will understand drug crosswalks, units calculations, and wastage rules without a learning curve at your practice’s expense."
+},
+{
+"t": "h3",
+"text": "2. A proven track record on denial rates"
+},
+{
+"t": "p",
+"text": "Ask for real numbers not marketing claims. A credible oncology billing agency should be able to share:"
+},
+{
+"t": "list",
+"items": [
+"Average clean claims rate for oncology clients",
+"First-pass resolution rate",
+"Average days in A/R",
+"Collection ratio benchmarks"
+]
+},
+{
+"t": "p",
+"text": "If a vendor can’t produce specifics, that’s a signal their reporting infrastructure and possibly their results aren’t where they should be."
+},
+{
+"t": "h3",
+"text": "3. proactive, not reactive, denial management"
+},
+{
+"t": "p",
+"text": "Ask how the agency handles denials: do they work claims after they’re rejected, or do they build eligibility, authorization, and coding checks into the front end to prevent denials in the first place? Prevention-first agencies typically deliver meaningfully faster reimbursement and lower administrative burden on your internal staff."
+},
+{
+"t": "h3",
+"text": "4. compliance and HIPAA standards"
+},
+{
+"t": "p",
+"text": "Oncology claims carry higher audit risk due to their dollar value and drug complexity. Confirm the agency maintains HIPAA-compliant systems, follows current CMS and payer-specific billing guidelines, and has a documented process for staying current as coding rules change which happens frequently in oncology as new drugs and biosimilars come to market."
+},
+{
+"t": "h3",
+"text": "5. transparent, real-time reporting"
+},
+{
+"t": "p",
+"text": "You should never have to ask “where do things stand?” A strong billing partner provides ongoing visibility into claim status, denial trends, and collections not a single opaque monthly summary. Transparent reporting is also what allows your practice to catch a problem in its second week, rather than discovering it three months later in a quarterly review."
+},
+{
+"t": "h3",
+"text": "6. scalability and dedicated support"
+},
+{
+"t": "p",
+"text": "As your practice adds providers, infusion capacity, or new payer contracts, your billing partner needs to scale with you not just process a fixed volume of claims. Ask whether you’ll have a dedicated account team familiar with your practice specifically, or a rotating pool of general support staff."
+},
+{
+"t": "h3",
+"text": "7. references from other oncology practices"
+},
+{
+"t": "p",
+"text": "Any agency claiming oncology expertise should be able to connect you with existing oncology clients not just provide generic testimonials. A quick reference call often reveals more about real-world denial handling and responsiveness than any sales pitch."
+},
+{
+"t": "h3",
+"text": "Red flags to watch for"
+},
+{
+"t": "list",
+"items": [
+"Vague or unavailable performance metrics",
+"No dedicated [oncology coding](/services/medical-coding/) team oncology treated as “just another specialty”",
+"Long response times to billing questions or denial status updates",
+"No clear process for staying current on coding and payer policy updates",
+"Reluctance to provide references from oncology clients specifically"
+]
+},
+{
+"t": "p",
+"text": "Any one of these on its own may be manageable. Multiple red flags together usually indicate a vendor that will require heavy oversight from your internal staff defeating much of the purpose of outsourcing in the first place."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-approaches-oncology-billing-partner",
+"text": "How AffinityCore Billers approaches oncology billing partnerships"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers was built around the coding complexity oncology practices actually face, not adapted from a general billing framework after the fact. Our coders work specifically within oncology drug, infusion, and units billing rules, and our denial management process is built to catch issues before submission not scramble after a rejection."
+},
+{
+"t": "p",
+"text": "Practices working with AffinityCore Billers get a dedicated account team familiar with their specific payer mix and treatment patterns, along with transparent, ongoing reporting on clean claims rate, days in A/R, and collections. Rather than functioning as a distant vendor, we operate as an extension of your practice’s revenue cycle with the accountability and responsiveness that comes with it. You can review our full [oncology billing services](/specialties/oncology/) to see how the process works in practice."
+},
+{
+"t": "h2",
+"id": "making-the-decision",
+"text": "Making the decision"
+},
+{
+"t": "p",
+"text": "Choosing an oncology billing agency is ultimately a question of fit: does this vendor have real, demonstrated oncology expertise, or are they applying a general billing process to a specialty that doesn’t tolerate generalist approaches well? The practices that get the best results are the ones that ask hard, specific questions upfront coding experience, denial rates, reporting transparency rather than evaluating vendors on price or sales pitch alone."
+},
+{
+"t": "p",
+"text": "The right partner doesn’t just process claims. They actively protect revenue that would otherwise be lost to preventable denials, slow follow-up, and coding gaps which, over a year, can represent a meaningful percentage of a practice’s total collections."
+},
+{
+"t": "cta",
+"title": "Ready to evaluate a true oncology billing partner?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 3,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What makes an oncology billing agency different from a general medical billing company?",
+"An oncology billing agency has coders trained specifically in chemotherapy and infusion coding, prior authorization tracking, and drug wastage documentation areas where general billing companies often lack depth."
+],
+[
+"What questions should I ask before hiring an oncology billing agency?",
+"Ask about oncology-specific coding certifications, average clean claims rate, denial management approach, reporting transparency, and whether they can provide references from other oncology practices."
+],
+[
+"How do I know if my current billing vendor isn’t a good fit for oncology?",
+"Warning signs include rising denial rates, slow claim follow-up, vague performance reporting, and a lack of oncology-specific coding expertise on the account team."
+],
+[
+"Does outsourcing oncology billing improve collection rates?",
+"Practices that switch to a specialized oncology billing agency often see improved collection ratios and reduced days in A/R, largely due to prevention-focused denial management and oncology-specific coding accuracy."
+],
+[
+"How long does it take to see results after switching oncology billing agencies?",
+"Most practices see measurable improvement in clean claims rate and reimbursement speed within one to two billing cycles after transitioning to a specialized oncology billing partner."
+]
+]
+}
+]

@@ -161,7 +161,7 @@ export type Block =
   /** a row of 2–4 figures with their sources */
   | { t: 'stats'; items: { value: string; label: string; source?: string }[] }
   /** ranked list for “best / top companies” posts; `ours` highlights AffinityCore Billers */
-  | { t: 'ranked'; title?: string; items: { name: string; best: string; text: string; points?: string[]; ours?: boolean }[] }
+  | { t: 'ranked'; title?: string; items: { name: string; best?: string; text: string; points?: string[]; ours?: boolean }[] }
   /** interactive checklist (ticks are kept only on screen) */
   | { t: 'checklist'; title: string; items: string[] }
   /** a photo from the image library (img: library key or a specialty slug) with a caption */
@@ -172,7 +172,8 @@ export type Block =
   | { t: 'calc'; kind: 'cost' | 'denial' | 'units' | 'ar'; title: string; lead: string };
 
 import type { Cover } from '../components/BlogCover';
-import { NEW_FULL, NEW_SOON } from './blog-posts';
+import { NEW_FULL } from './blog-posts';
+import { IMPORTED } from './blog-imported';
 export type Article = {
   /** cover widget, e.g. '/blog/widgets/<slug>.webp': the card image only, on a transparent background, sized for the cover's
    *  right-hand container. The cover background (/blog/cover-bg.webp), the topic chip, the hook and the logo are fixed
@@ -184,17 +185,19 @@ export type Article = {
   hook?: [string, string];
   slug: string; topic: string; title: string; dek: string; date: string; read: string; author: string;
   body?: Block[]; sources?: [string, string][];
+  /** body kept in data/blog-bodies/<slug>.json (imported posts), loaded by the article route */
+  ext?: boolean;
   /** author profile slug (data/blog-posts.ts AUTHORS); falls back by topic */
   authorId?: string;
   /** ISO date for JSON-LD and sorting (published posts) */
   iso?: string;
 };
 
-export const TOPICS = ['All', 'Billing', 'Denials', 'Coding', 'A/R', 'Prior auth', 'Credentialing', 'Compliance', 'Practice management'] as const;
+export const TOPICS = ['All', 'Billing', 'Coding', 'Denials', 'Specialties', 'Company guides', 'A/R', 'Prior auth', 'Credentialing', 'Compliance', 'Practice management'] as const;
 
 const BASE_ARTICLES: Article[] = [
   {
-    slug: 'cms-prior-authorization-rule-2026', widget: '/blog/widgets/cms-prior-authorization-rule-2026.webp', hook: ['Prior auth now has a', '72‑hour clock.'], cover: { k: 'clock', n: 72, of: 72, unit: 'hours', label: 'Urgent prior auth decision' }, topic: 'Prior auth', date: 'Oct 2026', read: '6 min read', author: 'AffinityCore Billers billing team',
+    slug: 'cms-prior-authorization-rule-2026', widget: '/blog/widgets/cms-prior-authorization-rule-2026.webp', hook: ['Prior auth now has a', '72‑hour clock.'], cover: { k: 'clock', n: 72, of: 72, unit: 'hours', label: 'Urgent prior auth decision' }, topic: 'Prior auth', date: 'Oct 2026', iso: '2026-10-28', read: '6 min read', author: 'AffinityCore Billers billing team',
     title: 'The 2026 prior authorization rule: what changed, and what your practice should do now',
     dek: 'Medicare Advantage, Medicaid and CHIP plans now have deadlines for prior auth decisions. Here’s what that means at the front desk.',
     body: [
@@ -234,7 +237,7 @@ const BASE_ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'modifier-25-same-day-visits', widget: '/blog/widgets/modifier-25-same-day-visits.webp', hook: ['Modifier 25:', 'get both paid.'], cover: { k: 'claim', code: '99213', mod: '25', box: 'Box 24D', label: 'Visit + injection, same day' }, topic: 'Coding', date: 'Sep 2026', read: '5 min read', author: 'AffinityCore Billers coding team',
+    slug: 'modifier-25-same-day-visits', widget: '/blog/widgets/modifier-25-same-day-visits.webp', hook: ['Modifier 25:', 'get both paid.'], cover: { k: 'claim', code: '99213', mod: '25', box: 'Box 24D', label: 'Visit + injection, same day' }, topic: 'Coding', date: 'Sep 2026', iso: '2026-09-24', read: '5 min read', author: 'AffinityCore Billers coding team',
     title: 'Modifier 25: when a same-day visit actually gets paid',
     dek: 'A visit and a minor procedure on the same day can both be paid, but only when the note shows two separate pieces of work.',
     body: [
@@ -273,5 +276,9 @@ const BASE_ARTICLES: Article[] = [
   { slug: 'telehealth-pos-codes', widget: '/blog/widgets/telehealth-pos-codes.webp', hook: ['Telehealth codes', 'payers accept.'], cover: { k: 'claim', code: '90837', mod: '95', box: 'POS 10', label: 'Patient at home, on video' }, topic: 'Coding', date: 'Coming soon', read: '4 min read', author: 'AffinityCore Billers', title: 'Telehealth place-of-service codes: 02 vs 10', dek: 'Where the patient is decides the code, and some payers still want something different.' },
 ];
 /* Newest first: the two long example posts, the earlier live posts, then the rest (data/blog-posts.ts) */
-export const ARTICLES: Article[] = [...NEW_FULL, ...BASE_ARTICLES, ...NEW_SOON];
+/** Published articles, newest first. The unwritten NEW_SOON placeholders (data/blog-posts.ts) stay out of the hub now that
+ *  the imported library is live; their widgets remain on the design-system thumbnails page. */
+export const ARTICLES: Article[] = [...NEW_FULL, ...BASE_ARTICLES, ...IMPORTED].sort((a, b) => (b.iso ?? '').localeCompare(a.iso ?? ''));
+/** an article with a body to read (inline, or in data/blog-bodies) */
+export const isLive = (a: Article) => !!a.body || !!a.ext;
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);

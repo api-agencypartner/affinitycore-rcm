@@ -1,0 +1,260 @@
+[
+{
+"t": "lead",
+"text": "Choosing an anesthesia billing partner is not a decision most groups get to make often and it’s one that’s easy to get wrong if you’re comparing vendors on marketing copy instead of the metrics that actually protect your margin. Anesthesia reimbursement runs on a base-unit, time-unit, and conversion-factor formula that generalist RCM vendors routinely mishandle, and the gap between a specialty-built partner and a generic one can mean six figures of unbilled or underbilled revenue a year."
+},
+{
+"t": "p",
+"text": "This guide compares AffinityCore Billers against seven other well-known names in anesthesia billing: Accreda, Ventra Health, Medusind, Nexus io, Medical Billers and Coders (MBC), DoctorMGT, and Anesthesia Business Consultants (Coronis Health) across the criteria that actually matter: anesthesia-specific coding depth, denial and Net Collection Ratio performance, reporting visibility, and how well each company scales with a growing group."
+},
+{
+"t": "cta",
+"title": "Need help in anesthesia billing",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 5
+},
+{
+"t": "h2",
+"id": "how-we-compared-these-companies",
+"text": "How we compared these companies"
+},
+{
+"t": "p",
+"text": "An anesthesia billing company handles claims for anesthesiologists, CRNAs and anesthesia groups. It manages base units, time units, modifiers and medical direction rules, which make anesthesia billing different from other specialties. This page compares eight companies on those points."
+},
+{
+"t": "figure",
+"img": "anesthesia",
+"alt": "Anesthesia practice team at work"
+},
+{
+"t": "list",
+"items": [
+"**Anesthesia-specific coding depth** — credentialed coders fluent in ASA base/time/qualifying-circumstance logic, not general coders reassigned to anesthesia claims",
+"**Net Collection Ratio (NCR)** — the real measure of dollars recovered; anything under 90% signals leakage",
+"**CRNA and medical-direction compliance** — correct QK/QX/QY/QZ/AA modifier use under CMS’s seven conditions",
+"**Conversion factor and payer-contract analytics** — visibility into the 18–34% variance across commercial payer conversion factors",
+"**Reporting visibility** — real-time, payer-level dashboards versus static monthly statements",
+"**Scalability** — how well the vendor supports multi-facility, multi-state growth"
+]
+},
+{
+"t": "p",
+"text": "With those criteria in mind, here’s how the field compares."
+},
+{
+"t": "h2",
+"id": "ranked",
+"text": "The top 8, ranked"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers is built as a full-spectrum healthcare performance engine combining data analytics, data management, and revenue cycle management under one roof, trusted by 200+ healthcare organizations.",
+"best": "anesthesia groups that want a billing partner functioning as a true financial and operational partner not just a claims processor and that value transparent, data-driven reporting over static monthly statements",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "Accreda",
+"text": "Accreda positions itself as a purpose-built, anesthesia-exclusive RCM partner, recently backed by an investment from Cosentus. Founded by CPAs with a boutique service model, Accreda leans heavily on hands-on account management and a no-cost initial performance assessment it calls the “Clarity Check,” aimed at surfacing revenue leaks and compliance risks before a group signs on. Strengths: 100% anesthesia and pain-management focus; boutique, high-touch client relationships; CPA-founded leadership with deep specialty finance background."
+},
+{
+"name": "Ventra Health",
+"text": "Ventra Health is one of the largest players in anesthesia RCM, headquartered in Dallas and processing millions of anesthesia claims annually across private practices, hospital systems, and ambulatory surgery centers. Ventra has invested heavily in its AI-driven platform, which the company reports has improved first-pass payment rates and reduced initial denial rates, and it achieved HITRUST r2 data security certification in 2026."
+},
+{
+"name": "Medusind",
+"text": "Medusind is a long-established medical billing and RCM company with a dedicated anesthesia billing practice among its broader multi-specialty offering. It’s frequently named alongside Ventra and Nexus io as one of the more recognized names specifically serving anesthesia group practices. Strengths: Established multi-specialty infrastructure with anesthesia as a dedicated practice area; broad service menu beyond pure billing."
+},
+{
+"name": "Nexus io",
+"text": "Nexus io, based in Phoenix, is an AI-technology-driven anesthesia billing provider operating across all 50 states. Its platform is built around real-time base- and time-unit scrubbing, concurrency conflict detection, and CMS medical-direction compliance verification ahead of claim submission, with a reported clean claim rate around 98%. Strengths: Technology-first approach with pre-submission scrubbing built specifically for anesthesia’s unit-based formula; strong clean claim rate; dedicated AR recovery specialists for aged receivables."
+},
+{
+"name": "Medical Billers and Coders (MBC)",
+"text": "MBC runs a dedicated anesthesia billing “Center of Excellence” as part of a broader network of 40+ specialty-specific coding teams. The company emphasizes contract-level conversion-factor analytics and reports strong Net Collection Rates for the enterprise groups it serves. Strengths: Deep bench of specialty-certified coders across many verticals, useful for multi-specialty physician groups that include anesthesia among several service lines; strong published NCR benchmarks."
+},
+{
+"name": "DoctorMGT",
+"text": "DoctorMGT (Doctor Management Services) offers anesthesia billing built around time-unit accuracy, with a stated focus on matching real operating-room workflows rather than applying generic billing logic. The company publishes claim performance metrics including sub-30-day Days in AR and high clean claims rates. Strengths: OR-workflow-oriented documentation review; published performance benchmarks; strong emphasis on time-unit precision."
+},
+{
+"name": "Anesthesia Business Consultants (Coronis Health)",
+"text": "Anesthesia Business Consultants has been billing for anesthesiologists, CRNAs, and anesthesia-employing facilities since 1979, making it one of the longest-tenured names in the space. Its proprietary F1RSTAnesthesia platform is built specifically for anesthesia accounts receivable management, with custom-tailored client relationships and dedicated account teams. Strengths: Longest track record on this list over 40 years focused specifically on anesthesia; proprietary anesthesia-specific technology platform; custom account structuring per client."
+}
+]
+},
+{
+"t": "h2",
+"id": "anesthesia-billing-companies-at-a-glance",
+"text": "Anesthesia billing companies at a glance"
+},
+{
+"t": "table",
+"head": [
+"Company",
+"Specialty Focus",
+"Notable Strength",
+"Best Fit For"
+],
+"rows": [
+[
+"**AffinityCore Billers**",
+"Anesthesia + full RCM/analytics",
+"Data-driven reporting beyond claims",
+"Groups wanting a full financial/analytics partner"
+],
+[
+"Accreda",
+"Anesthesia-exclusive",
+"Boutique, high-touch service",
+"Independent groups wanting hands-on partnership"
+],
+[
+"Ventra Health",
+"Multi-facility RCM",
+"Enterprise scale, AI platform",
+"Large hospital systems and enterprise groups"
+],
+[
+"Medusind",
+"Multi-specialty",
+"Established infrastructure",
+"Multi-specialty practices with anesthesia as one line"
+],
+[
+"Nexus io",
+"Anesthesia-focused tech",
+"Pre-submission AI scrubbing",
+"Groups prioritizing automation and clean claim rate"
+],
+[
+"MBC",
+"40+ specialty centers",
+"Broad specialty coverage",
+"Multi-specialty enterprise groups"
+],
+[
+"DoctorMGT",
+"Anesthesia-focused",
+"OR-workflow-matched documentation",
+"Groups wanting workflow-specific attention"
+],
+[
+"Anesthesia Business Consultants",
+"Anesthesia-exclusive",
+"40+ years, proprietary platform",
+"Groups valuing long tenure and custom account structure"
+]
+]
+},
+{
+"t": "h2",
+"id": "ventra-health-alternatives-for-anesthesia-billing",
+"text": "Ventra Health alternatives for anesthesia billing"
+},
+{
+"t": "p",
+"text": "If you are comparing Ventra Health with other anesthesia billing companies, the other options on this page are Accreda, Medusind, Nexus io, Medical Billers and Coders, DoctorMGT, Anesthesia Business Consultants (Coronis Health) and AffinityCore Billers."
+},
+{
+"t": "p",
+"text": "Compare them on the questions that matter for anesthesia groups:"
+},
+{
+"t": "list",
+"items": [
+"**Anesthesia focus:** is anesthesia their core specialty or one of many?",
+"**Size fit:** do they serve groups of your size?",
+"**Payment model:** how do they handle time units, modifiers and medical direction?",
+"**No Surprises Act:** do they support IDR and out-of-network disputes?",
+"**Reporting:** do you see net collection ratio and denial data every month?",
+"**Fees:** percentage of collections, and what is included?"
+]
+},
+{
+"t": "h2",
+"id": "how-to-make-the-final-decision",
+"text": "How to make the final decision"
+},
+{
+"t": "p",
+"text": "Marketing pages will tell you every one of these companies is “the best.” The way to actually differentiate them is to ask each vendor on your shortlist the same three questions, and compare the specificity of their answers:"
+},
+{
+"t": "steps",
+"items": [
+[
+"What is your anesthesia-specific denial rate",
+"Not your average across all specialties?"
+],
+[
+"Can I see a live example of your payer-level reporting dashboard",
+"Not a sample PDF?"
+],
+[
+"How do you handle conversion factor variance across my top payers",
+"And can you show historical recovery data?"
+]
+]
+},
+{
+"t": "p",
+"text": "A vendor that answers these with real numbers and a live demo is worth serious consideration. One that redirects to general claims about “decades of experience” or “industry-leading technology” without specifics is a yellow flag, regardless of how established the name is."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 1,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What’s the difference between a general medical billing company and an anesthesia billing company?",
+"General billing companies often serve many specialties with standardized workflows. A true anesthesia billing company builds its coding, scrubbing, and denial-management processes around anesthesia’s unique base-unit, time-unit, and conversion-factor reimbursement model not a fee-schedule structure adapted from other specialties."
+],
+[
+"How do I choose an anesthesia billing company?",
+"Choose a company with certified coders, anesthesia billing expertise, strong denial management, transparent reporting, HIPAA compliance, and proven success with anesthesia practices."
+],
+[
+"How much revenue do anesthesia practices typically lose to billing errors?",
+"Anesthesia groups working with generalist billing vendors commonly lose well into six figures annually in unbilled or underbilled revenue, largely from missed conversion factor variance, incorrect CRNA supervision modifiers, and concurrency errors on multi-room cases."
+],
+[
+"What Net Collection Ratio should an anesthesia group expect from a specialized billing partner?",
+"Specialty anesthesia billing partners typically target Net Collection Ratios in the mid-90s or higher. Anything consistently below 90% is a sign of systemic revenue leakage worth investigating."
+],
+[
+"What services do anesthesia billing companies provide?",
+"Most anesthesia billing companies offer medical coding, claims submission, payment posting, denial management, credentialing, compliance support, patient billing, and end-to-end revenue cycle management (RCM)."
+],
+[
+"What is an anesthesia billing company?",
+"It is a company that specializes in billing for anesthesia services. It calculates payment from base, time and modifying units, and applies the right modifiers for medical direction and supervision."
+],
+[
+"Why use a specialist rather than a general billing company?",
+"Anesthesia payment rules differ from other specialties, so mistakes in time, modifiers or medical direction are costly. A specialist knows those rules."
+]
+]
+}
+]

@@ -1,0 +1,792 @@
+[
+{
+"t": "lead",
+"text": "CPT 43239 is an upper GI endoscopy (EGD) with biopsy of one or more sites. You report it once per session, no matter how many biopsies were taken or how many sites were sampled."
+},
+{
+"t": "p",
+"text": "EGD is the most frequently billed upper GI procedure, and its code family has strict bundling rules. Choosing 43235 when a biopsy was taken, or billing two dilation codes together, quietly costs GI practices money. At AffinityCore Billers, our gastroenterology coders work with these codes every day. This guide lists every EGD CPT code, matches each one to real procedures, and covers the related ICD-10, EUS, ERCP and enteroscopy codes."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 6
+},
+{
+"t": "h2",
+"id": "what-is-cpt-code-43235",
+"text": "What is CPT code 43235?"
+},
+{
+"t": "p",
+"text": "CPT 43235 description: Esophagogastroduodenoscopy, flexible, transoral; diagnostic, including collection of specimen(s) by brushing or washing, when performed (separate procedure)."
+},
+{
+"t": "figure",
+"img": "gastroenterology",
+"alt": "Gastroenterology practice team at work"
+},
+{
+"t": "p",
+"text": "An EGD, also called an upper endoscopy, upper GI endoscopy or gastroscopy, examines the esophagus, stomach and at least the first part of the duodenum with a flexible scope passed through the mouth. CPT 43235 is the diagnostic version: the physician looks, and may collect cells by brushing or washing, but doesn’t treat anything."
+},
+{
+"t": "h3",
+"text": "Three rules govern 43235"
+},
+{
+"t": "cols",
+"items": [
+[
+"It’s the base code for the family.",
+"Every therapeutic EGD code from 43236 to 43270 includes the diagnostic EGD, so never bill 43235 with another EGD code on the same session."
+],
+[
+"“Separate procedure” status.",
+"43235 is only reported alone when no other EGD service is performed."
+],
+[
+"Reaching the duodenum matters.",
+"If the scope doesn’t pass the pylorus, the service is an esophagoscopy (43197–43232) or an EGD with modifier 52 (reduced service) when the physician meant to complete the exam, depending on documentation and payer policy."
+]
+]
+},
+{
+"t": "h2",
+"id": "what-is-cpt-code-43239",
+"text": "What is CPT code 43239?"
+},
+{
+"t": "p",
+"text": "CPT 43239 is an upper GI endoscopy (EGD) with biopsy of one or more sites. You report it once per session, no matter how many biopsies were taken or how many sites were sampled."
+},
+{
+"t": "h2",
+"id": "complete-egd-cpt-code-list-2027",
+"text": "Complete EGD CPT code list (2027)"
+},
+{
+"t": "p",
+"text": "All codes below describe a flexible, transoral esophagogastroduodenoscopy. Descriptors are shortened; check the CPT manual for full wording."
+},
+{
+"t": "table",
+"head": [
+"CPT code",
+"EGD with…"
+],
+"rows": [
+[
+"43235",
+"Diagnostic, with brushing or washing when performed"
+],
+[
+"43236",
+"Directed submucosal injection(s), any substance"
+],
+[
+"43237",
+"Endoscopic ultrasound (EUS) limited to esophagus, stomach or duodenum and adjacent structures"
+],
+[
+"43238",
+"EUS-guided intramural or transmural fine-needle aspiration/biopsy (limited EUS)"
+],
+[
+"43239",
+"Biopsy, single or multiple"
+],
+[
+"43240",
+"Transmural drainage of pseudocyst (includes stent and EUS when performed)"
+],
+[
+"43241",
+"Insertion of intraluminal tube or catheter"
+],
+[
+"43242",
+"EUS-guided FNA/biopsy with full EUS (esophagus, stomach, duodenum or altered anatomy)"
+],
+[
+"43243",
+"Injection sclerosis of esophageal/gastric varices"
+],
+[
+"43244",
+"Band ligation of esophageal/gastric varices"
+],
+[
+"43245",
+"Dilation of gastric/duodenal stricture(s), balloon or bougie"
+],
+[
+"43246",
+"Directed placement of percutaneous gastrostomy (PEG) tube"
+],
+[
+"43247",
+"Removal of foreign body(s)"
+],
+[
+"43248",
+"Guide wire insertion followed by passage of dilator(s) through the esophagus"
+],
+[
+"43249",
+"Transendoscopic balloon dilation of esophagus, less than 30 mm"
+],
+[
+"43233",
+"Balloon dilation of esophagus, 30 mm or larger (includes fluoroscopy when performed)"
+],
+[
+"43250",
+"Removal of tumor/polyp/lesion by hot biopsy forceps"
+],
+[
+"43251",
+"Removal of tumor/polyp/lesion by snare technique"
+],
+[
+"43252",
+"Optical endomicroscopy"
+],
+[
+"43253",
+"EUS-guided transmural injection of diagnostic/therapeutic substance or fiducial markers"
+],
+[
+"43254",
+"Endoscopic mucosal resection (EMR)"
+],
+[
+"43255",
+"Control of bleeding, any method"
+],
+[
+"43257",
+"Delivery of thermal energy to the lower esophageal sphincter/gastric cardia for GERD"
+],
+[
+"43259",
+"EUS of esophagus, stomach and duodenum or surgically altered stomach"
+],
+[
+"43266",
+"Placement of endoscopic stent (includes pre/post-dilation and guide wire)"
+],
+[
+"43270",
+"Ablation of tumor/polyp/lesion (includes pre/post-dilation and guide wire)"
+],
+[
+"43210",
+"Esophagogastric fundoplasty, partial or complete (transoral incisionless fundoplication)"
+]
+]
+},
+{
+"t": "p",
+"text": "**New for 2027:** CPT 43889 reports endoscopic sleeve gastroplasty (ESG), a transoral gastric restrictive procedure. It replaces the HCPCS and unlisted codes previously used and carries a 90-day global period."
+},
+{
+"t": "h2",
+"id": "which-egd-cpt-code-do-i-use-common-scenarios",
+"text": "Which EGD CPT code do I use? common scenarios"
+},
+{
+"t": "table",
+"head": [
+"Procedure performed",
+"CPT code(s)",
+"Coding note"
+],
+"rows": [
+[
+"EGD, look only",
+"43235",
+"Never with another EGD code"
+],
+[
+"EGD with biopsy (any number)",
+"43239 × 1",
+"Replaces 43235"
+],
+[
+"EGD with balloon dilation of esophagus (<30 mm)",
+"43249",
+"Most common “EGD with dilation” code"
+],
+[
+"EGD with balloon dilation of esophagus (≥30 mm, e.g. achalasia)",
+"43233",
+"Includes fluoroscopy when performed"
+],
+[
+"EGD with Savary (wire-guided bougie) dilation",
+"43248",
+""
+],
+[
+"EGD with dilation of gastric or duodenal stricture",
+"43245",
+"Different site from the esophagus"
+],
+[
+"EGD with biopsy and esophageal dilation",
+"43239 + 43249",
+"Both payable; multiple endoscopy rule applies"
+],
+[
+"EGD with variceal banding",
+"43244",
+""
+],
+[
+"EGD with Botox injection (e.g. LES for achalasia)",
+"43236",
+"Submucosal injection, any substance; bill the drug separately"
+],
+[
+"EGD with argon plasma coagulation (APC) to stop bleeding",
+"43255",
+"Control of bleeding, any method"
+],
+[
+"EGD with APC to ablate a lesion (e.g. GAVE, Barrett’s)",
+"43270",
+"Ablation of lesion"
+],
+[
+"EGD with PEG tube placement",
+"43246",
+""
+],
+[
+"EGD with stent placement",
+"43266",
+"Includes dilation and guide wire"
+],
+[
+"EGD with stent removal",
+"43247",
+"Usually reported as foreign body removal; confirm payer policy"
+],
+[
+"EGD with polyp removal by snare",
+"43251",
+""
+],
+[
+"EGD with endoscopic mucosal resection",
+"43254",
+""
+],
+[
+"EGD with Bravo pH capsule placement",
+"EGD code + 91035",
+"91035 = telemetry pH electrode placement and recording"
+]
+]
+},
+{
+"t": "h3",
+"text": "Rules that change the code"
+},
+{
+"t": "cols",
+"items": [
+[
+"One esophageal dilation code per session.",
+"43233, 43248 and 43249 are mutually exclusive. If the physician uses two techniques, report the one that best describes the final dilation."
+],
+[
+"Biopsy and removal of the same lesion",
+"Report only the removal code. Biopsy of a different lesion can be added with modifier XS or 59."
+],
+[
+"Stent placement (43266) and ablation (43270)",
+"Already include pre- and post-dilation and guide wire passage. Don’t add 43248 or 43249."
+],
+[
+"Incomplete EGD",
+"Use modifier 52 when the procedure was reduced, or 53 when it was stopped because of patient risk."
+]
+]
+},
+{
+"t": "h2",
+"id": "endoscopic-ultrasound-eus-cpt-codes",
+"text": "Endoscopic ultrasound (EUS) CPT codes"
+},
+{
+"t": "p",
+"text": "Upper EUS codes are part of the EGD family. The right code depends on how far the EUS exam went and whether a needle aspiration or biopsy was done."
+},
+{
+"t": "table",
+"head": [
+"EUS service",
+"CPT code"
+],
+"rows": [
+[
+"Upper EUS, full exam (esophagus, stomach and duodenum or altered anatomy)",
+"43259"
+],
+[
+"Upper EUS, limited to esophagus, stomach or duodenum and adjacent structures",
+"43237"
+],
+[
+"Upper EUS with FNA/FNB, full exam",
+"43242"
+],
+[
+"Upper EUS with FNA/FNB, limited exam",
+"43238"
+],
+[
+"EUS-guided transmural injection or fiducial placement (e.g. celiac plexus block)",
+"43253"
+],
+[
+"EUS-guided pseudocyst drainage",
+"43240"
+]
+]
+},
+{
+"t": "p",
+"text": "FNA codes include the EUS exam: don’t bill 43259 with 43242, or 43237 with 43238. Lower GI EUS has its own codes in the sigmoidoscopy and colonoscopy families."
+},
+{
+"t": "h2",
+"id": "other-upper-gi-and-endoscopy-cpt-codes",
+"text": "Other upper GI and endoscopy CPT codes"
+},
+{
+"t": "table",
+"head": [
+"Procedure",
+"CPT code(s)",
+"Note"
+],
+"rows": [
+[
+"ERCP, diagnostic",
+"43260",
+"Base code for the ERCP family"
+],
+[
+"ERCP with sphincterotomy",
+"43262",
+""
+],
+[
+"ERCP with removal of stones or debris",
+"43264",
+""
+],
+[
+"ERCP with stent placement / stent removal and exchange",
+"43274 / 43276",
+"43275 for stent or foreign body removal only"
+],
+[
+"Push enteroscopy, diagnostic / with biopsy",
+"44360 / 44361",
+"Beyond the 2nd portion of the duodenum, not including ileum"
+],
+[
+"Enteroscopy including ileum, diagnostic",
+"44376",
+"Deep (balloon-assisted) enteroscopy"
+],
+[
+"Pouchoscopy (ileal pouch), diagnostic / with biopsy",
+"44385 / 44386",
+""
+],
+[
+"Ileoscopy through stoma, diagnostic / with biopsy",
+"44380 / 44382",
+""
+],
+[
+"Esophagoscopy, flexible transoral, diagnostic / with biopsy",
+"43200 / 43202",
+"When the scope doesn’t go past the esophagus"
+],
+[
+"Esophageal dilation without endoscopy (bougie)",
+"43450",
+"Wire-guided version: 43453"
+],
+[
+"EndoFLIP (esophageal balloon distension study)",
+"91040",
+"Coverage varies; many payers need prior auth or consider it investigational"
+],
+[
+"Bravo esophageal pH capsule",
+"91035",
+"Add the EGD code if a diagnostic EGD is also done"
+],
+[
+"Upper GI series, single / double contrast",
+"74240 / 74246",
+"Add 74248 for small bowel follow-through"
+],
+[
+"Barium enema, double contrast (air contrast)",
+"74280",
+""
+],
+[
+"Colonoscopy with EMR",
+"45390",
+""
+],
+[
+"Endoscopic sleeve gastroplasty (new 2027)",
+"43889",
+"90-day global"
+]
+]
+},
+{
+"t": "h3",
+"text": "EGD and colonoscopy on the same day"
+},
+{
+"t": "p",
+"text": "When a patient has an EGD and a colonoscopy in one session, bill both procedures, for example 43239 + 45380. They belong to different endoscopy families, so each is paid, with the standard multiple-procedure reduction on the lower-valued code. Anesthesia for the combined session is reported with **00813** (combined upper and lower GI endoscopy) rather than 00731 + 00811."
+},
+{
+"t": "h3",
+"text": "Anesthesia for EGD"
+},
+{
+"t": "p",
+"text": "Anesthesia for an EGD is 00731, anesthesia for upper GI endoscopic procedures, endoscope introduced proximal to duodenum; not otherwise specified (abbreviated “ANES UPR GI NDSC PX NOS” in fee schedules). ERCP anesthesia is 00732."
+},
+{
+"t": "h3",
+"text": "ICD-10 codes for EGD"
+},
+{
+"t": "p",
+"text": "There’s no single “EGD” ICD-10-CM code. The diagnosis code is the reason for the endoscopy, and it must support medical necessity for the CPT code."
+},
+{
+"t": "table",
+"head": [
+"Indication",
+"ICD-10-CM code"
+],
+"rows": [
+[
+"Dysphagia, unspecified",
+"R13.10"
+],
+[
+"GERD without esophagitis / with esophagitis, without bleeding",
+"K21.9 / K21.00"
+],
+[
+"Epigastric pain",
+"R10.13"
+],
+[
+"Nausea with vomiting",
+"R11.2"
+],
+[
+"GI bleeding, unspecified",
+"K92.2"
+],
+[
+"Iron deficiency anemia, unspecified",
+"D50.9"
+],
+[
+"Barrett’s esophagus without dysplasia",
+"K22.70"
+],
+[
+"Gastritis, unspecified, without bleeding",
+"K29.70"
+],
+[
+"Gastric ulcer, unspecified",
+"K25.9"
+],
+[
+"Screening for malignant neoplasm of stomach",
+"Z12.0"
+]
+]
+},
+{
+"t": "p",
+"text": "If the EGD finds something, code the finding (e.g. K21.00 esophagitis), not just the presenting symptom. When biopsies are taken, update the diagnosis once pathology is back if your workflow allows it."
+},
+{
+"t": "h3",
+"text": "ICD-10-PCS codes for EGD (inpatient)"
+},
+{
+"t": "p",
+"text": "Hospitals report inpatient EGDs with ICD-10-PCS, using the endoscopic, via natural opening approach (character 8):"
+},
+{
+"t": "table",
+"head": [
+"Inpatient procedure",
+"ICD-10-PCS code"
+],
+"rows": [
+[
+"Diagnostic EGD (inspection of upper intestinal tract)",
+"0DJ08ZZ"
+],
+[
+"EGD with biopsy of stomach",
+"0DB68ZX"
+],
+[
+"EGD with biopsy of esophagus / duodenum",
+"0DB58ZX / 0DB98ZX"
+],
+[
+"EGD with esophageal dilation",
+"0D758ZZ"
+],
+[
+"PEG tube placement",
+"0DH64UZ"
+]
+]
+},
+{
+"t": "h3",
+"text": "Billing rules that cause denials"
+},
+{
+"t": "list",
+"items": [
+"**Biopsy and removal of the same lesion:** report only the removal code, not 43239 as well.",
+"**Biopsy of one lesion and removal of another:** report both codes and add modifier 59 or XS to the second code, with the sites documented separately.",
+"**Never add 43235 to another EGD code.** Diagnostic endoscopy is already included.",
+"**Pathology** (for example 88305) is billed by the pathologist or lab, not by the endoscopist.",
+"**Anesthesia** for these cases is reported with 00731.",
+"**Documentation:** record the indication, each biopsy site, the number of specimens, and the findings that drove the biopsy."
+]
+},
+{
+"t": "h3",
+"text": "Common ICD-10 diagnoses paired with 43239"
+},
+{
+"t": "table",
+"head": [
+"Indication",
+"ICD-10-CM"
+],
+"rows": [
+[
+"GERD without esophagitis",
+"K21.9"
+],
+[
+"Barrett’s esophagus without dysplasia",
+"K22.70"
+],
+[
+"Gastritis, unspecified, without bleeding",
+"K29.70"
+],
+[
+"H. pylori as the cause of the condition",
+"B96.81"
+],
+[
+"Eosinophilic esophagitis",
+"K20.0"
+],
+[
+"Epigastric pain",
+"R10.13"
+],
+[
+"Dysphagia, unspecified",
+"R13.10"
+]
+]
+},
+{
+"t": "p",
+"text": "Coverage policies differ by payer and MAC, so link to the payer’s current GI policy rather than listing medical-necessity rules here."
+},
+{
+"t": "h2",
+"id": "multiple-endoscopy-rule-modifiers-and-common-egd-denials",
+"text": "Multiple endoscopy rule, modifiers and common EGD denials"
+},
+{
+"t": "h3",
+"text": "How Medicare pays multiple EGD codes"
+},
+{
+"t": "p",
+"text": "When two or more codes from the EGD family are billed in one session, Medicare applies the special endoscopy rule. The highest-valued procedure is paid in full. Each additional procedure is paid at its value minus the value of the base code (43235), because the diagnostic EGD is already counted once. Codes from different families, such as an EGD and a colonoscopy, follow the standard multiple-procedure reduction instead."
+},
+{
+"t": "h3",
+"text": "Modifiers used with EGD codes"
+},
+{
+"t": "cols",
+"items": [
+[
+"XS / 59",
+"Separate lesion or site, such as a biopsy of one lesion and snare removal of another"
+],
+[
+"52",
+"Reduced service, such as an EGD that couldn’t reach the duodenum"
+],
+[
+"53",
+"Procedure stopped because of a threat to the patient’s well-being"
+],
+[
+"PT / 33",
+"A screening colonoscopy that became diagnostic in the same session (relevant for combined EGD and colonoscopy)"
+]
+]
+},
+{
+"t": "h2",
+"id": "common-egd-coding-errors",
+"text": "Common EGD coding errors"
+},
+{
+"t": "table",
+"head": [
+"Error",
+"Result",
+"Fix"
+],
+"rows": [
+[
+"43235 billed with 43239 or another EGD code",
+"NCCI denial",
+"Report only the therapeutic code(s)"
+],
+[
+"43239 billed per biopsy",
+"Units denied",
+"43239 × 1, whatever the number of biopsies"
+],
+[
+"Two esophageal dilation codes",
+"Denial of one",
+"Pick 43233, 43248 or 43249"
+],
+[
+"43249 added to stent placement (43266)",
+"Bundled",
+"Dilation is included in 43266 and 43270"
+],
+[
+"43259 with 43242",
+"Bundled",
+"43242 includes the full EUS"
+],
+[
+"Symptom code only when a finding was documented",
+"Medical necessity or audit risk",
+"Code the endoscopic finding"
+],
+[
+"No prior authorization for EUS or EndoFLIP",
+"Front-end denial",
+"Check payer auth rules at scheduling"
+]
+]
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps-gi-practices-get-endoscopy-cl",
+"text": "How AffinityCore Billers helps GI practices get endoscopy claims paid"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers gives gastroenterology practices and ASCs certified coders who know the EGD, EUS, ERCP and colonoscopy families in detail."
+},
+{
+"t": "list",
+"items": [
+"[Gastroenterology billing](/specialties/gastroenterology/) **:** EGD, colonoscopy, EUS and ERCP claims coded to the op note, with NCCI bundling and the multiple endoscopy rule applied correctly.",
+"[Certified medical coding](/services/medical-coding/) **:** every therapeutic service captured: no missed biopsies, dilations or Bravo placements, and no duplicate base codes.",
+"**Prior authorization support:** EUS, EndoFLIP and other high-cost services are authorized before the patient arrives, [reducing GI prior-auth delays](/blog/prior-authorization-delays-gastroenterology-revenue-cost/).",
+"[Denial management](/services/denial-management/) **:** bundling and medical necessity denials are corrected and appealed quickly.",
+"**Anesthesia billing:** 00731, 00732 and 00813 claims with correct time units and modifiers."
+]
+},
+{
+"t": "cta",
+"title": "Losing revenue on EGD and colonoscopy claims?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 2,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is the CPT code for an EGD?",
+"The CPT code for a diagnostic EGD (esophagogastroduodenoscopy) is 43235. Therapeutic EGDs use codes in the 43233–43270 range, such as 43239 for biopsy or 43249 for balloon dilation."
+],
+[
+"What is the difference between CPT 43235 and 43239?",
+"43235 is a diagnostic EGD with no tissue sampling beyond brushing or washing. 43239 is an EGD with biopsy, billed once however many biopsies are taken. Never report both in the same session."
+],
+[
+"What is the CPT code for EGD with dilation?",
+"43249 for balloon dilation of the esophagus under 30 mm, 43233 for balloon dilation of 30 mm or more, 43248 for wire-guided bougie (Savary) dilation, and 43245 for gastric or duodenal strictures."
+],
+[
+"What is the CPT code for endoscopic ultrasound?",
+"43259 for a full upper EUS exam, 43237 for a limited exam, and 43242 or 43238 when fine-needle aspiration or biopsy is performed."
+],
+[
+"Can an EGD and a colonoscopy be billed on the same day?",
+"Yes. Bill both codes, for example 43239 + 45380. They are different endoscopy families, so both are paid with the standard multiple-procedure reduction. Anesthesia is reported with 00813."
+],
+[
+"What is the ICD-10-PCS code for EGD?",
+"A diagnostic inpatient EGD is 0DJ08ZZ, inspection of the upper intestinal tract via natural opening, endoscopic. Biopsies and other therapeutic services have their own ICD-10-PCS codes."
+],
+[
+"How many times can you bill CPT 43239?",
+"Once per session. It does not multiply with the number of biopsies."
+],
+[
+"Does 43239 include the pathology?",
+"No. The lab or pathologist bills the specimen exam separately."
+]
+]
+}
+]

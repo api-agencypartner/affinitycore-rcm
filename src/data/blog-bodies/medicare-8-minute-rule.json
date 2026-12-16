@@ -1,0 +1,403 @@
+[
+{
+"t": "lead",
+"text": "The Medicare 8-minute rule says you add up all minutes of timed, one-on-one CPT codes in a visit and convert the total into billable units. 8 minutes earns 1 unit, and every further 15 minutes earns another. Use the chart below, or the calculator under it."
+},
+{
+"t": "p",
+"text": "The rule applies to timed CPT codes billed to Medicare Part B by physical therapists, occupational therapists and speech-language pathologists, such as [97110](/blog/cpt-code-97112-billing-guide/), [97112](/blog/cpt-code-97112-billing-guide/) and 97140."
+},
+{
+"t": "p",
+"text": "If you bill Medicare Part B for physical therapy, occupational therapy, or speech-language pathology, you’ve probably typed “8 minute rule” into a search bar more than once. Whether your team calls it the eight minute rule, the rule of 8s, the 8-minute billing rule, or just “the minutes thing that keeps getting flagged,” it’s one of the most misunderstood pieces of therapy billing and one of the most common reasons claims get denied."
+},
+{
+"t": "p",
+"text": "At AffinityCore Consulting, we work with therapy practices and outpatient clinics every day on exactly this problem. This guide breaks down what the Medicare 8-minute rule actually is, how to calculate units correctly, where it differs from other billing methods, and how to keep your claims clean."
+},
+{
+"t": "cta",
+"title": "Get paid for the work you already did",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 0
+},
+{
+"t": "h2",
+"id": "what-is-the-medicare-8-minute-rule",
+"text": "What is the Medicare 8-minute rule?"
+},
+{
+"t": "p",
+"text": "The Medicare 8-minute rule is a billing standard from the Centers for Medicare & Medicaid Services (CMS) that determines how many billable units a therapist can claim for time-based CPT codes. Under this rule, a provider must deliver at least 8 minutes of direct, one-on-one skilled treatment before that time can count toward a billable unit."
+},
+{
+"t": "figure",
+"img": "physical-therapy-billing",
+"alt": "Physical therapy practice team at work"
+},
+{
+"t": "p",
+"text": "Here’s the foundation: therapy units are built around 15-minute blocks. A full unit equals 15 minutes. But Medicare doesn’t require you to hit exactly 15 minutes to bill a unit once you cross the 8-minute mark, you’ve done enough to justify billing that unit. Fall short of 8 minutes, and that time simply doesn’t count toward a separate billable unit on its own."
+},
+{
+"t": "p",
+"text": "This is also sometimes called the [medicare](https://www.medicare.gov/) rule of 8s, the rule of 8, or med B minutes all referring to the same underlying concept used in Medicare Part B (Med B) outpatient therapy billing."
+},
+{
+"t": "h3",
+"text": "Why the 8-minute rule exists"
+},
+{
+"t": "p",
+"text": "Before this standard, therapy billing units varied widely between providers, with no consistent way to translate session time into reimbursable units. CMS introduced the rule to:"
+},
+{
+"t": "list",
+"items": [
+"Standardize how time-based therapy units are billed across PT, OT, and SLP services",
+"Ensure reimbursement reflects actual time spent in skilled, direct treatment",
+"Reduce overbilling for minimal patient contact",
+"Give Medicare Administrative Contractors (MACs) a consistent benchmark for audits"
+]
+},
+{
+"t": "p",
+"text": "For clinics, getting this right isn’t optional. Miscalculating units even by a minute or two per session adds up fast across a caseload, and it’s one of the most common triggers for claim denials and post-payment reviews."
+},
+{
+"t": "h2",
+"id": "how-to-calculate-units-under-the-8-minute-rule",
+"text": "How to calculate units under the 8-minute rule"
+},
+{
+"t": "p",
+"text": "Calculating units correctly comes down to three steps:"
+},
+{
+"t": "steps",
+"items": [
+[
+"Add up all timed minutes",
+"Total the minutes spent on every timed CPT code delivered during the session not just one service in isolation."
+],
+[
+"Divide by 15",
+"This gives you your base number of full units."
+],
+[
+"Check the remainder",
+"If the leftover time is 8 minutes or more, you can bill one additional unit. If it’s 7 minutes or less, that remainder doesn’t count toward another unit."
+]
+]
+},
+{
+"t": "h3",
+"text": "Example"
+},
+{
+"t": "p",
+"text": "A physical therapist provides 38 minutes of timed treatment in one session."
+},
+{
+"t": "list",
+"items": [
+"38 ÷ 15 = 2 full units, with 8 minutes remaining",
+"8 minutes meets the threshold for one more unit",
+"Total billable units: **3**"
+]
+},
+{
+"t": "p",
+"text": "This is the core logic behind the “rule of 8” that every PT, OT, and SLP biller eventually memorizes."
+},
+{
+"t": "h2",
+"id": "the-8-minute-rule-cheat-sheet-medicare-rule-of-8s-chart",
+"text": "The 8-minute rule cheat sheet / Medicare rule of 8s chart"
+},
+{
+"t": "p",
+"text": "Keep this chart on hand it’s the quickest way to convert total minutes into billable units."
+},
+{
+"t": "table",
+"head": [
+"Total Minutes",
+"Billable Units"
+],
+"rows": [
+[
+"Less than 8 minutes",
+"0 units"
+],
+[
+"8 – 22 minutes",
+"1 unit"
+],
+[
+"23 – 37 minutes",
+"2 units"
+],
+[
+"38 – 52 minutes",
+"3 units"
+],
+[
+"53 – 67 minutes",
+"4 units"
+],
+[
+"68 – 82 minutes",
+"5 units"
+],
+[
+"83 – 97 minutes",
+"6 units"
+]
+]
+},
+{
+"t": "p",
+"text": "After 127 minutes the pattern continues: one more unit for every additional 15 minutes."
+},
+{
+"t": "h2",
+"id": "timed-codes-vs-untimed-codes-why-it-matters",
+"text": "Timed codes vs. untimed codes: why it matters"
+},
+{
+"t": "p",
+"text": "One of the most frequent billing errors is applying the 8-minute rule to the wrong type of code."
+},
+{
+"t": "p",
+"text": "**Timed codes** (also called constant attendance codes) require direct one-on-one time with the patient and are billed in 15-minute increments. Common examples include:"
+},
+{
+"t": "list",
+"items": [
+"97110 – Therapeutic exercise",
+"97112 – Neuromuscular re-education",
+"97140 – Manual therapy",
+"97530 – Therapeutic activities"
+]
+},
+{
+"t": "p",
+"text": "**Untimed (service-based) codes** are billed once per session, regardless of how long the service takes. These include things like initial evaluations (97161–97163) and re-evaluations."
+},
+{
+"t": "p",
+"text": "The 8-minute rule only applies to timed codes. Trying to apply it to an evaluation code, or forgetting to separate timed from untimed services in your documentation, is a fast track to a denied claim."
+},
+{
+"t": "h3",
+"text": "Combining minutes across multiple services"
+},
+{
+"t": "p",
+"text": "When a session includes more than one timed CPT code, Medicare’s version of the rule allows you to add the minutes from all of them together before dividing by 15. This is different from how some commercial payers calculate units, which brings us to a critical distinction."
+},
+{
+"t": "h3",
+"text": "Medicare 8-minute rule vs. the AMA rule of 8s"
+},
+{
+"t": "p",
+"text": "This is where a lot of practices lose revenue or trigger compliance issues using the wrong calculation method for the wrong payer."
+},
+{
+"t": "p",
+"text": "**CMS 8-Minute Rule (Medicare):** Total minutes from all timed services performed that day are combined into one pool, then divided by 15. Remainders from different codes can be combined to reach the 8-minute threshold for an extra unit."
+},
+{
+"t": "p",
+"text": "**AMA Rule of 8s (many commercial payers):** Each CPT code is evaluated independently. A service must individually meet the 8-minute minimum to count you cannot combine leftover minutes across different codes."
+},
+{
+"t": "h3",
+"text": "Why this matters"
+},
+{
+"t": "p",
+"text": "Say a therapist provides 10 minutes of 97110 and 10 minutes of 97140."
+},
+{
+"t": "cols",
+"items": [
+[
+"Under Medicare’s method",
+"20 total minutes → 1 unit"
+],
+[
+"Under the AMA Rule of 8s",
+"Each code independently has 10 minutes, which clears the 8-minute threshold on its own → 2 units"
+]
+]
+},
+{
+"t": "p",
+"text": "In this example, the AMA method actually produces more billable units. Some commercial payers also use a related approach called the **Substantial Portion Method (SPM)**, which similarly evaluates each service on its own rather than pooling time. Using Medicare’s combined-time method on a non-Medicare claim or vice versa is a common and costly mistake. Always confirm which method a specific payer requires; this is sometimes referred to as the “8-minute rule non Medicare” scenario."
+},
+{
+"t": "h3",
+"text": "Does the 8-minute rule apply to Medicaid?"
+},
+{
+"t": "p",
+"text": "Medicaid billing rules vary by state. Some state Medicaid programs follow Medicare’s 8-minute methodology, while others default to the AMA Rule of 8s or set their own time-based thresholds. Before applying the Medicare 8-minute rule to a Medicaid claim, verify the specific requirements with that state’s Medicaid program or fee schedule."
+},
+{
+"t": "h3",
+"text": "PT, OT, and SLP: does the rule apply the same way?"
+},
+{
+"t": "p",
+"text": "Yes. The 8-minute rule for [physical therapy](/specialties/physical-therapy-billing/), the OT 8-minute rule, and its application to speech-language pathology all follow the same core calculation. What changes is which CPT codes are timed versus untimed within each discipline, and how therapy assistants factor into billing (see below). The underlying math total minutes, divide by 15, check the remainder stays the same whether you’re an occupational therapy practice or a physical therapy clinic."
+},
+{
+"t": "h3",
+"text": "Therapy assistants and the CQ/CO modifier"
+},
+{
+"t": "p",
+"text": "When a physical therapist assistant (PTA) or occupational therapy assistant (OTA) provides part or all of a treatment unit, that unit may require the CQ or CO modifier, signaling that a portion of the care was furnished by an assistant rather than the supervising therapist."
+},
+{
+"t": "p",
+"text": "A useful rule within the rule: if the final 15-minute unit includes 8 or more minutes furnished directly by the PT or OT, that final unit can be billed without the assistant modifier because the therapist personally provided the majority of that unit’s time. When both the therapist and assistant contribute close to equal time across two units, a “de minimis” standard applies to determine how the modifier is split. Getting this wrong doesn’t just risk a denial it can affect reimbursement rates, since CQ/CO-modified units are paid at a reduced rate under current Medicare policy."
+},
+{
+"t": "h2",
+"id": "common-8-minute-rule-billing-mistakes",
+"text": "Common 8-minute rule billing mistakes"
+},
+{
+"t": "p",
+"text": "Even experienced billing team trip over these:"
+},
+{
+"t": "list",
+"items": [
+"**Billing under 8 minutes as a standalone unit.** Anything less than 8 minutes of a timed service cannot be billed on its own.",
+"**Applying the rule to untimed codes.** Evaluations and other service-based codes are billed once, period the 8-minute logic doesn’t apply.",
+"**Failing to combine minutes across timed codes** when billing Medicare, which can result in under-billing and lost revenue.",
+"**Using Medicare’s combined-time method on a commercial payer claim** that actually follows the AMA Rule of 8s.",
+"**Vague documentation.** Notes that simply say “treatment provided” without start/stop times or minutes per service won’t hold up under audit.",
+"**Rounding up units that aren’t supported by documented time.** This is a major audit red flag for Medicare Administrative Contractors (MACs).",
+"**Missing or incorrect CQ/CO modifiers** when an assistant is involved in treatment."
+]
+},
+{
+"t": "h3",
+"text": "Documentation that protects your claims"
+},
+{
+"t": "p",
+"text": "Strong documentation is your best defense if a claim gets reviewed. At minimum, every note should include:"
+},
+{
+"t": "checklist",
+"title": "Documentation That Protects Your Claims",
+"items": [
+"Start and stop times for each timed service, or total minutes per CPT code",
+"A clear breakdown of timed vs. untimed services performed",
+"Identification of which provider (therapist vs. assistant) delivered each portion of care, when applicable",
+"Documentation that supports the medical necessity of the skilled service"
+]
+},
+{
+"t": "p",
+"text": "Vague summaries like “worked on strength and mobility for 45 minutes” without a per-code breakdown make it difficult to defend your billed units if Medicare requests records."
+},
+{
+"t": "h3",
+"text": "Why accurate unit calculation matters for your practice"
+},
+{
+"t": "p",
+"text": "Getting the 8-minute rule right isn’t just about avoiding penalties it directly affects your revenue cycle. Underbilling units that were actually supported by documented time means leaving reimbursement on the table, session after session, all year long. Overbilling, on the other hand, increases audit exposure and can lead to repayment demands that reach back across multiple years of claims."
+},
+{
+"t": "p",
+"text": "Consistent, accurate application of the rule paired with clean documentation keeps your billing both compliant and fully reimbursed."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 5,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "how-affinitycore-consulting-can-help",
+"text": "How AffinityCore Consulting can help"
+},
+{
+"t": "p",
+"text": "Therapy unit calculation, modifier rules, and payer-specific variations are a lot to manage on top of patient care AffinityCore Consulting provides medical billing and [medical coding services](/services/medical-coding/) built specifically around the realities of outpatient therapy practices including PT, OT, and SLP billing under Medicare Part B. Our team helps clinics apply the correct unit calculation method for each payer, tighten up documentation standards, and reduce denials tied to time-based billing errors."
+},
+{
+"t": "p",
+"text": "If your practice is dealing with denied claims, inconsistent unit calculations, or audit concerns related to therapy billing, our medical billing company can help you build a cleaner, more defensible billing process from the ground up."
+},
+{
+"t": "calc",
+"kind": "units",
+"title": "How many units can you bill?",
+"lead": "Enter the timed minutes for each code to see the units Medicare allows under the 8-minute rule."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is the Medicare 8-minute rule in simple terms?",
+"It’s a CMS billing standard requiring at least 8 minutes of direct, one-on-one skilled therapy before that time can be billed as one 15-minute unit. Less than 8 minutes can’t be billed as a standalone unit."
+],
+[
+"How many units is 38 minutes of therapy under the 8-minute rule?",
+"38 minutes equals 2 full 15-minute units (30 minutes) plus an 8-minute remainder, which qualifies for one more unit for a total of 3 billable units."
+],
+[
+"What’s the difference between the Medicare 8-minute rule and the AMA Rule of 8s?",
+"Medicare combines total minutes across all timed services performed that day before dividing by 15. The AMA Rule of 8s evaluates each CPT code separately and doesn’t allow combining remainder minutes across different codes."
+],
+[
+"Does the 8-minute rule apply to evaluations or other untimed codes?",
+"No. The rule only applies to timed CPT codes. Untimed, service-based codes like evaluations are billed once per session regardless of how long they take."
+],
+[
+"Does the 8-minute rule apply to Medicaid claims?",
+"It depends on the state. Some state Medicaid programs follow Medicare’s 8-minute methodology, while others use the AMA Rule of 8s or their own time-based thresholds always confirm the specific state’s policy before billing."
+],
+[
+"What is the Medicare 8-minute rule?",
+"It is the CMS method for turning total timed minutes in a visit into billable units. At least 8 minutes are needed for the first unit."
+],
+[
+"How many units is 53 minutes?",
+"4 units (53–67 minutes)."
+],
+[
+"Does the 8-minute rule apply to commercial payers?",
+"Not always. Many commercial payers use the AMA CPT midpoint rule, which counts each code on its own, so a unit needs more than 7 minutes of that specific code. Check each payer contract. Verify per payer before stating this for a named plan."
+],
+[
+"Does it apply to OT and speech therapy as well as PT?",
+"Yes, for timed therapy codes. Most chiropractic manipulation codes are untimed, so the rule rarely applies there."
+],
+[
+"Do untimed codes count?",
+"No. Only timed, direct one-on-one codes are added up."
+]
+]
+}
+]

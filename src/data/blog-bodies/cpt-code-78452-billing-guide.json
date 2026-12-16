@@ -1,0 +1,601 @@
+[
+{
+"t": "lead",
+"text": "If you run a cardiology or nuclear medicine practice, CPT code 78452 is likely one of your highest-volume and highest-value procedure codes. It’s also one of the most scrutinized by payers. A single documentation gap or modifier error can mean thousands of dollars in denied or delayed reimbursements."
+},
+{
+"t": "p",
+"text": "This guide breaks down everything you need to know about CPT 78452: what it covers, how to bill it correctly, which modifiers apply, [common denial triggers](https://affinitycore.co/denials-in-medical-billing/), and how to build a content cluster around it for your RCM strategy."
+},
+{
+"t": "p",
+"text": "CPT 78452 is a SPECT myocardial perfusion imaging study with multiple acquisitions, such as rest and stress or redistribution images. It is billed with the professional (26) and technical (TC) components when they are split."
+},
+{
+"t": "table",
+"head": [
+"Item",
+"Detail"
+],
+"rows": [
+[
+"CPT code",
+"78452"
+],
+[
+"Service",
+"Myocardial perfusion imaging, SPECT, multiple studies (rest and stress/redistribution)"
+],
+[
+"Single-study version",
+"78451"
+],
+[
+"Components",
+"Global, or 26 (professional) and TC (technical)"
+],
+[
+"Radiopharmaceutical",
+"Billed separately, for example A9500 (sestamibi) or A9502 (tetrofosmin)"
+],
+[
+"Stress test",
+"Billed separately, for example 93015–93018"
+],
+[
+"2026 Medicare national payment",
+"[Insert from the CMS Physician Fee Schedule lookup]"
+],
+[
+"Prior authorization",
+"Often required by commercial payers and MA plans; check each payer"
+],
+[
+"Last updated",
+"[Month 2026]"
+]
+]
+},
+{
+"t": "h2",
+"id": "cpt-78452-description-rest-and-stress-myocardial-perfusion-s",
+"text": "CPT 78452 description: rest and stress myocardial perfusion SPECT"
+},
+{
+"t": "p",
+"text": "In plain language, it covers a SPECT (Single Photon Emission Computed Tomography) nuclear stress test when imaging is performed at more than one point typically both rest and stress phases in a single session or related encounter."
+},
+{
+"t": "figure",
+"img": "cardiology",
+"alt": "Cardiology practice team at work"
+},
+{
+"t": "h3",
+"text": "78452 vs 78451 the key distinction"
+},
+{
+"t": "table",
+"head": [
+"Feature",
+"CPT 78451",
+"CPT 78452"
+],
+"rows": [
+[
+"Number of studies",
+"Single study",
+"Multiple studies (rest + stress)"
+],
+[
+"Typical use",
+"Rest-only or stress-only",
+"Combined rest/stress the standard protocol"
+],
+[
+"Reimbursement",
+"Lower",
+"Higher (reflects dual acquisition)"
+],
+[
+"Common scenario",
+"Post-procedure follow-up",
+"Routine nuclear stress testing"
+]
+]
+},
+{
+"t": "p",
+"text": "The majority of cardiac nuclear stress tests in clinical practice use the combined rest/stress protocol, making 78452 the dominant code for this service. Billing 78451 when both phases were performed is an undercoding error that directly reduces your revenue."
+},
+{
+"t": "cta",
+"title": "Request a free revenue analysis →",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 7
+},
+{
+"t": "h2",
+"id": "clinical-context-when-is-78452-used",
+"text": "Clinical context: when is 78452 used?"
+},
+{
+"t": "p",
+"text": "CPT 78452 is ordered for patients with:"
+},
+{
+"t": "list",
+"items": [
+"Known or suspected coronary artery disease (CAD)",
+"Chest pain evaluation",
+"Risk stratification before major non-cardiac surgery",
+"Evaluation of myocardial viability",
+"Follow-up after percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)",
+"Assessment of cardiomyopathy"
+]
+},
+{
+"t": "p",
+"text": "The test uses a radiotracer (most commonly Technetium-99m sestamibi or Thallium-201) and a gamma camera to capture blood flow images of the heart at rest and under pharmacologic or exercise stress."
+},
+{
+"t": "h2",
+"id": "billing-requirements-for-cpt-78452",
+"text": "Billing requirements for CPT 78452"
+},
+{
+"t": "h3",
+"text": "1. documentation must support medical necessity"
+},
+{
+"t": "p",
+"text": "Payers especially Medicare and Medicare Advantage plans require documentation that clearly establishes medical necessity. Your chart note should include:"
+},
+{
+"t": "checklist",
+"title": "1. Documentation Must Support Medical Necessity",
+"items": [
+"Indication for the test (clinical symptoms, prior cardiac history, risk factors)",
+"Ordering physician’s rationale",
+"Type of stress used (exercise vs. pharmacologic and which agent if pharmacologic)",
+"Radiopharmaceutical administered, dose, and route",
+"Technical quality of the images",
+"Interpretation by a qualified physician (nuclear cardiologist or radiologist with nuclear medicine certification)"
+]
+},
+{
+"t": "p",
+"text": "Weak or missing medical necessity documentation is the single most common reason CPT 78452 claims are denied."
+},
+{
+"t": "h3",
+"text": "2. CPT 78452 medical necessity checklist"
+},
+{
+"t": "p",
+"text": "Before billing, confirm the record shows:"
+},
+{
+"t": "list",
+"items": [
+"Ordering clinician’s documented reason for the test (symptoms, known or suspected coronary disease, or pre-operative risk)",
+"A diagnosis code that matches the payer’s coverage policy (see the ICD-10 section below)",
+"Why a stress perfusion study was chosen over a simpler test, where the payer asks",
+"Stress method used (exercise or pharmacologic) and the agent and dose",
+"Interpretation report signed and dated",
+"Prior authorization number, where required"
+]
+},
+{
+"t": "p",
+"text": "Check your Medicare Administrative Contractor’s LCD for the exact covered indications."
+},
+{
+"t": "h3",
+"text": "3. place of service (POS)"
+},
+{
+"t": "p",
+"text": "78452 is performed and billed in various settings:"
+},
+{
+"t": "list",
+"items": [
+"**Hospital Outpatient (POS 22)** — Technical component billed by facility; professional component billed by physician",
+"**Independent Diagnostic Testing Facility (IDTF) (POS 49)**",
+"**Office (POS 11)** — Only when the practice owns and operates the nuclear camera and the physician provides both the technical and professional components"
+]
+},
+{
+"t": "p",
+"text": "Billing under the wrong POS code is a compliance risk that can trigger audits."
+},
+{
+"t": "h3",
+"text": "4. component billing: professional vs technical"
+},
+{
+"t": "p",
+"text": "CPT 78452 has two billable components, commonly split using modifiers:"
+},
+{
+"t": "table",
+"head": [
+"Component",
+"Modifier",
+"Who Bills It"
+],
+"rows": [
+[
+"Professional (physician interpretation)",
+"**-26**",
+"Radiologist / Nuclear Cardiologist"
+],
+[
+"Technical (equipment, staff, radiopharmaceutical)",
+"**-TC**",
+"Facility or IDTF"
+],
+[
+"Global (both in one)",
+"No modifier",
+"Physician-owned office setting only"
+]
+]
+},
+{
+"t": "p",
+"text": "Never bill the global code in a facility setting this is a common compliance error that leads to overpayments and potential recoupment."
+},
+{
+"t": "h3",
+"text": "5. radiopharmaceutical coding"
+},
+{
+"t": "p",
+"text": "The radiotracer is billed **separately** from the procedure using the appropriate HCPCS code:"
+},
+{
+"t": "cols",
+"items": [
+[
+"A9500",
+"Technetium Tc-99m sestamibi (Cardiolite), per study dose"
+],
+[
+"A9502",
+"Technetium Tc-99m tetrofosmin (Myoview), per study dose"
+],
+[
+"A9505",
+"Thallium Tl-201 thallous chloride, per unit dose"
+]
+]
+},
+{
+"t": "p",
+"text": "Each study (rest and stress) may require a separate dose and a separate HCPCS line. Confirm with each payer — some bundle the radiopharmaceutical while others require line-item billing."
+},
+{
+"t": "h3",
+"text": "6. stress agent coding (for pharmacologic stress)"
+},
+{
+"t": "p",
+"text": "When a pharmacologic agent is used instead of exercise, bill the appropriate CPT for the stress service:"
+},
+{
+"t": "cols",
+"items": [
+[
+"93015",
+"Cardiovascular stress test, including supervision, interpretation, and report (if cardiologist supervises the pharmacologic component)"
+],
+[
+"93016 / 93017 / 93018",
+"Component codes if split between providers"
+]
+]
+},
+{
+"t": "p",
+"text": "Common agents and their HCPCS codes:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Regadenoson (Lexiscan)",
+"J2785"
+],
+[
+"Adenosine",
+"J0152"
+],
+[
+"Dobutamine",
+"J1250"
+]
+]
+},
+{
+"t": "h2",
+"id": "common-denial-reasons-for-cpt-78452-and-how-to-prevent-them",
+"text": "Common denial reasons for CPT 78452 and how to prevent them"
+},
+{
+"t": "table",
+"head": [
+"Denial Reason",
+"Root Cause",
+"Prevention Strategy"
+],
+"rows": [
+[
+"Medical necessity not established",
+"Missing diagnosis or inadequate clinical notes",
+"Ensure ICD-10 codes like I25.10 (CAD) or R07.9 (chest pain) are supported by documentation"
+],
+[
+"Duplicate claim",
+"Both -26 and global billed simultaneously",
+"Audit modifier logic before submission"
+],
+[
+"Frequency limitation",
+"Payer policy limits studies per rolling 12 months",
+"Check payer-specific frequency policies; include prior study dates in notes"
+],
+[
+"Missing ordering physician NPI",
+"Referral information incomplete",
+"Verify NPI on all claims before submission"
+],
+[
+"Bundling with same-day echo or cath",
+"Unbundling or NCCI edit triggers",
+"Review NCCI edits; apply appropriate modifiers when override is justified"
+],
+[
+"Incorrect radiopharmaceutical code",
+"Wrong HCPCS or missing dose information",
+"Map HCPCS codes per payer formulary; include NDC when required by Medicaid"
+]
+]
+},
+{
+"t": "h2",
+"id": "icd-10-codes-commonly-paired-with-78452",
+"text": "ICD-10 codes commonly paired with 78452"
+},
+{
+"t": "p",
+"text": "Accurate ICD-10 selection supports medical necessity and avoids payer scrutiny:"
+},
+{
+"t": "list",
+"items": [
+"**I25.10** — Atherosclerotic heart disease of native coronary artery without angina pectoris",
+"**I25.110** — Atherosclerotic heart disease with unstable angina pectoris",
+"**R07.9** — Chest pain, unspecified",
+"**Z87.39** — Personal history of other endocrine, nutritional and metabolic diseases (post-PCI follow-up)",
+"**I42.0** — Dilated cardiomyopathy",
+"**Z13.6** — Encounter for screening for cardiovascular disorders (limited payer acceptance)",
+"**I50.9** — Heart failure, unspecified"
+]
+},
+{
+"t": "p",
+"text": "Always code to the **highest level of specificity** available. Unspecified codes are flagged more frequently during audits."
+},
+{
+"t": "h2",
+"id": "reimbursement-rates-what-to-expect",
+"text": "Reimbursement rates: what to expect"
+},
+{
+"t": "p",
+"text": "Reimbursement varies by payer, setting, and geography. As a general benchmark for Medicare:"
+},
+{
+"t": "table",
+"head": [
+"Component",
+"Approximate Medicare Rate (non-facility)"
+],
+"rows": [
+[
+"78452 Professional (-26)",
+"~$100–$130"
+],
+[
+"78452 Technical (-TC)",
+"~$300–$400"
+],
+[
+"78452 Global (office-based)",
+"~$420–$540"
+]
+]
+},
+{
+"t": "callout",
+"tone": "tip",
+"title": "Rates are approximate and subject to annual Medicare Physician Fee Schedule updates and geographic adjustments",
+"text": "Always verify current rates using the CMS Physician Fee Schedule Look-Up tool."
+},
+{
+"t": "p",
+"text": "Commercial payers often reimburse at multiples of Medicare rates. Cardiology practices with strong payer contracts can see global reimbursements above $700 per study."
+},
+{
+"t": "h2",
+"id": "prior-authorization-a-critical-bottleneck",
+"text": "Prior authorization: A critical bottleneck"
+},
+{
+"t": "p",
+"text": "Most major commercial payers require **prior authorization** for CPT 78452. Common payers with auth requirements include:"
+},
+{
+"t": "list",
+"items": [
+"UnitedHealthcare",
+"Aetna",
+"Cigna",
+"Anthem / BCBS plans",
+"Humana"
+]
+},
+{
+"t": "p",
+"text": "Prior auth failure is preventable. Best practices:"
+},
+{
+"t": "list",
+"items": [
+"Initiate authorization 3–5 business days before the scheduled procedure",
+"Include the ordering physician’s clinical notes with the auth request",
+"Confirm the auth covers both the professional and technical components",
+"Document the auth number in the patient’s chart and on the claim"
+]
+},
+{
+"t": "p",
+"text": "When authorization is denied, your denial management team should review the clinical rationale and initiate a peer-to-peer review with the payer’s medical director before filing a formal appeal."
+},
+{
+"t": "h2",
+"id": "compliance-considerations",
+"text": "Compliance considerations"
+},
+{
+"t": "h3",
+"text": "OIG and payer scrutiny"
+},
+{
+"t": "p",
+"text": "Nuclear cardiology consistently appears on the OIG Work Plan for audit focus due to:"
+},
+{
+"t": "list",
+"items": [
+"High reimbursement values per claim",
+"Potential for overutilization",
+"Documentation deficiencies in interpretation reports"
+]
+},
+{
+"t": "p",
+"text": "Interpretation reports must be physician-signed, dated, and include a clinical impression not just raw measurements."
+},
+{
+"t": "h3",
+"text": "ALARA and radiation safety"
+},
+{
+"t": "p",
+"text": "From a coding and compliance standpoint, ensure the clinical documentation references that radiation doses were administered according to ALARA (As Low As Reasonably Achievable) principles this is increasingly reviewed by payers as part of appropriate use criteria."
+},
+{
+"t": "h3",
+"text": "Appropriate use criteria (AUC)"
+},
+{
+"t": "p",
+"text": "Under Medicare’s AUC program, ordering physicians may be required to consult a Clinical Decision Support Mechanism (CDSM) before ordering advanced imaging. While enforcement has been delayed, practices should build AUC consultation documentation into their workflow now to future-proof compliance."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps-with-cpt-78452-billing",
+"text": "How AffinityCore Billers helps with CPT 78452 billing"
+},
+{
+"t": "p",
+"text": "At AffinityCore Billers, our cardiology billing specialists are trained in the nuances of nuclear medicine procedure coding. Here’s how we support your practice:"
+},
+{
+"t": "p",
+"text": "[Medical Coding Services](/services/medical-coding/) — Our certified coders review documentation to ensure 78452, 78451, stress agent codes, and radiopharmaceutical HCPCS codes are assigned accurately based on what was clinically performed and documented."
+},
+{
+"t": "p",
+"text": "[Prior Authorization Management](https://affinitycore.co/prior-authorization-in-medical-billing/) — We manage the full prior auth lifecycle so your scheduling team can focus on patients, not paperwork."
+},
+{
+"t": "p",
+"text": "[Denial Management](/services/denial-management/) — When 78452 claims are denied, our team identifies the root cause, builds a targeted appeal, and tracks resubmission to closure."
+},
+{
+"t": "p",
+"text": "[Medical Billing Audits](/services/medical-billing-audits/) — Our retrospective audit service identifies missed charges, undercoding, and patterns of documentation deficiency before a payer audits you first."
+},
+{
+"t": "p",
+"text": "[AR Recovery Services](/services/ar-recovery/) — Aging claims for high-value procedures like nuclear stress tests represent significant recoverable revenue. Our AR team works the full aging bucket."
+},
+{
+"t": "p",
+"text": "[Revenue Cycle Management](/services/revenue-cycle-management/) — From eligibility verification to payment posting, our end-to-end RCM service is built for the complexity of cardiology billing."
+},
+{
+"t": "h2",
+"id": "conclusion",
+"text": "Conclusion"
+},
+{
+"t": "p",
+"text": "CPT 78452 is a high-stakes code for any cardiology or nuclear medicine practice. When billed correctly with solid documentation, the right modifiers, accurate radiopharmaceutical coding, and proactive prior auth it represents strong, predictable revenue. When billed carelessly, it becomes a source of denials, audits, and compliance risk."
+},
+{
+"t": "p",
+"text": "Whether you are looking to reduce your denial rate, recover aging AR, or simply hand off the billing complexity to a team that knows cardiology coding inside and out, AffinityCore Billers is ready to be your revenue partner."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 3,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is CPT code 78452 used for?",
+"CPT 78452 describes myocardial perfusion imaging (MPI) performed with SPECT, using multiple studies — typically rest and stress — to evaluate blood flow to the heart muscle. It also includes wall motion and ejection fraction assessment when performed, making it a comprehensive cardiac imaging code."
+],
+[
+"Does CPT 78452 include both rest and stress imaging?",
+"Yes. CPT 78452 specifically applies to multi-study MPI (rest and stress, or two different pharmacologic/exercise stress states). If only one study is performed, CPT 78451 is the correct code instead."
+],
+[
+"Is a modifier required when billing 78452 with a stress test?",
+"Often yes. When 78452 is billed alongside a separately reportable stress test (e.g., 93017 or 93018), modifier -26 or -TC may be needed depending on whether you’re billing the professional component, technical component, or global service."
+],
+[
+"What diagnosis codes commonly support medical necessity for 78452?",
+"Common supporting ICD-10 codes include chest pain (R07.9), angina (I20.x), abnormal EKG findings (R94.31), and known or suspected coronary artery disease (I25.x). Always confirm payer-specific LCD/NCD requirements before submission."
+],
+[
+"How much does Medicare reimburse for CPT 78452?",
+"Reimbursement varies by year, geographic locality, and place of service (facility vs. non-facility). Because Medicare Physician Fee Schedule rates update annually, practices should verify current rates via the CMS Physician Fee Schedule Look-Up Tool rather than relying on a fixed figure."
+],
+[
+"Is CPT 78452 a nuclear stress test?",
+"Yes. CPT 78452 is the imaging part of a nuclear stress test, meaning multiple-study SPECT myocardial perfusion imaging, usually at rest and under stress. The stress portion is billed separately with 93015–93018, and the radiopharmaceutical is billed with its own HCPCS code."
+],
+[
+"Does CPT 78452 require prior authorization?",
+"It often does. Most commercial and Medicare Advantage plans require prior authorization for nuclear cardiac imaging, often through a radiology benefit manager. Traditional Medicare usually doesn’t require it, but your documentation must still show medical necessity. Check each payer’s policy before scheduling."
+]
+]
+}
+]

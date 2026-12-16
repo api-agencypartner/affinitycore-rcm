@@ -1,0 +1,294 @@
+[
+{
+"t": "lead",
+"text": "Wound care CPT codes fall into three main groups: active wound care management (97597, 97598, 97602, 97605 to 97610), surgical debridement (11042 to 11047), and evaluation and management visits (99202 to 99215). Code selection depends on the depth of tissue removed, not the wound’s total depth, plus the exact surface area treated in cm². Skin substitute grafts use a separate series, 15271 to 15278, billed alongside a product-specific HCPCS Q-code. Getting these codes wrong is one of the most common reasons wound care claims get denied or underpaid, so knowing exactly when each code applies matters as much as the treatment itself."
+},
+{
+"t": "h2",
+"id": "why-wound-care-coding-trips-up-so-many-practices",
+"text": "Why wound care coding trips up so many practices"
+},
+{
+"t": "p",
+"text": "Wound care sits in an unusual spot in CPT coding because the same clinical action, removing damaged tissue from a wound, can be billed under several completely different codes depending on technique, depth, and surface area. A provider who documents “wound bed cleaned and debrided” without specifying whether the work was selective or non-selective, or how deep it went, leaves the coder guessing. That guess often becomes a denial, an audit flag, or a claim that pays far less than the service actually earned."
+},
+{
+"t": "figure",
+"img": "wound-care",
+"alt": "Wound care practice team at work"
+},
+{
+"t": "p",
+"text": "The AMA has also tightened the descriptor language for wound care codes in recent updates, covering the surgical debridement series, active wound care codes, skin substitute application codes, and hyperkeratosis removal codes. Documentation that used to pass now needs to be more specific about tissue type, technique, and depth. Practices that don’t update their charting habits alongside these changes end up with clean-looking notes that no longer support the code being billed."
+},
+{
+"t": "cta",
+"title": "Curious how much your current wound care coding is actually costing you ?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 1
+},
+{
+"t": "h2",
+"id": "active-wound-care-management-codes-97597-97598-97602",
+"text": "Active wound care management codes (97597, 97598, 97602)"
+},
+{
+"t": "p",
+"text": "This category covers non-surgical, non-anesthetized wound debridement and makes up the bulk of routine [wound care billing](/specialties/wound-care/)."
+},
+{
+"t": "p",
+"text": "**CPT 97597** covers selective debridement of an open wound (epidermis and/or dermis), first 20 cm² or less. Selective means the provider chooses which devitalized tissue to remove using sharp instruments, scissors, forceps, or a high-pressure waterjet, while preserving healthy tissue underneath. It includes wound assessment, topical applications, whirlpool when used, and patient instructions."
+},
+{
+"t": "p",
+"text": "**CPT 97598** is the add-on code for each additional 20 cm² beyond the first 20. It can never be billed alone; 97597 must appear on the same claim. The “or part thereof” rule means even 1 cm² over a threshold rounds up to a full unit, so a 70 cm² wound bills as 97597 plus three units of 97598 (50 cm² beyond the first 20, rounded up)."
+},
+{
+"t": "p",
+"text": "**CPT 97602** applies to non-selective debridement, where tissue is removed without distinguishing viable from non-viable areas. This includes wet-to-moist dressings, enzymatic debridement, and abrasion techniques. Many Medicare contractors don’t reimburse 97602 for professional billing, so check local coverage rules before relying on it."
+},
+{
+"t": "h2",
+"id": "surgical-debridement-codes-11042-to-11047",
+"text": "Surgical debridement codes (11042 to 11047)"
+},
+{
+"t": "p",
+"text": "Surgical debridement codes apply when the provider cuts into tissue layers below the surface using a surgical technique. Code selection follows a strict depth rule: bill based on the deepest tissue actually removed, never the wound’s overall depth."
+},
+{
+"t": "cols",
+"items": [
+[
+"CPT 11042",
+"Debridement to subcutaneous tissue, first 20 cm² or less (includes epidermis and dermis if also removed)"
+],
+[
+"CPT 11043",
+"Debridement to muscle and/or fascia, first 20 cm² or less"
+],
+[
+"CPT 11044",
+"Debridement to bone, first 20 cm² or less"
+]
+]
+},
+{
+"t": "p",
+"text": "Each primary code has a matching add-on code for additional surface area: **11045** pairs with 11042, **11046** pairs with 11043, and **11047** pairs with 11044, each covering each additional 20 cm² or part thereof. Add-on codes are never billed without their primary code."
+},
+{
+"t": "p",
+"text": "For multiple wounds at the same depth, add the surface areas together and bill once. For wounds at different depths, code the deepest wound first, then apply modifier 59 to the shallower wound."
+},
+{
+"t": "h2",
+"id": "11042-vs-97597-the-distinction-that-causes-the-most-denials",
+"text": "11042 vs 97597: the distinction that causes the most denials"
+},
+{
+"t": "p",
+"text": "The most frequent coding error in wound care is confusing surface-level selective debridement (97597) with surgical debridement into subcutaneous tissue (11042). If the documentation reads “wound bed debrided of slough and fibrin,” that supports 97597. If it reads “debrided through the dermis into subcutaneous fat,” that supports 11042. These codes describe different depths and different techniques, and NCCI edits will flag claims where both are billed for the same wound without a clear depth distinction in the chart."
+},
+{
+"t": "h2",
+"id": "negative-pressure-wound-therapy-npwt-codes",
+"text": "Negative pressure wound therapy (NPWT) codes"
+},
+{
+"t": "p",
+"text": "NPWT, commonly known as wound VAC therapy, uses controlled suction to remove fluid and support healing. Four codes apply, split by equipment type and wound size:"
+},
+{
+"t": "codes",
+"items": [
+{
+"code": "97605",
+"label": "Durable medical equipment (DME)",
+"note": "50 cm² or less"
+},
+{
+"code": "97606",
+"label": "Durable medical equipment (DME)",
+"note": "Over 50 cm²"
+},
+{
+"code": "97607",
+"label": "Disposable equipment",
+"note": "50 cm² or less"
+},
+{
+"code": "97608",
+"label": "Disposable equipment",
+"note": "Over 50 cm²"
+}
+]
+},
+{
+"t": "p",
+"text": "All four include topical applications, wound assessment, and patient education. Documentation should clearly state why NPWT is medically necessary and which prior conservative treatments failed, since payers scrutinize these claims closely before approving reimbursement."
+},
+{
+"t": "h3",
+"text": "Skin substitute application codes (15271 to 15278)"
+},
+{
+"t": "p",
+"text": "Skin substitutes, now referred to by CMS as cellular and/or tissue-based products, are billed using a two-part structure: a CPT code for the application procedure and an HCPCS Q-code for the specific product used. Code selection depends on anatomical location, not the product itself or the complexity of the procedure."
+},
+{
+"t": "cols",
+"items": [
+[
+"15271",
+"Application to trunk, arms, or legs, first 25 cm² or less"
+],
+[
+"15272",
+"Add-on for each additional 25 cm² (pairs with 15271)"
+],
+[
+"15275",
+"Application to face, scalp, eyelids, mouth, neck, ears, hands, feet, or genitalia, first 25 cm² or less"
+],
+[
+"15276",
+"Add-on for each additional 25 cm² (pairs with 15275)"
+]
+]
+},
+{
+"t": "p",
+"text": "Active surgical debridement (11042 to 11047) performed on the same wound on the same date as a skin substitute application is generally not separately billable under NCCI edits. Debridement of a different wound at a separate anatomical site on the same date can be billed separately with modifier 59 or XS, as long as the documentation clearly distinguishes the two wounds."
+},
+{
+"t": "cta",
+"title": "Stop losing revenue!",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 6,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "evaluation-and-management-e-m-codes-for-wound-care",
+"text": "Evaluation and management (E/M) codes for wound care"
+},
+{
+"t": "p",
+"text": "E/M codes apply when a provider evaluates a patient’s condition, separately from performing a procedure, or when the evaluation is significant enough to justify billing on top of a wound care procedure."
+},
+{
+"t": "p",
+"text": "**New patients** are billed using 99202 to 99205, based on time (15 to 74 minutes) or medical decision-making complexity, from straightforward to high."
+},
+{
+"t": "p",
+"text": "**Established patients** are billed using 99212, [99213](/blog/cpt-code-99213-billing-guide/), 99214 99215, following the same logic, with time ranges from 10 to 54 minutes."
+},
+{
+"t": "p",
+"text": "An E/M code can be billed on the same day as debridement, but only with modifier 25, and only when the evaluation is significant and separately identifiable from the decision to perform the procedure. This applies when a provider evaluates a new wound in addition to treating an existing one, or manages a comorbidity like diabetes or a vascular issue that materially affects wound healing. It does not apply when the evaluation is simply the exam that leads directly into the procedure. Payers scrutinize modifier 25 claims closely, so the E/M portion of the note needs to stand on its own as a distinct clinical narrative."
+},
+{
+"t": "h2",
+"id": "documentation-that-keeps-wound-care-claims-clean",
+"text": "Documentation that keeps wound care claims clean"
+},
+{
+"t": "p",
+"text": "Across every code category, the same documentation elements consistently determine whether a claim survives review:"
+},
+{
+"t": "checklist",
+"title": "Documentation That Keeps Wound Care Claims Clean",
+"items": [
+"Exact wound measurements in cm² (length x width, and depth for debridement)",
+"The specific tissue type removed (slough, fibrin, necrotic tissue, muscle, bone)",
+"The technique used (sharp selective debridement, waterjet, surgical excision)",
+"Medical necessity, including prior treatments tried and why they failed",
+"A separately documented E/M narrative whenever modifier 25 is used"
+]
+},
+{
+"t": "p",
+"text": "Generic phrases like “wound cleaned and dressed” rarely hold up under a payer audit. Specific, measurable, technique-driven documentation is what keeps [medical coding services](/services/medical-coding/) accurate and claims moving through the payer system on the first submission instead of the third."
+},
+{
+"t": "h2",
+"id": "common-wound-care-billing-mistakes-to-avoid",
+"text": "Common wound care billing mistakes to avoid"
+},
+{
+"t": "list",
+"items": [
+"Billing 97598 or an add-on code without its required primary code",
+"Coding based on the wound’s total depth instead of the deepest tissue actually removed",
+"Billing 97610 (MIST therapy) alongside any debridement code on the same wound, which Medicare does not allow",
+"Using 15271 (trunk/arms/legs) for a foot or hand wound instead of the correct 15275 series",
+"Skipping the HCPCS Q-code for the specific skin substitute product, which triggers an automatic denial",
+"Attaching modifier 25 to an E/M visit that was just the exam leading into the procedure, not a distinct evaluation"
+]
+},
+{
+"t": "p",
+"text": "A pattern of even a few of these errors adds up quickly. Chronic wound practices that regularly work through advanced therapies, multiple debridement sessions, and NPWT often lose tens of thousands of dollars a year to undercoding and denials that a closer [medical billing audit](/services/medical-billing-audits/) would catch early."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps",
+"text": "How AffinityCore Billers helps"
+},
+{
+"t": "p",
+"text": "Wound care coding changes constantly, between annual CPT descriptor updates, payer-specific local coverage determinations, and the sheer number of depth-based and size-based rules packed into a handful of code families. AffinityCore Billers‘s certified coders specialize in wound care billing services, pairing every debridement, NPWT, and skin substitute claim with the documentation payers expect to see before it goes out the door. When a claim is denied anyway, AffinityCore Billers’ [denial management services](/services/denial-management/) team identifies the root cause and gets a corrected claim resubmitted quickly, rather than letting it sit unresolved. For practices treating diabetic foot ulcers and other lower-extremity wounds, this coordinates naturally with AffinityCore Billers’ [podiatry billing](/specialties/podiatry/) support as well."
+},
+{
+"t": "h2",
+"id": "final-thoughts",
+"text": "Final thoughts"
+},
+{
+"t": "p",
+"text": "Wound care CPT coding comes down to three consistent questions: how deep did the debridement actually go, how large was the treated area in cm², and does the documentation clearly support the code being billed. Getting those three answers right on every claim, every time, is what separates a wound care practice with a clean claim rate above 95 percent from one that’s constantly chasing denials. If your current process isn’t hitting that mark, it’s worth a closer look before the next batch of claims goes out."
+},
+{
+"t": "cta",
+"title": "Find what your claims are leaving behind",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 2
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What CPT code do I use for wound debridement?",
+"It depends on depth and technique. Surface-level selective debridement uses 97597 (plus 97598 for additional area), non-selective debridement uses 97602, and surgical debridement into subcutaneous tissue, muscle/fascia, or bone uses 11042, 11043, or 11044, based on the deepest tissue actually removed."
+],
+[
+"What is the difference between CPT 97597 and CPT 11042?",
+"CPT 97597 covers selective debridement of devitalized tissue at the surface, epidermis and dermis only. CPT 11042 covers surgical debridement that cuts into subcutaneous tissue. The two codes are not interchangeable, and the documentation must clearly state the deepest tissue layer removed to support either one."
+],
+[
+"What CPT code is used for skin substitute application?",
+"CPT 15271 covers skin substitute application to the trunk, arms, or legs for the first 25 cm², with 15272 as the add-on for additional area. CPT 15275 covers the same procedure on the face, scalp, hands, feet, or genitalia, with 15276 as its add-on. Both are billed alongside a product-specific HCPCS Q-code."
+],
+[
+"Can I bill an E/M code on the same day as debridement?",
+"Yes, but only with modifier 25, and only when the evaluation is significant and separately identifiable from the procedure itself. This applies when evaluating a new wound alongside an existing one or managing a comorbidity affecting healing. It does not apply to the routine exam that leads directly into the debridement decision."
+],
+[
+"What CPT codes cover negative pressure wound therapy (wound VAC)?",
+"NPWT uses four codes based on equipment type and wound size: 97605 (durable equipment, 50 cm² or less), 97606 (durable equipment, over 50 cm²), 97607 (disposable equipment, 50 cm² or less), and 97608 (disposable equipment, over 50 cm²)."
+]
+]
+}
+]

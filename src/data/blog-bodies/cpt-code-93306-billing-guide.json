@@ -1,0 +1,299 @@
+[
+{
+"t": "lead",
+"text": "CPT code 93306 is defined by the American Medical Association as “echocardiography, transthoracic, real-time with image documentation (2D), includes M-mode recording, when performed, complete, with spectral Doppler echocardiography, and with color flow Doppler echocardiography.” In plain terms, it reports a complete, non-contrast transthoracic echocardiogram (TTE) that combines 2D imaging, M-mode when performed, spectral Doppler, and color flow Doppler in a single global study. It is one of the highest-volume cardiac imaging codes billed in the United States, and also one of the most frequently audited, which makes accurate documentation essential every time it is submitted."
+},
+{
+"t": "h2",
+"id": "what-cpt-code-93306-covers",
+"text": "What CPT code 93306 covers"
+},
+{
+"t": "p",
+"text": "CPT 93306 reports a comprehensive, non-invasive ultrasound assessment of the heart performed through the chest wall. The complete study includes:"
+},
+{
+"t": "figure",
+"img": "cardiology",
+"alt": "Cardiology practice team at work"
+},
+{
+"t": "cols",
+"items": [
+[
+"Two-dimensional (2D) real-time imaging",
+"Of the heart’s chambers, walls, valves, and the adjacent aorta"
+],
+[
+"M-mode recording",
+"When performed, for detailed measurement of specific cardiac structures"
+],
+[
+"Spectral Doppler echocardiography",
+"Which evaluates the speed and direction of blood flow"
+],
+[
+"Color flow Doppler echocardiography",
+"Which visualizes blood flow patterns and identifies turbulence, regurgitation, or shunting"
+]
+]
+},
+{
+"t": "p",
+"text": "The code represents a global service, meaning it includes both the technical component (the equipment, sonographer, and acquisition of images) and the professional component (the physician’s interpretation and signed report). A study that is missing either Doppler component does not meet the definition of 93306 and should be billed under a different, more limited echocardiography code instead."
+},
+{
+"t": "cta",
+"title": "Need help identifying coding denials?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 4
+},
+{
+"t": "h3",
+"text": "When CPT 93306 applies clinically"
+},
+{
+"t": "p",
+"text": "A complete TTE under 93306 is appropriate whenever a physician needs a full structural and functional cardiac evaluation, not just a follow-up on one specific finding. Common indications include:"
+},
+{
+"t": "list",
+"items": [
+"New or worsening heart murmur",
+"Unexplained shortness of breath (dyspnea)",
+"Chest pain with suspected cardiac origin",
+"Suspected heart failure or reduced ejection fraction",
+"Known valvular disease requiring reassessment of progression",
+"Pre-operative cardiac risk evaluation in high-risk surgical patients",
+"Monitoring for cardiotoxicity from chemotherapy or other medications",
+"Suspected cardiomyopathy",
+"Pericardial disease evaluation",
+"Syncope workup",
+"Suspected congenital heart defects, including atrial septal defects or patent ductus arteriosus, in pediatric patients"
+]
+},
+{
+"t": "p",
+"text": "A typical scenario: a 62-year-old patient with no prior cardiac history presents for a routine visit and the physician detects a new heart murmur. There is no earlier echo on file, so the cardiologist orders a complete study to evaluate valve structure, chamber size, wall motion, and blood flow. That clinical picture supports 93306."
+},
+{
+"t": "p",
+"text": "Getting the CPT code right is only half the claim. The diagnosis code attached to it has to support medical necessity just as clearly, and the two work together in ways that trip up a lot of coders; AffinityCore Billers’ breakdown of [CPT vs. ICD-10 codes](/blog/cpt-vs-icd-10-differences-medical-billing/) covers how procedure and diagnosis coding fit together on a single claim."
+},
+{
+"t": "h3",
+"text": "Documentation that supports the code"
+},
+{
+"t": "p",
+"text": "Because 93306 bundles several imaging components into one code, payers expect the report to reflect all of them. A defensible claim needs:"
+},
+{
+"t": "checklist",
+"title": "Documentation That Supports the Code",
+"items": [
+"A clearly stated medical necessity that connects specific symptoms or clinical findings to the reason for the study, not a generic phrase like “evaluate cardiac function”",
+"Confirmation that both spectral Doppler and color flow Doppler were performed and interpreted",
+"M-mode findings, when performed",
+"Measurements and findings for each cardiac chamber, valve, and the adjacent aorta",
+"A signed, dated interpretation and written report from the billing physician"
+]
+},
+{
+"t": "p",
+"text": "The Comprehensive Error Rate Testing (CERT) program has repeatedly flagged 93306 among the top service types for improper payments, and Medicare Administrative Contractors run regular Targeted Probe and Educate reviews on this exact code. Local Coverage Determination L37379, issued by Palmetto GBA, is the primary coverage policy most Medicare Administrative Contractors reference for TTE medical necessity, so it is worth reviewing directly if your practice bills a high volume of 93306 claims."
+},
+{
+"t": "h3",
+"text": "Modifiers commonly used with 93306"
+},
+{
+"t": "cols",
+"items": [
+[
+"Modifier 26 (Professional Component)",
+"Used when the physician bills only for interpreting the images and generating the report, without owning the equipment or employing the sonographer, such as a cardiologist reading studies performed at a hospital."
+],
+[
+"Modifier TC (Technical Component)",
+"Used when billing only for the equipment, supplies, and technician time, without the physician interpretation."
+],
+[
+"Modifier 59 (Distinct Procedural Service)",
+"Applied when 93306 is billed alongside another separately identifiable procedure on the same date that would otherwise be bundled under NCCI edits."
+],
+[
+"Modifiers 76 and 77",
+"Used when a repeat echocardiogram is performed on the same day by the same physician (76) or a different physician (77), and the repeat is clinically justified and documented."
+]
+]
+},
+{
+"t": "p",
+"text": "Modifiers should only be appended when the clinical scenario genuinely supports them. Reviewers look closely at repeat testing within short time frames, and unsupported modifier use is a common audit trigger."
+},
+{
+"t": "cta",
+"title": "Not sure your current echo claims are fully documented for 93306?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 0,
+"tone": "light"
+},
+{
+"t": "h3",
+"text": "Frequency and medical necessity rules"
+},
+{
+"t": "p",
+"text": "There is no single, universal limit on how often 93306 can be billed, but payers monitor frequency closely. Guidance under CMS and most Medicare LCDs indicates that once a patient’s cardiac condition has reached a stable state, repeat echocardiograms are not considered medically necessary unless there is a documented change in clinical status, new symptoms, or suspected disease progression. Many payers apply an informal benchmark of roughly one complete echo every 12 months for stable chronic conditions, with more frequent testing allowed only when the record supports it. Billing the same complete study repeatedly without a documented clinical trigger is one of the fastest ways to draw payer review."
+},
+{
+"t": "h3",
+"text": "93306 reimbursement"
+},
+{
+"t": "p",
+"text": "Medicare reimbursement for CPT 93306 generally falls in the range of roughly $180 to $250, depending on the Medicare Administrative Contractor locality and whether the service is billed globally, professionally, or technically. Commercial payer rates vary by contract. Because 93306 includes multiple imaging modalities in one global code, it typically reimburses at a meaningfully higher rate than limited or follow-up echo codes. Prior authorization is generally not required under Original Medicare Part A or B, though some Medicare Advantage plans may require it, so it is worth verifying eligibility and authorization requirements before scheduling the study."
+},
+{
+"t": "h2",
+"id": "how-93306-differs-from-related-echo-codes",
+"text": "How 93306 differs from related echo codes"
+},
+{
+"t": "p",
+"text": "Choosing the wrong code in this family is one of the [most common billing errors in cardiology](/specialties/cardiology/), so it helps to see 93306 next to its closest neighbors."
+},
+{
+"t": "codes",
+"items": [
+{
+"code": "93306",
+"label": "Complete TTE with 2D, M-mode when performed, spectral Doppler, and color flow Doppler",
+"note": "Full study, both Doppler types required"
+},
+{
+"code": "93307",
+"label": "Complete TTE with 2D and M-mode, without Doppler",
+"note": "No spectral or color flow Doppler included"
+},
+{
+"code": "93308",
+"label": "Follow-up or limited TTE",
+"note": "Focused reassessment, not a full evaluation"
+},
+{
+"code": "93304",
+"label": "Complete Doppler echocardiographic evaluation as a follow-up or limited study",
+"note": "Typically performed after an earlier complete 2D or M-mode echo"
+},
+{
+"code": "93350",
+"label": "TTE performed with stress testing (exercise or pharmacologic)",
+"note": "Includes baseline echo, stress portion, and post-stress echo; should not be billed with 93306 on the same date for the same patient"
+}
+]
+},
+{
+"t": "p",
+"text": "Billing 93306 when the documentation only supports a limited study is a form of upcoding that payers actively watch for, while billing a limited code when a full Doppler evaluation was actually performed leaves reimbursement on the table. Cardiac imaging codes tend to draw this kind of scrutiny as a group; AffinityCore Billers’ guide to [CPT code 78452 billing](/blog/cpt-code-78452-billing-guide/) walks through the same kind of documentation discipline for myocardial perfusion imaging claims."
+},
+{
+"t": "h2",
+"id": "common-billing-mistakes-that-trigger-denials",
+"text": "Common billing mistakes that trigger denials"
+},
+{
+"t": "list",
+"items": [
+"**Missing Doppler documentation.** Both spectral and color flow Doppler must be documented; if either is absent, 93306 is the wrong code.",
+"**Vague medical necessity language.** Generic justifications like “rule out cardiac disease” without a specific symptom or finding are the leading cause of medical necessity denials for this code.",
+"**Incorrect modifier use.** Appending 26, TC, 59, 76, or 77 without documentation to support the modifier invites downcoding or denial.",
+"**Upcoding limited studies.** Billing 93306 when the study did not include a complete evaluation.",
+"**Same-day conflicts with 93350.** Billing a complete TTE and a stress echo together on the same date for the same patient without meeting the specific NCCI and payer requirements for doing so.",
+"**Frequency without justification.** Repeating a complete study in a short window without a documented change in clinical status."
+]
+},
+{
+"t": "p",
+"text": "Cardiology practices that keep a tight, repeatable process around CPT and coding accuracy tend to avoid the bulk of these issues before a claim ever goes out the door; this is one of the areas where dedicated [medical coding services](/services/medical-coding/) make a measurable difference in first-pass acceptance rates."
+},
+{
+"t": "h2",
+"id": "why-93306-denials-are-so-costly-for-cardiology-practices",
+"text": "Why 93306 denials are so costly for cardiology practices"
+},
+{
+"t": "p",
+"text": "Echocardiography is one of the highest-volume, highest-dollar services many cardiology practices perform, and 93306 typically accounts for a large share of that volume. Because the code sits near the top of CMS’s list of services reviewed for improper payments, a practice that is inconsistent with documentation, modifier use, or frequency justification can see a steady stream of denials, downcodes, and even formal Targeted Probe and Educate reviews. A denial rework cycle on a single code adds up quickly across dozens of claims a week, which is why many practices route echo claims through a structured [cardiology billing](/specialties/cardiology/) process rather than treating it like any other CPT code in the queue."
+},
+{
+"t": "p",
+"text": "Getting ahead of this with clean documentation the first time is almost always cheaper than fighting denials after the fact. AffinityCore Billers’ roundup of [claim denial management companies](/blog/best-claim-denial-management-companies-us/) breaks down what a dedicated denial workflow actually looks like if your practice is still handling appeals reactively."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps",
+"text": "How AffinityCore Billers helps"
+},
+{
+"t": "p",
+"text": "AffinityCore Billers supports cardiology practices with certified coders who understand the specific documentation, modifier, and medical necessity requirements behind high-volume codes like 93306, not just the general CPT rulebook. The team verifies that every echo claim reflects complete Doppler and color flow documentation before submission, applies modifiers only when the record genuinely supports them, and tracks frequency patterns that could otherwise trigger a payer review."
+},
+{
+"t": "p",
+"text": "When a claim is denied anyway, AffinityCore Billers’ [AR recovery services](/services/ar-recovery/) work the appeal quickly instead of letting it age in a queue, and every new engagement starts with a free billing audit so a practice can see exactly where its current echo billing process is leaking revenue."
+},
+{
+"t": "h2",
+"id": "final-thoughts",
+"text": "Final thoughts"
+},
+{
+"t": "p",
+"text": "CPT 93306 is a high-value, high-scrutiny code, and the margin between a clean claim and a denied one usually comes down to documentation detail: whether both Doppler components are recorded, whether the medical necessity language ties directly to the patient’s symptoms, and whether modifiers are used only when the clinical record supports them. Practices that build this level of discipline into their coding workflow tend to see fewer downcodes, fewer payer reviews, and faster reimbursement on one of cardiology’s most frequently billed studies."
+},
+{
+"t": "cta",
+"title": "Talk to a billing specialist",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 5
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is CPT code 93306 used for?",
+"CPT code 93306 reports a complete transthoracic echocardiogram that includes 2D imaging, M-mode recording when performed, spectral Doppler, and color flow Doppler. It is used whenever a physician needs a full structural and functional evaluation of the heart, not a limited or follow-up study."
+],
+[
+"What is the difference between CPT 93306 and 93307?",
+"CPT 93307 reports a complete TTE with 2D imaging and M-mode but without Doppler studies, while 93306 requires both spectral Doppler and color flow Doppler to be documented. A study missing either Doppler component should not be billed as 93306."
+],
+[
+"How much does Medicare reimburse for CPT 93306?",
+"Medicare reimbursement for CPT 93306 generally falls between roughly $180 and $250, depending on the Medicare Administrative Contractor locality and whether the claim is billed globally, with modifier 26, or with modifier TC."
+],
+[
+"How often can CPT 93306 be billed for the same patient?",
+"There is no fixed universal limit, but most payers consider a repeat complete echocardiogram medically necessary only when the patient’s clinical status has changed, new symptoms have appeared, or disease progression is suspected. Repeating the study on a stable patient without a documented change is a common audit and denial trigger."
+],
+[
+"Why do CPT 93306 claims get denied so often?",
+"The most common causes are missing Doppler documentation, vague medical necessity language that does not tie to a specific symptom or finding, unsupported modifier use, and billing a complete study when the documentation only supports a limited one. CPT 93306 is also regularly flagged in CMS’s Comprehensive Error Rate Testing program, which means payers apply extra scrutiny to how it is documented."
+],
+[
+"What is the CPT code for an echocardiogram?",
+"A complete transthoracic echo with spectral and color-flow Doppler is 93306. Use 93307 for a complete echo without Doppler and 93308 for a limited study."
+]
+]
+}
+]

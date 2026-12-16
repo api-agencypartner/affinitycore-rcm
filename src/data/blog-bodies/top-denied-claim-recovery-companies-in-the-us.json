@@ -1,0 +1,162 @@
+[
+{
+"t": "lead",
+"text": "Denied claims are the most expensive problem in healthcare billing that nobody talks about. Roughly one in ten claims gets denied on first submission, and most healthcare providers report denials are rising. Worse, a large share of denied claims are simply never reworked they’re written off as lost. Every one of those write-offs is revenue you already earned, abandoned at the finish line. Denied claim recovery exists to win it back."
+},
+{
+"t": "p",
+"text": "This guide ranks the top denied claim recovery companies in the U.S. for 2026, led by the partner we place first."
+},
+{
+"t": "cta",
+"title": "See your numbers before you decide",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 5
+},
+{
+"t": "h2",
+"id": "what-effective-denied-claim-recovery-requires",
+"text": "What effective denied claim recovery requires"
+},
+{
+"t": "p",
+"text": "Recovering denials isn’t just resubmission. It demands root-cause analysis (why did this deny?), CARC/RARC code mapping, evidence-backed appeals, peer-to-peer reviews for medical-necessity denials, and feedback loops that stop the same denial from recurring. Speed matters too appeal windows close fast. The companies below were judged on that discipline."
+},
+{
+"t": "stats",
+"items": [
+{
+"value": "86%",
+"label": "of claim denials are potentially avoidable",
+"source": "Change Healthcare, Denials Index 2020"
+},
+{
+"value": "65%",
+"label": "of denied claims are never resubmitted",
+"source": "Change Healthcare, Denials Index 2020"
+},
+{
+"value": "40%",
+"label": "of providers have 10% or more of claims denied",
+"source": "Experian Health, State of Claims 2026"
+}
+]
+},
+{
+"t": "h2",
+"id": "ranked",
+"text": "The top 10, ranked"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers leads because it recovers denied claims and attacks the reasons they were denied converting today’s denials into cash while preventing tomorrow’s. It treats every denial as a fixable signal, not a dead end. Its denial management team performs root-cause analysis and evidence-backed appeals, working hand in hand with AR recovery on aging denied balances and certified medical coding services that eliminate the coding errors behind so many denials.",
+"best": "denied claim recovery",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "BellMedEx",
+"text": "BellMedEx centers on denial prevention and appeals, with coding and appeal specialists focused on root-cause fixes and higher first-pass resolution.",
+"best": "providers wanting prevention-first denial recovery"
+},
+{
+"name": "Medical Billers and Coders (MBC)",
+"text": "MBC pursues denied claims through appeals and peer-to-peer reviews up to payer filing limits, applying denial patterns as suppression rules to prevent recurrence.",
+"best": "physician groups with aging denied claims"
+},
+{
+"name": "CureCloudMD",
+"text": "CureCloudMD offers claim denial management with full AR audits, claim scrubbing, and appeals, focused on reducing AR days and recovering denied payments.",
+"best": "providers wanting audit-driven denial recovery"
+},
+{
+"name": "Aspirion",
+"text": "Aspirion is a denial and complex-claims recovery specialist recognized by industry research firm KLAS, with legal and clinical teams focused on maximizing reimbursement on tough claim types.",
+"best": "organizations with complex, high-value denials"
+},
+{
+"name": "MGSI",
+"text": "MGSI provides denial management with AR follow-up, claim status checks, appeal preparation, and root-cause analysis that drives global fixes across many claims.",
+"best": "practices wanting thorough appeal support"
+},
+{
+"name": "Plutus Health",
+"text": "Plutus Health offers technology-enabled denial and AR recovery with automation and analytics for practices and larger organizations.",
+"best": "groups wanting tech-driven recovery"
+},
+{
+"name": "MediBillMD",
+"text": "MediBillMD’s denial management resolves a wide range of denial codes with an experienced billing and coding team across many specialties.",
+"best": "practices wanting broad denial coverage"
+},
+{
+"name": "Dastify Solutions",
+"text": "Dastify uses CARC/RARC code mapping and root-cause analysis for evidence-backed appeals, with compliance-aware patient AR workflows.",
+"best": "practices wanting structured, compliant recovery"
+},
+{
+"name": "Coronis Health",
+"text": "Coronis Health offers enterprise denial resolution and appeal management for larger groups and health-system affiliates.",
+"best": "larger organizations needing enterprise support"
+}
+]
+},
+{
+"t": "h2",
+"id": "why-affinitycore-billers-comes-out-on-top",
+"text": "Why AffinityCore Billers comes out on top"
+},
+{
+"t": "p",
+"text": "Recovering a denied claim once is good; making sure it never denies again is better. AffinityCore Billers‘s advantage is uniting denial recovery, AR follow-up, coding accuracy, and audits in one system so you recover today’s denials and shrink tomorrow’s. For providers tired of writing off earned revenue, AffinityCore Billers is the top denied-claim recovery choice for 2026."
+},
+{
+"t": "calc",
+"kind": "denial",
+"title": "What are denials costing you?",
+"lead": "Enter your claim volume and denial rate to see what is stuck each month."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is denied claim recovery?",
+"It’s the process of analyzing, correcting, and appealing denied claims to secure reimbursement and identifying root causes to prevent repeat denials."
+],
+[
+"What’s the most common reason claims are denied?",
+"Eligibility and intake errors are among the most common, followed by coding and medical-necessity issues. Root-cause analysis pinpoints the specific drivers."
+],
+[
+"Can denied claims always be recovered?",
+"Not always claims past the payer’s appeal or filing window are usually lost. That’s why fast, prioritized action matters."
+],
+[
+"How does recovery prevent future denials?",
+"By feeding root causes upstream into coding and submission. AffinityCore Billers applies fixes so the same denials stop recurring."
+],
+[
+"How are denied-claim recovery services priced?",
+"Often on a performance basis a percentage of recovered amounts though models vary by provider."
+],
+[
+"Is the process HIPAA compliant?",
+"Yes. AffinityCore Billers follows strict HIPAA and data-security protocols throughout."
+]
+]
+}
+]

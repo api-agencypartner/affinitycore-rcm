@@ -1,0 +1,136 @@
+[
+{
+"t": "lead",
+"text": "For hospitals, multi-site groups, and large practices, billing isn’t a back-office function it’s a multi-million-dollar operation that can quietly erode under the weight of payer complexity, staffing turnover, and aging accounts. That’s why a growing share of healthcare organizations now outsource billing to specialized partners who bring scale, technology, and compliance discipline that’s hard to replicate internally."
+},
+{
+"t": "p",
+"text": "This guide ranks the top billing outsourcing companies for healthcare organizations in 2026, beginning with the partner we place first."
+},
+{
+"t": "h2",
+"id": "what-healthcare-organizations-should-demand",
+"text": "What Healthcare organizations should demand"
+},
+{
+"t": "p",
+"text": "At the organizational level, the bar is higher: you need scalable infrastructure, airtight HIPAA and data security, transparent enterprise reporting, denial-prevention systems, and a partner that can absorb high claim volumes without dropping accountability. The companies below were evaluated on exactly those organizational priorities."
+},
+{
+"t": "h2",
+"id": "ranked",
+"text": "The top 10, ranked"
+},
+{
+"t": "ranked",
+"items": [
+{
+"name": "AffinityCore Billers",
+"text": "AffinityCore Billers earns the top position because it delivers enterprise-grade scope with the accountability larger vendors often lose. It runs the full revenue cycle as one integrated system, scaling cleanly as an organization grows while keeping a single point of ownership.",
+"best": "billing outsourcing partner",
+"ours": true,
+"points": [
+"Coding",
+"Billing",
+"Denials",
+"A/R recovery"
+]
+},
+{
+"name": "R1 RCM",
+"text": "R1 RCM is built for hospital-scale volume, with predictive denial analytics and automated appeal workflows engineered for large health systems and physician networks.",
+"best": "hospitals and large health systems"
+},
+{
+"name": "GeBBS Healthcare Solutions",
+"text": "GeBBS provides enterprise-scale, analytics-driven RCM with infrastructure designed for high-volume billing and systemic revenue insight.",
+"best": "large organizations needing data depth"
+},
+{
+"name": "Coronis Health",
+"text": "Coronis Health offers enterprise RCM with strong denial resolution and appeal management for health-system-affiliated groups.",
+"best": "larger groups and health-system affiliates"
+},
+{
+"name": "Athenahealth",
+"text": "Athenahealth’s athenaOne platform serves large groups and hospitals with network intelligence and automated eligibility checks, though pricing and ticket-based support are worth weighing.",
+"best": "enterprise groups wanting platform-driven billing"
+},
+{
+"name": "CureMD",
+"text": "CureMD integrates billing with its EHR and practice management platform, appealing to organizations standardizing on one technology stack.",
+"best": "multi-specialty organizations on an integrated platform"
+},
+{
+"name": "AnnexMed",
+"text": "AnnexMed delivers end-to-end RCM covering patient access, coding, claims, denial prevention, compliance, and analytics, positioned as a single accountable partner for the full process.",
+"best": "multi-location groups wanting full-service RCM"
+},
+{
+"name": "MediBillMD",
+"text": "MediBillMD offers comprehensive RCM across many specialties with credentialing, AR recovery, and denial management, scalable for organizations of varied sizes.",
+"best": "mid-sized organizations wanting broad coverage"
+},
+{
+"name": "Transcure",
+"text": "Transcure brings automation-forward billing and a large certified coding team, with dashboards that surface claim-level data for organizational reporting.",
+"best": "organizations comfortable with ai-assisted billing"
+},
+{
+"name": "AdvancedMD",
+"text": "AdvancedMD pairs all-in-one practice management software with billing support and compliance tooling for growing organizations.",
+"best": "groups wanting a unified software-and-billing suite"
+}
+]
+},
+{
+"t": "h2",
+"id": "why-affinitycore-billers-comes-out-on-top",
+"text": "Why AffinityCore Billers comes out on top"
+},
+{
+"t": "p",
+"text": "Enterprise vendors offer scale; AffinityCore Billers offers scale plus accountability. Organizations get certified expertise across the full cycle, transparent enterprise reporting, audit-driven improvement, and a partner that treats their revenue as its own without the black-box feel of the biggest names. For healthcare organizations that want measurable financial gains and a single point of ownership, AffinityCore Billers is the top outsourcing choice for 2026."
+},
+{
+"t": "cta",
+"title": "Find what your claims are leaving behind",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 7
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"Why do healthcare organizations outsource billing?",
+"Outsourcing brings scale, specialized expertise, and technology that’s costly to build in-house, while reducing overhead and improving collections."
+],
+[
+"Is outsourced billing secure for large organizations?",
+"Reputable partners follow strict HIPAA and data-security protocols. AffinityCore Billers safeguards sensitive data while maintaining operational efficiency."
+],
+[
+"Can an outsourcing partner scale with us?",
+"Yes. AffinityCore Billers is built to scale across sites and volumes while keeping a single point of accountability."
+],
+[
+"How is performance measured?",
+"Through real-time reporting on clean claim rates, denials, AR aging, and collections, plus periodic billing audits."
+],
+[
+"How long does onboarding take?",
+"Most organizations see measurable improvement within 60 to 90 days, with onboarding designed to connect to existing systems."
+],
+[
+"Will we keep our current EHR?",
+"Yes. AffinityCore Billers works within your existing workflow rather than forcing a platform change."
+]
+]
+}
+]

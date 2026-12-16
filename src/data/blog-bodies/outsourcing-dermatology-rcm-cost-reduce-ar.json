@@ -1,0 +1,222 @@
+[
+{
+"t": "lead",
+"text": "Every dermatology practice reaches the same fork in the road eventually: keep billing in-house and absorb the administrative load, or outsource dermatology RCM to a partner who specializes in it. The decision usually gets triggered by the same warning signs aging AR that keeps climbing, denial rates that don’t improve no matter who’s staffing the billing desk, or a practice that’s simply grown past what an internal team can manage well."
+},
+{
+"t": "p",
+"text": "This guide walks through what outsourcing dermatology billing services actually costs, the real benefits beyond “less work,” and the specific AR-reduction tactics that separate a strong RCM partner from a mediocre one."
+},
+{
+"t": "h2",
+"id": "when-outsourcing-dermatology-rcm-actually-makes-sense",
+"text": "When outsourcing dermatology RCM actually makes sense"
+},
+{
+"t": "p",
+"text": "Outsourcing isn’t automatically the right move for every practice, but a few patterns tend to point toward it clearly:"
+},
+{
+"t": "figure",
+"img": "dermatology",
+"alt": "Dermatology practice team at work"
+},
+{
+"t": "list",
+"items": [
+"**Denial rates aren’t improving** despite staffing changes or new software",
+"**AR over 90 days is growing** as a percentage of total receivables",
+"**Billing staff turnover** keeps disrupting continuity and institutional knowledge",
+"**The practice is scaling** — adding providers or locations faster than internal billing capacity can keep up",
+"**Leadership has no real visibility** into where revenue is actually being lost"
+]
+},
+{
+"t": "p",
+"text": "If more than one or two of these sound familiar, that’s usually a sign the cost of not outsourcing is already higher than the cost of doing it."
+},
+{
+"t": "cta",
+"title": "Not sure which category your practice falls into?",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 3
+},
+{
+"t": "h2",
+"id": "what-does-outsourcing-dermatology-rcm-actually-cost",
+"text": "What does outsourcing dermatology RCM actually cost?"
+},
+{
+"t": "p",
+"text": "Dermatology RCM outsourcing costs generally follow one of two structures:"
+},
+{
+"t": "p",
+"text": "**Percentage of collections.** Most common model the vendor takes a percentage of what they actually collect on your behalf, which naturally aligns their incentives with yours. Rates vary based on practice volume, claim complexity, and scope of services included (billing only vs. full end-to-end RCM including credentialing and [AR recovery](/services/ar-recovery/))."
+},
+{
+"t": "p",
+"text": "**Flat or tiered monthly fee.** Less common for full-service RCM, more typical for practices that want predictable costs regardless of collection volume. This can work well for high-volume, low-complexity practices, but it removes some of the performance alignment you get with a percentage model."
+},
+{
+"t": "p",
+"text": "The number that actually matters isn’t the sticker price it’s net revenue impact. A vendor charging a slightly higher percentage but delivering a meaningfully lower denial rate and faster AR turnover will usually outperform a cheaper vendor with weaker specialty expertise. When evaluating cost, ask vendors directly what’s included: credentialing, [denial management](/services/denial-management/), patient billing support, and reporting are sometimes bundled and sometimes charged separately, and that difference changes the real cost comparison significantly."
+},
+{
+"t": "h2",
+"id": "the-real-benefits-of-outsourcing-dermatology-billing-service",
+"text": "The real benefits of outsourcing dermatology billing services"
+},
+{
+"t": "p",
+"text": "Beyond the obvious “less internal workload,” outsourcing dermatology RCM tends to produce a few concrete, measurable benefits when the partner is a good fit:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Fewer denials from specialty-specific errors",
+"Dermatology-specific coding knowledge modifier 25 usage, Mohs surgery billing, cosmetic vs. medically necessary determinations reduces the denial patterns that generalist billers or overstretched internal staff tend to miss."
+],
+[
+"Faster claim turnaround",
+"A dedicated RCM team working claims daily, rather than as one of many competing internal priorities, generally moves claims through the cycle faster."
+],
+[
+"Better visibility into revenue performance",
+"This is where a lot of outsourcing decisions actually pay off long-term not just in collections, but in finally being able to see why revenue is being lost, payer by payer, claim by claim. AffinityCore Billers’ dermatology RCM services are built around this kind of reporting depth, so outsourcing doesn’t mean losing visibility it usually means gaining it."
+],
+[
+"Scalability without hiring cycles",
+"Adding a provider or a location doesn’t require a new hiring and training cycle for billing staff."
+]
+]
+},
+{
+"t": "cta",
+"title": "Get paid for the work you already did",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 8,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "how-to-actually-reduce-dermatology-accounts-receivable",
+"text": "How to actually reduce dermatology accounts receivable"
+},
+{
+"t": "p",
+"text": "Reducing AR isn’t just about working claims faster it’s about fixing the points in the cycle where claims get stuck or denied in the first place. The practices that see the biggest AR improvements after outsourcing tend to see it happen through a few specific mechanisms:"
+},
+{
+"t": "h3",
+"text": "1. eligibility verification before the visit"
+},
+{
+"t": "p",
+"text": "A large share of denials trace back to eligibility issues that could have been caught before the appointment. Strong RCM partners verify this upfront, not after a claim bounces back."
+},
+{
+"t": "h3",
+"text": "2. coding accuracy at the point of documentation"
+},
+{
+"t": "p",
+"text": "Catching coding issues before submission rather than after a denial is significantly cheaper and faster than the appeal process. This is especially true in dermatology, where procedure-heavy visits create more coding decision points per encounter than most specialties."
+},
+{
+"t": "h3",
+"text": "3. proactive denial management, not just reactive appeals"
+},
+{
+"t": "p",
+"text": "A partner that tracks denial patterns by payer and adjusts submission practices accordingly will reduce future denials, not just resolve current ones. This is a meaningfully different approach than simply working a denial queue."
+},
+{
+"t": "h3",
+"text": "4. AR aging reviews on a fixed cadence"
+},
+{
+"t": "p",
+"text": "Claims that sit past 60–90 days become exponentially harder to collect. Regular, structured AR reviews rather than periodic cleanup efforts keep aging AR from accumulating in the first place."
+},
+{
+"t": "h3",
+"text": "5. clear reporting that surfaces problems early"
+},
+{
+"t": "p",
+"text": "This is the piece that often gets underweighted. If a practice can see denial trends and AR aging in near real time, problems get caught in weeks instead of surfacing in a quarterly review."
+},
+{
+"t": "cta",
+"title": "Ready to see where your AR is actually getting stuck?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 4
+},
+{
+"t": "h2",
+"id": "in-house-vs-outsourced-a-quick-gut-check",
+"text": "In-House vs. outsourced: A quick gut check"
+},
+{
+"t": "p",
+"text": "If your current in-house team has strong dermatology coding expertise, low denial rates, and AR that turns over reliably, outsourcing may not add much. But if billing has become a persistent source of friction staff turnover, denial rates that don’t move, AR that keeps aging — outsourcing to a dermatology-specific RCM partner is usually less about cost-cutting and more about finally getting consistent execution and visibility that internal teams, however capable, often don’t have the bandwidth to build. For a broader look at how outsourced billing partners stack up across specialties, see our full comparison of the [best billing outsourcing companies for medical practices](/blog/best-billing-outsourcing-companies-for-medical-practices/) the same fit-for-your-practice logic applies when narrowing down a dermatology-specific partner."
+},
+{
+"t": "h2",
+"id": "final-thoughts",
+"text": "Final thoughts"
+},
+{
+"t": "p",
+"text": "Outsourcing dermatology RCM isn’t a universal fix, but for practices dealing with rising AR, inconsistent denial management, or growth outpacing internal billing capacity, it tends to solve problems that internal staffing changes alone rarely fix. The cost conversation matters, but it should always be paired with the performance conversation what’s the realistic impact on denials, AR turnover, and visibility, not just the percentage on the invoice."
+},
+{
+"t": "calc",
+"kind": "ar",
+"title": "How much cash is sitting in A/R?",
+"lead": "Enter your monthly charges and days in A/R to see what is waiting to be collected."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"How much does it cost to outsource dermatology RCM?",
+"Most dermatology RCM outsourcing follows a percentage-of-collections model, with rates varying by practice volume and scope of services; some vendors offer flat monthly fees instead."
+],
+[
+"When should a dermatology practice consider outsourcing billing?",
+"Outsourcing typically makes sense when denial rates aren’t improving, AR over 90 days is growing, billing staff turnover is disrupting continuity, or the practice is scaling faster than internal billing capacity."
+],
+[
+"Does outsourcing dermatology RCM mean losing visibility into billing?",
+"Not with the right partner strong dermatology RCM vendors provide detailed, claim-level reporting that often gives practices more visibility than they had with internal billing alone."
+],
+[
+"What’s the biggest driver of high accounts receivable in dermatology practices?",
+"Denials from specialty-specific coding issues, like modifier 25 disputes and Mohs surgery billing errors, combined with slow AR follow-up, are common drivers of rising AR in dermatology."
+],
+[
+"Is percentage-of-collections or flat-fee pricing better for RCM outsourcing?",
+"Percentage-of-collections aligns the vendor’s incentives with your revenue outcomes, while flat-fee pricing offers cost predictability the better fit depends on practice volume and complexity."
+],
+[
+"How do I outsource billing for a new dermatology practice?",
+"Choose a dermatology-specific vendor, sign a BAA, and give it access to your PM/EHR. Credential your providers first, because claims can’t be paid until enrollment is complete. That takes about 60–120 days."
+],
+[
+"How do I outsource billing for a new dermatology practice?",
+"Choose a dermatology-specific vendor, sign a BAA, and give it access to your PM/EHR. Credential your providers first, because claims can’t be paid until enrollment is complete. That takes about 60–120 days."
+]
+]
+}
+]

@@ -1,0 +1,228 @@
+[
+{
+"t": "lead",
+"text": "Anesthesia groups lose more revenue to billing mistakes than almost any other specialty in medicine not because the providers aren’t skilled, but because anesthesia reimbursement runs on a formula that most general medical billing companies simply don’t understand. If you’ve ever watched a clean, well-documented case get reimbursed at a fraction of what it should have, or spent months chasing a denial that should never have happened, you already know why anesthesia RCM has to be treated as its own discipline not a line item inside a generalist’s service menu."
+},
+{
+"t": "p",
+"text": "This guide walks through what anesthesia revenue cycle management actually involves, why anesthesia billing solutions built specifically for this specialty outperform generic RCM vendors, and what to look for as you evaluate an anesthesia RCM partner for your group."
+},
+{
+"t": "h2",
+"id": "why-anesthesia-billing-isn-t-like-other-medical-billing",
+"text": "Why anesthesia billing isn’t like other medical billing"
+},
+{
+"t": "p",
+"text": "Most specialties bill against a fee schedule: a procedure code goes in; a set reimbursement comes out. Anesthesia doesn’t work that way. Every case is calculated using:"
+},
+{
+"t": "figure",
+"img": "anesthesia",
+"alt": "Anesthesia practice team at work"
+},
+{
+"t": "h3",
+"text": "(Base units + time units + modifying units) × conversion factor"
+},
+{
+"t": "p",
+"text": "That means a single missed time log, an incorrectly applied physical status modifier (P1–P6), or a CRNA medical-direction modifier (QK, QX, QY, QZ) entered under the wrong one of CMS’s seven supervision conditions doesn’t just delay a payment it can zero out the entire case. This is the core reason anesthesia specialty billing exists as its own category of service, and why practices that hand this work to a generalist billing company routinely leave five and six figures of revenue on the table every year."
+},
+{
+"t": "p",
+"text": "A true anesthesia billing company builds its entire workflow coding, scrubbing, denial management, reporting around this unit-based structure, rather than adapting a general surgery or E/M billing process and hoping it holds up."
+},
+{
+"t": "h2",
+"id": "what-to-expect-from-anesthesia-medical-billing-services",
+"text": "What to expect from anesthesia medical billing services"
+},
+{
+"t": "p",
+"text": "When you’re comparing **[anesthesia medical billing services](/specialties/anesthesia/)**, the service should cover the full lifecycle of a claim, not just submission:"
+},
+{
+"t": "list",
+"items": [
+"**Pre-op eligibility and benefits verification**, so authorization gaps don’t turn into write-offs",
+"**Anesthesia-specific coding**, with certified coders fluent in CPT codes 00100–01999, ASA base unit crosswalks, and qualifying circumstances codes (99100–99140)",
+"**CRNA and medical direction compliance**, applying QK/QX/QY/QZ/AA modifiers correctly under CMS’s seven-condition framework an area the OIG has flagged for increased audit scrutiny",
+"**Conversion factor and payer contract analytics**, since commercial anesthesia conversion factors can vary by 18–34% payer to payer, and most practices have no visibility into where they’re being underpaid",
+"**Denial management and A/R recovery**, with root-cause tracking rather than blind resubmission",
+"**CFO-grade reporting**, meaning real-time dashboards on Net Collection Ratio and Days in AR by case type not a monthly PDF"
+]
+},
+{
+"t": "p",
+"text": "If a billing quote or proposal doesn’t mention most of the items above, you’re likely looking at a generalist offering, not true anesthesia specialty billing services."
+},
+{
+"t": "h2",
+"id": "evaluating-anesthesia-billing-companies-the-questions-that-a",
+"text": "Evaluating anesthesia billing companies: the questions that actually matter"
+},
+{
+"t": "p",
+"text": "There are a lot of anesthesia billing companies competing for your business, and most sales conversations sound the same. Cut through it by asking:"
+},
+{
+"t": "steps",
+"items": [
+[
+"What is your anesthesia-specific denial rate",
+"Not your blended average across specialties?"
+],
+[
+"What is your Net Collection Ratio",
+"And how is it measured? Anything under 90% signals systemic leakage."
+],
+[
+"How do you handle conversion factor variance",
+"Across your top five payers?"
+],
+[
+"Do your coders hold anesthesia-specific credentials",
+"Or were they cross-trained from general surgery billing?"
+],
+[
+"What does your reporting actually look like",
+"Can you see a live dashboard, or only a sample PDF?"
+],
+[
+"How do you handle multi-state or multi-facility groups",
+"Including MAC-specific LCD differences?"
+]
+]
+},
+{
+"t": "p",
+"text": "A group evaluating anesthesia billing companies on price alone almost always ends up paying for it later in denied claims and quiet revenue leakage."
+},
+{
+"t": "h2",
+"id": "in-house-vs-outsourced-why-more-groups-are-choosing-to-outso",
+"text": "In-House vs. outsourced: why more groups are choosing to outsource anesthesia RCM"
+},
+{
+"t": "p",
+"text": "Keeping anesthesia billing in-house can work for very small, single-facility practices but it becomes a liability fast as case volume, provider count, or payer complexity grows. The reasons groups increasingly [outsource anesthesia rcm](/services/medical-billing/):"
+},
+{
+"t": "cols",
+"items": [
+[
+"Specialized staffing is hard to hire and retain.",
+"Anesthesia-certified coders are a small, competitive talent pool."
+],
+[
+"Compliance risk keeps growing.",
+"CRNA supervision documentation, physical status modifiers, and concurrency rules are exactly the kind of detail that draws OIG attention when handled inconsistently."
+],
+[
+"Technology gap.",
+"Real-time claim scrubbing, concurrency conflict detection, and payer contract analytics require infrastructure most single-group billing offices can’t justify building themselves."
+],
+[
+"Opportunity cost.",
+"Every hour a practice administrator spends untangling a denial is an hour not spent on provider recruitment, scheduling, or growth."
+]
+]
+},
+{
+"t": "p",
+"text": "An experienced anesthesia RCM partner absorbs all of this and because the vendor spans many groups, they typically catch payer-specific reimbursement patterns a single in-house team never would."
+},
+{
+"t": "h2",
+"id": "what-automated-anesthesia-rcm-workflows-look-like-today",
+"text": "What automated anesthesia RCM workflows look like today"
+},
+{
+"t": "p",
+"text": "The best anesthesia RCM company options in the market today aren’t just staffing coders they’re layering automation on top of specialty expertise. Automated anesthesia RCM workflows typically include:"
+},
+{
+"t": "list",
+"items": [
+"Real-time base- and time-unit scrubbing before a claim ever leaves the building",
+"Automatic concurrency conflict detection across multi-room cases",
+"AI-assisted modifier validation for CRNA medical direction",
+"Payer-contract intelligence that flags conversion factor discrepancies as they happen, not at quarter-end",
+"Predictive denial flagging based on historical payer behavior"
+]
+},
+{
+"t": "p",
+"text": "This is where RCM optimization for anesthesia groups is heading: less manual claim-by-claim review, more system-level intelligence that catches problems before submission rather than appealing them after denial."
+},
+{
+"t": "h2",
+"id": "what-makes-a-true-anesthesia-rcm-partner",
+"text": "What makes a true anesthesia RCM partner"
+},
+{
+"t": "p",
+"text": "Not every vendor calling itself an anesthesia billing agency actually specializes in the field. Before signing, confirm:"
+},
+{
+"t": "list",
+"items": [
+"Anesthesia (and ideally pain management) makes up the majority of their book of business not one specialty among thirty",
+"They can show real Net Collection Ratio and Days in AR benchmarks, not marketing claims",
+"Their reporting is live and payer-level, not a static monthly summary",
+"Onboarding and data migration is structured, with a named transition timeline",
+"They can support your group’s growth additional facilities, additional states, additional payers without a service-model change"
+]
+},
+{
+"t": "h2",
+"id": "the-bottom-line",
+"text": "The bottom line"
+},
+{
+"t": "p",
+"text": "Anesthesia reimbursement is one of the most technically demanding areas in all of [revenue cycle management](/services/revenue-cycle-management/), and it punishes generalist billing approaches more severely than almost any other specialty. Choosing the right anesthesia RCM partner isn’t about finding the cheapest vendor it’s about finding a team that treats base units, time units, modifiers, and payer contracts as their core expertise, not an afterthought."
+},
+{
+"t": "p",
+"text": "AffinityCore Billers builds anesthesia billing and revenue cycle management around exactly this level of specialty depth combining certified anesthesia coding expertise with real-time analytics and CFO-grade reporting, so your group captures every dollar it has legitimately earned. If your current billing partner can’t answer the six questions above with specifics, it may be time for a conversation."
+},
+{
+"t": "cta",
+"title": "Ready to see where your anesthesia group is losing revenue?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 7
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What are anesthesia RCM services?",
+"Anesthesia RCM (Revenue Cycle Management) services handle the financial processes of an anesthesia practice, including patient registration, insurance verification, anesthesia coding, claim submission, payment posting, denial management, and revenue reporting. A specialized anesthesia RCM provider helps maximize reimbursements while ensuring compliance with payer and regulatory requirements."
+],
+[
+"Why do anesthesia practices need a specialized billing partner?",
+"Anesthesia billing is more complex than standard medical billing because it involves time-based units, base units, modifiers, and payer-specific reimbursement rules. A specialized anesthesia billing partner understands these requirements, reducing coding errors, minimizing claim denials, and improving revenue collection."
+],
+[
+"How do I choose the best anesthesia billing company?",
+"Choose an anesthesia billing company with proven experience in anesthesia coding, certified billing specialists, transparent reporting, strong denial management processes, credentialing support, and compliance expertise. Also evaluate client testimonials, reporting capabilities, and their ability to integrate with your existing EHR and practice management systems."
+],
+[
+"How can anesthesia RCM services improve practice revenue?",
+"Professional anesthesia RCM services improve revenue by submitting clean claims, reducing coding errors, appealing denied claims, shortening payment cycles, identifying underpayments, and optimizing reimbursement opportunities. This allows providers to focus more on patient care while improving financial performance."
+],
+[
+"What should I ask before hiring an anesthesia RCM provider?",
+"Before selecting an anesthesia RCM provider, ask about their experience with anesthesia practices, certified coding credentials, claim acceptance rate, denial management strategy, average days in accounts receivable (A/R), reporting frequency, compliance processes, pricing model, and client retention rate. These factors help determine whether the provider can support your long-term revenue goals."
+]
+]
+}
+]

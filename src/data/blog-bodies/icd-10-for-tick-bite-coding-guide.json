@@ -1,0 +1,383 @@
+[
+{
+"t": "lead",
+"text": "There is no single ICD-10 code for a tick bite. A tick bite at the initial encounter requires two codes: an injury code identifying where the bite occurred (for example, S70.362A for the left thigh) plus the external cause code W57.XXXA, which describes a bite or sting from a nonvenomous insect or arthropod. W57.XXXA can never be submitted as the only code on a claim; payers will deny it because it explains how the injury happened, not what the injury is. If Lyme disease or another tick-borne illness is confirmed, an additional diagnosis code, such as A69.20, is added. This guide covers the full code set by body site, the CPT codes for tick removal, and the documentation habits that keep these claims from bouncing back."
+},
+{
+"t": "h2",
+"id": "what-is-the-icd-10-code-for-a-tick-bite",
+"text": "What is the ICD-10 code for a tick bite?"
+},
+{
+"t": "p",
+"text": "The two codes every tick bite claim needs at the initial encounter are:"
+},
+{
+"t": "figure",
+"img": "primary-care-billing",
+"alt": "Primary care practice team at work"
+},
+{
+"t": "table",
+"head": [
+"Element",
+"Code",
+"What It Describes"
+],
+"rows": [
+[
+"External cause (always secondary)",
+"W57.XXXA",
+"Bitten or stung by a nonvenomous insect or arthropod, initial encounter"
+],
+[
+"Injury site (always primary)",
+"Varies by location",
+"The specific body part where the bite occurred"
+],
+[
+"Suspected exposure, no injury coded",
+"Z20.828",
+"Contact with and suspected exposure to communicable diseases"
+],
+[
+"Lyme disease, confirmed",
+"A69.20",
+"Lyme disease, unspecified"
+],
+[
+"Symptom pending diagnosis",
+"R21 or R50.9",
+"Rash and nonspecific skin eruption / fever, unspecified"
+]
+]
+},
+{
+"t": "p",
+"text": "W57.XXXA sits in ICD-10-CM Chapter 20, which covers external causes of morbidity. External cause codes exist to explain how an injury happened; they are never billed alone because they say nothing about the injury itself. That is why almost every tick bite denial traces back to one root cause: a claim submitted with W57.XXXA and no injury code, or an injury code that does not match the documented site. Getting this pairing right the first time is exactly what [medical coding services](/services/medical-coding/) are built to catch before a claim ever reaches a payer."
+},
+{
+"t": "h2",
+"id": "icd-10-codes-for-tick-bites-by-body-site",
+"text": "ICD-10 codes for tick bites by body site"
+},
+{
+"t": "p",
+"text": "The injury code changes depending on where the tick attached. These are the most frequently used S-codes for nonvenomous insect and arthropod bites, all shown at the initial encounter (7th character A)."
+},
+{
+"t": "h3",
+"text": "Head and neck"
+},
+{
+"t": "cols",
+"items": [
+[
+"S00.06XA",
+"Scalp"
+],
+[
+"S00.36XA",
+"Nose"
+],
+[
+"S00.46XA",
+"Ear"
+],
+[
+"S10.16XA",
+"Neck"
+]
+]
+},
+{
+"t": "h3",
+"text": "Torso"
+},
+{
+"t": "cols",
+"items": [
+[
+"S20.361A / S20.362A",
+"Right / left front wall of thorax"
+],
+[
+"S20.461A / S20.462A",
+"Right / left back wall of thorax"
+],
+[
+"S30.860A",
+"Lower back and pelvis"
+],
+[
+"S30.861A",
+"Abdominal wall"
+]
+]
+},
+{
+"t": "cta",
+"title": "Need help identifying billing gaps?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 6
+},
+{
+"t": "h3",
+"text": "Arms and shoulders"
+},
+{
+"t": "cols",
+"items": [
+[
+"S40.261A / S40.262A",
+"Right / left shoulder"
+],
+[
+"S40.861A / S40.862A",
+"Right / left upper arm"
+]
+]
+},
+{
+"t": "h3",
+"text": "Legs and thighs"
+},
+{
+"t": "cols",
+"items": [
+[
+"S70.362A",
+"Left thigh"
+],
+[
+"S70.361A",
+"Right thigh (companion code, used when the bite is on the right side instead)"
+]
+]
+},
+{
+"t": "h3",
+"text": "Genital and perineal region"
+},
+{
+"t": "list",
+"items": [
+"S30.862A through S30.867A: Penis, scrotum and testes, vagina and vulva, and related sites"
+]
+},
+{
+"t": "p",
+"text": "Every one of these codes carries a matching subsequent-encounter version (7th character D) and sequela version (7th character S), so the code changes as the patient moves from active treatment to follow-up to any long-term aftereffect."
+},
+{
+"t": "h2",
+"id": "coding-a-tick-bite-when-the-site-isn-t-documented",
+"text": "Coding a tick bite when the site isn’t documented"
+},
+{
+"t": "p",
+"text": "This is the single most common reason tick bite claims get denied. A provider’s note says “tick bite” without naming the location, so the coding team reaches for W57.XXXA as the only code and submits it. The claim rejects, because an external cause code has never been payable on its own."
+},
+{
+"t": "p",
+"text": "The fix is not to drop the injury code; it is to use the unspecified version of the correct body-region family. A few examples: an upper arm bite with no further detail uses S40.869A, a hand bite uses S60.569A, and a bite somewhere on the head with no specific part named uses S00.96XA. If the documentation gives no body region at all, the correct fallback is T14.8XXA (injury, unspecified, initial encounter). Some coding references list “T14.03” as a generic tick bite code; that code does not exist in the current ICD-10-CM set, and submitting it guarantees a rejection."
+},
+{
+"t": "p",
+"text": "Relying on unspecified codes too often is also an audit flag. CMS and commercial payers track how frequently a practice bills unspecified codes relative to site-specific ones, and a pattern of vague coding can trigger a documentation review. The real fix sits upstream of the coder: an intake or exam template that prompts for the exact bite location removes the ambiguity before the chart ever reaches billing. **.**"
+},
+{
+"t": "h2",
+"id": "coding-a-tick-exposure-with-no-bite-or-symptoms-documented",
+"text": "Coding a tick exposure with no bite or symptoms documented"
+},
+{
+"t": "p",
+"text": "Not every tick visit involves a confirmed bite. A patient who pulled a tick off at home and comes in purely for reassurance, testing, or prophylactic antibiotics has no wound to code. For that encounter, report Z20.828 (contact with and suspected exposure to communicable diseases) as the primary diagnosis. This code supports the visit even when no rash or symptom is present, and it is what justifies orders for Lyme testing or a prescription for prophylactic doxycycline. If the tick was actually attached and a bite is documented, W57.XXXA is added alongside Z20.828; if there was no bite at all, W57.XXXA does not apply."
+},
+{
+"t": "h2",
+"id": "coding-tick-bites-with-lyme-disease-and-other-tick-borne-ill",
+"text": "Coding tick bites with Lyme disease and other tick-borne illness"
+},
+{
+"t": "p",
+"text": "Lyme disease gets most of the attention, but it is not the only outcome coders need to watch for. Tick-borne illness also includes Rocky Mountain spotted fever, human granulocytic anaplasmosis, human babesiosis, tularemia, and human monocytic ehrlichiosis, each with its own code in the A-chapter. When a diagnosis is confirmed, add the relevant code alongside the injury and external cause codes:"
+},
+{
+"t": "cols",
+"items": [
+[
+"A69.20",
+"Lyme disease, unspecified"
+],
+[
+"A69.21",
+"Meningitis due to Lyme disease"
+],
+[
+"A69.22",
+"Other neurologic disorders in Lyme disease"
+]
+]
+},
+{
+"t": "p",
+"text": "Before a diagnosis is confirmed, symptom codes carry the claim. R21 (rash and nonspecific skin eruption) and R50.9 (fever, unspecified) are appropriate when a patient presents with symptoms following a known or suspected tick bite but testing has not yet confirmed a specific illness. Note that A69.2 alone is a category header, not a billable code; it must be reported at the fourth-character level, such as A69.20."
+},
+{
+"t": "cta",
+"title": "Denials piling up from vague or mismatched diagnosis codes?",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 2,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "follow-up-visits-and-7th-character-selection",
+"text": "Follow-Up visits and 7th character selection"
+},
+{
+"t": "p",
+"text": "The 7th character on both the injury code and W57.XXXA tracks where the patient is in treatment, and getting it wrong is a quiet way to lose reimbursement on a claim that otherwise looks clean."
+},
+{
+"t": "cols",
+"items": [
+[
+"A (initial encounter)",
+"Used while the patient is receiving active treatment for the bite, including the first visit and any care delivered before the wound is considered healed."
+],
+[
+"D (subsequent encounter)",
+"Used for routine follow-up during the healing phase, such as a wound check or dressing change."
+],
+[
+"S (sequela)",
+"Used when coding a complication or condition that results from the original bite, after the acute phase has resolved."
+]
+]
+},
+{
+"t": "p",
+"text": "A practice’s own history of tick exposure is coded differently from an active follow-up. If a patient mentions a tick bite from months ago that has already healed, that is documented as history, not as an active injury, even though the payer will still expect the claim to reflect an accurate stage of treatment."
+},
+{
+"t": "h2",
+"id": "what-cpt-code-applies-to-tick-removal",
+"text": "What CPT code applies to tick removal?"
+},
+{
+"t": "p",
+"text": "The ICD-10 codes above pair with a procedure code that depends entirely on how the tick was removed, not on the diagnosis."
+},
+{
+"t": "cols",
+"items": [
+[
+"Removed with tweezers, no incision",
+"No separate procedure code applies. This is bundled into the evaluation and management (E/M) visit, typically 99212 or 99213 depending on complexity and time."
+],
+[
+"Embedded tick requiring an incision, simple",
+"10120 (incision and removal of a foreign body, subcutaneous tissue, simple)"
+],
+[
+"Embedded tick requiring an incision, complicated",
+"10121 (incision and removal of a foreign body, subcutaneous tissue, complicated)"
+]
+]
+},
+{
+"t": "p",
+"text": "Documentation needs to state the removal method and, for incision-based removals, the depth and any complicating factors, since that is what supports 10120 versus 10121 on audit. Billing a procedure code on top of a tweezer removal, or billing a removal procedure when the patient already removed the tick at home before the visit, are both common triggers for payer takebacks. This is especially common in [urgent care](/specialties/urgent-care/) settings, where a high volume of walk-in visits leaves less time to double-check the removal method against the code billed."
+},
+{
+"t": "h2",
+"id": "common-documentation-requirements-for-clean-tick-bite-claims",
+"text": "Common documentation requirements for clean tick bite claims"
+},
+{
+"t": "p",
+"text": "Clean claims for tick bite encounters consistently include:"
+},
+{
+"t": "checklist",
+"title": "Common Documentation Requirements for Clean Tick Bite Claims",
+"items": [
+"Exact location of the bite, not just “arm” or “leg”",
+"Date of the bite or exposure, if known",
+"Removal method and any complicating detail",
+"Symptoms present at the visit, including rash description",
+"Signs of infection at the site",
+"Any testing ordered, including Lyme serology",
+"Medications prescribed, including prophylactic antibiotics",
+"Follow-up plan or return precautions given to the patient"
+]
+},
+{
+"t": "p",
+"text": "Practices that see a steady volume of tick bites, particularly [family practice](/specialties/family-practice-medical-billing/) clinics during the spring and summer months, tend to benefit most from a standardized intake template that captures these details up front rather than relying on the coder to interpret a free-text note after the fact."
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-helps",
+"text": "How AffinityCore Billers helps"
+},
+{
+"t": "p",
+"text": "Tick bite claims look simple on the surface, but the combination of external cause codes, site-specific S-codes, 7th character rules, and CPT selection creates plenty of room for a claim to get flagged or denied. AffinityCore Billers‘s certified coders apply the correct ICD-10-CM and CPT combinations before a claim goes out, cross-checking documentation against payer requirements so a missing site code or a mismatched 7th character never makes it to submission."
+},
+{
+"t": "p",
+"text": "When a claim does come back denied, AffinityCore Billers’ [denial management services](/services/denial-management/) trace the issue back to its root cause and get the corrected claim resubmitted quickly instead of letting it sit in a queue."
+},
+{
+"t": "h2",
+"id": "final-thoughts",
+"text": "Final thoughts"
+},
+{
+"t": "p",
+"text": "Coding a tick bite correctly comes down to remembering that W57.XXXA is a supporting code, not a standalone diagnosis. Pair it with the right site-specific S-code, apply the correct 7th character for the stage of treatment, add a tick-borne illness code only once it is confirmed, and match the CPT code to how the tick actually came out. Practices that build these details into their intake documentation see fewer denials and faster reimbursement, since the coding team never has to guess at a location or removal method the note left out."
+},
+{
+"t": "cta",
+"title": "Want a second set of eyes on your current tick bite and insect bite claims?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 7
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is the ICD-10 code for a tick bite?",
+"A tick bite at the initial encounter requires two codes: a site-specific injury code, such as S70.362A for the left thigh, plus the external cause code W57.XXXA (nonvenomous insect or arthropod bite, initial encounter). The injury code is always primary, and W57.XXXA is always secondary."
+],
+[
+"Is W57.XXXA a diagnosis code, and can it be billed alone?",
+"W57.XXXA is an external cause code, not a diagnosis code. It describes how the injury happened, not what the injury is, so it can never be the only code on a claim. It must always be paired with a site-specific injury (S-code)."
+],
+[
+"What ICD-10 code applies when the tick bite site isn’t documented?",
+"Use the unspecified version of the correct body-region code family, such as S40.869A for an unspecified upper arm bite. If no body region is documented at all, the correct fallback code is T14.8XXA, not the non-existent “T14.03” that some resources list."
+],
+[
+"How do you code a tick bite that leads to Lyme disease?",
+"Report the injury code and W57.XXXA for the bite itself, then add the appropriate Lyme disease code once confirmed, such as A69.20 for unspecified Lyme disease or A69.21 for Lyme meningitis. Before a diagnosis is confirmed, symptom codes like R21 (rash) or R50.9 (fever) support the claim."
+],
+[
+"What CPT code do you use for tick removal?",
+"If the tick was removed with tweezers and no incision was made, no separate procedure code applies; the removal is included in the E/M visit code, such as 99212. If an incision was required, use 10120 for a simple removal or 10121 for a complicated one."
+]
+]
+}
+]

@@ -1,0 +1,213 @@
+[
+{
+"t": "lead",
+"text": "Most practice owners compare in-house and outsourced billing the wrong way. They look at a biller’s salary line and compare it to an outsourced percentage fee, decide the salary number looks smaller, and stop there. That comparison isn’t just incomplete for a gastroenterology practice specifically, it usually leaves out the two biggest numbers in the whole decision: the revenue quietly lost to GI-specific coding gaps, and the actual net collection rate under each model."
+},
+{
+"t": "p",
+"text": "Here’s the version of this comparison built on what a GI practice actually deals with: colonoscopy volume, screening-to-diagnostic conversion complexity, biologic prior authorizations, and ASC or hospital outpatient facility billing not a generic primary-care comparison with your specialty’s name swapped in."
+},
+{
+"t": "h2",
+"id": "what-in-house-billing-actually-costs-fully-loaded",
+"text": "What in-house billing actually costs, fully loaded"
+},
+{
+"t": "p",
+"text": "For a mid-size GI practice — roughly 5 to 10 providers — a fully staffed in-house billing department typically runs $220,000 to $350,000 annually once every real cost is counted, not just base salary."
+},
+{
+"t": "figure",
+"img": "gastroenterology",
+"alt": "Gastroenterology practice team at work"
+},
+{
+"t": "p",
+"text": "That figure includes:"
+},
+{
+"t": "list",
+"items": [
+"**Salary and benefits** for billing staff (often 1.5–3 FTEs at this practice size, more if PA management is handled by dedicated staff, which most GI practices eventually need given biologic volume)",
+"**Practice management and clearinghouse software**, typically $12,000–$60,000 annually depending on claim volume and EHR integration needs, plus ongoing IT support and periodic system upgrades",
+"**Training and certification** to keep staff current on GI-specific coding — colonoscopy modifiers, EUS, ERCP, capsule endoscopy, biologic infusion billing — none of which is generalist knowledge, and all of which changes as CPT and payer rules update",
+"**Turnover cost**, which hits GI practices especially hard because GI-specific billing expertise takes real time to rebuild after a departure. A new hire without GI experience typically needs months to reach full productivity on colonoscopy conversion logic and infusion prior authorization alone",
+"**The opportunity cost of denied and underpaid claims that never get reworked** because staff are stretched across scheduling, PA management, and claims all at once — a cost that doesn’t show up on any invoice but shows up every month in collections"
+]
+},
+{
+"t": "p",
+"text": "That last point is where the real specific cost hides. A generalist in-house team without deep expertise is the same team likely to miss the screening-to-diagnostic colonoscopy conversion errors that cost the average gastroenterology practice $140,000–$220,000 a year (see: [Why GI Practices Lose the Most Revenue on Colonoscopy Billing](/blog/colonoscopy-billing-revenue-loss-gastroenterology-practices/)) and the same team likely to submit incomplete biologic prior authorizations that delay high-value infusion revenue (see: [The Hidden Cost of Prior Authorization Delays](/blog/prior-authorization-delays-gastroenterology-revenue-cost/)). Those aren’t separate problems from the in-house cost question they’re part of it, and they rarely show up when a practice owner is simply comparing salary line items to a vendor’s quoted percentage."
+},
+{
+"t": "stats",
+"items": [
+{
+"value": "$51,140",
+"label": "median pay for one medical records specialist, before benefits",
+"source": "U.S. Bureau of Labor Statistics, May 2025"
+},
+{
+"value": "40%",
+"label": "of providers have 10% or more of claims denied",
+"source": "Experian Health, State of Claims 2026"
+},
+{
+"value": "65%",
+"label": "of denied claims are never resubmitted",
+"source": "Change Healthcare, Denials Index 2020"
+}
+]
+},
+{
+"t": "h2",
+"id": "what-outsourced-gastroenterology-billing-actually-costs",
+"text": "What outsourced gastroenterology billing actually costs"
+},
+{
+"t": "p",
+"text": "[Outsourced billing](/services/medical-billing/) is typically priced as a percentage of collections, most commonly 4–8%, depending on claim volume, payer mix, and scope of services included. For a practice collecting $3 million annually, a 6% fee works out to $180,000 a year comparable to, and often less than, the fully loaded in-house number above, before accounting for performance differences."
+},
+{
+"t": "p",
+"text": "That percentage-of-collections structure matters for a specific reason: the vendor only gets paid when the practice does. That aligns incentives around actually working denials and appeals rather than simply submitting claims and moving on which is exactly the behavior gap that costs gastroenterology practices the most, since so much of GI’s revenue leakage (colonoscopy conversion errors, incomplete PA submissions) happens quietly rather than through outright denial."
+},
+{
+"t": "p",
+"text": "What’s typically included in a specialized billing fee:"
+},
+{
+"t": "list",
+"items": [
+"Claim submission and payment posting",
+"Denial management and appeals, including GI-specific issues like NCCI bundling edits on colonoscopy-with-polypectomy claims",
+"Prior authorization support for biologics and infusions",
+"Credentialing support (though initial credentialing is often billed separately, roughly $300–$800 per provider per payer)",
+"Reporting and performance visibility into collection rates, denial rates, and AR aging"
+]
+},
+{
+"t": "p",
+"text": "What often costs extra, and is worth confirming up front in any vendor conversation: practice management software licensing if your current system isn’t compatible, and specialty services like expert witness preparation for litigation-related claims rare for gastroenterology, but worth knowing the scope boundary."
+},
+{
+"t": "cta",
+"title": "Want to see these numbers run against your own practice’s collections?",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 2
+},
+{
+"t": "h2",
+"id": "the-number-that-actually-decides-this-net-collection-rate",
+"text": "The number that actually decides this net collection rate"
+},
+{
+"t": "p",
+"text": "Cost-per-year is only half the comparison. The other half and the one most practice owners skip is what percentage of collectible revenue is actually being collected under each model."
+},
+{
+"t": "p",
+"text": "A gastroenterology practice that improves its net collection rate by even 5 percentage points on $2 million in annual collections recovers $100,000 a year in revenue that was already earned but never captured. For most practices, that improvement alone justifies the cost difference between in-house and outsourced billing, independent of any overhead savings."
+},
+{
+"t": "p",
+"text": "This is the number a fee-percentage comparison misses entirely: a lower-cost in-house team collecting at 82% is very likely losing more money than a higher-cost outsourced partner collecting at 91%, even though the sticker price looks worse on paper. Well-run practices typically operate closer to 90%+ net collection; if your practice hasn’t benchmarked against that, the gap itself is often the biggest number in this whole comparison."
+},
+{
+"t": "h2",
+"id": "a-simple-way-to-run-this-comparison-for-your-own-practice",
+"text": "A simple way to run this comparison for your own practice"
+},
+{
+"t": "steps",
+"items": [
+[
+"Total your true in-house cost",
+"Salary, benefits, software, training, and a realistic estimate of denied/underpaid claims that go unworked (not zero be honest about staff bandwidth)."
+],
+[
+"Get a specific percentage quote from a GI billing partner",
+"And multiply it against your actual annual collections, not your charges."
+],
+[
+"Ask what your current net collection rate actually is.",
+"Most practices have never calculated this precisely. If you don’t know it, that’s itself a sign the current system isn’t giving you the visibility to make this decision well."
+],
+[
+"Model the revenue impact of even a modest collection-rate improvement",
+"Against the cost difference. This is usually where the real answer becomes clear."
+],
+[
+"Ask any prospective partner specifically about GI experience",
+"Colonoscopy conversion logic, EUS and ERCP coding, biologic PA workflows rather than accepting a general “we handle all specialties” answer at face value."
+]
+]
+},
+{
+"t": "cta",
+"title": "Run the math with real numbers instead of guesswork !",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 7,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "where-a-hybrid-approach-fits",
+"text": "Where a hybrid approach fits"
+},
+{
+"t": "p",
+"text": "Not every practice needs to choose one model entirely. Some mid-size gastroenterology practices keep front-office functions scheduling, registration, eligibility verification in-house while outsourcing the more specialized back-office work: coding, claims, denial management, and prior authorization. This can make sense for practices that value day-to-day visibility into patient-facing operations but recognize that GI-specific coding and payer navigation benefit from dedicated specialization. A hybrid model also gives a practice a natural transition path, testing outsourced performance on the highest-complexity claims before deciding whether to shift further."
+},
+{
+"t": "p",
+"text": "If you’re ready to see these numbers run against your practice’s actual collections and claim volume, AffinityCore Billers’ [gastroenterology billing services](/specialties/gastroenterology/) team offers a free billing audit that shows exactly where your current model is over- or under-performing before you commit to a change either direction."
+},
+{
+"t": "h2",
+"id": "why-practices-choose-affinitycore-billers-over-a-generalistb",
+"text": "Why practices choose AffinityCore Billers over a GeneralistBilling vendor"
+},
+{
+"t": "p",
+"text": "The comparison above isn’t really in-house versus outsourced it’s generalist versus specialized, no matter which staffing model you choose. AffinityCore Billers‘s gastroenterology billing team is built specifically around the claim types and payer patterns unique to gastroenterology: colonoscopy conversion logic, EUS/ERCP coding, biologic prior authorization, and ASC/HOPD facility billing. That specialization is what drives the net collection rate improvement that actually pays for the service not just a lower percentage fee, but a materially higher share of your earned revenue actually collected. For a mid-size gastroenterology practice weighing this decision, that’s the number that should carry the most weight, and it’s the number AffinityCore Billers is built to move."
+},
+{
+"t": "calc",
+"kind": "cost",
+"title": "What would billing cost you?",
+"lead": "Compare an in-house biller with outsourcing at your monthly collections."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"Is outsourced billing always cheaper than in-house for a GI practice?",
+"Not always on a pure cost basis, but it’s frequently cheaper once denied and underpaid claims are honestly accounted for and GI’s colonoscopy-conversion and biologic-authorization complexity makes those errors more common with a generalist in-house team than with a GI-specialized outsourced partner."
+],
+[
+"How long does it take to transition to an outsourced billing partner?",
+"Typically, 2 to 6 weeks, depending on practice size, current EHR/practice management system, and payer credentialing status. A structured transition plan minimizes disruption to claims already in process."
+],
+[
+"Does outsourcing mean losing visibility into billing performance?",
+"It shouldn’t. Reputable GI billing partners provide real-time reporting on collection rates, denial rates, and AR aging the same visibility (often better) than most in-house teams are actually equipped to produce on their own."
+],
+[
+"What’s a reasonable net collection rate for a gastroenterology practice to target?",
+"Well-run GI practices typically operate in the 90%+ range. If your current collection rate is meaningfully below that, the gap itself often represents more lost revenue annually than the entire cost of outsourcing."
+],
+[
+"Does practice size change which model makes more sense?",
+"Generally, yes. Smaller practices (under roughly $1.5M in annual collections) see the clearest financial case for outsourcing because they can’t spread fixed in-house costs across enough claim volume. Larger, high-volume practices sometimes see closer numbers, at which point the net collection rate comparison becomes the deciding factor rather than raw cost."
+]
+]
+}
+]

@@ -11,7 +11,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Clock, BookOpen, L
 import { Button, Eyebrow, Logo, Req, Reveal, SplitWords } from '../components/ui';
 import { CTA } from '../sections/Closing';
 import { Link, go, u } from '../router';
-import { ARTICLES, TOPICS, getArticle, type Article, type Block } from '../data/insights';
+import { ARTICLES, TOPICS, getArticle, isLive, type Article, type Block } from '../data/insights';
 import { ease, vp } from '../motion';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
@@ -19,7 +19,7 @@ import { SceneCover } from '../components/BlogCover';
 import { BlogArt } from '../components/BlogArt';
 import { finalDesc, finalTitle } from '../data/seo-final';
 import { AUTHORS, authorOf, getAuthor, type Author } from '../data/blog-posts';
-import { BlockPart, SideCta, ShareBar, AuthorCard, AuthorAvatar, Newsletter, personFor } from '../components/BlogParts';
+import { BlockPart, SideCta, ShareBar, AuthorCard, AuthorAvatar, Newsletter, personFor, rt, plainText } from '../components/BlogParts';
 import { setJsonLd } from '../data/seo';
 import { Search, X, ChevronDown } from 'lucide-react';
 
@@ -29,7 +29,7 @@ const setMeta = (title: string, desc: string) => {
   if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
   m.setAttribute('content', finalDesc(desc));
 };
-const live = (a: Article) => !!a.body;
+const live = isLive;
 
 /* ---- Cover style: "headline" (text on image, best for Google Images / social), "split" (title + illustration) or "scene" (illustration). ---- */
 type CoverStyle = 'headline' | 'people' | 'split' | 'scene';
@@ -200,7 +200,7 @@ export function BlogHub() {
           </div>
           <div className="bl__bar [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [@media(max-width:_1099px)]:[flex-direction:column-reverse] [@media(max-width:_1099px)]:[align-items:stretch]">
           <LayoutGroup>
-            <div className="need__chips bl__chips [display:flex] [flex-wrap:wrap] [gap:1.2rem] [margin-top:0] [flex:1_1_auto] [min-width:0]" role="tablist">
+            <div className="need__chips bl__chips [display:flex] [flex-wrap:nowrap] [gap:1.2rem] [margin-top:0] [flex:1_1_auto] [min-width:0] [overflow-x:auto] [padding:0.4rem] [margin:-0.4rem] [scrollbar-width:none] [&::-webkit-scrollbar]:[display:none] [&>button]:[flex:none] [-webkit-mask-image:linear-gradient(90deg,_#000_calc(100%_-_6rem),_transparent)] [mask-image:linear-gradient(90deg,_#000_calc(100%_-_6rem),_transparent)]" role="tablist" aria-label="Topics">
               {TOPICS.map((x) => (
                 <button key={x} role="tab" aria-selected={t === x} onClickCapture={() => goPage(1)} className={String.raw`need__chip [position:relative] [padding:1.4rem_2.4rem] [border-radius:6rem] [border:1px_solid_#e3def5] [font-size:max(1.8rem,16px)] [color:var(--ink-2)] [isolation:isolate] [transition:color_0.35s_0.08s,_border-color_0.35s] [&>span:not(.need\_\_pill)]:[position:relative] [&>span:not(.need\_\_pill)]:[z-index:1] [&.is-on]:[color:#fff] [&.is-on]:[border-color:var(--purple)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[flex:0_0_auto] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[white-space:nowrap] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[font-size:max(1.6rem,15px)] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[padding:1.2rem_2rem] ${t === x ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''}`} onClick={() => setT(x)}>
                   {t === x && <motion.span layoutId="bl-pill" className="need__pill [position:absolute] [inset:-1px] [border-radius:6rem] [z-index:0] [background:var(--grad)]" transition={{ type: 'spring', stiffness: 260, damping: 32 }} />}
@@ -209,7 +209,7 @@ export function BlogHub() {
               ))}
             </div>
           </LayoutGroup>
-            <label className="bl__search [position:relative] [display:flex] [align-items:center] [flex:0_0_auto] [width:38rem] [@media(max-width:_1099px)]:[width:100%]">
+            <label className="bl__search [position:relative] [display:flex] [align-items:center] [flex:0_0_auto] [width:32rem] [@media(max-width:_1099px)]:[width:100%]">
               <span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0_0_0_0)]">Search articles</span>
               <Search size={18} className="[position:absolute] [left:2rem] [color:#8a8d9c] [pointer-events:none]" aria-hidden />
               <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search articles" className="[width:100%] [padding:1.5rem_4.8rem_1.5rem_5rem] [border-radius:999px] [border:1px_solid_#e3def5] [background:#fff] [font:inherit] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [outline:0] [&:focus]:[border-color:var(--purple)] [&:focus]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.15)] [&::-webkit-search-cancel-button]:[display:none]" />
@@ -242,17 +242,17 @@ function Callout({ b }: { b: Extract<Block, { t: 'callout' }> }) {
   return (
     <aside className={`ar__callout ar__callout--${b.tone} [display:grid] [grid-template-columns:4.4rem_minmax(0,_1fr)] [gap:1.8rem] [padding:2.8rem_3.2rem] [border-radius:2rem] ${warn ? '[background:#fff] [border:1.5px_solid_var(--ink-2)]' : '[background:#f1edff]'} [@media(max-width:_640px)]:[padding:2.4rem_2rem]`}>
       <span className={`[display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] ${warn ? '[background:var(--ink-2)]' : '[background:var(--purple)]'} [color:#fff]`} aria-hidden><Ico size={20} /></span>
-      <div><b className="[display:block] [font-weight:600] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]">{warn ? 'Watch out: ' : 'Tip: '}{b.title}</b><p className="[margin-top:0.6rem] [font-size:max(1.7rem,15px)] [line-height:1.6]">{b.text}</p></div>
+      <div><b className="[display:block] [font-weight:600] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]">{warn ? 'Watch out: ' : 'Tip: '}{b.title}</b><p className="[margin-top:0.6rem] [font-size:max(1.7rem,15px)] [line-height:1.6]">{rt(b.text)}</p></div>
     </aside>
   );
 }
 
 export function Body({ b }: { b: Block }) {
   switch (b.t) {
-    case 'p': return <p>{b.text}</p>;
+    case 'p': return <p>{rt(b.text)}</p>;
     case 'h2': return <h2 id={b.id}>{b.text}</h2>;
-    case 'list': return <ul>{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
-    case 'callout': return b.tone === 'tip' || b.tone === 'warning' ? <Callout b={b} /> : <aside className="ar__callout [padding:2.8rem_3.2rem] [border-radius:2rem] [background:var(--panel)] [border-left:4px_solid_var(--purple)] [&_b]:[display:block] [&_b]:[font-weight:600] [&_b]:[font-size:max(1.8rem,16px)] [&_b]:[color:var(--purple)] [&_p]:[margin-top:0.6rem] [&_p]:[font-size:max(1.8rem,16px)]"><b>{b.title}</b><p>{b.text}</p></aside>;
+    case 'list': return <ul>{b.items.map((x, i) => <li key={i}>{rt(x)}</li>)}</ul>;
+    case 'callout': return b.tone === 'tip' || b.tone === 'warning' ? <Callout b={b} /> : <aside className="ar__callout [padding:2.8rem_3.2rem] [border-radius:2rem] [background:var(--panel)] [border-left:4px_solid_var(--purple)] [&_b]:[display:block] [&_b]:[font-weight:600] [&_b]:[font-size:max(1.8rem,16px)] [&_b]:[color:var(--purple)] [&_p]:[margin-top:0.6rem] [&_p]:[font-size:max(1.8rem,16px)]"><b>{b.title}</b><p>{rt(b.text)}</p></aside>;
     case 'stat': return <figure className="ar__stat [display:grid] [grid-template-columns:auto_1fr] [gap:3.2rem] [align-items:center] [padding:3.2rem_0] [border-top:1px_solid_#ece8f7] [border-bottom:1px_solid_#ece8f7] [&_b]:[font-weight:500] [&_b]:[font-size:12rem] [&_b]:[line-height:0.9] [&_b]:[letter-spacing:-0.5rem] [&_b]:[color:var(--purple)] [&_figcaption]:[font-size:2.2rem] [&_figcaption]:[line-height:1.35] [&_figcaption]:[color:var(--ink-2)] [&_small]:[display:block] [&_small]:[margin-top:1rem] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.25rem,12px)] [&_small]:[color:#636673] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_1099px)]:[&_b]:[font-size:9rem]"><b>{b.value}</b><figcaption>{b.text}<small>{b.source}</small></figcaption></figure>;
     case 'timeline': return (
       <ol className="ar__tl [list-style:none] [position:relative] [padding-left:3.2rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[left:0.7rem] [&::before]:[top:0.8rem] [&::before]:[bottom:0.8rem] [&::before]:[width:2px] [&::before]:[background:linear-gradient(#b7a3ff,_var(--purple))] [&_li]:[position:relative] [&_li+li]:[margin-top:2rem] [&_li::before]:[content:''] [&_li::before]:[position:absolute] [&_li::before]:[left:-3.2rem] [&_li::before]:[top:0.6rem] [&_li::before]:[width:1.6rem] [&_li::before]:[height:1.6rem] [&_li::before]:[border-radius:50%] [&_li::before]:[background:#fff] [&_li::before]:[border:3px_solid_var(--purple)] [&_time]:[font-family:var(--f-mono)] [&_time]:[font-size:max(1.4rem,14px)] [&_time]:[text-transform:uppercase] [&_time]:[letter-spacing:0.04em] [&_time]:[color:var(--purple)] [&_p]:[margin-top:0.4rem]">{b.items.map(([d, x], i) => (
@@ -262,15 +262,16 @@ export function Body({ b }: { b: Block }) {
       ))}</ol>
     );
     case 'table': return (
-      <div className="ar__table [overflow-x:auto] [border-radius:1.6rem] [border:1px_solid_#ece8f7] [&_table]:[width:100%] [&_table]:[border-collapse:collapse] [&_table]:[font-size:max(1.7rem,15px)] [&_th]:[text-align:left] [&_th]:[padding:1.4rem_2rem] [&_th]:[background:var(--panel)] [&_th]:[font-family:var(--f-mono)] [&_th]:[font-weight:400] [&_th]:[font-size:max(1.3rem,13px)] [&_th]:[text-transform:uppercase] [&_th]:[letter-spacing:0.04em] [&_th]:[color:#6b6f7c] [&_td]:[padding:1.6rem_2rem] [&_td]:[border-top:1px_solid_#ece8f7] [&_td]:[vertical-align:top] [&_td:first-child]:[font-weight:600] [&_td:first-child]:[color:var(--ink-2)] [&_td:first-child]:[white-space:nowrap] [@media(max-width:_1099px)]:[&_td:first-child]:[white-space:normal]"><table><thead><tr>{b.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
-        <tbody>{b.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
+      <div className="ar__table [overflow-x:auto] [border-radius:1.6rem] [border:1px_solid_#ece8f7] [&_table]:[width:100%] [&_table]:[border-collapse:collapse] [&_table]:[font-size:max(1.7rem,15px)] [&_th]:[text-align:left] [&_th]:[padding:1.4rem_2rem] [&_th]:[background:var(--panel)] [&_th]:[font-family:var(--f-mono)] [&_th]:[font-weight:400] [&_th]:[font-size:max(1.3rem,13px)] [&_th]:[text-transform:uppercase] [&_th]:[letter-spacing:0.04em] [&_th]:[color:#6b6f7c] [&_td]:[padding:1.6rem_2rem] [&_td]:[border-top:1px_solid_#ece8f7] [&_td]:[vertical-align:top] [&_td:first-child]:[font-weight:600] [&_td:first-child]:[color:var(--ink-2)] [&_td:first-child]:[min-width:14rem] [&_td_a]:[color:var(--purple)] [&_td_a]:[text-decoration:underline]"><table>{b.caption && <caption className="[caption-side:bottom] [padding:1.2rem_2rem] [text-align:left] [font-size:max(1.4rem,13px)] [color:#6b6f7c]">{b.caption}</caption>}<thead><tr>{b.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+        <tbody>{b.rows.map((r, j) => <tr key={j}>{r.map((c, i) => <td key={i}>{rt(c)}</td>)}</tr>)}</tbody></table></div>
     );
     default: return <BlockPart b={b} />;
   }
 }
 
-export function ArticlePage({ slug }: { slug: string }) {
-  const a = getArticle(slug)!;
+export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
+  const a0 = getArticle(slug)!;
+  const a = body ? { ...a0, body } : a0;
   const { scrollYProgress } = useScroll();
   const prog = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
   const toc = (a.body ?? []).filter((b): b is Extract<Block, { t: 'h2' }> => b.t === 'h2');
@@ -287,7 +288,7 @@ export function ArticlePage({ slug }: { slug: string }) {
         { '@type': 'BlogPosting', headline: a.title, description: a.dek, ...(a.iso ? { datePublished: a.iso, dateModified: a.iso } : {}), image: a.widget ? base + '/blog/og/' + a.slug + '.webp' : undefined,
           author: { '@type': 'Organization', name: au.name, url: base + '/blog/author/' + au.slug + '/' }, publisher: { '@type': 'Organization', name: 'AffinityCore Billers', url: base }, mainEntityOfPage: base + '/blog/' + a.slug + '/' },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Blog', item: base + '/blog/' }, { '@type': 'ListItem', position: 2, name: a.title, item: base + '/blog/' + a.slug + '/' }] },
-        ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) }] : []),
+        ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plainText(ans) } })) }] : []),
       ],
     });
     return () => setJsonLd(null);
@@ -297,8 +298,8 @@ export function ArticlePage({ slug }: { slug: string }) {
     const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) setAct(e.target.id); }); }, { rootMargin: '-30% 0px -60% 0px' });
     els.forEach((e) => io.observe(e)); return () => io.disconnect();
   }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Published articles first, so related cards always lead somewhere; unpublished ones only fill gaps.
-  const more = [...ARTICLES.filter((x) => x.slug !== slug && live(x)), ...ARTICLES.filter((x) => x.slug !== slug && !live(x))].slice(0, 3);
+  // Same topic first, then the newest published articles.
+  const more = [...ARTICLES.filter((x) => x.slug !== slug && live(x) && x.topic === a.topic), ...ARTICLES.filter((x) => x.slug !== slug && live(x) && x.topic !== a.topic)].slice(0, 3);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <motion.div className="ar__prog [will-change:transform] [position:fixed] [left:0] [right:0] [top:0] [height:0.4rem] [z-index:60] [background:linear-gradient(90deg,_#b7a3ff,_var(--purple))] [transform-origin:left]" style={{ scaleX: prog }} aria-hidden />

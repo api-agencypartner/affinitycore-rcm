@@ -1,0 +1,728 @@
+[
+{
+"t": "lead",
+"text": "CPT 99213 is an office or outpatient visit for an established patient. You can bill it based on low medical decision making (MDM) or on at least 20 minutes of total provider time on the date of the encounter. Document whichever method you use."
+},
+{
+"t": "p",
+"text": "Many practices unintentionally undercode or overcode 99213 visits, leading to lost revenue or compliance risk. This guide breaks down the differences between 99213, [99212](/blog/common-wound-care-cpt-codes-and-when-to-use-them/), and [99214](/blog/urgent-care-cpt-codes-billing-guide/), Medicare reimbursement rates, telehealth billing rules, and common errors—helping practices bill accurately and maximize reimbursement."
+},
+{
+"t": "h2",
+"id": "what-is-cpt-code-99213",
+"text": "What is CPT code 99213?"
+},
+{
+"t": "p",
+"text": "CPT code 99213 is an Evaluation and Management (E&M) procedure code used to bill for an established patient office or other outpatient visit that involves either a low level of medical decision-making (MDM) or a minimum of 20 minutes of total time spent on the date of the encounter."
+},
+{
+"t": "figure",
+"img": "primary-care-billing",
+"alt": "Primary care practice team at work"
+},
+{
+"t": "p",
+"text": "Published by the American Medical Association (AMA) and maintained in the CPT code set, 99213 is one of the most frequently billed codes across primary care, internal medicine, and specialty practices. Understanding its definition, documentation requirements, and appropriate use is critical for both compliance and revenue optimization."
+},
+{
+"t": "cta",
+"title": "Is your practice undercoding 99213 visits?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 8
+},
+{
+"t": "h2",
+"id": "cpt-99213-definition-the-official-description",
+"text": "CPT 99213 definition: the official description"
+},
+{
+"t": "h3",
+"text": "CPT 99213 description"
+},
+{
+"t": "quote",
+"text": "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
+"who": "AMA CPT code descriptor"
+},
+{
+"t": "p",
+"text": "In plain terms: 99213 applies when a provider sees a patient they’ve treated before and the clinical complexity falls within the low MDM tier or when the provider spends at least 20 minutes on that encounter date."
+},
+{
+"t": "h3",
+"text": "CPT 99213 at a glance"
+},
+{
+"t": "table",
+"head": [
+"Element",
+"Detail"
+],
+"rows": [
+[
+"Code",
+"99213"
+],
+[
+"Patient Type",
+"Established patient only"
+],
+[
+"Setting",
+"Office or other outpatient"
+],
+[
+"MDM Level",
+"Low"
+],
+[
+"Time Requirement",
+"≥ 20 minutes (total time, date of encounter)"
+],
+[
+"ICD-10 Pairing",
+"Diagnosis code required (no standalone billing)"
+],
+[
+"RVU (non-facility)",
+"~1.30 (physician work RVU, 2024)"
+]
+]
+},
+{
+"t": "h3",
+"text": "What is an established patient?"
+},
+{
+"t": "p",
+"text": "Before billing 99213, confirm the patient qualifies as established. The AMA defines an established patient as one who has received professional services from the physician, or from another physician of the same specialty in the same group practice, within the past three years."
+},
+{
+"t": "p",
+"text": "If the patient is new to your practice, you must use the new patient E&M series (**99202–99205**). CPT 99201 was deleted on January 1, 2021. Billing 99213 for a new patient is a common and auditable coding error."
+},
+{
+"t": "h3",
+"text": "CPT 99213 time"
+},
+{
+"t": "p",
+"text": "A major update from CMS’s 2021 E&M guidelines revision fully in effect for 2024 changed how time can be used to select outpatient E&M codes."
+},
+{
+"t": "h3",
+"text": "99213 time requirement: 20 minutes total time on the date of encounter."
+},
+{
+"t": "p",
+"text": "This means providers can count:"
+},
+{
+"t": "list",
+"items": [
+"Pre-visit preparation (reviewing records, test results)",
+"Face-to-face encounter time",
+"Post-visit work (care coordination, documentation, ordering, communication with other providers)"
+]
+},
+{
+"t": "p",
+"text": "All time must occur on the same calendar date as the encounter. Time spent on other days does not count toward 99213’s 20-minute threshold."
+},
+{
+"t": "p",
+"text": "This is a meaningful change: previously, only face-to-face time counted. Today, if a provider spends 25 minutes on a visit (12 minutes with the patient, 13 minutes reviewing labs and writing notes), 99213 or potentially a higher level may be appropriate based on total time."
+},
+{
+"t": "h2",
+"id": "low-medical-decision-making-mdm-the-other-path-to-99213",
+"text": "Low medical decision making (MDM): the other path to 99213"
+},
+{
+"t": "p",
+"text": "If you prefer to select E&M level by MDM rather than time, 99213 requires a low level of medical decision-making, defined by three components problems addressed, amount of data reviewed/ordered, and risk of complications."
+},
+{
+"t": "p",
+"text": "For low MDM, the encounter must meet two of the three elements:"
+},
+{
+"t": "h3",
+"text": "1. problems addressed"
+},
+{
+"t": "list",
+"items": [
+"Two or more self-limited or minor problems, OR",
+"One stable chronic illness, OR",
+"One acute, uncomplicated illness or injury"
+]
+},
+{
+"t": "p",
+"text": "Examples: seasonal allergies follow-up, stable hypertension monitoring, uncomplicated UTI."
+},
+{
+"t": "p",
+"text": "**2. Amount and/or Complexity of Data** Must meet ONE of the following:"
+},
+{
+"t": "list",
+"items": [
+"Reviewed a minimum of three unique data sources (e.g., ordered one test, reviewed external records, and independently interpreted a test result)",
+"OR independently interpreted results of a test ordered by another provider"
+]
+},
+{
+"t": "h3",
+"text": "3. risk of complications and/or morbidity or mortality"
+},
+{
+"t": "list",
+"items": [
+"Low risk: prescription drug management for stable, well-controlled conditions"
+]
+},
+{
+"t": "p",
+"text": "If the encounter’s complexity exceeds these thresholds for example, a patient presents with two or more chronic illnesses requiring active monitoring you may be looking at **CPT 99214** (moderate MDM) instead."
+},
+{
+"t": "h2",
+"id": "cpt-99213-vs-99214-key-differences",
+"text": "CPT 99213 vs 99214: key differences"
+},
+{
+"t": "p",
+"text": "One of the most searched comparisons in medical coding: **99213 vs 99214**. Getting this distinction right is both a compliance and a revenue issue."
+},
+{
+"t": "table",
+"head": [
+"Factor",
+"CPT 99213",
+"CPT 99214"
+],
+"rows": [
+[
+"MDM Level",
+"Low",
+"Moderate"
+],
+[
+"Time Threshold",
+"20 minutes",
+"30 minutes"
+],
+[
+"Problem Complexity",
+"Stable chronic / uncomplicated acute",
+"1+ chronic illness with exacerbation, or new undiagnosed problem"
+],
+[
+"Data Complexity",
+"Meets low MDM criteria",
+"Meets moderate MDM criteria"
+],
+[
+"Prescription Drug Management",
+"Low-risk",
+"Moderate-risk"
+],
+[
+"Medicare 2024 National Rate (non-facility)",
+"~$78–$92",
+"~$115–$135"
+]
+]
+},
+{
+"t": "p",
+"text": "**Undercoding 99214 encounters as 99213** is among the most widespread (and costly) revenue leakage patterns AffinityCore Billers’ billing auditors identify across primary care and internal medicine practices. If your documentation supports moderate MDM or ≥30 minutes, 99213 leaves real reimbursement uncollected."
+},
+{
+"t": "h2",
+"id": "cpt-99213-vs-99212-when-to-step-down",
+"text": "CPT 99213 vs 99212: when to step down"
+},
+{
+"t": "p",
+"text": "On the other end: **99212 vs 99213** decisions matter for compliance too. Overcoding billing 99213 when only minimal MDM is warranted creates audit exposure."
+},
+{
+"t": "table",
+"head": [
+"Factor",
+"CPT 99212",
+"CPT 99213"
+],
+"rows": [
+[
+"MDM Level",
+"Minimal",
+"Low"
+],
+[
+"Time Threshold",
+"10 minutes",
+"20 minutes"
+],
+[
+"Problem Type",
+"1 self-limited/minor problem",
+"Multiple minor or 1 stable chronic"
+],
+[
+"Data Review",
+"Minimal or none",
+"Meets low MDM"
+],
+[
+"Typical Use",
+"Simple medication refill, brief check-in",
+"Routine chronic disease management"
+]
+]
+},
+{
+"t": "p",
+"text": "A quick medication refill with no clinical review, no data interpretation, and no risk assessment fits 99212. Routing it to 99213 without documentation support creates payer audit vulnerability."
+},
+{
+"t": "h2",
+"id": "icd-10-code-pairing-what-you-need-to-know",
+"text": "ICD-10 code Pairing: what you need to know"
+},
+{
+"t": "p",
+"text": "CPT 99213 is a procedure code it describes the service rendered, not the diagnosis. Every 99213 claim must be paired with at least one valid ICD-10 diagnosis code that supports the medical necessity of the visit."
+},
+{
+"t": "p",
+"text": "There is no single “ICD-10 code for 99213” rather, 99213 can be billed with any ICD-10 code that clinically justifies the level of service. Common pairings include:"
+},
+{
+"t": "list",
+"items": [
+"**Z00.00** — General adult medical examination without abnormal findings (annual wellness)",
+"**I10** — Essential (primary) hypertension",
+"**E11.9** — Type 2 diabetes mellitus without complications",
+"**J06.9** — Acute upper respiratory infection, unspecified",
+"**F41.1** — Generalized anxiety disorder"
+]
+},
+{
+"t": "p",
+"text": "The diagnosis code(s) must be supported by clinical documentation in the medical record. Payers including Medicare may deny or flag claims where the stated diagnosis doesn’t align with the services documented."
+},
+{
+"t": "h3",
+"text": "Medicare reimbursement for CPT code 99213"
+},
+{
+"t": "p",
+"text": "Medicare reimbursement for 99213 is determined by the Medicare Physician Fee Schedule (MPFS) and varies by geographic location (Medicare locality) and facility setting."
+},
+{
+"t": "h3",
+"text": "2024 national average rates (approximate)"
+},
+{
+"t": "table",
+"head": [
+"Setting",
+"Non-Facility (Office)",
+"Facility (Hospital/FQHC)"
+],
+"rows": [
+[
+"Medicare Payment",
+"~$78–$92",
+"~$57–$68"
+]
+]
+},
+{
+"t": "cols",
+"items": [
+[
+"Geographic adjustment",
+"(GPCI — Geographic Practice Cost Indices)"
+],
+[
+"Modifier use",
+"(e.g., -25 with a procedure on the same day)"
+],
+[
+"Payer contract rates",
+"(commercial payers negotiate above or below Medicare)"
+],
+[
+"Claim accuracy",
+"(errors reduce or eliminate payment)"
+]
+]
+},
+{
+"t": "p",
+"text": "To find your practice’s exact allowable, check the [CMS Medicare Physician Fee Schedule Lookup Tool](https://www.cms.gov/medicare/physician-fee-schedule/search). For commercial payer rates, review your individual contract fee schedules."
+},
+{
+"t": "p",
+"text": "Systematic underpayments where payers reimburse below contracted rates for 99213 are a frequently overlooked revenue leak. AffinityCore Billers’ billing audit services include payer contract compliance review to flag these discrepancies."
+},
+{
+"t": "h2",
+"id": "99213-documentation-requirements-what-must-be-in-the-chart",
+"text": "99213 documentation requirements: what must be in the chart"
+},
+{
+"t": "p",
+"text": "For a 99213 claim to withstand payer scrutiny or a CMS audit, the medical record must clearly support the level billed. Under the 2021 AMA/CMS E&M guidelines (applicable through 2024 and beyond), documentation requirements have been simplified and now focus on medical necessity rather than counting bullets."
+},
+{
+"t": "checklist",
+"title": "If billing by MDM, document",
+"items": [
+"The problems addressed in the encounter",
+"Any data reviewed, ordered, or analyzed (clearly describe which sources)",
+"The management decisions and associated risk level"
+]
+},
+{
+"t": "h3",
+"text": "If billing by time, document"
+},
+{
+"t": "list",
+"items": [
+"The total time spent on the date of the encounter",
+"A brief description of the activities included in that time"
+]
+},
+{
+"t": "p",
+"text": "You no longer need to document a specific number of history elements or exam bullet points to justify 99213 but your note must still be clinically coherent, complete, and support the diagnosis codes billed."
+},
+{
+"t": "h3",
+"text": "Common documentation errors AffinityCore Billers auditors find in 99213 claims"
+},
+{
+"t": "list",
+"items": [
+"Time documented without specifying what activities were included",
+"MDM complexity overstated relative to the presenting problem",
+"Missing or vague diagnosis documentation",
+"No indication of data reviewed when data-based MDM is claimed",
+"Copy-paste notes that don’t reflect the actual visit"
+]
+},
+{
+"t": "h2",
+"id": "99213-and-telehealth-billing",
+"text": "99213 and telehealth billing"
+},
+{
+"t": "p",
+"text": "CPT 99213 is an approved telehealth-eligible code. When billing 99213 for a telehealth encounter, providers must:"
+},
+{
+"t": "list",
+"items": [
+"Append modifier 95 (synchronous telehealth service) for most payers",
+"Ensure the patient was seen via real-time audio-video communication (audio-only has different requirements)",
+"Follow state-specific telehealth billing rules, which vary by payer"
+]
+},
+{
+"t": "p",
+"text": "Medicare telehealth reimbursement for 99213 follows the same fee schedule rates as in-person visits (policy as extended through recent legislation verify current CMS guidance for your billing period)."
+},
+{
+"t": "cta",
+"title": "Unsure If you’re Using the right E&M level?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 4,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "99213-and-transitional-care-management-tcm",
+"text": "99213 and Transitional care Management (TCM)"
+},
+{
+"t": "p",
+"text": "If a patient was recently discharged from a hospital or post-acute care facility, providers may be considering **Transitional Care Management (TCM) codes** (99495 or 99496) instead of a standard E&M code like 99213. TCM codes generally offer higher reimbursement and reflect the additional coordination work involved in post-discharge care."
+},
+{
+"t": "p",
+"text": "You cannot bill both a TCM code and a standard E&M code (such as 99213) for the same encounter date. If TCM criteria are met, billing 99213 for that visit is a compliance error and an underutilization of available revenue."
+},
+{
+"t": "h2",
+"id": "99212-vs-99213-vs-99214-vs-99215",
+"text": "99212 vs 99213 vs 99214 vs 99215"
+},
+{
+"t": "codes",
+"items": [
+{
+"code": "99212",
+"label": "Straightforward",
+"note": "10 minutes"
+},
+{
+"code": "99213",
+"label": "Low",
+"note": "20 minutes"
+},
+{
+"code": "99214",
+"label": "Moderate",
+"note": "30 minutes"
+},
+{
+"code": "99215",
+"label": "High",
+"note": "40 minutes"
+}
+]
+},
+{
+"t": "p",
+"text": "Since 2024 these are minimums that must be met or exceeded, not ranges. Pick the code by MDM or by time, whichever supports the visit better."
+},
+{
+"t": "h3",
+"text": "What “low MDM” looks like"
+},
+{
+"t": "p",
+"text": "MDM is scored on three elements, and you need two of the three to reach the level."
+},
+{
+"t": "table",
+"head": [
+"Element",
+"Low-level examples"
+],
+"rows": [
+[
+"Problems",
+"Two or more self-limited or minor problems; or one stable chronic illness; or one acute, uncomplicated illness or injury"
+],
+[
+"Data",
+"Limited: for example, reviewing two unique tests or outside notes, or using an independent historian"
+],
+[
+"Risk",
+"Low: for example, over-the-counter drugs or minor procedures without identified risk factors"
+]
+]
+},
+{
+"t": "h2",
+"id": "common-99213-billing-errors-and-compliance-risks",
+"text": "Common 99213 billing errors and compliance risks"
+},
+{
+"t": "p",
+"text": "Medical billing audits consistently surface the same 99213-related errors. Recognizing them is the first step toward correction."
+},
+{
+"t": "steps",
+"items": [
+[
+"Billing 99213 for new patients",
+"Using the established patient code for a new patient is a misuse of the code. If the patient hasn’t been seen by the practice (or by a same-specialty provider in the group) within three years, they are new and require the 99201–99205 series."
+],
+[
+"Insufficient documentation for MDM level selected",
+"Claiming low MDM without documentation that supports at least two of the three MDM components. Auditors look for clinical evidence vague or templated notes don’t support this."
+],
+[
+"Time-based billing without time documentation",
+"If you select 99213 on the basis of time (≥20 min), that time must be explicitly stated in the note, along with what activities were performed."
+],
+[
+"Modifier -25 overuse",
+"When a minor procedure is performed on the same visit, modifier -25 allows 99213 to be billed separately but the E&M service must be a significant, separately identifiable service from the procedure. Blanket use of -25 without separate documentation is an audit trigger."
+],
+[
+"Diagnosis code mismatch",
+"Pairing a chronic condition ICD-10 code with documentation that only mentions an unrelated acute complaint or vice versa raises claim integrity issues."
+],
+[
+"Consistent overcoding patterns",
+"If your practice overwhelmingly bills 99213 over 99212 or 99211, or consistently selects 99213 where 99214 might apply, statistical outlier analysis by payers can trigger a probe audit."
+]
+]
+},
+{
+"t": "h2",
+"id": "how-affinitycore-billers-medical-billing-audit-protects-your",
+"text": "How AffinityCore Billers’ medical billing audit protects your 99213 revenue"
+},
+{
+"t": "p",
+"text": "[AffinityCore Billers](https://affinitycore.co/)’s medical billing audit services are built to identify exactly the types of coding, documentation, and compliance issues described in this guide before your payers find them."
+},
+{
+"t": "p",
+"text": "Our certified coding and billing specialists audit your E&M claim patterns, including 99213, across several dimensions:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Coding Accuracy Review",
+"We verify that each 99213 claim is supported by documentation that meets either the MDM or time-based threshold and flag claims where a different code level would be more accurate."
+],
+[
+"Revenue Leakage Identification",
+"Many practices systematically underbill established patient visits. Our auditors identify patterns where 99213 is used when documentation supports 99214 recovering revenue that would otherwise be forfeited."
+],
+[
+"Payer Contract Compliance",
+"We compare your actual reimbursements against contracted rates to identify underpayments a common but often invisible revenue drain."
+],
+[
+"Denial Pattern Analysis",
+"If your 99213 claims are generating denials at above-average rates, we pinpoint the root cause: documentation gaps, modifier errors, diagnosis mismatches, or eligibility issues."
+],
+[
+"Compliance Risk Mitigation",
+"We proactively identify billing patterns that create audit exposure protecting your practice from costly recovery audits by Medicare or commercial payers."
+]
+]
+},
+{
+"t": "p",
+"text": "Whether you’re a primary care practice, a multi-specialty group, or a healthcare system, an accurate 99213 coding posture is foundational to your revenue cycle health."
+},
+{
+"t": "h3",
+"text": "Modifier 25, G2211 and common denials"
+},
+{
+"t": "cols",
+"items": [
+[
+"Modifier 25",
+"Add it to 99213 only when a significant, separately identifiable E/M service is done on the same day as a minor procedure. Document the E/M work separately from the procedure."
+],
+[
+"G2211",
+"Medicare allows this add-on with office E/M visits for ongoing, longitudinal care. Payers differ, so check each one. Verify current Medicare rules on pairing G2211 with modifier 25 before publishing."
+]
+]
+},
+{
+"t": "table",
+"head": [
+"Denial or edit",
+"Likely cause",
+"Fix"
+],
+"rows": [
+[
+"Down-coded to 99212",
+"MDM elements not documented",
+"Record the problems, data and risk that support low MDM"
+],
+[
+"E/M bundled into a procedure",
+"Missing modifier 25",
+"Add 25 and document a separate E/M"
+],
+[
+"Time-based claim rejected",
+"Total time not on the note",
+"State total minutes on the date of the encounter"
+],
+[
+"New vs established mismatch",
+"Patient seen by the group within 3 years",
+"Use 99213, not 99203"
+]
+]
+},
+{
+"t": "cta",
+"title": "Request a free medical billing audit from AffinityCore Billers",
+"text": "Send us a month of claims. We’ll show you every line we’d change.",
+"button": "Get a free audit",
+"person": 0
+},
+{
+"t": "h2",
+"id": "related-services-from-affinitycore-billers",
+"text": "Related services from AffinityCore Billers"
+},
+{
+"t": "p",
+"text": "Looking to optimize your full billing workflow beyond CPT 99213? Explore AffinityCore Billers’ connected services:"
+},
+{
+"t": "list",
+"items": [
+"**[Medical Coding Services](/services/medical-coding/)** — Expert CPT and ICD-10 coding for all specialties, including E&M leveling and review",
+"**[Denial Management Services](/services/denial-management/)** — Root-cause analysis and resolution for denied E&M and procedure claims",
+"**[Revenue Cycle Management Services](/services/revenue-cycle-management/)** — End-to-end RCM from charge capture through collections",
+"**[AR Recovery Services](/services/ar-recovery/)** — Recover outstanding revenue on aged 99213 and other E&M claims",
+"**[Internal Medicine Billing](/specialties/internal-medicine/)** — Specialty billing support for the practice types that bill 99213 most frequently",
+"**[Charge Entry Services](/services/charge-entry/)** — Accurate charge capture to ensure 99213 is entered and submitted correctly"
+]
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"What is CPT code 99213?",
+"CPT 99213 is an E&M code for established patient office visits requiring low medical decision-making or at least 20 minutes of total encounter time."
+],
+[
+"What is the time requirement for CPT 99213?",
+"CPT 99213 requires a minimum of 20 minutes of total provider time on the date of the encounter, including pre-visit, face-to-face, and post-visit activities."
+],
+[
+"What is the Medicare reimbursement rate for CPT code 99213?",
+"Medicare reimburses approximately $78–$92 for CPT 99213 in a non-facility setting. Exact rates vary by geographic location and are updated annually in the Medicare Physician Fee Schedule."
+],
+[
+"What is the difference between CPT 99213 and 99214?",
+"CPT 99213 requires low medical decision-making or 20 minutes. CPT 99214 requires moderate decision-making or 30 minutes, and typically reimburses $30–$50 more per visit."
+],
+[
+"Can CPT 99213 be used for new patients?",
+"No. CPT 99213 is only for established patients seen within the past three years. New patients must be billed under codes 99202–99205."
+],
+[
+"How long is a 99213 visit?",
+"At least 20 minutes of total provider time on the date of the encounter, or low-level MDM."
+],
+[
+"What is the difference between 99213 and 99214?",
+"99214 needs moderate MDM or 30 minutes; 99213 needs low MDM or 20 minutes."
+],
+[
+"Can you bill 99213 with a procedure?",
+"Yes, with modifier 25, when the E/M is significant and separately documented."
+],
+[
+"How much does 99213 pay?",
+"It varies by payer and locality. Medicare pays from the physician fee schedule, so link to the CMS fee schedule lookup instead of printing a dollar figure that will go out of date."
+]
+]
+}
+]

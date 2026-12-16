@@ -1,0 +1,481 @@
+[
+{
+"t": "lead",
+"text": "Advance care planning is one of the most clinically valuable and most under-billed services in palliative care. Conversations about goals, values and future treatment choices are the heart of what a palliative team does, yet many practices either skip the codes entirely or bill them in ways that invite denials. Add the visit-complexity add-on G2211, and a single palliative visit can carry three separate payment opportunities: the E/M visit, the ACP time and the complexity add-on."
+},
+{
+"t": "p",
+"text": "Those opportunities are about to change. CMS has finalized a rule that retires G2211 on January 1, 2027 and replaces it with modifiers B1 and B2. This guide explains how ACP billing for 99497 and 99498 works, how to apply G2211 correctly through the end of 2026, what the 2027 change means for your charge capture, and which documentation habits protect payment."
+},
+{
+"t": "quote",
+"text": "Quick answer: Bill CPT 99497 when you spend at least 16 minutes on face-to-face advance care planning, and add 99498 for each additional 30 minutes once you pass 46 minutes in total. G2211 is an add-on to an office or outpatient E/M visit that reflects longitudinal care, and it is not payable when the E/M carries modifier 25 (with limited exceptions). From January 1, 2027, CMS replaces G2211 with modifier B1 (a 16% increase to the E/M payment) and modifier B2 (32% for eligible ACO clinicians).",
+"who": "Client feedback, AffinityCore Billers"
+},
+{
+"t": "h2",
+"id": "why-acp-and-g2211-are-high-value-opportunities-in-palliative",
+"text": "Why ACP and G2211 are high-value opportunities in palliative care"
+},
+{
+"t": "p",
+"text": "[Palliative care](/specialties/palliative-care-billing/) visits are rarely short. A typical encounter covers symptom management, family communication, prognosis, treatment preferences and often a conversation about what matters most to the patient. A standard E/M code captures the medical decision-making or total time of the visit, but it does not fully reflect two things palliative teams do constantly: structured advance care planning conversations and longitudinal management of a serious illness."
+},
+{
+"t": "figure",
+"img": "palliative-care-billing",
+"alt": "Palliative care practice team at work"
+},
+{
+"t": "p",
+"text": "That is where ACP codes and G2211 come in:"
+},
+{
+"t": "cols",
+"items": [
+[
+"ACP codes pay for time spent on a distinct service.",
+"When the discussion of advance directives, goals of care and future wishes is documented as its own block of time, it can be billed separately from the visit."
+],
+[
+"G2211 recognizes the relationship.",
+"It is designed for visits where the practitioner is the continuing focal point for a patient’s care or manages an ongoing serious or complex condition."
+],
+[
+"Both are easy to leave on the table.",
+"Missing time stamps, a modifier 25 on the wrong claim line or a template that never prompts for the codes can quietly cost a practice every week."
+]
+]
+},
+{
+"t": "p",
+"text": "The same codes are also easy to over-bill. ACP claims without documented minutes and G2211 on visits with no longitudinal relationship are common audit targets. The goal is accurate, consistent capture, not maximum capture at any cost."
+},
+{
+"t": "h3",
+"text": "Key codes and modifiers at a glance"
+},
+{
+"t": "table",
+"head": [
+"Code",
+"What it is",
+"When it applies",
+"Key rule"
+],
+"rows": [
+[
+"99497",
+"CPT advance care planning, first 30 minutes",
+"Face-to-face ACP of 16 minutes or more",
+"Cannot be billed for 15 minutes or less"
+],
+[
+"99498",
+"CPT add-on, each additional 30 minutes",
+"ACP beyond the first 45 minutes in total",
+"Reported with 99497 only"
+],
+[
+"G2211",
+"HCPCS visit complexity add-on",
+"Office or outpatient E/M reflecting longitudinal care",
+"Not payable with modifier 25 on the E/M, with limited exceptions"
+],
+[
+"Modifier 33",
+"Preventive service modifier",
+"ACP furnished with a covered annual wellness visit",
+"Waives patient cost sharing"
+],
+[
+"Modifier B1",
+"New for 2027, replaces G2211",
+"Qualifying E/M visits",
+"Adds 16% to the E/M payment"
+],
+[
+"Modifier B2",
+"New for 2027, ACO clinicians",
+"Shared Savings Program and LEAD ACO practitioners",
+"Adds 32% to the E/M payment"
+]
+]
+},
+{
+"t": "h3",
+"text": "Complete guide to billing advance care planning (99497 & 99498)"
+},
+{
+"t": "p",
+"text": "CPT 99497 describes advance care planning, including the explanation and discussion of advance directives such as standard forms (with completion of the forms when performed), by the physician or other qualified health professional, for the first 30 minutes of face-to-face time with the patient, family member or surrogate. CPT 99498 is the add-on code for each additional 30 minutes."
+},
+{
+"t": "p",
+"text": "A few points matter before you build the claim:"
+},
+{
+"t": "cols",
+"items": [
+[
+"ACP is voluntary.",
+"The patient must agree to the discussion, and the record should say so."
+],
+[
+"A completed advance directive is not required.",
+"The service is the conversation and explanation, not the paperwork."
+],
+[
+"No specific diagnosis is required.",
+"The visit should be medically necessary and documented, and the claim should reflect the patient’s condition."
+],
+[
+"Face-to-face means face-to-face.",
+"The CPT descriptor requires direct contact with the patient, family member or surrogate."
+]
+]
+},
+{
+"t": "h3",
+"text": "Time requirements & documentation"
+},
+{
+"t": "p",
+"text": "ACP is billed on time, and Medicare uses a midpoint rule: a unit of time is billable once the midpoint of that unit has passed. In practice that gives the following thresholds."
+},
+{
+"t": "table",
+"head": [
+"Total ACP minutes",
+"What you can bill"
+],
+"rows": [
+[
+"15 or less",
+"No ACP code. Bill an E/M visit instead if its requirements are met"
+],
+[
+"16 to 45",
+"99497 x 1"
+],
+[
+"46 to 75",
+"99497 x 1 and 99498 x 1"
+],
+[
+"76 to 105",
+"99497 x 1 and 99498 x 2"
+],
+[
+"106 to 135",
+"99497 x 1 and 99498 x 3"
+]
+]
+},
+{
+"t": "p",
+"text": "The note should make the time defensible. At a minimum, document:"
+},
+{
+"t": "checklist",
+"title": "Time Requirements & Documentation",
+"items": [
+"That the discussion was voluntary and the patient (or surrogate) agreed to have it.",
+"Who was present, including family members or the surrogate decision-maker.",
+"What was discussed, such as the explanation of advance directives, goals of care, preferences for life-sustaining treatment and the health care proxy.",
+"Start and stop times, or total ACP minutes, written separately from the rest of the visit.",
+"Outcomes and next steps, such as forms completed, decisions made or a follow-up plan."
+]
+},
+{
+"t": "p",
+"text": "Only the billing practitioner’s own face-to-face time normally counts. Check your payer’s incident-to and supervision rules before counting anyone else’s time."
+},
+{
+"t": "h3",
+"text": "Same-Day billing with E/M visits"
+},
+{
+"t": "p",
+"text": "ACP can be billed on the same date as an E/M visit. Two rules keep that clean. First, time cannot be counted twice: if you select the E/M level using total time on the date of the encounter, you cannot include the ACP minutes in that total, and you cannot count E/M time toward ACP. Second, the documentation should show the ACP discussion as a distinct block, not as a thread running through the whole visit."
+},
+{
+"t": "p",
+"text": "For Medicare, modifier 25 is generally not needed on the E/M when it is billed with ACP, but some payers require it. This matters for G2211, because Medicare does not pay G2211 when the associated E/M is reported with modifier 25. If you want to understand how E/M levels are chosen in the first place, see our [CPT 99213 billing guide](/blog/cpt-code-99213-billing-guide/)."
+},
+{
+"t": "p",
+"text": "A few other same-day rules to remember:"
+},
+{
+"t": "cols",
+"items": [
+[
+"Critical care.",
+"ACP should not be reported on the same date as critical care services such as 99291 and 99292, or on the same day as certain intensive care codes."
+],
+[
+"Annual wellness visit.",
+"When ACP is furnished on the same day as a covered annual wellness visit (G0438 or G0439) by the same provider, append modifier 33 to the ACP code and the patient owes no cost sharing for it."
+],
+[
+"Cost sharing otherwise.",
+"Outside that wellness visit scenario, patients generally owe the normal Part B deductible and coinsurance for ACP."
+],
+[
+"Frequency.",
+"Medicare does not set a fixed limit on how often ACP can be billed, but each claim needs its own medical necessity and documentation, such as a change in health status or in the patient’s wishes."
+]
+]
+},
+{
+"t": "cta",
+"title": "Want a second set of eyes on your ACP documentation?",
+"text": "We work denials and aged A/R until they’re paid or closed.",
+"button": "Get a free estimate",
+"person": 7,
+"tone": "light"
+},
+{
+"t": "h2",
+"id": "understanding-and-correctly-applying-g2211",
+"text": "Understanding and correctly applying G2211"
+},
+{
+"t": "p",
+"text": "HCPCS G2211 is the office and outpatient E/M visit complexity add-on. Medicare began paying it on January 1, 2024. It is meant for visits where the practitioner has an ongoing relationship with the patient that adds complexity beyond the E/M level itself. CMS describes two situations:"
+},
+{
+"t": "list",
+"items": [
+"The practitioner is the continuing focal point for all needed health care services for the patient.",
+"The practitioner provides ongoing care related to a patient’s single, serious condition or a complex condition."
+]
+},
+{
+"t": "p",
+"text": "For palliative care, the second situation often fits. A team that follows a patient with advanced heart failure, cancer, COPD or dementia over many visits, managing symptoms and revisiting goals, is managing an ongoing serious condition. A one-time consultation with no plan to continue care is much harder to support."
+},
+{
+"t": "h3",
+"text": "What G2211 requires"
+},
+{
+"t": "cols",
+"items": [
+[
+"An associated office or outpatient E/M visit",
+"(99202 to 99205 or 99211 to 99215). G2211 cannot be billed alone. It can be billed with an office visit delivered by telehealth when payer rules allow."
+],
+[
+"No modifier 25 on that E/M.",
+"Medicare denies G2211 when the E/M carries modifier 25, except for certain preventive services such as an annual wellness visit or vaccine administration."
+],
+[
+"Record support.",
+"No specific diagnosis is required. The medical record, diagnoses, assessment and plan, and the visit history between the patient and practitioner should show the longitudinal relationship or ongoing management."
+],
+[
+"Patient cost sharing.",
+"Patients owe regular Part B deductible and coinsurance for G2211."
+]
+]
+},
+{
+"t": "p",
+"text": "**G2211 and ACP on the same day.** G2211 attaches to the E/M, not to the ACP code. It can be payable on the same day as 99497 when the E/M is reported without modifier 25. If a payer insists on modifier 25 for the E/M-plus-ACP combination, G2211 will not pay under Medicare rules, so verify each payer’s policy."
+},
+{
+"t": "cta",
+"title": "Are you currently capturing G2211 on eligible palliative visits?",
+"text": "A free review of your denials, A/R and collections, in plain English.",
+"button": "Request a free review",
+"person": 3
+},
+{
+"t": "h2",
+"id": "important-2027-change-g2211-becomes-modifiers-b1-b2",
+"text": "Important 2027 Change: G2211 becomes modifiers B1 & B2"
+},
+{
+"t": "p",
+"text": "In the calendar year 2027 Medicare Physician Fee Schedule final rule, released November 4, 2026, CMS finalized the changes it had proposed for G2211. The placeholder modifiers in the proposed rule, MOD1 and MOD2, became B1 and B2."
+},
+{
+"t": "h3",
+"text": "What is changing on January 1, 2027"
+},
+{
+"t": "cols",
+"items": [
+[
+"G2211 is retired as a stand-alone code.",
+"It is not payable for 2027 dates of service."
+],
+[
+"Modifier B1",
+"Is appended to the associated E/M base code and increases that code’s payment by 16%, instead of paying a flat add-on amount."
+],
+[
+"Modifier B2",
+"Is available only to practitioners participating in a Shared Savings Program ACO or a Long-term Enhanced ACO Design (LEAD) Model ACO, and increases payment by 32%."
+],
+[
+"Scope.",
+"A law-firm summary of the rule describes B1 as applying to qualifying office or outpatient and home or residence E/M visits. Home visits matter for palliative teams, so confirm the exact eligible codes in the final rule text and your MAC’s guidance."
+]
+]
+},
+{
+"t": "p",
+"text": "Published analyses differ on how the 16% translates into dollars. One analysis estimates the effect on total non-facility payment at roughly 4% on a 99211 to 8% on a 99205, while the CMS fact sheet describes a 16% increase in the E/M payment. The same rule also lowers the conversion factor for most clinicians. Model the net effect with CMS’s published B1 and B2 payment table rather than relying on a single percentage."
+},
+{
+"t": "h3",
+"text": "Your pre-January checklist"
+},
+{
+"t": "list",
+"items": [
+"Remove G2211 as an active charge for 2027 dates of service, and keep it for 2026 dates of service through December 31, 2026.",
+"Update charge masters, EHR templates and billing system rules so B1 or B2 is appended to the E/M line.",
+"Flag clinicians who participate in a Shared Savings Program ACO or LEAD Model ACO so the correct modifier is used.",
+"Confirm how your MAC and Medicare Advantage plans handle B1 and B2, including how the modifier 25 rule applies.",
+"Retrain coders and clinicians on the new workflow, and re-run revenue projections with the new payment table."
+]
+},
+{
+"t": "p",
+"text": "The change is also a good moment to audit how often G2211 is being captured today. A practice that is under-capturing G2211 in 2026 will under-capture B1 in 2027."
+},
+{
+"t": "cta",
+"title": "Not sure your ACP and visit-complexity coding is paying what it should?",
+"text": "A U.S.-based team that knows your payers and works in your time zone.",
+"button": "Book a call",
+"person": 2
+},
+{
+"t": "h2",
+"id": "practical-documentation-tips-that-protect-payment",
+"text": "Practical documentation tips that protect payment"
+},
+{
+"t": "p",
+"text": "Documentation is where most ACP and G2211 payments are won or lost. These habits help:"
+},
+{
+"t": "list",
+"items": [
+"**Separate the ACP block.** Add a labeled ACP section to the note with its own start and stop times, so the minutes are obvious to a reviewer.",
+"**Record the voluntary agreement.** A single line stating that the patient agreed to the discussion is enough.",
+"**Name the participants.** List the patient, the surrogate and any family members present.",
+"**Describe the content, not just the topic.** Note the explanation of advance directives, discussion of goals, treatment preferences and the proxy decision.",
+"**Tie G2211 to the relationship.** Write a short line about the ongoing management, such as the practitioner following the patient for a serious illness across visits and planning to continue.",
+"**Keep time from overlapping.** If you pick the E/M level by total time, state the ACP minutes were excluded.",
+"**Use template prompts.** An EHR prompt that asks whether ACP occurred, for how long and with whom prevents missed captures.",
+"**Check payer rules.** Modifier 25, telehealth and frequency policies differ by payer and change often."
+]
+},
+{
+"t": "h2",
+"id": "common-errors-that-cause-acp-and-g2211-denials",
+"text": "Common errors that cause ACP and G2211 denials"
+},
+{
+"t": "p",
+"text": "The same mistakes show up again and again:"
+},
+{
+"t": "list",
+"items": [
+"**Billing 99497 for 15 minutes or less.** The code requires at least 16 minutes. Shorter discussions are not billable as ACP.",
+"**Billing 99498 without reaching 46 minutes.** The add-on needs the total time to pass that threshold.",
+"**Counting E/M time and ACP time together.** The same minutes cannot be used twice.",
+"**Missing time and participant documentation.** A note that says ACP was discussed with no minutes is vulnerable to denial or recoupment.",
+"**Appending modifier 25 and billing G2211.** Medicare denies G2211 when the E/M carries modifier 25, apart from the preventive service exceptions.",
+"**Billing G2211 on one-time or episodic visits.** Without a documented longitudinal relationship or ongoing serious condition, the add-on is hard to defend.",
+"**Billing ACP with critical care on the same date.** These combinations are not allowed.",
+"**Forgetting modifier 33 with an annual wellness visit.** The patient then gets a bill they should not have received.",
+"**Keeping G2211 active into 2027.** Claims for 2027 dates of service with G2211 will not pay."
+]
+},
+{
+"t": "p",
+"text": "Repeated patterns of any of these can also look like upcoding or downcoding; our guide on [upcoding and downcoding in medical billing](/blog/upcoding-and-downcoding-in-medical-billing/) explains why consistent accuracy matters as much as capture."
+},
+{
+"t": "h2",
+"id": "how-specialty-billing-support-captures-these-codes-consisten",
+"text": "How specialty billing support captures these codes consistently"
+},
+{
+"t": "p",
+"text": "ACP and complexity coding fail for the same reason in most practices: the work happens in the exam room, and the billing rules live somewhere else. Clinicians are focused on the patient, templates are generic, and billers see only what the note shows. A specialty billing partner closes that gap."
+},
+{
+"t": "p",
+"text": "AffinityCore Billers is a Plano, Texas-based medical billing and revenue cycle management company, and this is how our team approaches palliative care claims:"
+},
+{
+"t": "list",
+"items": [
+"**Code review before submission.** Every claim with ACP or an add-on is checked for time thresholds, same-day rules and modifier logic.",
+"**Documentation feedback.** We give clinicians short, specific prompts, such as adding start and stop times or a longitudinal relationship statement, through our [medical coding](/services/medical-coding/) work.",
+"**2027 readiness.** We help update charge rules so G2211 stops and B1 or B2 starts on January 1, 2027.",
+"**Denial follow-up.** When an ACP or G2211 claim is denied, structured [denial management](/services/denial-management/) finds the cause and fixes the process.",
+"**Audits.** We review recent claims to show where ACP and complexity coding are being missed or over-billed.",
+"**Reporting.** You see capture rates, denial reasons and days in A/R without waiting for a monthly summary."
+]
+},
+{
+"t": "p",
+"text": "The result is steadier capture of the codes your team has already earned, with documentation that stands up to review."
+},
+{
+"t": "h2",
+"id": "faqs",
+"text": "Frequently asked questions"
+},
+{
+"t": "faq",
+"items": [
+[
+"Can I bill 99497 and an E/M code on the same day?",
+"Yes. Medicare allows ACP on the same day as an E/M visit when the ACP is separately documented. Time cannot count toward both services. Some payers require modifier 25 on the E/M, so verify first, especially if you also bill G2211."
+],
+[
+"Does G2211 require a specific diagnosis?",
+"No. The record must show a longitudinal relationship or ongoing management of a serious or complex condition. The assessment, plan and visit history can support it. G2211 is not payable when the E/M carries modifier 25, with limited preventive service exceptions."
+],
+[
+"What changes to G2211 are coming in 2027?",
+"From January 1, 2027, CMS retires G2211 and replaces it with modifier B1 on the E/M code, adding 16% to its payment. Modifier B2 adds 32% for eligible Shared Savings Program and LEAD Model ACO clinicians."
+],
+[
+"How much time is required to bill ACP codes?",
+"At least 16 minutes of face-to-face ACP for 99497, and 46 minutes in total to add one unit of 99498. Fifteen minutes or less is not billable as ACP, though an E/M may be billable if its requirements are met."
+],
+[
+"Who can bill Advance Care Planning services?",
+"Physicians and other qualified health professionals, such as nurse practitioners and physician assistants, can bill within their state scope of practice and payer rules. Normally only the billing practitioner’s own face-to-face time counts."
+],
+[
+"Do patients owe a copay for advance care planning?",
+"Usually yes. Patients generally owe the Part B deductible and coinsurance. Cost sharing is waived only when ACP is furnished on the same day as a covered annual wellness visit by the same provider and billed with modifier 33."
+],
+[
+"Can G2211 be billed on the same day as 99497?",
+"G2211 attaches to the office or outpatient E/M, not to ACP. It can be payable the same day as 99497 when the E/M is reported without modifier 25. If a payer requires modifier 25, G2211 will not pay."
+],
+[
+"How often can ACP be billed for the same patient?",
+"Medicare does not set a fixed frequency limit. Each claim still needs its own medical necessity and documentation, such as a change in the patient’s health status, wishes or surrogate."
+],
+[
+"Can I still bill G2211 for 2026 dates of service?",
+"Yes. G2211 remains payable for dates of service through December 31, 2026. For 2027 dates of service, report modifier B1 or B2 on the E/M line instead."
+]
+]
+}
+]
