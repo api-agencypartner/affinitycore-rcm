@@ -288,11 +288,11 @@ export function ArticlePage({ slug }: { slug: string }) {
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <motion.div className="ar__prog [will-change:transform] [position:fixed] [left:0] [right:0] [top:0] [height:0.4rem] [z-index:60] [background:linear-gradient(90deg,_#b7a3ff,_var(--purple))] [transform-origin:left]" style={{ scaleX: prog }} aria-hidden />
-      <header className="ar__head container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:16rem] [max-width:132rem] [display:flex] [flex-direction:column] [gap:2.4rem] [@media(max-width:_1099px)]:[padding-top:12rem]">
+      <header className="ar__head container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:16rem] [display:flex] [flex-direction:column] [gap:2.4rem] [@media(max-width:_1099px)]:[padding-top:12rem]">
         <motion.nav className="crumbs [display:flex] [align-items:center] [gap:1rem] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#636673] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:0.4rem] [&_a]:[color:var(--purple)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} aria-label="Breadcrumb">
           <Link to="/blog"><ChevronLeft size={16} /> Blog</Link><span>/</span><span>{a.topic}</span>
         </motion.nav>
-        <SplitWords as="h1" className="page-title ar__title [font-weight:500] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [font-size:5.6rem] [@media(max-width:_1099px)]:[font-size:3.8rem]" animateNow delay={0.3} stagger={0.03} lines={[a.title]} />
+        <SplitWords as="h1" className="page-title ar__title [max-width:108rem] [font-weight:500] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [font-size:5.6rem] [@media(max-width:_1099px)]:[font-size:3.8rem]" animateNow delay={0.3} stagger={0.03} lines={[a.title]} />
         <motion.p className="page-sub ar__dek [line-height:1.6] [color:#4a4f63] [max-width:80rem] [font-size:max(2rem,16px)] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.6 }}>{a.dek}</motion.p>
         <motion.div className="ar__by [display:flex] [flex-wrap:wrap] [align-items:center] [justify-content:space-between] [gap:2rem] [padding-top:2.4rem] [border-top:1px_solid_#ece8f7]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
           <Link to={`/blog/author/${au.slug}`} className="[display:flex] [align-items:center] [gap:1.4rem]">
