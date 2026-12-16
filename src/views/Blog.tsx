@@ -74,20 +74,22 @@ function ArtFit({ children }: { children: ReactNode }) {
     </div>
   );
 }
-/** Split cover. With `bg` (the article's image, background + widget only) the image fills the card and only the
- *  editable content sits on top: topic chip, hook and logo (all from the article data, so they are CMS fields).
- *  With `artOnly` it renders just the background and widget (used once to render those background images). */
-export function SplitCover({ a, big, bg, artOnly }: { a: Article; big?: boolean; bg?: string; artOnly?: boolean }) {
+/** Split cover: a fixed brand background (/blog/cover-bg.webp), the editable topic chip, hook and logo on the left
+ *  (CMS fields), and the article's uploaded widget image on the right, contained in its column. Without a widget
+ *  the animated scene is the fallback. */
+export function SplitCover({ a, big, widget }: { a: Article; big?: boolean; widget?: string }) {
   const [lead, accent] = a.hook ?? [a.title, ''];
   return (
     <div className={String.raw`bsp [position:absolute] [inset:0] [display:grid] [grid-template-columns:minmax(0,_1.05fr)_minmax(0,_1fr)] [gap:0.8rem] [padding:2.4rem_1.6rem_2.2rem_2.8rem] [container-type:size] [@media(max-width:_640px)]:[padding:2rem_1.2rem_1.8rem_2.2rem] ${big ? String.raw`bsp--big [padding:4rem_3.2rem_3.6rem_4.4rem]!` : ''}`}>
-      {bg && <img className="bsp__bg [position:absolute] [inset:0] [z-index:0] [width:100%] [height:100%] [object-fit:cover] [object-position:right_center]" src={bg} alt="" loading="lazy" decoding="async" />}
-      <div className="bsp__text [position:relative] [z-index:1] [display:flex] [flex-direction:column] [justify-content:space-between] [min-width:0]" style={artOnly ? { visibility: 'hidden' } : undefined}>
+      <img className="bsp__bg [position:absolute] [inset:0] [z-index:0] [width:100%] [height:100%] [object-fit:cover] [object-position:right_top]" src={u('/blog/cover-bg.webp')} alt="" loading="lazy" decoding="async" />
+      <div className="bsp__text [position:relative] [z-index:1] [display:flex] [flex-direction:column] [justify-content:space-between] [min-width:0]">
         <span className="bsp__topic [align-self:flex-start] [padding:0.5rem_1.1rem] [border-radius:2rem] [background:#fff] [border:1px_solid_#e6defc] [font-family:var(--f-mono)] [font-size:max(1.15rem,11.5px)] [letter-spacing:0.06em] [text-transform:uppercase] [color:var(--purple)] [.bsp--big_&]:[font-size:max(1.3rem,13px)]">{a.topic}</span>
         <p className="bsp__hook [font-weight:600] [font-size:clamp(1.9rem,_6.6cqi,_3.4rem)] [line-height:1.08] [letter-spacing:-0.04em] [color:var(--ink-2)] [text-wrap:balance] [&_em]:[font-style:normal] [&_em]:[background:linear-gradient(90deg,_#6a41f9,_#9b5cff_60%,_#c54bff)] [&_em]:[-webkit-background-clip:text] [&_em]:[background-clip:text]! [&_em]:[color:transparent] [.bsp--big_&]:[font-size:clamp(2.6rem,_5.6cqi,_6rem)]">{lead}{accent && <> <em>{accent}</em></>}</p>
         <span className="bsp__foot [display:flex] [align-items:center] [gap:1.2rem] [font-family:var(--f-mono)] [font-size:max(1.15rem,11.5px)] [color:#646776] [.bsp--big_&]:[font-size:max(1.3rem,13px)]"><Logo className="bsp__logo [width:9.6rem]! [.bsp--big_&]:[width:13rem]!" /></span>
       </div>
-      {bg ? <span aria-hidden /> : <ArtFit>{a.cover && <SceneCover c={a.cover} />}</ArtFit>}
+      {widget
+        ? <span className="bsp__widget [position:relative] [z-index:1] [min-width:0] [min-height:0] [display:grid] [place-items:center]"><img src={widget} alt="" loading="lazy" decoding="async" className="[width:100%] [height:100%] [max-width:34rem] [object-fit:contain] [.bsp--big_&]:[max-width:52rem] [.bsp--big_&]:[max-height:42rem] [transition:translate_0.6s_cubic-bezier(.16,1,.3,1)] [.bc:hover_&]:[translate:0_-0.6rem]" /></span>
+        : <ArtFit>{a.cover && <SceneCover c={a.cover} />}</ArtFit>}
     </div>
   );
 }
@@ -97,7 +99,7 @@ function Cover({ a, big }: { a: Article; big?: boolean }) {
   return (
     <motion.div className={String.raw`bc [position:relative] [isolation:isolate] [overflow:hidden] [aspect-ratio:16_/_9] [border-radius:2.4rem_2.4rem_0_0] [display:flex] [padding:2.4rem] [background:radial-gradient(120%_90%_at_85%_10%,_#ede6ff_0%,_#f6f3ff_45%,_#fbfaff_100%)] [justify-content:center] [align-items:center] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [&::before]:[z-index:-1] [&::before]:[background-image:radial-gradient(rgba(106,_65,_249,_0.12)_1px,_transparent_1.2px)]! [&::before]:[background-size:1.8rem_1.8rem]! [&::before]:[-webkit-mask-image:linear-gradient(180deg,_#000,_transparent_85%)] [&::before]:[mask-image:linear-gradient(180deg,_#000,_transparent_85%)] [&.bc--big.pa-art]:[flex-direction:column] [&.bc--big.pa-art]:[justify-content:center] [&.bc--big.pa-art]:[gap:1.8rem] [&.bc--big.pa-art]:[cursor:default] [&.bc--big.pa-art]:[min-height:56rem] [&.bc--big.pa-art]:[padding:8.4rem_2rem_6.4rem]! [@media(min-width:1024px)]:[&.bc--big.pa-art]:[min-height:60rem] [@media(min-width:1024px)]:[&.bc--big.pa-art]:[padding:9rem_3.2rem_6.8rem]! [&.bc--big.ba]:[position:relative] [&.bc--big.ba]:[overflow:hidden] [&.bc--big.ba]:[min-height:56rem] [&.bc--big.ba]:[background:var(--soft-grain),_var(--soft-bg)]! [&.bc--big.ba]:[cursor:pointer] [&.bc--big.ba]:[isolation:isolate] [@media(max-width:_1099px)]:[&.bc--big.ba]:[min-height:48rem] [@media(max-width:_640px)]:[&.bc--big.ba]:[min-height:40rem] ${big ? String.raw`bc--big [aspect-ratio:auto]! [height:100%] [min-height:34rem] [border-radius:3.2rem_0_0_3.2rem]! [padding:4rem]! [@media(max-width:_1099px)]:[min-height:22rem] [@media(max-width:_1099px)]:[border-radius:3.2rem_3.2rem_0_0]!` : ''} bc--split [padding:0]!`} initial="rest" animate="rest" whileHover="hover">
       {/* Background image (brand background + widget) with the editable topic, hook and logo on top; the animated scene is the fallback */}
-      <SplitCover a={a} big={big} bg={a.image ? u(a.image) : undefined} />
+      <SplitCover a={a} big={big} widget={a.widget ? u(a.widget) : undefined} />
     </motion.div>
   );
 }
@@ -173,10 +175,10 @@ export function BlogHub() {
           </motion.p>
         </div>
         <motion.article className="bf [display:grid] [grid-template-columns:minmax(0,_0.9fr)_minmax(0,_1fr)] [border-radius:3.2rem] [border:1px_solid_#ece8fa] [background:#fff] [overflow:hidden] [cursor:pointer] [box-shadow:0_3rem_8rem_-2rem_rgba(57,_28,_160,_0.16)] [transition:transform_0.6s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.6rem)] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]" onClick={() => go(`/blog/${feat.slug}`)} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.4 }}>
-          {feat.image ? (
+          {feat.widget ? (
             <div className="bf__img [position:relative] [overflow:hidden] [background:#f8f6ff] [@media(max-width:_1099px)]:[aspect-ratio:16_/_9]">
               {/* Background image + the editable topic, hook and logo on top (taller feature background on desktop) */}
-              <SplitCover a={feat} big bg={u(feat.featureImage ?? feat.image!)} />
+              <SplitCover a={feat} big widget={u(feat.widget!)} />
             </div>
           ) : <BlogArt />}
           <div className="bf__body [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6] [display:flex] [flex-direction:column] [gap:1.2rem] [padding:3.2rem] [&_h2]:[font-weight:500] [&_h2]:[font-size:2.6rem] [&_h2]:[line-height:1.15] [&_h2]:[letter-spacing:-0.06rem] [&_h2]:[color:var(--ink-2)] [&_p]:[font-size:max(1.7rem,15px)] [&_p]:[line-height:1.55] [&_p]:[color:#5b5f72] [@media(max-width:_1099px)]:[padding:2.8rem] [@media(max-width:_1099px)]:[&_h2]:[font-size:2.6rem]">
@@ -268,7 +270,7 @@ export function ArticlePage({ slug }: { slug: string }) {
     setJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'BlogPosting', headline: a.title, description: a.dek, ...(a.iso ? { datePublished: a.iso, dateModified: a.iso } : {}), image: a.image ? base + '/blog/og/' + a.slug + '.webp' : undefined,
+        { '@type': 'BlogPosting', headline: a.title, description: a.dek, ...(a.iso ? { datePublished: a.iso, dateModified: a.iso } : {}), image: a.widget ? base + '/blog/og/' + a.slug + '.webp' : undefined,
           author: { '@type': 'Organization', name: au.name, url: base + '/blog/author/' + au.slug + '/' }, publisher: { '@type': 'Organization', name: 'AffinityCore Billers', url: base }, mainEntityOfPage: base + '/blog/' + a.slug + '/' },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Blog', item: base + '/blog/' }, { '@type': 'ListItem', position: 2, name: a.title, item: base + '/blog/' + a.slug + '/' }] },
         ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) }] : []),
@@ -303,10 +305,10 @@ export function ArticlePage({ slug }: { slug: string }) {
           <ShareBar a={a} />
         </motion.div>
       </header>
-      {a.image && (
+      {a.widget && (
         <div className="ar__hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [margin-top:4.8rem]">
           <figure className="[position:relative] [margin:0] [aspect-ratio:16_/_7] [border-radius:3.2rem] [overflow:hidden] [background:#f8f6ff] [@media(max-width:_767px)]:[aspect-ratio:16_/_9] [@media(max-width:_767px)]:[border-radius:2rem]">
-            <SplitCover a={a} big bg={u(a.featureImage ?? a.image)} />
+            <SplitCover a={a} big widget={u(a.widget)} />
           </figure>
         </div>
       )}

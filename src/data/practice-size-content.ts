@@ -239,7 +239,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
                 { code: '20610', label: 'Joint injection', contract: 78, paid: 61 },
                 { code: '93000', label: 'ECG with report', contract: 24, paid: 19 },
               ],
-              caption: 'Illustrative amounts. A few dollars a line is easy to miss, and it adds up across thousands of claims a year.',
+              caption: 'Illustrative amounts.',
             },
             layout: 'stack',
             items: [
@@ -281,14 +281,14 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
             ],
             figure: {
               kind: 'kpis',
-              title: 'Three numbers from your owner report',
+              title: 'Your monthly owner report',
               month: 'November',
               rows: [
                 { label: 'Net collection rate', value: 97, unit: '%', target: 96, max: 100, better: 'up' },
                 { label: 'Days in A/R', value: 31, unit: ' days', target: 35, max: 60, better: 'down' },
                 { label: 'Underpayments recovered', value: 7.9, unit: 'K', target: 5, max: 10, better: 'up' },
               ],
-              caption: 'Illustrative month. Every measure is reported against a target you agree with your billing lead.',
+              caption: 'Illustrative month.',
             },
             layout: 'steps',
             items: [
@@ -376,7 +376,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
                 { site: 'West', ar: 52 },
                 { site: 'South', ar: 30 },
               ],
-              caption: 'Illustrative group. Averages hide the one location that’s slipping.',
+              caption: 'Illustrative. The group average hides one slipping site.',
             },
             layout: 'stack',
             items: [

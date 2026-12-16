@@ -60,7 +60,7 @@ export const getAuthor = (slug: string) => AUTHORS.find((x) => x.slug === slug);
 /* ------------------------------------------------------------------ */
 export const NEW_FULL: Article[] = [
   {
-    slug: 'medical-billing-cost', image: '/blog/covers/medical-billing-cost.webp', featureImage: '/blog/covers/medical-billing-cost-feature.webp',
+    slug: 'medical-billing-cost', widget: '/blog/widgets/medical-billing-cost.webp',
     hook: ['What billing really', 'costs a practice.'], cover: { k: 'stat', from: '9%', to: '4%', label: 'Fee as a share of collections', bars: [9, 8, 7, 6, 5, 4] },
     topic: 'Billing', authorId: 'billing-team', author: 'Billing Team, AffinityCore Billers', date: 'Dec 2026', iso: '2026-12-15', read: '12 min read',
     title: 'How much does medical billing cost? A 2026 pricing guide for practices',
@@ -136,7 +136,7 @@ export const NEW_FULL: Article[] = [
     ],
   },
   {
-    slug: 'claim-denial-rate', image: '/blog/covers/claim-denial-rate.webp',
+    slug: 'claim-denial-rate', widget: '/blog/widgets/claim-denial-rate.webp',
     hook: ['Your denial rate,', 'and how to cut it.'], cover: { k: 'eob', code: '99214', desc: 'Office visit, est.', amt: '$0.00', reason: 'CO-16', stamp: 'Fixable' },
     topic: 'Denials', authorId: 'denials-team', author: 'Denials & Compliance Team, AffinityCore Billers', date: 'Dec 2026', iso: '2026-12-12', read: '14 min read',
     title: 'Claim denial rates: what’s normal, what causes them, and how to bring yours down',
@@ -257,5 +257,5 @@ const SOON: Soon[] = [
   ['payer-contract-review', 'Practice management', 'Reviewing a payer contract before you sign', 'Fee schedules, timely filing, recoupment and termination: the clauses worth reading twice.', ['Read the contract', 'before you sign.'], { k: 'sticky', note: 'New payer contract.', sub: 'Fee schedule attached?' }, '8 min read'],
 ];
 export const NEW_SOON: Article[] = SOON.map(([slug, topic, title, dek, hook, cover, read]) => ({
-  slug, topic, title, dek, hook, cover, read, image: `/blog/covers/${slug}.webp`, date: 'Coming soon', author: 'AffinityCore Billers',
+  slug, topic, title, dek, hook, cover, read, widget: `/blog/widgets/${slug}.webp`, date: 'Coming soon', author: 'AffinityCore Billers',
 }));

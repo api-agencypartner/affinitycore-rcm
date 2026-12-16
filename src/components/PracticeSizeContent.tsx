@@ -249,15 +249,12 @@ function GapFig({ f }: { f: Extract<ArtFigure, { kind: 'gap' }> }) {
                 <span className={`[position:absolute] [left:0] [top:0] [bottom:0] [border-radius:999px] ${GRAD} [transform-origin:left] [transition:scale_1.1s_${EASE_OUT}]`}
                   style={{ width: `${(r.paid / r.contract) * 100}%`, scale: `${i >= 1 ? 1 : 0} 1`, transitionDelay: `${k * 120}ms` }} />
               </span>
-              <span className="[display:flex] [justify-content:space-between] [margin-top:0.6rem] [font-size:max(1.3rem,12px)] [color:#8a8fa0] [font-variant-numeric:tabular-nums]">
-                <span>Paid {money(r.paid)}</span><span>Contract {money(r.contract)}</span>
-              </span>
             </li>
           );
         })}
       </ul>
       <p className="[margin-top:3.2rem] [padding-top:2rem] [border-top:1px_solid_var(--lav-border)] [display:flex] [justify-content:space-between] [align-items:baseline] [gap:1.6rem] [font-size:max(1.5rem,14px)] [color:#4a4f63]">
-        <span>Owed on these claims</span>
+        <span>Owed to you</span>
         <b className={`[font-weight:500] [font-size:max(2.8rem,22px)] [color:var(--purple)] [font-variant-numeric:tabular-nums] [transition:opacity_0.6s_${EASE_OUT}]`} style={{ opacity: i >= 2 ? 1 : 0.25 }}>{money(short)}</b>
       </p>
       <p className={CAP}>{f.caption}</p>
@@ -325,9 +322,6 @@ function SitesFig({ f }: { f: Extract<ArtFigure, { kind: 'sites' }> }) {
           <span className="[position:absolute] [top:0] [left:0.6rem] [white-space:nowrap] [font-size:max(1.2rem,11px)] [color:#6b6f7c]">Target {f.target} days</span>
         </span>
       </div>
-      <p className="[margin-top:2.8rem] [padding-top:2rem] [border-top:1px_solid_var(--lav-border)] [font-size:max(1.5rem,14px)] [line-height:1.5] [color:#4a4f63]">
-        Group average <b className="[font-weight:500] [color:var(--ink-2)]">{avg} days</b>, under target. <span className="[transition:opacity_0.6s]" style={{ opacity: i >= 2 ? 1 : 0 }}>{worst.site} is at <b className="[font-weight:500] [color:var(--purple)]">{worst.ar}</b>.</span>
-      </p>
       <p className={CAP}>{f.caption}</p>
     </figure>
   );
@@ -343,6 +337,7 @@ function CapacityFig({ f }: { f: Extract<ArtFigure, { kind: 'capacity' }> }) {
       <p className="[margin-top:1.2rem] [display:flex] [flex-wrap:wrap] [gap:0.6rem_1.6rem] [font-size:max(1.4rem,13px)] [color:#4a4f63]">
         <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className="[width:1.2rem] [height:1.2rem] [border-radius:0.4rem] [background:#d9cfff]" aria-hidden />Your team</span>
         <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className={`[width:1.2rem] [height:1.2rem] [border-radius:0.4rem] ${GRAD}`} aria-hidden />AffinityCore Billers</span>
+        <span className="[display:inline-flex] [align-items:center] [gap:0.6rem]"><i className="[width:1.6rem] [height:0] [border-top:1.5px_dashed_#8a6bff]" aria-hidden />Team capacity</span>
       </p>
       <div className="[position:relative] [margin-top:3.2rem] [height:24rem] [display:grid] [gap:1.6rem] [align-items:end]" style={{ gridTemplateColumns: `repeat(${f.rows.length}, minmax(0, 1fr))` }}>
         {f.rows.map((r, k) => {
@@ -358,9 +353,6 @@ function CapacityFig({ f }: { f: Extract<ArtFigure, { kind: 'capacity' }> }) {
         <span aria-hidden className="[position:absolute] [left:0] [right:0] [height:0] [border-top:1.5px_dashed_#8a6bff] [pointer-events:none]" style={{ bottom: `${(f.team / max) * 100}%` }} />
       </div>
       <div className="[margin-top:1rem] [display:grid] [gap:1.6rem] [font-size:max(1.3rem,12px)] [color:#6b6f7c] [text-align:center]" style={{ gridTemplateColumns: `repeat(${f.rows.length}, minmax(0, 1fr))` }}>{f.rows.map((r) => <span key={r.label}>{r.label}</span>)}</div>
-      <p className="[margin-top:2.4rem] [padding-top:2rem] [border-top:1px_solid_var(--lav-border)] [font-size:max(1.5rem,14px)] [line-height:1.5] [color:#4a4f63]">
-        The dashed line is what your team can handle in a week. <span className="[transition:opacity_0.6s]" style={{ opacity: i >= 2 ? 1 : 0.35 }}>Everything above it is ours, so <b className="[font-weight:500] [color:var(--purple)]">nothing rolls into next month</b>.</span>
-      </p>
       <p className={CAP}>{f.caption}</p>
     </figure>
   );
