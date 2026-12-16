@@ -31,7 +31,7 @@ export type PracticeSize = {
   guide: { lines: string[]; lead: string; sections: { h: string; p: string[]; more?: string[] }[] };
   /** Who the page is for, shown under In short */
   builtFor: string[];
-  /** Third-party figures with their source, shown under In short. Check each against its source before changing. */
+  /** Four third-party figures with their source, shown under In short. Check each against its source before changing. */
   facts: [string, string, string][];
   /** Sample monthly report (illustrative numbers): the measures the AMA tells practices to get from their biller */
   report: { lines: string[]; lead: string; name: string; speed: [string, number, number][]; aging: [string, number][]; denials: [string, number][]; reasons: [string, number][]; sites?: [string, number, string][] };
@@ -162,7 +162,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     builtFor: ['Solo providers', 'Part-time practices', '1–5 providers', 'New practices', 'Practices with one biller'],
-    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020'], ['$51,140', 'median pay for one medical records specialist', 'U.S. Bureau of Labor Statistics, May 2025']],
+    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020'], ['$51,140', 'median pay for one medical records specialist', 'U.S. Bureau of Labor Statistics, May 2025'], ['86%', 'of claim denials are potentially avoidable', 'Change Healthcare, Denials Index 2020']],
     report: {
       lines: ['What your monthly report', 'shows you.'],
       lead: 'One page, every month. These are the numbers the AMA tells practices to get from any billing company, so you can see if claims are moving without asking anyone to pull a report.',
@@ -330,7 +330,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     builtFor: ['Physician-owned practices', 'Single-specialty groups', '3–15 providers', 'Practices weighing a hospital offer', 'Owners who want to see every claim'],
-    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['86%', 'of claim denials are potentially avoidable', 'Change Healthcare, Denials Index 2020'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020']],
+    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['86%', 'of claim denials are potentially avoidable', 'Change Healthcare, Denials Index 2020'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020'], ['39', 'prior authorizations per physician, every week', 'AMA 2024 Prior Authorization Physician Survey']],
     report: {
       lines: ['The owner report', 'you get every month.'],
       lead: 'The same measures the AMA tells owners to ask any billing company for, on one page, with your billing lead on a call to go through it.',
@@ -501,7 +501,7 @@ export const SIZES: PracticeSize[] = [
       ],
     },
     builtFor: ['Multi-site groups', 'Multi-specialty groups', '20+ providers', 'MSOs and PE-backed platforms', 'Groups adding acquired practices'],
-    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['86%', 'of claim denials are potentially avoidable', 'Change Healthcare, Denials Index 2020'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020']],
+    facts: [['40%', 'of providers have 10% or more of their claims denied', 'Experian Health, State of Claims 2026'], ['86%', 'of claim denials are potentially avoidable', 'Change Healthcare, Denials Index 2020'], ['65%', 'of denied claims are never resubmitted', 'Change Healthcare, Denials Index 2020'], ['39', 'prior authorizations per physician, every week', 'AMA 2024 Prior Authorization Physician Survey']],
     report: {
       lines: ['Every site, provider and payer,', 'in one weekly report.'],
       lead: 'The measures your board and the AMA both ask for, by location, provider and payer, every week. Pick a view.',
