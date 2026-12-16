@@ -137,7 +137,8 @@ export type Block =
   | { t: 'p'; text: string }
   | { t: 'h2'; id: string; text: string }
   | { t: 'list'; items: string[] }
-  | { t: 'callout'; title: string; text: string }
+  /** tone: note (default, purple bar), tip (lightbulb), warning (alert) */
+  | { t: 'callout'; title: string; text: string; tone?: 'note' | 'tip' | 'warning' }
   | { t: 'stat'; value: string; text: string; source: string }
   | { t: 'timeline'; items: [string, string][] }
   | { t: 'table'; head: string[]; rows: string[][]; caption?: string }
@@ -153,11 +154,22 @@ export type Block =
   | { t: 'quote'; text: string; who: string }
   | { t: 'cols'; items: [string, string][] }
   | { t: 'steps'; items: [string, string][] }
-  /** in-article CTA with a cut-out photo (person: 0–4) */
-  | { t: 'cta'; title: string; text: string; button: string; person: number }
+  /** in-article CTA with a cut-out photo (person: index into the cut-out set, see PEOPLE in BlogParts); tone 'light' = lavender panel */
+  | { t: 'cta'; title: string; text: string; button: string; person: number; tone?: 'purple' | 'light' }
+  /** code cards: CPT, ICD-10, HCPCS or denial codes with a short label and an optional note */
+  | { t: 'codes'; title?: string; items: { code: string; label: string; note?: string }[] }
+  /** a row of 2–4 figures with their sources */
+  | { t: 'stats'; items: { value: string; label: string; source?: string }[] }
+  /** ranked list for “best / top companies” posts; `ours` highlights AffinityCore Billers */
+  | { t: 'ranked'; title?: string; items: { name: string; best: string; text: string; points?: string[]; ours?: boolean }[] }
+  /** interactive checklist (ticks are kept only on screen) */
+  | { t: 'checklist'; title: string; items: string[] }
+  /** a photo from the image library (img: library key or a specialty slug) with a caption */
+  | { t: 'figure'; img: string; alt: string; caption?: string }
   | { t: 'infographic'; kind: 'flow'; title: string; steps: { label: string; note: string; hot?: boolean }[]; caption: string }
   | { t: 'infographic'; kind: 'split'; title: string; left: { title: string; items: string[] }; right: { title: string; items: string[] }; caption: string }
-  | { t: 'calc'; kind: 'cost' | 'denial'; title: string; lead: string };
+  /** calculators: cost (in-house vs outsourced), denial (cost of denials), units (Medicare 8-minute rule), ar (cash tied up in A/R) */
+  | { t: 'calc'; kind: 'cost' | 'denial' | 'units' | 'ar'; title: string; lead: string };
 
 import type { Cover } from '../components/BlogCover';
 import { NEW_FULL, NEW_SOON } from './blog-posts';

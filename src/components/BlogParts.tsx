@@ -8,7 +8,7 @@
  */
 import { useMemo, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { Check, X, ArrowRight, Plus, Link2, Mail, Lightbulb, Quote, CircleDollarSign, Users, FileCode2, ShieldCheck, Flame, Calculator } from 'lucide-react';
+import { Check, X, ArrowRight, Plus, Link2, Mail, Lightbulb, Quote, CircleDollarSign, Users, FileCode2, ShieldCheck, Flame, Calculator, Award } from 'lucide-react';
 import { Button, Logo, SkinRange } from './ui';
 import { Link } from '../router';
 import { ease, vp } from '../motion';
@@ -24,11 +24,25 @@ import person5 from '../assets/person-5.webp';
 import reception from '../assets/ps/small-reception.webp';
 import meeting from '../assets/ps/large-meeting.webp';
 import owner from '../assets/ps/private-owner.webp';
+import cutLarge from '../assets/ps/cut-large.webp';
+import cutLead from '../assets/ps/cut-lead.webp';
+import cutPrivate from '../assets/ps/cut-private.webp';
+import cutTablet from '../assets/ps/cut-tablet.webp';
+import { specialtyPhoto } from '../data/sp-photos';
 import fluted from '../assets/fluted-purple.jpg';
 import grain from '../assets/grain-lavender.jpg';
 
-const PEOPLE = [person1, person2, person3, person4, person5];
+/** Cut-out people for CTAs. Index is the `person` field; articles rotate through them so no two CTAs in a row repeat. */
+export const PEOPLE = [person1, person2, person3, person4, person5, cutLarge, cutLead, cutPrivate, cutTablet];
+/** Image library for split and figure blocks: these keys, or any specialty slug (its hero photo). */
 const IMG: Record<string, string> = { reception, meeting, owner };
+const libImg = (k: string) => IMG[k] ?? (specialtyPhoto(k) as string | undefined) ?? reception;
+/** A stable person index per article, so the side CTA differs from post to post. */
+export const personFor = (slug: string, offset = 0) => {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return (h + offset) % PEOPLE.length;
+};
 const GRAD = '[background:linear-gradient(140deg,_#8a6bff,_#6a41f9_50%,_#4a26d8)]';
 const H3 = '[font-weight:500] [font-size:max(2.2rem,18px)] [line-height:1.3] [color:var(--ink-2)]';
 const SMALL = '[font-size:max(1.5rem,14px)] [line-height:1.55] [color:#4a4f63]';
@@ -97,12 +111,22 @@ function Split({ b }: { b: Extract<Block, { t: 'split' }> }) {
         {b.title && <h3 className={H3}>{b.title}</h3>}
         {b.text.map((t, i) => <p key={i} className="[margin:0]!">{t}</p>)}
       </div>
-      <img src={IMG[b.img]} alt={b.alt} loading="lazy" className="[display:block] [width:100%] [aspect-ratio:0.95] [object-fit:cover] [border-radius:2.4rem]" />
+      <img src={libImg(b.img)} alt={b.alt} loading="lazy" className="[display:block] [width:100%] [aspect-ratio:0.95] [object-fit:cover] [border-radius:2.4rem]" />
     </div>
   );
 }
 
 function InlineCta({ b }: { b: Extract<Block, { t: 'cta' }> }) {
+  if (b.tone === 'light') return (
+    <aside className="bp-cta bp-cta--light [position:relative] [isolation:isolate] [margin-top:4.8rem]! [display:grid] [grid-template-columns:minmax(0,_1fr)_22rem] [align-items:end] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#e3dbff] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]" aria-label={b.title}>
+      <div className="[padding:3.6rem] [display:flex] [flex-direction:column] [gap:1.2rem] [@media(max-width:_640px)]:[padding:2.8rem_2.4rem]">
+        <p className="[margin:0]! [font-weight:500] [font-size:max(2.8rem,21px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:var(--ink-2)]">{b.title}</p>
+        <p className="[margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:#4a4f63]">{b.text}</p>
+        <div className="[margin-top:0.8rem]"><Button>{b.button}</Button></div>
+      </div>
+      <img src={PEOPLE[b.person % PEOPLE.length]} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [border-bottom-right-radius:2.4rem] [@media(max-width:_640px)]:[display:none]" />
+    </aside>
+  );
   return (
     <aside className={`bp-cta [position:relative] [isolation:isolate] [overflow:visible] [margin-top:4.8rem]! [display:grid] [grid-template-columns:minmax(0,_1fr)_22rem] [align-items:end] [border-radius:2.4rem] ${GRAD} [color:#fff] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]`} aria-label={b.title}>
       <span aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [border-radius:2.4rem] [overflow:hidden]"><img src={fluted} alt="" className="[width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:screen] [opacity:0.3]" /></span>
@@ -267,6 +291,157 @@ function DenialCalc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
   );
 }
 
+
+function Codes({ b }: { b: Extract<Block, { t: 'codes' }> }) {
+  return (
+    <section className="bp-codes [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#ece8f7] [@media(max-width:_640px)]:[padding:2.4rem_1.6rem]" aria-label={b.title ?? 'Codes'}>
+      {b.title && <p className={`${H3} [margin:0_0_2rem]!`}>{b.title}</p>}
+      <ul className="[list-style:none] [margin:0]! [padding:0]! [display:grid] [grid-template-columns:repeat(auto-fill,_minmax(24rem,_1fr))] [gap:1.2rem]">
+        {b.items.map((c) => (
+          <li key={c.code + c.label} className="[margin:0]! [padding:2rem] [border-radius:1.8rem] [background:#fff] [border:1px_solid_#ece8f7] [display:flex] [flex-direction:column] [gap:0.6rem] [&::before]:[display:none]!">
+            <b className="[align-self:flex-start] [padding:0.4rem_1rem] [border-radius:0.8rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-weight:500] [font-size:max(1.6rem,15px)]">{c.code}</b>
+            <span className="[font-weight:500] [font-size:max(1.6rem,15px)] [line-height:1.35] [color:var(--ink-2)]">{c.label}</span>
+            {c.note && <span className={SMALL}>{c.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Stats({ b }: { b: Extract<Block, { t: 'stats' }> }) {
+  const off = useMotionOff();
+  return (
+    <div className="bp-stats [display:grid] [gap:1px] [background:#ece8f7] [border:1px_solid_#ece8f7] [border-radius:2.4rem] [overflow:hidden] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]!" style={{ gridTemplateColumns: `repeat(${b.items.length}, minmax(0, 1fr))` }}>
+      {b.items.map((x, i) => (
+        <motion.div key={x.label} className="[padding:2.8rem] [background:#fff] [display:flex] [flex-direction:column] [gap:0.8rem]"
+          initial={off ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.6, ease: ease.out, delay: i * 0.08 }}>
+          <b className="[font-weight:500] [font-size:max(4.8rem,34px)] [line-height:1] [letter-spacing:-0.14rem] [color:var(--purple)] [font-variant-numeric:tabular-nums]">{x.value}</b>
+          <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:var(--ink-2)]">{x.label}</span>
+          {x.source && <small className="[font-size:max(1.3rem,12px)] [color:#6b6f7c]">{x.source}</small>}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+function Ranked({ b }: { b: Extract<Block, { t: 'ranked' }> }) {
+  return (
+    <section className="bp-ranked [display:flex] [flex-direction:column] [gap:1.6rem]" aria-label={b.title ?? 'Ranked list'}>
+      {b.title && <p className={`${H3} [margin:0]!`}>{b.title}</p>}
+      <ol className="[list-style:none] [margin:0]! [padding:0]! [display:flex] [flex-direction:column] [gap:1.6rem]">
+        {b.items.map((x, i) => (
+          <li key={x.name} className={`[margin:0]! [position:relative] [display:grid] [grid-template-columns:5.6rem_minmax(0,_1fr)] [gap:2rem] [padding:2.8rem] [border-radius:2.4rem] [&::before]:[display:none]! [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[padding:2.4rem_2rem] ${x.ours ? `${GRAD} [color:#fff]` : '[background:#fff] [border:1px_solid_#ece8f7]'}`}>
+            <span className={`[display:grid] [place-items:center] [width:5.6rem] [height:5.6rem] [border-radius:1.6rem] [font-weight:600] [font-size:max(2.2rem,18px)] [font-variant-numeric:tabular-nums] ${x.ours ? '[background:rgba(255,_255,_255,_0.18)] [color:#fff]' : '[background:#f1edff] [color:var(--purple)]'}`} aria-hidden>{x.ours ? <Award size={24} /> : i + 1}</span>
+            <div className="[display:flex] [flex-direction:column] [gap:0.8rem]">
+              <div className="[display:flex] [flex-wrap:wrap] [align-items:center] [gap:0.8rem_1.2rem]">
+                <b className={`[font-weight:600] [font-size:max(2.2rem,18px)] [line-height:1.25] ${x.ours ? '[color:#fff]' : '[color:var(--ink-2)]'}`}><span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0,0,0,0)]">{i + 1}. </span>{x.name}</b>
+                <span className={`[padding:0.4rem_1rem] [border-radius:999px] [font-size:max(1.3rem,12px)] [font-weight:500] ${x.ours ? '[background:#fff] [color:var(--purple)]' : '[background:#f1edff] [color:var(--purple)]'}`}>Best for {x.best}</span>
+              </div>
+              <p className={`[margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.6] ${x.ours ? '[color:rgba(255,_255,_255,_0.9)]' : '[color:#4a4f63]'}`}>{x.text}</p>
+              {x.points && x.points.length > 0 && (
+                <ul className="[list-style:none] [margin:0.4rem_0_0]! [padding:0]! [display:flex] [flex-wrap:wrap] [gap:0.8rem]">
+                  {x.points.map((pt) => <li key={pt} className={`[margin:0]! [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:999px] [font-size:max(1.4rem,13px)] [&::before]:[display:none]! ${x.ours ? '[background:rgba(255,_255,_255,_0.16)] [color:#fff]' : '[background:var(--panel)] [color:#4a4f63] [border:1px_solid_#ece8f7]'}`}><Check size={13} strokeWidth={3} aria-hidden />{pt}</li>)}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Checklist({ b }: { b: Extract<Block, { t: 'checklist' }> }) {
+  const [done, setDone] = useState<boolean[]>(() => b.items.map(() => false));
+  const n = done.filter(Boolean).length;
+  return (
+    <section className="bp-check [padding:3.2rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_#e3dbff] [box-shadow:0_2rem_5rem_-2.4rem_rgba(57,_28,_160,_0.2)] [@media(max-width:_640px)]:[padding:2.4rem_2rem]" aria-label={b.title}>
+      <div className="[display:flex] [justify-content:space-between] [align-items:center] [gap:1.6rem]">
+        <p className={`${H3} [margin:0]!`}>{b.title}</p>
+        <span className="[flex:none] [padding:0.4rem_1.2rem] [border-radius:999px] [background:#f1edff] [color:var(--purple)] [font-size:max(1.4rem,13px)] [font-weight:600] [font-variant-numeric:tabular-nums]">{n} / {b.items.length}</span>
+      </div>
+      <span className="[display:block] [margin-top:1.6rem] [height:0.6rem] [border-radius:999px] [background:#efebfb] [overflow:hidden]" aria-hidden><span className="[display:block] [height:100%] [border-radius:999px] [background:var(--purple)] [transition:width_0.4s]" style={{ width: `${(n / b.items.length) * 100}%` }} /></span>
+      <ul className="[list-style:none] [margin:2rem_0_0]! [padding:0]! [display:flex] [flex-direction:column] [gap:0.4rem]">
+        {b.items.map((t, i) => (
+          <li key={t} className="[margin:0]! [&::before]:[display:none]!">
+            <label className="[display:flex] [gap:1.4rem] [align-items:flex-start] [padding:1.2rem] [border-radius:1.2rem] [cursor:pointer] [transition:background_0.3s] [&:hover]:[background:var(--panel)]">
+              <input type="checkbox" checked={done[i]} onChange={() => setDone((d) => d.map((v, k) => (k === i ? !v : v)))} className="[position:absolute] [opacity:0] [width:1px] [height:1px]" />
+              <span aria-hidden className="[flex:none] [display:grid] [place-items:center] [width:2.4rem] [height:2.4rem] [margin-top:0.2rem] [border-radius:0.7rem] [transition:background_0.25s,border-color_0.25s] [color:#fff]" style={{ background: done[i] ? 'var(--purple)' : '#fff', border: `1.5px solid ${done[i] ? 'var(--purple)' : '#cfc3fb'}` }}>{done[i] && <Check size={14} strokeWidth={3} />}</span>
+              <span className="[font-size:max(1.7rem,15px)] [line-height:1.55] [transition:color_0.25s]" style={{ color: done[i] ? '#8a8fa0' : '#2c2f40', textDecoration: done[i] ? 'line-through' : 'none' }}>{t}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Figure({ b }: { b: Extract<Block, { t: 'figure' }> }) {
+  return (
+    <figure className="bp-fig [margin-inline:0] [display:flex] [flex-direction:column] [gap:1.2rem]">
+      <img src={libImg(b.img)} alt={b.alt} loading="lazy" className="[display:block] [width:100%] [aspect-ratio:16_/_9] [object-fit:cover] [border-radius:2.4rem]" />
+      {b.caption && <figcaption className="[font-size:max(1.4rem,13px)] [line-height:1.5] [color:#6b6f7c]">{b.caption}</figcaption>}
+    </figure>
+  );
+}
+
+/* Medicare 8-minute rule: total timed minutes → billable units */
+function UnitsCalc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
+  const [a, setA] = useState(23);
+  const [c, setC] = useState(10);
+  const total = a + c;
+  const units = total < 8 ? 0 : Math.floor(total / 15) + (total % 15 >= 8 ? 1 : 0);
+  const per = (m: number) => (m < 8 ? 0 : Math.floor(m / 15) + (m % 15 >= 8 ? 1 : 0));
+  const ama = per(a) + per(c);
+  return (
+    <CalcShell b={b}
+      inputs={<>
+        <Slider id="uc-a" label="Minutes on the first timed code (e.g. 97110)" value={a} min={0} max={60} step={1} fmt={(n) => `${n} min`} onChange={setA} />
+        <Slider id="uc-c" label="Minutes on the second timed code (e.g. 97140)" value={c} min={0} max={60} step={1} fmt={(n) => `${n} min`} onChange={setC} />
+      </>}
+      out={<>
+        <div className="[display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1.6rem]">
+          <div><span className="[display:block] [font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.8)]">Total timed minutes</span><b className="[font-weight:500] [font-size:max(2.8rem,22px)] [font-variant-numeric:tabular-nums]">{total}</b></div>
+          <div><span className="[display:block] [font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.8)]">AMA rule of 8s (per code)</span><b className="[font-weight:500] [font-size:max(2.8rem,22px)] [font-variant-numeric:tabular-nums]">{ama} {ama === 1 ? 'unit' : 'units'}</b></div>
+        </div>
+        <div className="[padding-top:1.6rem] [border-top:1px_solid_rgba(255,_255,_255,_0.25)]">
+          <span className="[font-size:max(1.4rem,13px)] [color:rgba(255,_255,_255,_0.85)]">Medicare billable units</span>
+          <b className="[display:block] [font-weight:500] [font-size:max(4.4rem,32px)] [line-height:1.05] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">{units}<span className="[font-size:0.4em] [letter-spacing:0]"> {units === 1 ? 'unit' : 'units'}</span></b>
+        </div>
+      </>}
+      note="Medicare adds all timed minutes together, divides by 15, and bills one more unit when 8 or more minutes are left. Untimed codes such as evaluations don’t count toward the total." />
+  );
+}
+
+/* Cash tied up in A/R */
+function ArCalc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
+  const [coll, setColl] = useState(120000);
+  const [days, setDays] = useState(48);
+  const [goal, setGoal] = useState(35);
+  const daily = (coll * 12) / 365;
+  const freed = Math.max(0, (days - goal) * daily);
+  return (
+    <CalcShell b={b}
+      inputs={<>
+        <Slider id="ar-coll" label="Monthly collections" value={coll} min={10000} max={1000000} step={10000} fmt={usd} onChange={setColl} />
+        <Slider id="ar-days" label="Your days in A/R today" value={days} min={20} max={90} step={1} fmt={(n) => `${n} days`} onChange={setDays} />
+        <Slider id="ar-goal" label="Target days in A/R" value={goal} min={20} max={60} step={1} fmt={(n) => `${n} days`} onChange={setGoal} />
+      </>}
+      out={<>
+        <div className="[display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1.6rem]">
+          <div><span className="[display:block] [font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.8)]">Collected per day</span><b className="[font-weight:500] [font-size:max(2.8rem,22px)] [font-variant-numeric:tabular-nums]">{usd(daily)}</b></div>
+          <div><span className="[display:block] [font-size:max(1.3rem,12px)] [color:rgba(255,_255,_255,_0.8)]">Days over target</span><b className="[font-weight:500] [font-size:max(2.8rem,22px)] [font-variant-numeric:tabular-nums]">{Math.max(0, days - goal)}</b></div>
+        </div>
+        <div className="[padding-top:1.6rem] [border-top:1px_solid_rgba(255,_255,_255,_0.25)]">
+          <span className="[font-size:max(1.4rem,13px)] [color:rgba(255,_255,_255,_0.85)]">Cash you could free up</span>
+          <b className="[display:block] [font-weight:500] [font-size:max(4.4rem,32px)] [line-height:1.05] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">{usd(freed)}</b>
+        </div>
+      </>}
+      note="Estimate only: each day of A/R above target holds back roughly one day of collections. Payer mix and aged balances change the real figure." />
+  );
+}
+
 /** Renders the Dec 2026 block types; returns null for the original ones (Blog.tsx handles those). */
 export function BlockPart({ b }: { b: Block }) {
   switch (b.t) {
@@ -316,7 +491,12 @@ export function BlockPart({ b }: { b: Block }) {
     );
     case 'cta': return <InlineCta b={b} />;
     case 'infographic': return <Infographic b={b} />;
-    case 'calc': return b.kind === 'cost' ? <CostCalc b={b} /> : <DenialCalc b={b} />;
+    case 'calc': return b.kind === 'cost' ? <CostCalc b={b} /> : b.kind === 'units' ? <UnitsCalc b={b} /> : b.kind === 'ar' ? <ArCalc b={b} /> : <DenialCalc b={b} />;
+    case 'codes': return <Codes b={b} />;
+    case 'stats': return <Stats b={b} />;
+    case 'ranked': return <Ranked b={b} />;
+    case 'checklist': return <Checklist b={b} />;
+    case 'figure': return <Figure b={b} />;
     default: return null;
   }
 }
@@ -324,7 +504,7 @@ export function BlockPart({ b }: { b: Block }) {
 /* ------------------------------------------------------------------ */
 /* Side CTA (sticky, beside the article)                               */
 /* ------------------------------------------------------------------ */
-export function SideCta() {
+export function SideCta({ person = 2 }: { person?: number }) {
   return (
     <aside className={`bside [position:relative] [isolation:isolate] [overflow:hidden] [border-radius:2.4rem] ${GRAD} [color:#fff] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [padding:3.2rem_2.4rem_0]`} aria-label="Talk to a billing specialist">
       <img src={fluted} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-2] [width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:screen] [opacity:0.32]" />
@@ -335,7 +515,7 @@ export function SideCta() {
       <div className="[margin-top:2rem]"><Button light>Free assessment</Button></div>
       {/* the wave the photo stands on */}
       <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden className="[position:relative] [z-index:-1] [display:block] [width:calc(100%_+_4.8rem)] [height:5rem] [margin-top:2.4rem] [margin-bottom:-5rem]"><path d="M0 40 C 80 0 180 70 300 20 L300 60 L0 60 Z" fill="rgba(255,255,255,0.18)" /></svg>
-      <img src={person3} alt="" aria-hidden className="[display:block] [width:84%] [height:auto] [margin-top:-1rem] [filter:drop-shadow(0_1.2rem_2.4rem_rgba(20,_8,_90,_0.35))]" />
+      <img src={PEOPLE[person % PEOPLE.length]} alt="" aria-hidden className="[display:block] [width:84%] [max-height:36rem] [object-fit:contain] [object-position:bottom] [height:auto] [margin-top:-1rem] [filter:drop-shadow(0_1.2rem_2.4rem_rgba(20,_8,_90,_0.35))]" />
     </aside>
   );
 }

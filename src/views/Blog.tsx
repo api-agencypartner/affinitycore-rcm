@@ -7,7 +7,7 @@ import person3 from '../assets/person-3.webp';
 import person4 from '../assets/person-4.webp';
 import person5 from '../assets/person-5.webp';
 import { motion, AnimatePresence, LayoutGroup, useScroll, useSpring } from 'motion/react';
-import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Clock, BookOpen } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Clock, BookOpen, Lightbulb, TriangleAlert } from 'lucide-react';
 import { Button, Eyebrow, Logo, Req, Reveal, SplitWords } from '../components/ui';
 import { CTA } from '../sections/Closing';
 import { Link, go, u } from '../router';
@@ -19,7 +19,7 @@ import { SceneCover } from '../components/BlogCover';
 import { BlogArt } from '../components/BlogArt';
 import { finalDesc, finalTitle } from '../data/seo-final';
 import { AUTHORS, authorOf, getAuthor, type Author } from '../data/blog-posts';
-import { BlockPart, SideCta, ShareBar, AuthorCard, AuthorAvatar, Newsletter } from '../components/BlogParts';
+import { BlockPart, SideCta, ShareBar, AuthorCard, AuthorAvatar, Newsletter, personFor } from '../components/BlogParts';
 import { setJsonLd } from '../data/seo';
 import { Search, X, ChevronDown } from 'lucide-react';
 
@@ -233,12 +233,26 @@ export function BlogHub() {
 }
 
 /* ================= Article ================= */
-function Body({ b }: { b: Block }) {
+/** Article body typography; also used by the design-system pages. */
+export const AR_BODY = "ar__body [font-size:max(1.9rem,16px)] [line-height:1.7] [color:#2c2f40] [&>*+*]:[margin-top:2.4rem] [&_h2]:[margin-top:5.6rem] [&_h2]:[font-weight:500] [&_h2]:[font-size:3.2rem] [&_h2]:[line-height:1.2] [&_h2]:[letter-spacing:-0.06rem] [&_h2]:[color:var(--ink-2)] [&_h2]:[scroll-margin-top:12rem] [&_ul]:[padding-left:2.4rem] [&_ul]:[list-style:none] [&_ul_li]:[position:relative] [&_ul_li]:[padding-left:0.8rem] [&_ul_li+li]:[margin-top:1rem] [&_ul_li::before]:[content:''] [&_ul_li::before]:[position:absolute] [&_ul_li::before]:[left:-1.6rem] [&_ul_li::before]:[top:1.2rem] [&_ul_li::before]:[width:0.8rem] [&_ul_li::before]:[height:0.8rem] [&_ul_li::before]:[border-radius:50%] [&_ul_li::before]:[background:var(--purple)] [@media(max-width:_1099px)]:[font-size:max(1.8rem,16px)]";
+
+function Callout({ b }: { b: Extract<Block, { t: 'callout' }> }) {
+  const warn = b.tone === 'warning';
+  const Ico = warn ? TriangleAlert : Lightbulb;
+  return (
+    <aside className={`ar__callout ar__callout--${b.tone} [display:grid] [grid-template-columns:4.4rem_minmax(0,_1fr)] [gap:1.8rem] [padding:2.8rem_3.2rem] [border-radius:2rem] ${warn ? '[background:#fff] [border:1.5px_solid_var(--ink-2)]' : '[background:#f1edff]'} [@media(max-width:_640px)]:[padding:2.4rem_2rem]`}>
+      <span className={`[display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] ${warn ? '[background:var(--ink-2)]' : '[background:var(--purple)]'} [color:#fff]`} aria-hidden><Ico size={20} /></span>
+      <div><b className="[display:block] [font-weight:600] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]">{warn ? 'Watch out: ' : 'Tip: '}{b.title}</b><p className="[margin-top:0.6rem] [font-size:max(1.7rem,15px)] [line-height:1.6]">{b.text}</p></div>
+    </aside>
+  );
+}
+
+export function Body({ b }: { b: Block }) {
   switch (b.t) {
     case 'p': return <p>{b.text}</p>;
     case 'h2': return <h2 id={b.id}>{b.text}</h2>;
     case 'list': return <ul>{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
-    case 'callout': return <aside className="ar__callout [padding:2.8rem_3.2rem] [border-radius:2rem] [background:var(--panel)] [border-left:4px_solid_var(--purple)] [&_b]:[display:block] [&_b]:[font-weight:600] [&_b]:[font-size:max(1.8rem,16px)] [&_b]:[color:var(--purple)] [&_p]:[margin-top:0.6rem] [&_p]:[font-size:max(1.8rem,16px)]"><b>{b.title}</b><p>{b.text}</p></aside>;
+    case 'callout': return b.tone === 'tip' || b.tone === 'warning' ? <Callout b={b} /> : <aside className="ar__callout [padding:2.8rem_3.2rem] [border-radius:2rem] [background:var(--panel)] [border-left:4px_solid_var(--purple)] [&_b]:[display:block] [&_b]:[font-weight:600] [&_b]:[font-size:max(1.8rem,16px)] [&_b]:[color:var(--purple)] [&_p]:[margin-top:0.6rem] [&_p]:[font-size:max(1.8rem,16px)]"><b>{b.title}</b><p>{b.text}</p></aside>;
     case 'stat': return <figure className="ar__stat [display:grid] [grid-template-columns:auto_1fr] [gap:3.2rem] [align-items:center] [padding:3.2rem_0] [border-top:1px_solid_#ece8f7] [border-bottom:1px_solid_#ece8f7] [&_b]:[font-weight:500] [&_b]:[font-size:12rem] [&_b]:[line-height:0.9] [&_b]:[letter-spacing:-0.5rem] [&_b]:[color:var(--purple)] [&_figcaption]:[font-size:2.2rem] [&_figcaption]:[line-height:1.35] [&_figcaption]:[color:var(--ink-2)] [&_small]:[display:block] [&_small]:[margin-top:1rem] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.25rem,12px)] [&_small]:[color:#636673] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:1.2rem] [@media(max-width:_1099px)]:[&_b]:[font-size:9rem]"><b>{b.value}</b><figcaption>{b.text}<small>{b.source}</small></figcaption></figure>;
     case 'timeline': return (
       <ol className="ar__tl [list-style:none] [position:relative] [padding-left:3.2rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[left:0.7rem] [&::before]:[top:0.8rem] [&::before]:[bottom:0.8rem] [&::before]:[width:2px] [&::before]:[background:linear-gradient(#b7a3ff,_var(--purple))] [&_li]:[position:relative] [&_li+li]:[margin-top:2rem] [&_li::before]:[content:''] [&_li::before]:[position:absolute] [&_li::before]:[left:-3.2rem] [&_li::before]:[top:0.6rem] [&_li::before]:[width:1.6rem] [&_li::before]:[height:1.6rem] [&_li::before]:[border-radius:50%] [&_li::before]:[background:#fff] [&_li::before]:[border:3px_solid_var(--purple)] [&_time]:[font-family:var(--f-mono)] [&_time]:[font-size:max(1.4rem,14px)] [&_time]:[text-transform:uppercase] [&_time]:[letter-spacing:0.04em] [&_time]:[color:var(--purple)] [&_p]:[margin-top:0.4rem]">{b.items.map(([d, x], i) => (
@@ -320,9 +334,9 @@ export function ArticlePage({ slug }: { slug: string }) {
               {act === t.id && <motion.i layoutId="toc-bar" transition={{ type: 'spring', stiffness: 300, damping: 30 }} />}{t.text}
             </a>
           ))}
-          <div className="ar__side [margin-top:3.2rem] [@media(max-width:_1099px)]:[display:none]"><SideCta /></div>
+          <div className="ar__side [margin-top:3.2rem] [@media(max-width:_1099px)]:[display:none]"><SideCta person={personFor(a.slug)} /></div>
         </aside>
-        <article className="ar__body [font-size:max(1.9rem,16px)] [line-height:1.7] [color:#2c2f40] [&>*+*]:[margin-top:2.4rem] [&_h2]:[margin-top:5.6rem] [&_h2]:[font-weight:500] [&_h2]:[font-size:3.2rem] [&_h2]:[line-height:1.2] [&_h2]:[letter-spacing:-0.06rem] [&_h2]:[color:var(--ink-2)] [&_h2]:[scroll-margin-top:12rem] [&_ul]:[padding-left:2.4rem] [&_ul]:[list-style:none] [&_ul_li]:[position:relative] [&_ul_li]:[padding-left:0.8rem] [&_ul_li+li]:[margin-top:1rem] [&_ul_li::before]:[content:''] [&_ul_li::before]:[position:absolute] [&_ul_li::before]:[left:-1.6rem] [&_ul_li::before]:[top:1.2rem] [&_ul_li::before]:[width:0.8rem] [&_ul_li::before]:[height:0.8rem] [&_ul_li::before]:[border-radius:50%] [&_ul_li::before]:[background:var(--purple)] [@media(max-width:_1099px)]:[font-size:max(1.8rem,16px)]" ref={bodyRef}>
+        <article className={AR_BODY} ref={bodyRef}>
           {(a.body ?? []).map((b, i) => <Body key={i} b={b} />)}
           {a.sources && (
             <section className="ar__src [margin-top:5.6rem]! [padding:3.2rem] [border-radius:2.4rem] [border:1px_solid_#ece8f7] [background:#fff]" aria-labelledby="ar-src-t">
