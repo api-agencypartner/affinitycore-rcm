@@ -233,16 +233,13 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
             ],
             figure: {
               kind: 'gap',
-              title: 'Six paid claims, checked against your contract',
+              title: 'Paid vs your contracted rate',
               rows: [
                 { code: '99214', label: 'Office visit', contract: 132, paid: 132 },
-                { code: '93000', label: 'ECG with report', contract: 24, paid: 19 },
-                { code: '99213', label: 'Office visit', contract: 96, paid: 96 },
                 { code: '20610', label: 'Joint injection', contract: 78, paid: 61 },
-                { code: '99204', label: 'New patient visit', contract: 188, paid: 188 },
-                { code: '36415', label: 'Blood draw', contract: 9, paid: 6 },
+                { code: '93000', label: 'ECG with report', contract: 24, paid: 19 },
               ],
-              caption: 'Illustrative amounts. Underpayments are often a few dollars a line, which is why they go unnoticed. Across thousands of claims a year they add up.',
+              caption: 'Illustrative amounts. A few dollars a line is easy to miss, and it adds up across thousands of claims a year.',
             },
             layout: 'stack',
             items: [
@@ -284,16 +281,14 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
             ],
             figure: {
               kind: 'kpis',
-              title: 'Your owner report, every month',
+              title: 'Three numbers from your owner report',
               month: 'November',
               rows: [
                 { label: 'Net collection rate', value: 97, unit: '%', target: 96, max: 100, better: 'up' },
                 { label: 'Days in A/R', value: 31, unit: ' days', target: 35, max: 60, better: 'down' },
-                { label: 'Denial rate', value: 4.8, unit: '%', target: 5, max: 12, better: 'down' },
-                { label: 'Clean-claim rate', value: 96, unit: '%', target: 95, max: 100, better: 'up' },
                 { label: 'Underpayments recovered', value: 7.9, unit: 'K', target: 5, max: 10, better: 'up' },
               ],
-              caption: 'Illustrative month. Each measure is reported against the target you agree with your billing lead, and gone through on a monthly call.',
+              caption: 'Illustrative month. Every measure is reported against a target you agree with your billing lead.',
             },
             layout: 'steps',
             items: [
@@ -378,11 +373,10 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
                 { site: 'North', ar: 29 },
                 { site: 'Downtown', ar: 27 },
                 { site: 'East', ar: 34 },
-                { site: 'Lakeside', ar: 31 },
                 { site: 'West', ar: 52 },
                 { site: 'South', ar: 30 },
               ],
-              caption: 'Illustrative group. Every site but one is under target, so the group average looks fine while one location quietly ages.',
+              caption: 'Illustrative group. Averages hide the one location that’s slipping.',
             },
             layout: 'stack',
             items: [
@@ -429,11 +423,10 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
               rows: [
                 { label: 'Week 1', volume: 860 },
                 { label: 'Week 2', volume: 940 },
-                { label: 'Week 3', volume: 1080 },
-                { label: 'Week 4', volume: 1320 },
-                { label: 'Month-end', volume: 1480 },
+                { label: 'Week 3', volume: 1180 },
+                { label: 'Week 4', volume: 1460 },
               ],
-              caption: 'Illustrative claims per week. Your team handles a steady volume; our billers take everything above it, so nothing rolls into next month.',
+              caption: 'Illustrative claims per week.',
             },
             layout: 'steps',
             items: [

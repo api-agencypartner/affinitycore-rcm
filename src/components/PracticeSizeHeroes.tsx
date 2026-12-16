@@ -227,7 +227,8 @@ const SITES = [
 export function LargeNetwork({ alt, featured }: { alt: string; featured?: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const { off, run } = useLive(ref);
-  const slides = slidesFor(featured);
+  /* cardiology’s photo already rotates on the private practice page */
+  const slides = slidesFor(featured?.filter((x) => x !== 'cardiology'));
   const idx = useRotation(slides.length + 1, run);
   const [sel, setSel] = useState<number | null>(null);
   const [auto, setAuto] = useState(0);
