@@ -1,7 +1,7 @@
 'use client';
 /**
  * Practice-size folds added from the Dec 2026 competitor research (docs: "Practice size pages: competitor gap research").
- *  PszFacts   – "Built for" chips + three third-party figures with their source (under In short).
+ *  PszFacts   – "Built for" chips + three third-party figures in icon cards (sources stay in the data, not shown).
  *  PszReport  – sample monthly report: claim speed, A/R aging, denials (+ by site on the large page). Tabs, tabKeys.
  *  PszTerms   – Vault diagram (your systems inside a boundary, our team through one named-login gate, live access log,
  *               a switch to turn our access off) + protections + the contract terms as a signed document.
@@ -10,7 +10,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
-import { Check, ShieldCheck, Lock, ScrollText, FileSignature, GraduationCap, Scale, KeyRound, UserPlus, Building2, Handshake } from 'lucide-react';
+import { Check, FileX2, RotateCcw, Wallet, type LucideIcon, ShieldCheck, Lock, ScrollText, FileSignature, GraduationCap, Scale, KeyRound, UserPlus, Building2, Handshake } from 'lucide-react';
 import { Eyebrow, SplitWords } from './ui';
 import { ease, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
@@ -27,6 +27,14 @@ const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)
 /* ------------------------------------------------------------------ */
 /* Built for + sourced figures                                         */
 /* ------------------------------------------------------------------ */
+/** Icon for an industry figure, picked from its label. */
+function factIcon(l: string): LucideIcon {
+  if (/resubmitted/.test(l)) return RotateCcw;
+  if (/pay|salary/.test(l)) return Wallet;
+  if (/avoidable/.test(l)) return ShieldCheck;
+  return FileX2;
+}
+
 export function PszFacts({ p }: { p: PracticeSize }) {
   const off = useMotionOff();
   return (
@@ -41,15 +49,20 @@ export function PszFacts({ p }: { p: PracticeSize }) {
           ))}
         </ul>
       </div>
-      <ul className="psz-facts__nums [list-style:none] [margin:4.8rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [border-top:1px_solid_#ebe7f5] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
-        {p.facts.map(([v, l, src], i) => (
-          <motion.li key={l} className="[display:flex] [flex-direction:column] [gap:0.6rem] [padding:3.2rem_3.2rem_0_0] [@media(max-width:_767px)]:[padding:2.4rem_0_0]"
-            initial={off ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.08 }}>
-            <b className="[font-weight:500] [font-size:4.4rem] [line-height:1] [letter-spacing:-0.12rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{v}</b>
-            <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:#4a4f63] [max-width:34ch]">{l}</span>
-            <small className={`${MONO} [margin-top:0.4rem] [color:#8a8fa0] [font-size:max(1.1rem,11px)]!`}>Source: {src}</small>
-          </motion.li>
-        ))}
+      <ul className="psz-facts__nums [list-style:none] [margin:4.8rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[gap:1.6rem]">
+        {p.facts.map(([v, l], i) => {
+          const Ico = factIcon(l);
+          return (
+            <motion.li key={l} className="psz-facts__card [display:flex] [align-items:flex-start] [gap:2rem] [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#ebe6fb] [@media(max-width:_767px)]:[padding:2.4rem]"
+              initial={off ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.08 }}>
+              <Ico className="[flex:none] [width:5.6rem] [height:5.6rem] [padding:1.4rem] [border-radius:1.6rem] [background:var(--grad)] [color:#fff] [box-shadow:0_0.8rem_2rem_rgba(106,65,249,.22)]" aria-hidden strokeWidth={1.8} />
+              <span className="[display:flex] [flex-direction:column] [gap:0.8rem]">
+                <b className="[font-weight:500] [font-size:4.4rem] [line-height:1] [letter-spacing:-0.12rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{v}</b>
+                <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:#4a4f63]">{l}</span>
+              </span>
+            </motion.li>
+          );
+        })}
       </ul>
     </section>
   );

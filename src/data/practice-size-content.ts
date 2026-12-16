@@ -96,7 +96,7 @@ export const ARTICLE: Partial<Record<SizeSlug, SizeArticle>> = {
       },
       /* ------------------------------------------------------------ */
       process: {
-        aside: { img: 'claim-form', alt: 'Health insurance claim form being filled in beside a stethoscope', caption: 'Every claim checked step by step, from eligibility to payment.', button: 'Talk to a billing lead' },
+        aside: { img: 'claim-form', alt: 'Health insurance claim form being filled in beside a stethoscope', caption: 'Every claim checked step by step, from eligibility to payment.', button: 'Talk to a billing lead', figure: true },
         sections: [
           {
             id: 'process',

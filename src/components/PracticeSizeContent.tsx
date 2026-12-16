@@ -145,7 +145,7 @@ function Figure({ f }: { f: ArtFigure }) {
     return (
       <figure className={FIG}>
         <figcaption className={FIG_T}>{f.title}</figcaption>
-        <div className="[margin-top:2.8rem] [display:grid] [grid-template-columns:16rem_repeat(4,_minmax(0,_1fr))] [gap:1rem] [@media(max-width:_767px)]:[display:none]">
+        <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:16rem_repeat(4,_minmax(0,_1fr))] [gap:1rem] [@media(max-width:_767px)]:[display:none] [.psc\_\_aside_&]:[display:none]`}>
           <span />
           {f.phases.map((ph, i) => (
             <span key={ph} className="[display:flex] [align-items:center] [gap:0.8rem] [padding-bottom:1.2rem] [border-bottom:2px_solid_var(--purple)] [font-size:max(1.5rem,14px)] [font-weight:500] [color:var(--ink-2)]">
@@ -162,10 +162,10 @@ function Figure({ f }: { f: ArtFigure }) {
           ))}
         </div>
         {/* phone: one block per phase */}
-        <ol className="[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:none] [@media(max-width:_767px)]:[display:flex] [flex-direction:column] [gap:2rem]">
+        <ol className={String.raw`[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:none] [@media(max-width:_767px)]:[display:flex] [flex-direction:column] [gap:2rem] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:2.4rem_1.6rem] [@media(max-width:_1099px)]:[.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)]`}>
           {f.phases.map((ph, j) => (
             <li key={ph} className="[display:flex] [flex-direction:column] [gap:0.8rem]">
-              <span className="[font-weight:500] [font-size:16px] [color:var(--ink-2)] [padding-bottom:0.8rem] [border-bottom:2px_solid_var(--purple)]">{ph}</span>
+              <span className="[font-weight:500] [font-size:max(1.6rem,16px)] [color:var(--ink-2)] [padding-bottom:0.8rem] [border-bottom:2px_solid_var(--purple)]">{ph}</span>
               {f.rows.filter((r) => r.cells[j].length).map((r) => (
                 <div key={r.who}><span className={`[display:block] [margin-bottom:0.4rem] [font-size:13px] [font-weight:500] ${r.us ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{r.who}</span>{cell(r.cells[j], r.us)}</div>
               ))}
