@@ -19,7 +19,7 @@ export type PracticeSize = {
   seo: { title: string; description: string };
   hero: { h1: string; eyebrow: string; lines: string[]; bold: string[]; lead: string; img: string; alt: string; pos: string; stats: [string, string][] };
   summary: string;
-  symptoms: { lines: string[]; lead: string; items: string[]; hit: string };
+  symptoms: { lines: string[]; lead: string; items: string[]; /** Short heading per item, same order. */ heads?: string[]; hit: string };
   changes: { lines: string[]; lead: string; img: string; alt: string; pairs: PsPair[] };
   services: { lines: string[]; lead: string; cut: string; core: PsService[]; addOns: [string, string][] };
   /** The specialty lens: the eight specialties most practices of this size are (slugs from SPECIALTIES) */
@@ -79,6 +79,7 @@ export const SIZES: PracticeSize[] = [
         'When your biller is out, billing stops.',
         'Patient balances go unbilled or get written off.',
       ],
+      heads: ['Billing squeezed in', 'Claims waiting', 'Unworked denials', 'No view of A/R', 'One person, one point of failure', 'Lost patient balances'],
       hit: 'That’s what we fix first. Send us a month of claims and we’ll show you every line we’d change.',
     },
     changes: {
@@ -243,6 +244,7 @@ export const SIZES: PracticeSize[] = [
         'Your office manager spends half the week on billing.',
         'You can’t answer “what did we collect last month?” without a spreadsheet.',
       ],
+      heads: ['Pressure to sell', 'Lower payer rates', 'A black-box biller', 'Denials found late', 'Manager stuck billing', 'No monthly number'],
       hit: 'Independent doesn’t have to mean underpaid. Let’s look at your last month together.',
     },
     changes: {
@@ -410,6 +412,7 @@ export const SIZES: PracticeSize[] = [
         'Credentialing new providers holds up revenue for months.',
         'Your reports take a week to build and are out of date when they’re done.',
       ],
+      heads: ['Month-end backlog', 'Constant retraining', 'One site aging', 'Every site different', 'Credentialing delays', 'Slow reports'],
       hit: 'That’s a capacity problem, not a people problem. Let’s look at it site by site.',
     },
     changes: {

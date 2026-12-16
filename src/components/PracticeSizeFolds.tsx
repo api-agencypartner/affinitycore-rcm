@@ -202,7 +202,7 @@ export function PszReport({ p }: { p: PracticeSize }) {
 /* ------------------------------------------------------------------ */
 const PROTECT_ICONS = [ShieldCheck, Lock, ScrollText, GraduationCap, Scale];
 /* Diagram points in % of the stage */
-const N = { team: [11, 50], gate: [31, 50], ehr: [50, 26], ch: [66, 56], bank: [50, 82], payer: [90, 56] } as const;
+const N = { team: [13, 50], gate: [31, 50], ehr: [50, 26], ch: [66, 56], bank: [50, 82], payer: [90, 56] } as const;
 const path = (a: readonly number[], b: readonly number[]) => `M ${a[0]} ${a[1]} C ${(a[0] + b[0]) / 2} ${a[1]} ${(a[0] + b[0]) / 2} ${b[1]} ${b[0]} ${b[1]}`;
 
 function Vault({ protect }: { protect: [string, string][] }) {
@@ -236,7 +236,7 @@ function Vault({ protect }: { protect: [string, string][] }) {
   return (
     <div ref={ref} className="psz-vault [display:grid] [grid-template-columns:minmax(0,_1.45fr)_minmax(0,_1fr)] [background:#fff] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
       {/* The diagram */}
-      <div ref={stage} className="psz-vault__stage [position:relative] [min-height:46rem] [isolation:isolate] [overflow:hidden] [background:linear-gradient(140deg,_#8a6bff_0%,_#6a41f9_45%,_#4a26d8_100%)] [@media(max-width:_640px)]:[min-height:34rem]" role="img"
+      <div ref={stage} className="psz-vault__stage [position:relative] [min-height:46rem] [isolation:isolate] [overflow:hidden] [background:linear-gradient(140deg,_#8a6bff_0%,_#6a41f9_45%,_#4a26d8_100%)] [@media(max-width:_640px)]:[min-height:34rem]" role="group"
         aria-label={`Diagram: your EHR, clearinghouse and bank account sit inside your practice’s systems. AffinityCore Billers’ team reaches them only through a named login${open ? '' : ', which is switched off right now'}. Claims go out to payers through your clearinghouse, and payments go straight to your bank account.`}>
         <img src={flutedPurple} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:screen] [opacity:0.32] [transform:scaleX(-1)]" />
         <img src={grainLav} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:overlay] [opacity:0.35]" />
@@ -266,15 +266,24 @@ function Vault({ protect }: { protect: [string, string][] }) {
         <Node at={N.ch} title="Your clearinghouse" sub="Claims go out here" />
         <Node at={N.bank} title="Your bank account" sub="Payments land here" />
         <Node at={N.payer} title="Payer" sub="Encrypted EDI" />
-        {/* the gate */}
-        <div className="psz-vault__gate [position:absolute] [translate:-50%_-50%] [display:grid] [place-items:center] [width:5.6rem] [height:5.6rem] [border-radius:50%] [transition:background_0.4s,color_0.4s,box-shadow_0.4s] [@media(max-width:_640px)]:[width:4.4rem] [@media(max-width:_640px)]:[height:4.4rem]"
-          style={{ left: `${N.gate[0]}%`, top: `${N.gate[1]}%`, background: open ? '#fff' : 'rgba(255,255,255,0.12)', color: open ? 'var(--purple)' : '#fff', boxShadow: open ? '0 0 0 0.8rem rgba(255,255,255,0.2), 0 1rem 3rem rgba(30,10,110,0.35)' : '0 0 0 0.8rem rgba(255,255,255,0.06)', border: open ? '0' : '1.5px solid rgba(255,255,255,0.45)' }} aria-hidden>
+        {/* the gate: tap the key or the switch to turn EHR access off and on */}
+        <button type="button" tabIndex={-1} aria-hidden onClick={() => setOpen((o) => !o)}
+          className="psz-vault__gate [position:absolute] [translate:-50%_-50%] [display:grid] [place-items:center] [width:5.6rem] [height:5.6rem] [border-radius:50%] [cursor:pointer] [font:inherit] [transition:background_0.4s,color_0.4s,box-shadow_0.4s,scale_0.3s] [&:hover]:[scale:1.08] [@media(max-width:_640px)]:[width:4.4rem] [@media(max-width:_640px)]:[height:4.4rem]"
+          style={{ left: `${N.gate[0]}%`, top: `${N.gate[1]}%`, background: open ? '#fff' : 'rgba(255,255,255,0.12)', color: open ? 'var(--purple)' : '#fff', boxShadow: open ? '0 0 0 0.8rem rgba(255,255,255,0.2), 0 1rem 3rem rgba(30,10,110,0.35)' : '0 0 0 0.8rem rgba(255,255,255,0.06)', border: open ? '0' : '1.5px solid rgba(255,255,255,0.45)' }}>
+          {open && !off && inView && <span className="psz-vault__ping [position:absolute] [inset:-0.8rem] [border-radius:50%] [border:1.5px_solid_rgba(255,255,255,0.6)] [animation:vault-ping_2.4s_ease-out_infinite] [pointer-events:none]" />}
           {open ? <KeyRound size={22} /> : <Lock size={22} />}
-        </div>
-        <span className="[position:absolute] [translate:-50%_0] [white-space:nowrap] [font-size:max(1.2rem,11px)] [font-weight:500] [color:#fff] [padding:0.3rem_0.9rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.16)] [border:1px_solid_rgba(255,_255,_255,_0.38)] [backdrop-filter:blur(8px)]" style={{ left: `${N.gate[0]}%`, top: `calc(${N.gate[1]}% + 4rem)` }}>{open ? 'Named login' : 'Access off'}</span>
+        </button>
+        <button type="button" role="switch" aria-checked={open} aria-label="EHR access" onClick={() => setOpen((o) => !o)}
+          className="psz-vault__switch [position:absolute] [translate:-50%_0] [display:inline-flex] [align-items:center] [gap:0.8rem] [white-space:nowrap] [cursor:pointer] [font-family:inherit] [font-size:max(1.2rem,11px)] [font-weight:500] [color:#fff] [padding:0.4rem_0.5rem_0.4rem_1rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.16)] [border:1px_solid_rgba(255,_255,_255,_0.38)] [backdrop-filter:blur(8px)] [transition:background_0.3s] [&:hover]:[background:rgba(255,_255,_255,_0.26)]"
+          style={{ left: `${N.gate[0]}%`, top: `calc(${N.gate[1]}% + 4rem)` }}>
+          EHR access
+          <span className="[position:relative] [flex:none] [width:2.8rem] [height:1.6rem] [border-radius:999px] [transition:background_0.3s]" style={{ background: open ? '#fff' : 'rgba(255,255,255,0.28)' }} aria-hidden>
+            <motion.i className="[position:absolute] [top:0.2rem] [width:1.2rem] [height:1.2rem] [border-radius:50%]" style={{ background: open ? 'var(--purple)' : '#fff' }} animate={{ left: open ? '1.4rem' : '0.2rem' }} transition={{ duration: off ? 0 : 0.3, ease: ease.out }} />
+          </span>
+        </button>
       </div>
 
-      {/* What protects the data + the switch */}
+      {/* What protects the data */}
       <div className="psz-vault__side [display:flex] [flex-direction:column] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_1099px)]:[border-left:0] [@media(max-width:_1099px)]:[border-top:1px_solid_var(--lav-border)]">
         <ul className="psz-vault__protect [list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column]">
           {protect.map(([h, b], i) => {
@@ -289,15 +298,6 @@ function Vault({ protect }: { protect: [string, string][] }) {
             );
           })}
         </ul>
-        <div className="[margin-top:auto] [padding:2rem_3.2rem_3.2rem] [@media(max-width:_640px)]:[padding:0_2rem_2rem]">
-        <button type="button" role="switch" aria-checked={open} onClick={() => setOpen((o) => !o)}
-          className="[width:100%] [display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [padding:1.6rem_1.8rem] [border-radius:1.6rem] [border:1px_solid_var(--lav-border)] [background:var(--panel)] [cursor:pointer] [font:inherit] [text-align:left] [&:hover]:[border-color:#c9bdfb]">
-          <span><b className="[display:block] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)]">{open ? 'Switch off our access' : 'Switch access back on'}</b><span className="[display:block] [margin-top:0.2rem] [font-size:max(1.3rem,12px)] [color:#6b6f7c]">You can do this from your EHR at any time.</span></span>
-          <span className={`[position:relative] [flex:none] [width:5.2rem] [height:3rem] [border-radius:999px] [transition:background_0.3s] ${open ? '[background:var(--purple)]' : '[background:#d7d3e3]'}`} aria-hidden>
-            <motion.i className="[position:absolute] [top:0.3rem] [width:2.4rem] [height:2.4rem] [border-radius:50%] [background:#fff]" animate={{ left: open ? '2.5rem' : '0.3rem' }} transition={{ duration: off ? 0 : 0.3, ease: ease.out }} />
-          </span>
-        </button>
-        </div>
       </div>
     </div>
   );

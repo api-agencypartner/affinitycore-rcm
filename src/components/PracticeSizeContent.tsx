@@ -6,7 +6,8 @@
  * semantic <table> and an in-content CTA band. All text is in the server HTML; motion is limited to one reveal per block.
  * Data: data/practice-size-content.ts. BEM block: psc.
  */
-import { motion } from 'motion/react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { motion, useInView } from 'motion/react';
 import {
   UserRound, FileX2, ScrollText, Wallet, Send, RotateCcw, PiggyBank, Users, BarChart3, HeartPulse, ShieldCheck, ClipboardCheck,
   FileCode2, Receipt, PhoneCall, FileSearch, KeyRound, CircleCheckBig, Check, Phone, TrendingDown, TrendingUp, ArrowRight, type LucideIcon,
@@ -106,117 +107,171 @@ const FIG = String.raw`psc__fig [margin-top:4.8rem] [.psc\_\_aside_&]:[margin-to
 const FIG_T = '[font-weight:500] [font-size:max(2rem,17px)] [line-height:1.3] [color:var(--ink-2)]';
 const CAP = '[margin-top:2.4rem] [font-size:max(1.4rem,13px)] [line-height:1.55] [color:#6b6f7c]';
 
-function Figure({ f }: { f: ArtFigure }) {
+/** Steps a looping figure animation while it is on screen. `live` is false when motion is off (show the end state). */
+function useLoop(n: number, ms: number) {
+  const ref = useRef<HTMLElement>(null);
+  const seen = useInView(ref, { amount: 0.3 });
   const off = useMotionOff();
-  if (f.kind === 'leak') {
-    const cells = Array.from({ length: f.total }, (_, i) => (i < f.total - f.denied ? 0 : i < f.total - f.lost ? 1 : 2));
-    const tone = ['[background:#d9cfff]', '[background:var(--purple-2)]', '[background:var(--ink-2)]'];
-    const nums = [f.total - f.denied, f.denied, f.lost];
-    return (
-      <figure className={FIG}>
-        <figcaption className={FIG_T}>{f.title}</figcaption>
-        <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:4rem] [align-items:center] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[gap:2.4rem]`}>
-          <div className={String.raw`[display:grid] [grid-template-columns:repeat(10,_minmax(0,_1fr))] [gap:0.6rem] [max-width:52rem] [.psc\_\_aside_&]:[max-width:none] [.psc\_\_aside_&]:[gap:0.4rem]`} role="img" aria-label={`${nums[0]} of ${f.total} claims ${f.labels[0]}, ${f.denied} ${f.labels[1]}, ${f.lost} of those ${f.labels[2]}.`}>
-            {cells.map((c, i) => (
-              <motion.span key={i} className={String.raw`[aspect-ratio:1] [border-radius:0.5rem] [.psc\_\_aside_&]:[aspect-ratio:2.2] [.psc\_\_aside_&]:[border-radius:0.4rem] ${tone[c]}`}
-                initial={off ? false : { opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={vp} transition={{ duration: 0.4, ease: ease.out, delay: c ? 0.6 + (i % 10) * 0.05 : (i / 100) * 0.5 }} />
-            ))}
-          </div>
-          <ul className={String.raw`[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:1.6rem]`}>
-            {f.labels.map((l, i) => (
-              <li key={l} className={String.raw`[display:flex] [align-items:center] [gap:1.6rem] [padding:1.6rem_0] [&+&]:[border-top:1px_solid_var(--lav-border)] [.psc\_\_aside_&]:[flex-wrap:wrap] [.psc\_\_aside_&]:[gap:0.4rem_1rem] [.psc\_\_aside_&]:[padding:0] [.psc\_\_aside_&]:[border-top:0]!`}>
-                <i className={`[flex:none] [width:1.6rem] [height:1.6rem] [border-radius:0.4rem] ${tone[i]}`} aria-hidden />
-                <b className="[font-weight:500] [font-size:max(3.6rem,26px)] [line-height:1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [min-width:6.4rem] [.psc\_\_aside_&]:[min-width:0]">{nums[i]}</b>
-                <span className={String.raw`[font-size:max(1.6rem,15px)] [color:#4a4f63] [.psc\_\_aside_&]:[flex-basis:100%] [.psc\_\_aside_&]:[font-size:max(1.5rem,14px)]`}>{l}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className={CAP}>{f.caption}</p>
-      </figure>
-    );
-  }
-  if (f.kind === 'lanes') {
-    const cell = (c: string[], us?: boolean) => (
-      <div className={`[display:flex] [flex-direction:column] [gap:0.6rem] [padding:1.2rem] [border-radius:1.4rem] [min-height:9rem] [@media(max-width:_767px)]:[min-height:0] ${c.length ? (us ? GRAD : '[background:#fff] [border:1px_solid_var(--lav-border)]') : '[border:1px_dashed_#e0d9f7] [@media(max-width:_767px)]:[display:none]'}`}>
-        {c.map((t) => <span key={t} className={`[font-size:max(1.4rem,14px)] [line-height:1.35] ${us ? '[color:#fff]' : '[color:#4a4f63]'}`}>{t}</span>)}
-      </div>
-    );
-    return (
-      <figure className={FIG}>
-        <figcaption className={FIG_T}>{f.title}</figcaption>
-        <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:16rem_repeat(4,_minmax(0,_1fr))] [gap:1rem] [@media(max-width:_767px)]:[display:none] [.psc\_\_aside_&]:[display:none]`}>
-          <span />
-          {f.phases.map((ph, i) => (
-            <span key={ph} className="[display:flex] [align-items:center] [gap:0.8rem] [padding-bottom:1.2rem] [border-bottom:2px_solid_var(--purple)] [font-size:max(1.5rem,14px)] [font-weight:500] [color:var(--ink-2)]">
-              {ph}{i < f.phases.length - 1 && <ArrowRight size={14} className="[margin-left:auto] [color:var(--purple)]" aria-hidden />}
-            </span>
-          ))}
-          {f.rows.map((r) => (
-            <div key={r.who} className="[display:contents]">
-              <span className={`[display:flex] [align-items:center] [padding:1.2rem_0] [font-weight:500] [font-size:max(1.6rem,15px)] ${r.us ? '[color:var(--purple)]' : '[color:var(--ink-2)]'}`}>{r.who}</span>
-              {r.cells.map((c, j) => (
-                <motion.div key={j} initial={off ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.6, ease: ease.out, delay: j * 0.12 + (r.us ? 0.2 : 0) }}>{cell(c, r.us)}</motion.div>
-              ))}
-            </div>
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (off || !seen) return;
+    const t = setInterval(() => setI((v) => (v + 1) % n), ms);
+    return () => clearInterval(t);
+  }, [off, seen, n, ms]);
+  return { ref, i, live: !off };
+}
+
+function Figure({ f }: { f: ArtFigure }) {
+  if (f.kind === 'leak') return <LeakFig f={f} />;
+  if (f.kind === 'lanes') return <LanesFig f={f} />;
+  if (f.kind === 'gantt') return <GanttFig f={f} />;
+  return <ScoreFig f={f} />;
+}
+
+/* Leak: claims go out, some come back denied, some of those are never worked. Loops sent → denied → lost. */
+function LeakFig({ f }: { f: Extract<ArtFigure, { kind: 'leak' }> }) {
+  const off = useMotionOff();
+  const { ref, i: s0, live } = useLoop(4, 1700);
+  const step = live ? s0 : 3;
+  const cells = Array.from({ length: f.total }, (_, i) => (i < f.total - f.denied ? 0 : i < f.total - f.lost ? 1 : 2));
+  const tone = ['[background:#d9cfff]', '[background:var(--purple-2)]', '[background:var(--ink-2)]'];
+  const nums = [f.total - f.denied, f.denied, f.lost];
+  return (
+    <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
+      <figcaption className={FIG_T}>{f.title}</figcaption>
+      <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:4rem] [align-items:center] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)] [.psc\_\_aside_&]:[gap:2.4rem]`}>
+        <div className={String.raw`[display:grid] [grid-template-columns:repeat(10,_minmax(0,_1fr))] [gap:0.6rem] [max-width:52rem] [.psc\_\_aside_&]:[max-width:none] [.psc\_\_aside_&]:[gap:0.4rem]`} role="img" aria-label={`${nums[0]} of ${f.total} claims ${f.labels[0]}, ${f.denied} ${f.labels[1]}, ${f.lost} of those ${f.labels[2]}.`}>
+          {cells.map((c, i) => (
+            <motion.span key={i} className={String.raw`[aspect-ratio:1] [border-radius:0.5rem] [.psc\_\_aside_&]:[aspect-ratio:2.2] [.psc\_\_aside_&]:[border-radius:0.4rem] ${tone[c === 2 ? (step >= 2 ? 2 : step >= 1 ? 1 : 0) : c === 1 ? (step >= 1 ? 1 : 0) : 0]} [transition:background-color_0.5s_ease]`}
+              style={{ transitionDelay: `${(i % 10) * 40 + Math.floor(i / 10) * 25}ms` }}
+              initial={off ? false : { opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={vp} transition={{ duration: 0.4, ease: ease.out, delay: c ? 0.6 + (i % 10) * 0.05 : (i / 100) * 0.5 }} />
           ))}
         </div>
-        {/* phone: one block per phase */}
-        <ol className={String.raw`[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:none] [@media(max-width:_767px)]:[display:flex] [flex-direction:column] [gap:2rem] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:2.4rem_1.6rem] [@media(max-width:_1099px)]:[.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)]`}>
-          {f.phases.map((ph, j) => (
-            <li key={ph} className="[display:flex] [flex-direction:column] [gap:0.8rem]">
-              <span className="[font-weight:500] [font-size:max(1.6rem,16px)] [color:var(--ink-2)] [padding-bottom:0.8rem] [border-bottom:2px_solid_var(--purple)]">{ph}</span>
-              {f.rows.filter((r) => r.cells[j].length).map((r) => (
-                <div key={r.who}><span className={`[display:block] [margin-bottom:0.4rem] [font-size:13px] [font-weight:500] ${r.us ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{r.who}</span>{cell(r.cells[j], r.us)}</div>
-              ))}
+        <ul className={String.raw`[list-style:none] [margin:0] [padding:0] [display:flex] [flex-direction:column] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:1.6rem]`}>
+          {f.labels.map((l, i) => (
+            <li key={l} style={{ opacity: i <= step || step === 3 ? 1 : 0.4, transition: 'opacity .5s' }} className={String.raw`[display:flex] [align-items:center] [gap:1.6rem] [padding:1.6rem_0] [&+&]:[border-top:1px_solid_var(--lav-border)] [.psc\_\_aside_&]:[flex-wrap:wrap] [.psc\_\_aside_&]:[gap:0.4rem_1rem] [.psc\_\_aside_&]:[padding:0] [.psc\_\_aside_&]:[border-top:0]!`}>
+              <i className={`[flex:none] [width:1.6rem] [height:1.6rem] [border-radius:0.4rem] ${tone[i]}`} aria-hidden />
+              <b className="[font-weight:500] [font-size:max(3.6rem,26px)] [line-height:1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [min-width:6.4rem] [.psc\_\_aside_&]:[min-width:0]">{nums[i]}</b>
+              <span className={String.raw`[font-size:max(1.6rem,15px)] [color:#4a4f63] [.psc\_\_aside_&]:[flex-basis:100%] [.psc\_\_aside_&]:[font-size:max(1.5rem,14px)]`}>{l}</span>
             </li>
           ))}
-        </ol>
-        <p className={CAP}>{f.caption}</p>
-      </figure>
-    );
-  }
-  if (f.kind === 'gantt') {
-    const pct = (w: number) => `${((w - 1) / f.weeks) * 100}%`;
-    return (
-      <figure className={FIG}>
-        <figcaption className={FIG_T}>{f.title}</figcaption>
-        <div className="[margin-top:2.8rem]">
-          <div className="[display:grid] [grid-template-columns:20rem_minmax(0,_1fr)] [row-gap:1rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[row-gap:0.4rem]">
-            <span className="[@media(max-width:_640px)]:[display:none]" />
-            <div className="[position:relative] [display:grid] [grid-template-columns:repeat(13,_minmax(0,_1fr))] [font-size:max(1.2rem,11px)] [color:#6b6f7c] [padding-bottom:0.8rem] [border-bottom:1px_solid_var(--lav-border)]">
-              {Array.from({ length: f.weeks }, (_, i) => <span key={i} className="[text-align:center] [font-variant-numeric:tabular-nums]"><span className={String.raw`[@media(max-width:_640px)]:[display:none] [.psc\_\_aside_&]:[display:none]`}>W</span>{i + 1}</span>)}
-            </div>
-            {f.bars.map((b, i) => (
-              <div key={b.label} className="[display:contents]">
-                <span className="[display:flex] [align-items:center] [font-size:max(1.5rem,14px)] [color:var(--ink-2)] [font-weight:500] [@media(max-width:_640px)]:[margin-top:1rem]">{b.label}</span>
-                <div className="[position:relative] [height:4.4rem] [background:repeating-linear-gradient(90deg,_transparent_0_calc(100%/13_-_1px),_#ece7fb_calc(100%/13_-_1px)_calc(100%/13))]">
-                  <motion.span className={`[position:absolute] [top:0.6rem] [bottom:0.6rem] [border-radius:999px] [transform-origin:left] ${b.soft ? '[background:repeating-linear-gradient(135deg,_#c7b8ff_0_0.8rem,_#d9cfff_0.8rem_1.6rem)]' : GRAD}`}
-                    style={{ left: pct(b.from), width: `${((b.to - b.from + 1) / f.weeks) * 100}%` }}
-                    initial={off ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={vp} transition={{ duration: 0.9, ease: ease.out, delay: 0.15 * i }} />
-                </div>
-              </div>
-            ))}
-            <span className="[display:flex] [align-items:center] [font-size:max(1.5rem,14px)] [color:#6b6f7c] [@media(max-width:_640px)]:[display:none]">Check-ins</span>
-            <p className="[display:none] [@media(max-width:_640px)]:[display:flex] [margin-top:1.2rem] [align-items:flex-start] [gap:0.8rem] [font-size:15px] [line-height:1.5] [color:var(--ink-2)]"><BarChart3 size={16} className="[flex:none] [margin-top:0.3rem] [color:var(--purple)]" aria-hidden />{f.marks.map((m) => `${m.label} (week ${m.at})`).join(', ')}</p>
-            <div className="[position:relative] [height:4.4rem] [@media(max-width:_640px)]:[display:none]">
-              {f.marks.map((m) => (
-                <span key={m.label} className="[position:absolute] [top:50%] [translate:-50%_-50%] [white-space:nowrap] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [border-radius:999px] [background:#fff] [border:1px_solid_#d9cfff] [font-size:max(1.3rem,11px)] [@media(max-width:_640px)]:[padding:0.4rem_0.7rem] [font-weight:500] [color:var(--purple)]"
-                  style={m.at >= f.weeks ? { right: 0, translate: '0 -50%' } : { left: `calc(${((m.at - 0.5) / f.weeks) * 100}%)` }}><BarChart3 size={13} aria-hidden />{m.label}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-        <p className={CAP}>{f.caption}</p>
-      </figure>
-    );
-  }
-  // score
+        </ul>
+      </div>
+      <p className={CAP}>{f.caption}</p>
+    </figure>
+  );
+}
+
+/* Lanes: the active stage steps from booking to payment, so the hand-off reads in order. */
+function LanesFig({ f }: { f: Extract<ArtFigure, { kind: 'lanes' }> }) {
+  const off = useMotionOff();
+  const { ref, i, live } = useLoop(f.phases.length, 1800);
+  const at = live ? i : -1;
+  const dim = (j: number) => (at < 0 || at === j ? 1 : 0.5);
+  const cell = (c: string[], us: boolean | undefined, on: boolean) => (
+    <div className={`${on ? '[box-shadow:0_0_0_2px_var(--purple-2),0_1rem_2.4rem_rgba(106,65,249,.18)] [translate:0_-0.3rem]' : ''} [transition:box-shadow_.5s,translate_.5s] [display:flex] [flex-direction:column] [gap:0.6rem] [padding:1.2rem] [border-radius:1.4rem] [min-height:9rem] [@media(max-width:_767px)]:[min-height:0] ${c.length ? (us ? GRAD : '[background:#fff] [border:1px_solid_var(--lav-border)]') : '[border:1px_dashed_#e0d9f7] [@media(max-width:_767px)]:[display:none]'}`}>
+      {c.map((t) => <span key={t} className={`[font-size:max(1.4rem,14px)] [line-height:1.35] ${us ? '[color:#fff]' : '[color:#4a4f63]'}`}>{t}</span>)}
+    </div>
+  );
   return (
-    <figure className={FIG}>
+    <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
+      <figcaption className={FIG_T}>{f.title}</figcaption>
+      <div className={String.raw`[margin-top:2.8rem] [display:grid] [grid-template-columns:16rem_repeat(4,_minmax(0,_1fr))] [gap:1rem] [@media(max-width:_767px)]:[display:none] [.psc\_\_aside_&]:[display:none]`}>
+        <span />
+        {f.phases.map((ph, i) => (
+          <span key={ph} style={{ opacity: dim(i) }} className="[transition:opacity_.5s] [display:flex] [align-items:center] [gap:0.8rem] [padding-bottom:1.2rem] [border-bottom:2px_solid_var(--purple)] [font-size:max(1.5rem,14px)] [font-weight:500] [color:var(--ink-2)]">
+            {ph}{i < f.phases.length - 1 && <ArrowRight size={14} className="[margin-left:auto] [color:var(--purple)]" aria-hidden />}
+          </span>
+        ))}
+        {f.rows.map((r) => (
+          <div key={r.who} className="[display:contents]">
+            <span className={`[display:flex] [align-items:center] [padding:1.2rem_0] [font-weight:500] [font-size:max(1.6rem,15px)] ${r.us ? '[color:var(--purple)]' : '[color:var(--ink-2)]'}`}>{r.who}</span>
+            {r.cells.map((c, j) => (
+              <motion.div key={j} initial={off ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.6, ease: ease.out, delay: j * 0.12 + (r.us ? 0.2 : 0) }}><div style={{ opacity: dim(j) }} className="[height:100%] [transition:opacity_.5s]">{cell(c, r.us, at === j && c.length > 0)}</div></motion.div>
+            ))}
+          </div>
+        ))}
+      </div>
+      {/* phone: one block per phase */}
+      <ol className={String.raw`[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:none] [@media(max-width:_767px)]:[display:flex] [flex-direction:column] [gap:2rem] [.psc\_\_aside_&]:[display:grid] [.psc\_\_aside_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.psc\_\_aside_&]:[gap:2.4rem_1.6rem] [@media(max-width:_1099px)]:[.psc\_\_aside_&]:[grid-template-columns:minmax(0,_1fr)]`}>
+        {f.phases.map((ph, j) => (
+          <li key={ph} style={{ opacity: dim(j) }} className="[transition:opacity_.5s] [display:flex] [flex-direction:column] [gap:0.8rem]">
+            <span className="[font-weight:500] [font-size:max(1.6rem,16px)] [color:var(--ink-2)] [padding-bottom:0.8rem] [border-bottom:2px_solid_var(--purple)]">{ph}</span>
+            {f.rows.filter((r) => r.cells[j].length).map((r) => (
+              <div key={r.who}><span className={`[display:block] [margin-bottom:0.4rem] [font-size:13px] [font-weight:500] ${r.us ? '[color:var(--purple)]' : '[color:#6b6f7c]'}`}>{r.who}</span>{cell(r.cells[j], r.us, at === j)}</div>
+            ))}
+          </li>
+        ))}
+      </ol>
+      <p className={CAP}>{f.caption}</p>
+    </figure>
+  );
+}
+
+/* Gantt: a week marker sweeps the first 90 days; the plan fills in behind it and each check-in lights up as it is reached. */
+const TICK = 520;
+function GanttFig({ f }: { f: Extract<ArtFigure, { kind: 'gantt' }> }) {
+  const off = useMotionOff();
+  const { ref, i, live } = useLoop(f.weeks + 4, TICK);
+  const w = live ? Math.min(i, f.weeks) : f.weeks;
+  const jump = i === 0;
+  const head = `${(w / f.weeks) * 100}%`;
+  const pct = (w: number) => `${((w - 1) / f.weeks) * 100}%`;
+  return (
+    <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
+      <figcaption className={FIG_T}>{f.title}</figcaption>
+      <div className="[margin-top:2.8rem]">
+        <div className="[position:relative] [display:grid] [grid-template-columns:20rem_minmax(0,_1fr)] [row-gap:1rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[row-gap:0.4rem]">
+          <span className="[@media(max-width:_640px)]:[display:none]" />
+          <div className="[position:relative] [display:grid] [grid-template-columns:repeat(13,_minmax(0,_1fr))] [font-size:max(1.2rem,11px)] [color:#6b6f7c] [padding-bottom:0.8rem] [border-bottom:1px_solid_var(--lav-border)]">
+            {Array.from({ length: f.weeks }, (_, i) => <span key={i} className="[text-align:center] [font-variant-numeric:tabular-nums]"><span className={String.raw`[@media(max-width:_640px)]:[display:none] [.psc\_\_aside_&]:[display:none]`}>W</span>{i + 1}</span>)}
+          </div>
+          {f.bars.map((b, i) => (
+            <div key={b.label} className="[display:contents]">
+              <span className="[display:flex] [align-items:center] [font-size:max(1.5rem,14px)] [color:var(--ink-2)] [font-weight:500] [@media(max-width:_640px)]:[margin-top:1rem]">{b.label}</span>
+              <div className="[position:relative] [height:4.4rem] [background:repeating-linear-gradient(90deg,_transparent_0_calc(100%/13_-_1px),_#ece7fb_calc(100%/13_-_1px)_calc(100%/13))]">
+                <motion.span className={`[position:absolute] [top:0.6rem] [bottom:0.6rem] [border-radius:999px] [transform-origin:left] ${b.soft ? '[background:repeating-linear-gradient(135deg,_#c7b8ff_0_0.8rem,_#d9cfff_0.8rem_1.6rem)]' : GRAD}`}
+                  style={{ left: pct(b.from), width: `${((b.to - b.from + 1) / f.weeks) * 100}%` }}
+                  initial={off ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={vp} transition={{ duration: 0.9, ease: ease.out, delay: 0.15 * i }} />
+                {live && <span aria-hidden className="[position:absolute] [top:0] [bottom:0] [right:0] [background:rgba(249,248,255,.72)] [pointer-events:none]" style={{ left: head, transition: jump ? 'none' : `left ${TICK}ms linear` }} />}
+              </div>
+            </div>
+          ))}
+          <span className="[display:flex] [align-items:center] [font-size:max(1.5rem,14px)] [color:#6b6f7c] [@media(max-width:_640px)]:[display:none]">Check-ins</span>
+          <p className="[display:none] [@media(max-width:_640px)]:[display:flex] [margin-top:1.2rem] [align-items:flex-start] [gap:0.8rem] [font-size:15px] [line-height:1.5] [color:var(--ink-2)]"><BarChart3 size={16} className="[flex:none] [margin-top:0.3rem] [color:var(--purple)]" aria-hidden />{f.marks.map((m) => `${m.label} (week ${m.at})`).join(', ')}</p>
+          <div className="[position:relative] [height:4.4rem] [@media(max-width:_640px)]:[display:none]">
+            {f.marks.map((m) => (
+              <span key={m.label} className={String.raw`[position:absolute] [top:50%] [translate:-50%_-50%] [white-space:nowrap] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [transition:background-color_.4s,color_.4s,scale_.4s] [border-radius:999px] [border:1px_solid_#d9cfff] [font-size:max(1.3rem,11px)] [@media(max-width:_640px)]:[padding:0.4rem_0.7rem] [font-weight:500] [.psc\_\_aside_&]:[padding:0.3rem_0.8rem]! [.psc\_\_aside_&]:[&_svg]:[display:none] [.psc\_\_aside_&]:[font-size:max(1.2rem,11px)]!`}
+                style={{ background: w >= m.at ? 'var(--purple)' : '#fff', color: w >= m.at ? '#fff' : 'var(--purple)', scale: live && w === m.at ? 1.08 : 1, ...(m.at >= f.weeks ? { right: 0, translate: '0 -50%' } : { left: `calc(${((m.at - 0.5) / f.weeks) * 100}%)` }) }}><BarChart3 size={13} aria-hidden />{m.label}</span>
+            ))}
+          </div>
+          {live && (
+            <div aria-hidden className="[position:absolute] [top:0] [bottom:5.4rem] [left:20rem] [right:0] [pointer-events:none] [@media(max-width:_640px)]:[display:none]">
+              <span className="[position:absolute] [top:2.4rem] [bottom:0] [width:2px] [margin-left:-1px] [background:var(--purple)] [border-radius:2px]" style={{ left: head, transition: jump ? 'none' : `left ${TICK}ms linear` }}>
+                <span className="[position:absolute] [top:-0.5rem] [left:50%] [translate:-50%_0] [width:1rem] [height:1rem] [border-radius:50%] [background:var(--purple)] [box-shadow:0_0_0_0.4rem_rgba(106,65,249,.18)]" />
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+      <p className={CAP}>{f.caption}</p>
+    </figure>
+  );
+}
+
+/* Score: each measure is traced month by month, the current month highlighted. */
+function ScoreFig({ f }: { f: Extract<ArtFigure, { kind: 'score' }> }) {
+  const off = useMotionOff();
+  const uid = useId().replace(/:/g, '');
+  const n = f.cols.length;
+  const { ref, i: i0, live } = useLoop(n + 2, 1200);
+  const at = live ? Math.min(i0, n - 1) : n - 1;
+  const reveal = (at / Math.max(n - 1, 1)) * 104;
+  return (
+    <figure ref={ref as React.RefObject<HTMLElement>} className={FIG}>
       <figcaption className={FIG_T}>{f.title}</figcaption>
       <div className="[margin-top:2.4rem] [display:flex] [justify-content:space-between] [gap:1.6rem] [padding-bottom:1.2rem] [font-size:max(1.4rem,13px)] [color:#6b6f7c] [@media(max-width:_640px)]:[display:none]">
-        <span className="[width:24rem]">Measure</span><span className="[flex:1]">{f.cols.join(' → ')}</span><span>Direction</span>
+        <span className="[width:24rem]">Measure</span><span className="[flex:1]">{f.cols.map((c, j) => <span key={c}>{j > 0 && ' → '}<span style={{ color: live && at === j ? 'var(--purple)' : undefined, fontWeight: live && at === j ? 500 : undefined }} className="[transition:color_.4s]">{c}</span></span>)}</span><span>Direction</span>
       </div>
       <div className="[display:flex] [flex-direction:column]">
         {f.rows.map((r, i) => {
@@ -229,11 +284,13 @@ function Figure({ f }: { f: ArtFigure }) {
                 initial={off ? false : { opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.12 }}>
                 <svg viewBox="0 0 100 44" preserveAspectRatio="none" className="[position:absolute] [inset:0] [width:100%] [height:100%] [overflow:visible]" aria-hidden>
                   <line x1="0" x2="100" y1="42" y2="42" stroke="#e6dfff" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                  <polyline points={pts} fill="none" stroke="#6a41f9" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                  <defs><clipPath id={`${uid}-${i}`}><motion.rect x="-2" y="-4" height="52" initial={false} animate={{ width: reveal }} transition={{ duration: at === 0 ? 0 : 0.9, ease: ease.inOut }} /></clipPath></defs>
+                  <polyline points={pts} fill="none" stroke="#d9cfff" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                  <polyline clipPath={`url(#${uid}-${i})`} points={pts} fill="none" stroke="#6a41f9" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {r.pts.map((v, j) => (
-                  <span key={j} className="[position:absolute] [width:1rem] [height:1rem] [translate:-50%_-50%] [border-radius:50%] [background:#fff] [border:2px_solid_var(--purple)]"
-                    style={{ left: `${(j / (r.pts.length - 1)) * 100}%`, top: `${((40 - v * 36) / 44) * 100}%` }} aria-hidden />
+                  <span key={j} className="[position:absolute] [width:1rem] [height:1rem] [translate:-50%_-50%] [border-radius:50%] [border:2px_solid_var(--purple)] [transition:background-color_.4s,scale_.4s,opacity_.4s]"
+                    style={{ background: live && at === j ? 'var(--purple)' : '#fff', scale: live && at === j ? 1.5 : 1, opacity: !live || j <= at ? 1 : 0.35, left: `${(j / (r.pts.length - 1)) * 100}%`, top: `${((40 - v * 36) / 44) * 100}%` }} aria-hidden />
                 ))}
               </motion.div>
               <span className="[justify-self:end] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:999px] [background:#f1edff] [color:var(--purple)] [font-weight:500] [font-size:max(1.4rem,13px)] [white-space:nowrap]"><D size={15} aria-hidden />{r.note}</span>

@@ -92,3 +92,4 @@
 @keyframes payer-marquee { to { transform: translateX(-50%); } }
 @keyframes paPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes abpulse { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes vault-ping { 0% { opacity: .9; scale: 1; } 100% { opacity: 0; scale: 1.45; } }

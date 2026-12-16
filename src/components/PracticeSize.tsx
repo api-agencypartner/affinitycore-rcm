@@ -148,9 +148,12 @@ export function PszFamiliar({ p }: { p: PracticeSize }) {
         {p.symptoms.items.map((it, i) => (
           <li key={it}>
             <button type="button" aria-pressed={t[i]} onClick={() => setT((v) => v.map((x, j) => (j === i ? !x : x)))}
-              className={`psz-fam__item [width:100%] [min-height:8.8rem] [display:flex] [align-items:flex-start] [gap:1.6rem] [padding:2.2rem_2.4rem] [border-radius:1.8rem] [text-align:left] [font-size:max(1.7rem,15px)] [line-height:1.45] [transition:background_0.3s,_border-color_0.3s,_color_0.3s] [border-width:1px] [border-style:solid] ${t[i] ? '[background:var(--panel)] [border-color:#b9a5ff] [color:var(--ink-2)]' : '[background:#fff] [border-color:#eeebf4] [color:#4a4f63] [&:hover]:[border-color:#d6cbfd]'}`}>
+              className={`psz-fam__item [width:100%] [min-height:8.8rem] [display:flex] [align-items:flex-start] [gap:1.6rem] [padding:2.4rem] [border-radius:1.8rem] [text-align:left] [font-size:max(1.7rem,15px)] [line-height:1.45] [transition:background_0.3s,_border-color_0.3s,_color_0.3s] [border-width:1px] [border-style:solid] ${t[i] ? '[background:var(--panel)] [border-color:#b9a5ff] [color:var(--ink-2)]' : '[background:#fff] [border-color:#eeebf4] [color:#4a4f63] [&:hover]:[border-color:#d6cbfd]'}`}>
               <span className={`[flex:none] [display:grid] [place-items:center] [width:2.6rem] [height:2.6rem] [margin-top:0.1rem] [border-radius:0.8rem] [transition:background_0.3s] ${t[i] ? '[background:var(--purple)] [color:#fff]' : '[border:1.5px_solid_#dedaea]'}`} aria-hidden>{t[i] && <Check size={15} strokeWidth={3} />}</span>
-              {it}
+              <span className="[display:flex] [flex-direction:column] [gap:0.4rem]">
+                {p.symptoms.heads?.[i] && <b className="[font-weight:500] [font-size:max(1.8rem,16px)] [line-height:1.3] [color:var(--ink-2)]">{p.symptoms.heads[i]}</b>}
+                <span className="[font-size:max(1.5rem,14px)] [line-height:1.5] [color:#6b6f7c]">{it}</span>
+              </span>
             </button>
           </li>
         ))}
