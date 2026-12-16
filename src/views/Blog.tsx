@@ -143,6 +143,37 @@ function Pager({ page, pages, total, onPage }: { page: number; pages: number; to
   );
 }
 
+
+/** One-line topic chips that scroll sideways: wheel and trackpad scroll it, arrows appear at whichever end has more, and the
+ *  edges fade only where chips are cut off. */
+function ChipScroller({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [end, setEnd] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = box.current?.firstElementChild as HTMLElement | null; if (!el) return;
+    const upd = () => setEnd({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    const wheel = (e: WheelEvent) => {
+      if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max)) return; // let the page scroll at the ends
+      e.preventDefault(); el.scrollLeft += e.deltaY;
+    };
+    upd(); el.addEventListener('scroll', upd, { passive: true }); el.addEventListener('wheel', wheel, { passive: false });
+    const ro = new ResizeObserver(upd); ro.observe(el);
+    return () => { el.removeEventListener('scroll', upd); el.removeEventListener('wheel', wheel); ro.disconnect(); };
+  }, []);
+  const nudge = (d: number) => { const el = box.current?.firstElementChild as HTMLElement | null; el?.scrollBy({ left: d * el.clientWidth * 0.7, behavior: 'smooth' }); };
+  const mask = `linear-gradient(90deg, ${end.l ? 'transparent, #000 6rem' : '#000, #000'}, ${end.r ? '#000 calc(100% - 6rem), transparent' : '#000'})`;
+  const arrow = 'bl__arrow [position:absolute] [top:50%] [translate:0_-50%] [z-index:2] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [border:1px_solid_#e3def5] [color:var(--purple)] [box-shadow:0_0.6rem_1.6rem_rgba(106,_65,_249,_0.14)] [cursor:pointer] [transition:border-color_0.3s] [&:hover]:[border-color:var(--purple)] [@media(max-width:_640px)]:[display:none]';
+  return (
+    <div className="bl__scroll [position:relative] [min-width:0]">
+      <div ref={box} style={{ WebkitMaskImage: mask, maskImage: mask }}>{children}</div>
+      {end.l && <button type="button" className={`${arrow} [left:-0.8rem]`} onClick={() => nudge(-1)} aria-label="Scroll topics left"><ChevronLeft size={18} aria-hidden /></button>}
+      {end.r && <button type="button" className={`${arrow} [right:-0.8rem]`} onClick={() => nudge(1)} aria-label="Scroll topics right"><ChevronRight size={18} aria-hidden /></button>}
+    </div>
+  );
+}
+
 export function BlogHub() {
   const [t, setT] = useState<string>('All');
   const [q, setQ] = useState('');
@@ -197,10 +228,17 @@ export function BlogHub() {
               <Eyebrow>/ All articles</Eyebrow>
               <h2 className="h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:3.4rem]">Find what you need.</h2>
             </div>
+            <label className="bl__search [position:relative] [display:flex] [align-items:center] [flex:0_1_38rem] [min-width:28rem] [@media(max-width:_767px)]:[flex:1_1_100%] [@media(max-width:_767px)]:[min-width:0]">
+              <span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0_0_0_0)]">Search articles</span>
+              <Search size={18} className="[position:absolute] [left:2rem] [color:#8a8d9c] [pointer-events:none]" aria-hidden />
+              <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search articles" className="[width:100%] [padding:1.5rem_4.8rem_1.5rem_5rem] [border-radius:999px] [border:1px_solid_#e3def5] [background:#fff] [font:inherit] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [outline:0] [&:focus]:[border-color:var(--purple)] [&:focus]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.15)] [&::-webkit-search-cancel-button]:[display:none]" />
+              {q && <button type="button" onClick={() => setQ('')} aria-label="Clear search" className="[position:absolute] [right:1.4rem] [display:grid] [place-items:center] [width:2.8rem] [height:2.8rem] [border-radius:50%] [border:0] [background:#f1edff] [color:var(--purple)] [cursor:pointer]"><X size={14} /></button>}
+            </label>
           </div>
-          <div className="bl__bar [display:flex] [align-items:center] [justify-content:space-between] [gap:2.4rem] [@media(max-width:_1099px)]:[flex-direction:column-reverse] [@media(max-width:_1099px)]:[align-items:stretch]">
+          <div className="bl__bar [min-width:0]">
           <LayoutGroup>
-            <div className="need__chips bl__chips [display:flex] [flex-wrap:nowrap] [gap:1.2rem] [margin-top:0] [flex:1_1_auto] [min-width:0] [overflow-x:auto] [padding:0.4rem] [margin:-0.4rem] [scrollbar-width:none] [&::-webkit-scrollbar]:[display:none] [&>button]:[flex:none] [-webkit-mask-image:linear-gradient(90deg,_#000_calc(100%_-_6rem),_transparent)] [mask-image:linear-gradient(90deg,_#000_calc(100%_-_6rem),_transparent)]" role="tablist" aria-label="Topics">
+            <ChipScroller>
+            <div className="need__chips bl__chips [display:flex] [flex-wrap:nowrap] [gap:1.2rem] [overflow-x:auto] [overscroll-behavior-x:contain] [scroll-snap-type:x_proximity] [padding:0.4rem] [margin:-0.4rem] [scrollbar-width:none] [&::-webkit-scrollbar]:[display:none] [&>button]:[flex:none] [&>button]:[scroll-snap-align:start]" role="tablist" aria-label="Topics">
               {TOPICS.map((x) => (
                 <button key={x} role="tab" aria-selected={t === x} onClickCapture={() => goPage(1)} className={String.raw`need__chip [position:relative] [padding:1.4rem_2.4rem] [border-radius:6rem] [border:1px_solid_#e3def5] [font-size:max(1.8rem,16px)] [color:var(--ink-2)] [isolation:isolate] [transition:color_0.35s_0.08s,_border-color_0.35s] [&>span:not(.need\_\_pill)]:[position:relative] [&>span:not(.need\_\_pill)]:[z-index:1] [&.is-on]:[color:#fff] [&.is-on]:[border-color:var(--purple)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[flex:0_0_auto] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[white-space:nowrap] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[font-size:max(1.6rem,15px)] [@media(max-width:_1099px)]:[.xi\_\_chips_&]:[padding:1.2rem_2rem] ${t === x ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''}`} onClick={() => setT(x)}>
                   {t === x && <motion.span layoutId="bl-pill" className="need__pill [position:absolute] [inset:-1px] [border-radius:6rem] [z-index:0] [background:var(--grad)]" transition={{ type: 'spring', stiffness: 260, damping: 32 }} />}
@@ -208,13 +246,8 @@ export function BlogHub() {
                 </button>
               ))}
             </div>
+            </ChipScroller>
           </LayoutGroup>
-            <label className="bl__search [position:relative] [display:flex] [align-items:center] [flex:0_0_auto] [width:32rem] [@media(max-width:_1099px)]:[width:100%]">
-              <span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0_0_0_0)]">Search articles</span>
-              <Search size={18} className="[position:absolute] [left:2rem] [color:#8a8d9c] [pointer-events:none]" aria-hidden />
-              <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search articles" className="[width:100%] [padding:1.5rem_4.8rem_1.5rem_5rem] [border-radius:999px] [border:1px_solid_#e3def5] [background:#fff] [font:inherit] [font-size:max(1.7rem,15px)] [color:var(--ink-2)] [outline:0] [&:focus]:[border-color:var(--purple)] [&:focus]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.15)] [&::-webkit-search-cancel-button]:[display:none]" />
-              {q && <button type="button" onClick={() => setQ('')} aria-label="Clear search" className="[position:absolute] [right:1.4rem] [display:grid] [place-items:center] [width:2.8rem] [height:2.8rem] [border-radius:50%] [border:0] [background:#f1edff] [color:var(--purple)] [cursor:pointer]"><X size={14} /></button>}
-            </label>
           </div>
         </div>
         <AnimatePresence mode="wait" initial={false}>
@@ -327,7 +360,7 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
           </figure>
         </div>
       )}
-      <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:30rem_minmax(0,_110rem)] [gap:8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
+      <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:max(26rem,_200px)_minmax(0,_1fr)_max(30rem,_260px)] [gap:6.4rem] [@media(min-width:1100px)_and_(max-width:1599px)]:[grid-template-columns:max(22rem,_190px)_minmax(0,_1fr)_max(26rem,_250px)] [@media(min-width:1100px)_and_(max-width:1599px)]:[gap:4.8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
         <aside className="ar__toc [position:sticky] [top:12rem] [align-self:start] [display:flex] [flex-direction:column] [gap:0.4rem] [&>small]:[font-family:var(--f-mono)] [&>small]:[font-size:max(1.2rem,12px)] [&>small]:[text-transform:uppercase] [&>small]:[letter-spacing:0.06em] [&>small]:[color:#636673] [&>small]:[margin-bottom:1rem] [&_a]:[position:relative] [&_a]:[padding:0.8rem_0_0.8rem_1.6rem] [&_a]:[font-size:max(1.6rem,15px)] [&_a]:[line-height:1.35] [&_a]:[color:#6b6f7c] [&_a]:[transition:color_0.3s] [&_a::before]:[content:''] [&_a::before]:[position:absolute] [&_a::before]:[left:0] [&_a::before]:[top:0] [&_a::before]:[bottom:0] [&_a::before]:[width:2px] [&_a::before]:[background:#ece8f7] [&_a_i]:[position:absolute] [&_a_i]:[left:0] [&_a_i]:[top:0] [&_a_i]:[bottom:0] [&_a_i]:[width:2px] [&_a_i]:[background:var(--purple)] [&_a_i]:[z-index:1] [@media(max-width:_1099px)]:[position:static]" aria-label="On this page">
           <small>On this page</small>
           {toc.map((t) => (
@@ -335,7 +368,6 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
               {act === t.id && <motion.i layoutId="toc-bar" transition={{ type: 'spring', stiffness: 300, damping: 30 }} />}{t.text}
             </a>
           ))}
-          <div className="ar__side [margin-top:3.2rem] [@media(max-width:_1099px)]:[display:none]"><SideCta person={personFor(a.slug)} /></div>
         </aside>
         <article className={AR_BODY} ref={bodyRef}>
           {(a.body ?? []).map((b, i) => <Body key={i} b={b} />)}
@@ -358,6 +390,7 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
           </div>
           <AuthorCard au={au} count={ARTICLES.filter((x) => authorOf(x).slug === au.slug).length} />
         </article>
+        <aside className="ar__side [position:sticky] [top:12rem] [align-self:start] [@media(max-width:_1099px)]:[display:none]" aria-label="Talk to us"><SideCta person={personFor(a.slug)} /></aside>
       </div>
       <section className="bl container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:12rem] [@media(max-width:_1099px)]:[padding-top:8rem]">
         <div className="bl__head [display:flex] [flex-direction:column] [gap:2.4rem]"><Eyebrow>/ Keep reading</Eyebrow></div>
