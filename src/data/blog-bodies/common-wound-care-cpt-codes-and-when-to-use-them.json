@@ -26,7 +26,7 @@
 "title": "Curious how much your current wound care coding is actually costing you ?",
 "text": "We work denials and aged A/R until they’re paid or closed.",
 "button": "Get a free estimate",
-"person": 1
+"person": 2
 },
 {
 "t": "h2",
@@ -168,7 +168,7 @@
 "title": "Stop losing revenue!",
 "text": "A free review of your denials, A/R and collections, in plain English.",
 "button": "Request a free review",
-"person": 6,
+"person": 0,
 "tone": "light"
 },
 {

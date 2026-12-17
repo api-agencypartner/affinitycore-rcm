@@ -8,7 +8,7 @@
 import type { ReactNode } from 'react';
 import { Eyebrow } from '../components/ui';
 import { Body, AR_BODY, Card, SplitCover } from './Blog';
-import { SideCta, ShareBar, AuthorCard, Newsletter, PEOPLE } from '../components/BlogParts';
+import { SideCta, ShareBar, AuthorCard, Newsletter, PEOPLE, INLINE_PEOPLE, SIDE_PEOPLE } from '../components/BlogParts';
 import { ARTICLES, type Article, type Block } from '../data/insights';
 import { NEW_SOON } from '../data/blog-posts';
 import { BLOCK_USE } from '../data/blog-usage';
@@ -49,7 +49,7 @@ const SPECS: Spec[] = [
   { name: 'Calculator: Medicare 8-minute rule', type: "t: 'calc', kind: 'units'", fields: 'title, lead', use: 'Therapy and timed-code posts.', demo: [{ t: 'calc', kind: 'units', title: '8-minute rule unit calculator', lead: 'Enter the minutes for two timed codes.' }] },
   { name: 'Calculator: cash tied up in A/R', type: "t: 'calc', kind: 'ar'", fields: 'title, lead', use: 'A/R and collections posts.', demo: [{ t: 'calc', kind: 'ar', title: 'How much cash is stuck in your A/R?', lead: 'Compare your days in A/R with a target.' }] },
   { name: 'FAQ accordion', type: "t: 'faq'", fields: 'items[]: [question, answer]', use: 'End of every article; also written to FAQPage JSON-LD.', demo: [{ t: 'faq', items: [['What is a good denial rate?', 'Under 5% is a common target; many practices sit at 10% or more.'], ['How fast should denials be worked?', 'Within 48 hours of the remittance.']] }] },
-  ...PEOPLE.map((_, i): Spec => ({ name: `In-article CTA: person ${i}`, type: `t: 'cta', person: ${i}`, fields: 'title, text, button, person, tone?', use: 'Rotate the person across an article so no two CTAs repeat.', demo: [{ t: 'cta', title: 'Find out what your denials are costing you', text: 'We’ll sort a month of your denials by payer and reason.', button: 'Get my denial review', person: i }] })),
+  ...INLINE_PEOPLE.map((i): Spec => ({ name: `In-article CTA: person ${i}`, type: `t: 'cta', person: ${i}`, fields: 'title, text, button, person, tone?', use: 'Rotate the person across an article so no two CTAs repeat.', demo: [{ t: 'cta', title: 'Find out what your denials are costing you', text: 'We’ll sort a month of your denials by payer and reason.', button: 'Get my denial review', person: i }] })),
   { name: 'In-article CTA: light', type: "t: 'cta', tone: 'light'", fields: 'as above', use: 'A quieter CTA between two purple blocks.', demo: [{ t: 'cta', tone: 'light', title: 'Get a written quote on your numbers', text: 'Send us 30 days of claims. Free, no contract.', button: 'Get my free review', person: 7 }] },
 ];
 
@@ -104,7 +104,7 @@ export function BlogComponentsPage() {
         <section id="article-chrome" className="[padding:6.4rem_0] [border-top:1px_solid_#ece8f7] [display:flex] [flex-direction:column] [gap:4rem]">
           <h2 className="[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]">Around the article</h2>
           <div className="[display:grid] [grid-template-columns:repeat(auto-fill,_minmax(30rem,_1fr))] [gap:3.2rem]">
-            {[0, 3, 5, 7].map((p) => (
+            {SIDE_PEOPLE.map((p) => (
               <div key={p} className="[display:flex] [flex-direction:column] [gap:1.2rem]">
                 <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:max(1.3rem,12px)]">{`<SideCta person={${p}} />`}</code>
                 <SideCta person={p} />

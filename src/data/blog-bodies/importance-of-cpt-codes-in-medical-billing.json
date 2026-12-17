@@ -21,7 +21,7 @@
 "title": "Request a free medical billing audit from AffinityCore Billers",
 "text": "A free review of your denials, A/R and collections, in plain English.",
 "button": "Request a free review",
-"person": 1
+"person": 2
 },
 {
 "t": "p",
@@ -264,7 +264,7 @@
 "title": "Reduce claim denials",
 "text": "Send us a month of claims. We’ll show you every line we’d change.",
 "button": "Get a free audit",
-"person": 6,
+"person": 0,
 "tone": "light"
 },
 {

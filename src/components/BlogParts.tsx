@@ -56,7 +56,10 @@ export const PEOPLE = [person1, person2, person3, person4, person5, cutLarge, cu
 const IMG: Record<string, string> = { reception, meeting, owner };
 const libImg = (k: string) => IMG[k] ?? (specialtyPhoto(k) as string | undefined) ?? reception;
 /** People used in the side CTA beside an article (the four that sit best in the tall card); picked per article by slug. */
-export const SIDE_PEOPLE = [0, 3, 5, 7];
+export const SIDE_PEOPLE = [5, 7];
+/** People allowed in in-article CTAs (1, 3, 4 and 6 were dropped Dec 17); any other index falls back to one of these. */
+export const INLINE_PEOPLE = [0, 2, 5, 7, 8];
+const inlinePerson = (p: number) => PEOPLE[INLINE_PEOPLE.includes(p) ? p : INLINE_PEOPLE[p % INLINE_PEOPLE.length]];
 export const sidePersonFor = (slug: string) => SIDE_PEOPLE[personFor(slug) % SIDE_PEOPLE.length];
 /** A stable person index per article, so the side CTA differs from post to post. */
 export const personFor = (slug: string, offset = 0) => {
@@ -145,7 +148,7 @@ function InlineCta({ b }: { b: Extract<Block, { t: 'cta' }> }) {
         <p className="[margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:#4a4f63]">{b.text}</p>
         <div className="[margin-top:0.8rem]"><Button>{b.button}</Button></div>
       </div>
-      <img src={PEOPLE[b.person % PEOPLE.length]} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [border-bottom-right-radius:2.4rem] [@media(max-width:_640px)]:[display:none]" />
+      <img src={inlinePerson(b.person)} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [border-bottom-right-radius:2.4rem] [@media(max-width:_640px)]:[display:none]" />
     </aside>
   );
   return (
@@ -157,7 +160,7 @@ function InlineCta({ b }: { b: Extract<Block, { t: 'cta' }> }) {
         <p className="[margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:rgba(255,_255,_255,_0.88)]">{b.text}</p>
         <div className="[margin-top:0.8rem]"><Button light>{b.button}</Button></div>
       </div>
-      <img src={PEOPLE[b.person % PEOPLE.length]} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [filter:drop-shadow(0_1.6rem_3rem_rgba(20,_8,_90,_0.35))] [@media(max-width:_640px)]:[display:none]" />
+      <img src={inlinePerson(b.person)} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [filter:drop-shadow(0_1.6rem_3rem_rgba(20,_8,_90,_0.35))] [@media(max-width:_640px)]:[display:none]" />
     </aside>
   );
 }

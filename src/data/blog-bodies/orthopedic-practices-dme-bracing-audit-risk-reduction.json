@@ -8,7 +8,7 @@
 "title": "Take the next step →",
 "text": "A free review of your denials, A/R and collections, in plain English.",
 "button": "Request a free review",
-"person": 1
+"person": 2
 },
 {
 "t": "h2",
@@ -94,7 +94,7 @@
 "title": "Protect your practice from costly DME audits",
 "text": "Send us a month of claims. We’ll show you every line we’d change.",
 "button": "Get a free audit",
-"person": 6,
+"person": 0,
 "tone": "light"
 },
 {

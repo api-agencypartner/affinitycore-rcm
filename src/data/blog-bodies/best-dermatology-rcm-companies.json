@@ -12,7 +12,7 @@
 "title": "Contact us today. 214-851-2698",
 "text": "Send us a month of claims. We’ll show you every line we’d change.",
 "button": "Get a free audit",
-"person": 1
+"person": 2
 },
 {
 "t": "p",
@@ -160,7 +160,7 @@
 "title": "Talk to a billing specialist",
 "text": "A U.S.-based team that knows your payers and works in your time zone.",
 "button": "Book a call",
-"person": 6,
+"person": 0,
 "tone": "light"
 },
 {

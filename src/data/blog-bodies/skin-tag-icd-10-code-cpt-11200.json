@@ -312,7 +312,7 @@
 "title": "Find what your claims are leaving behind",
 "text": "Send us a month of claims. We’ll show you every line we’d change.",
 "button": "Get a free audit",
-"person": 1,
+"person": 2,
 "tone": "light"
 },
 {
@@ -541,7 +541,7 @@
 "title": "Losing revenue on skin tag and lesion removals?",
 "text": "A U.S.-based team that knows your payers and works in your time zone.",
 "button": "Book a call",
-"person": 6
+"person": 0
 },
 {
 "t": "h2",
