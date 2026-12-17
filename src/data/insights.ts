@@ -195,90 +195,10 @@ export type Article = {
 
 export const TOPICS = ['All', 'Billing', 'Coding', 'Denials', 'Specialties', 'Company guides', 'A/R', 'Prior auth', 'Credentialing', 'Compliance', 'Practice management'] as const;
 
-const BASE_ARTICLES: Article[] = [
-  {
-    slug: 'cms-prior-authorization-rule-2026', widget: '/blog/widgets/cms-prior-authorization-rule-2026.webp', hook: ['Prior auth now has a', '72‑hour clock.'], cover: { k: 'clock', n: 72, of: 72, unit: 'hours', label: 'Urgent prior auth decision' }, topic: 'Prior auth', date: 'Oct 2026', iso: '2026-10-28', read: '6 min read', author: 'AffinityCore Billers billing team',
-    title: 'The 2026 prior authorization rule: what changed, and what your practice should do now',
-    dek: 'Medicare Advantage, Medicaid and CHIP plans now have deadlines for prior auth decisions. Here’s what that means at the front desk.',
-    body: [
-      { t: 'p', text: 'Prior authorization is one of the biggest time sinks in a practice. In the AMA’s 2024 survey of 1,000 physicians, practices handled an average of 39 prior authorization requests per physician per week, costing about 13 hours of physician and staff time.' },
-      { t: 'stat', value: '39', text: 'prior authorizations per physician, per week, about 13 hours of physician and staff time.', source: 'AMA 2024 Prior Authorization Physician Survey' },
-      { t: 'p', text: 'CMS’s Interoperability and Prior Authorization Final Rule (CMS-0057-F) doesn’t remove prior auth, but it puts the first federal clocks on how long certain payers can take, and requires them to say why they said no.' },
-      { t: 'h2', id: 'who', text: 'Which payers it covers' },
-      { t: 'list', items: ['Medicare Advantage organizations', 'Medicaid and CHIP fee-for-service programs', 'Medicaid managed care plans and CHIP managed care entities', 'Qualified Health Plan issuers on the Federally-Facilitated Exchanges (for some requirements; see below)'] },
-      { t: 'callout', title: 'Not covered', text: 'Traditional commercial and employer plans aren’t “impacted payers” under this rule. Their timelines still come from your contracts and state law.' },
-      { t: 'h2', id: 'changed', text: 'What changed on January 1, 2026' },
-      { t: 'table', head: ['Requirement', 'What it means'], rows: [
-        ['72-hour urgent decisions', 'Expedited (urgent) requests must get a decision within 72 hours.'],
-        ['7-day standard decisions', 'Standard requests must get a decision within 7 calendar days.'],
-        ['A specific denial reason', 'Every denied prior auth must come with a specific reason, however it was submitted.'],
-      ] },
-      { t: 'p', text: 'The decision deadlines don’t apply to QHP issuers on the Federally-Facilitated Exchanges. Drug prior authorizations are excluded from the rule.' },
-      { t: 'h2', id: 'dates', text: 'The dates to know' },
-      { t: 'timeline', items: [
-        ['Jan 1, 2026', '72-hour and 7-day decision timeframes; specific denial reasons required.'],
-        ['Mar 31, 2026', 'First public reports of each payer’s prior auth metrics due on their websites.'],
-        ['Jan 1, 2027', 'Prior Authorization API, Provider Access API and Payer-to-Payer API must be live.'],
-        ['CY 2027', 'New “Electronic Prior Authorization” measure begins for MIPS clinicians and hospitals.'],
-      ] },
-      { t: 'h2', id: 'do', text: 'What your practice should do now' },
-      { t: 'list', items: [
-        'Log every request with its submission time and whether it’s urgent or standard, so you know when a payer is late.',
-        'Escalate the moment a covered plan misses 72 hours or 7 days: peer-to-peer, then a complaint if needed.',
-        'Use the specific denial reason. It tells you whether to fix and resubmit or appeal with clinical notes.',
-        'Check each payer’s published prior auth metrics. High denial rates for a service tell you where to document more up front.',
-        'Ask your EHR vendor about electronic prior authorization before the 2027 APIs arrive.',
-      ] },
-      { t: 'callout', title: 'How we handle it', text: 'We check prior auth requirements before a visit is scheduled, submit through the payer or its benefit manager, and track every request against these deadlines so nothing waits silently.' },
-    ],
-    sources: [
-      ['CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) fact sheet', 'https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f'],
-      ['AMA: Fixing prior auth, nearly 40 prior authorizations a week is way too many', 'https://www.ama-assn.org/practice-management/prior-authorization/fixing-prior-auth-nearly-40-prior-authorizations-week-way'],
-    ],
-  },
-  {
-    slug: 'modifier-25-same-day-visits', widget: '/blog/widgets/modifier-25-same-day-visits.webp', hook: ['Modifier 25:', 'get both paid.'], cover: { k: 'claim', code: '99213', mod: '25', box: 'Box 24D', label: 'Visit + injection, same day' }, topic: 'Coding', date: 'Sep 2026', iso: '2026-09-24', read: '5 min read', author: 'AffinityCore Billers coding team',
-    title: 'Modifier 25: when a same-day visit actually gets paid',
-    dek: 'A visit and a minor procedure on the same day can both be paid, but only when the note shows two separate pieces of work.',
-    body: [
-      { t: 'p', text: 'Modifier 25 is appended to an evaluation and management (E/M) code to say the visit was a significant, separately identifiable service, performed by the same provider on the same day as a procedure or other service.' },
-      { t: 'p', text: 'Without it, payers treat the visit as part of the procedure, because the decision to do a minor procedure and the routine check before it are already included in the procedure’s payment.' },
-      { t: 'h2', id: 'when', text: 'When modifier 25 is appropriate' },
-      { t: 'list', items: [
-        'The patient came in for one problem and you also treated a different one (e.g., a knee injection plus a new, unrelated complaint worked up).',
-        'The visit went well beyond the usual pre-procedure check, and the note shows it: history, exam and medical decision-making for that separate problem.',
-        'A sick concern handled during a preventive visit (the problem-oriented E/M gets modifier 25).',
-      ] },
-      { t: 'h2', id: 'not', text: 'When it isn’t' },
-      { t: 'list', items: [
-        'The visit only confirmed the procedure was needed and got consent.',
-        'The visit is within a global period for a procedure already billed (that’s a different set of modifiers, if any).',
-        'The note doesn’t separate the two services. If an auditor can’t see two pieces of work, neither can a payer.',
-      ] },
-      { t: 'table', head: ['Scenario', 'Bill'], rows: [
-        ['Knee injection for known osteoarthritis, brief check only', '20610 only'],
-        ['Knee injection + new shoulder complaint examined and treated', '99213-25 + 20610'],
-        ['Annual wellness visit + new rash evaluated and treated', 'Preventive code + problem E/M with -25'],
-      ] },
-      { t: 'callout', title: 'Documentation tip', text: 'Write the separate problem as its own section of the note, with its own assessment and plan. That is what makes modifier 25 defensible.' },
-      { t: 'h2', id: 'how', text: 'How we handle it' },
-      { t: 'p', text: 'Our coders read the note before applying modifier 25, not after a denial. When the note doesn’t support a separate service, we bill the procedure alone and tell the provider what was missing, so the next one is documented right.' },
-    ],
-    sources: [['AMA CPT® code set: modifier 25 descriptor (AMA, CPT Professional)', 'https://www.ama-assn.org/practice-management/cpt']],
-  },
-  { slug: 'top-denial-codes', widget: '/blog/widgets/top-denial-codes.webp', hook: ['The denial codes', 'we see most.'], cover: { k: 'eob', code: '93000', desc: 'ECG, complete', amt: '$0.00', reason: 'CO-97', stamp: 'Fixable' }, topic: 'Denials', date: 'Coming soon', read: '7 min read', author: 'AffinityCore Billers', title: 'The denial codes we see most, and how each one gets fixed', dek: 'CO-16, CO-97, CO-197 and the rest: what the payer is really saying, and the fastest path back to paid.' },
-  { slug: 'credentialing-timeline', widget: '/blog/widgets/credentialing-timeline.webp', hook: ['Credential before', 'day one.'], cover: { k: 'sticky', note: 'Dr. Patel starts Monday.', sub: 'Enrolled with Aetna yet?' }, topic: 'Credentialing', date: 'Coming soon', read: '5 min read', author: 'AffinityCore Billers', title: 'Hiring a new provider? Start credentialing before their first day', dek: 'Why enrollment takes months, and how to keep a new hire from seeing patients you can’t bill for.' },
-  { slug: 'ar-aging-buckets', widget: '/blog/widgets/ar-aging-buckets.webp', hook: ['Read your A/R report', 'in 5 minutes.'], cover: { k: 'stat', from: '52', to: '31', label: 'Days in A/R', bars: [52, 49, 44, 40, 36, 31] }, topic: 'A/R', date: 'Coming soon', read: '4 min read', author: 'AffinityCore Billers', title: 'Reading your A/R aging report in five minutes', dek: 'Which bucket matters most, what “good” looks like, and when to worry.' },
-  { slug: 'timely-filing-limits', widget: '/blog/widgets/timely-filing-limits.webp', hook: ['Day 89 of 90?', 'Here’s what to do.'], cover: { k: 'clock', n: 87, of: 90, unit: 'days', label: 'Timely filing window' }, topic: 'A/R', date: 'Coming soon', read: '6 min read', author: 'AffinityCore Billers', title: 'Timely filing limits by payer, and what to do on day 89', dek: 'Medicare, Medicaid and the big commercial plans side by side, plus the proof that saves a late claim.' },
-  { slug: 'peer-to-peer-script', widget: '/blog/widgets/peer-to-peer-script.webp', hook: ['What to say on a', 'peer-to-peer call.'], cover: { k: 'hold', payer: 'Payer UM line', time: '00:47:12', label: 'Peer-to-peer, still on hold' }, topic: 'Prior auth', date: 'Coming soon', read: '5 min read', author: 'AffinityCore Billers', title: 'What to say on a peer-to-peer call (and what to have open)', dek: 'A one-page script for physicians when a prior auth is denied, built from the calls that turned it around.' },
-  { slug: 'co-197-denial', widget: '/blog/widgets/co-197-denial.webp', hook: ['CO-197:', 'no auth, no pay.'], cover: { k: 'eob', code: '78452', desc: 'SPECT, multiple', amt: '$0.00', reason: 'CO-197', stamp: 'Appeal' }, topic: 'Denials', date: 'Coming soon', read: '5 min read', author: 'AffinityCore Billers', title: 'CO-197: the study was done, the auth wasn’t. Now what?', dek: 'When a retro-authorization works, when an appeal does, and how to stop it happening twice.' },
-  { slug: 'clean-claim-rate', widget: '/blog/widgets/clean-claim-rate.webp', hook: ['From 82% to', '96% clean claims.'], cover: { k: 'stat', from: '82%', to: '96%', label: 'Clean claim rate', bars: [82, 85, 88, 91, 94, 96] }, topic: 'A/R', date: 'Coming soon', read: '4 min read', author: 'AffinityCore Billers', title: 'Your clean claim rate is the number to watch first', dek: 'How to measure it honestly, what good looks like, and the three fixes that move it fastest.' },
-  { slug: 'telehealth-pos-codes', widget: '/blog/widgets/telehealth-pos-codes.webp', hook: ['Telehealth codes', 'payers accept.'], cover: { k: 'claim', code: '90837', mod: '95', box: 'POS 10', label: 'Patient at home, on video' }, topic: 'Coding', date: 'Coming soon', read: '4 min read', author: 'AffinityCore Billers', title: 'Telehealth place-of-service codes: 02 vs 10', dek: 'Where the patient is decides the code, and some payers still want something different.' },
-];
 /* Newest first: the two long example posts, the earlier live posts, then the rest (data/blog-posts.ts) */
 /** Published articles, newest first. The unwritten NEW_SOON placeholders (data/blog-posts.ts) stay out of the hub now that
  *  the imported library is live; their widgets remain on the design-system thumbnails page. */
-export const ARTICLES: Article[] = [...NEW_FULL, ...BASE_ARTICLES, ...IMPORTED].sort((a, b) => (b.iso ?? '').localeCompare(a.iso ?? ''));
+export const ARTICLES: Article[] = [...NEW_FULL, ...IMPORTED].sort((a, b) => (b.iso ?? '').localeCompare(a.iso ?? ''));
 /** an article with a body to read (inline, or in data/blog-bodies) */
 export const isLive = (a: Article) => !!a.body || !!a.ext;
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
