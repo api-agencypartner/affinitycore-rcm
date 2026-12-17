@@ -380,7 +380,7 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
           </figure>
         </div>
       )}
-      <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_100rem)_max(30rem,_260px)] [justify-content:space-between] [gap:6.4rem] [@media(min-width:1100px)_and_(max-width:1599px)]:[grid-template-columns:minmax(0,_1fr)_max(26rem,_250px)] [@media(min-width:1100px)_and_(max-width:1599px)]:[gap:4.8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
+      <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_max(30rem,_260px)] [gap:8rem] [@media(min-width:1600px)]:[padding-inline:calc(var(--gutter)_+_(100%_-_2_*_var(--gutter))_/_12)] [@media(min-width:1100px)_and_(max-width:1599px)]:[grid-template-columns:minmax(0,_1fr)_max(26rem,_250px)] [@media(min-width:1100px)_and_(max-width:1599px)]:[gap:4.8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
         <article className={AR_BODY} ref={bodyRef}>
           {(() => {
             const body = a.body ?? [];

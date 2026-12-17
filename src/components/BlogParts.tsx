@@ -16,6 +16,7 @@ import { useMotionOff } from '../motionPref';
 import { subscribe } from '../data/lead';
 import type { Article, Block } from '../data/insights';
 import type { Author } from '../data/blog-posts';
+import newsletterPreview from '../assets/newsletter-preview.webp';
 
 /** Inline text from the CMS: **bold** and [label](/path/ or https://…). Internal paths use the site router. */
 const LINK = '[color:var(--purple)] [text-decoration:underline] [text-decoration-color:#cfc3fb] [text-underline-offset:0.3rem] [transition:text-decoration-color_0.3s] [&:hover]:[text-decoration-color:var(--purple)]';
@@ -595,7 +596,8 @@ export function AuthorCard({ au, count }: { au: Author; count: number }) {
 /* ------------------------------------------------------------------ */
 /* Newsletter                                                          */
 /* ------------------------------------------------------------------ */
-export function Newsletter({ source, latest }: { source: string; latest: Article[] }) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function Newsletter({ source }: { source: string; latest?: Article[] }) {
   const [sent, setSent] = useState(false);
   return (
     <section className="bnl container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem]" aria-labelledby="bnl-t">
@@ -621,26 +623,8 @@ export function Newsletter({ source, latest }: { source: string; latest: Article
             </form>
           )}
         </div>
-        {/* a preview of the email */}
-        <div className="bnl__mock [position:relative] [@media(max-width:_640px)]:[display:none]" aria-hidden>
-          <div className="[position:absolute] [inset:4rem_-2rem_-2rem_4rem] [border-radius:2.4rem] [background:rgba(255,_255,_255,_0.18)] [border:1px_solid_rgba(255,_255,_255,_0.28)]" />
-          <div className="[position:relative] [border-radius:2.4rem] [background:#fff] [color:var(--ink-2)] [padding:2.8rem] [box-shadow:0_3rem_8rem_rgba(20,_8,_90,_0.35)] [rotate:-2deg]">
-            <div className="[display:flex] [justify-content:space-between] [align-items:center] [padding-bottom:1.6rem] [border-bottom:1px_solid_#ece8f7]">
-              <Logo className="[width:11rem]!" />
-              <span className="[font-size:max(1.3rem,12px)] [color:#6b6f7c]">Monthly briefing</span>
-            </div>
-            <p className="[margin-top:1.6rem] [font-weight:600] [font-size:max(2rem,17px)] [line-height:1.25]">This month in billing</p>
-            <ul className="[list-style:none] [margin:1.4rem_0_0] [padding:0] [display:flex] [flex-direction:column] [gap:1.2rem]">
-              {latest.slice(0, 3).map((a) => (
-                <li key={a.slug} className="[display:grid] [grid-template-columns:4.8rem_minmax(0,_1fr)] [gap:1.2rem] [align-items:center]">
-                  <span className="[display:grid] [place-items:center] [width:4.8rem] [height:4.8rem] [border-radius:1.2rem] [background:#f1edff] [color:var(--purple)] [font-size:max(1.1rem,11px)] [font-weight:600] [text-align:center] [line-height:1.1] [padding:0.4rem]">{a.topic}</span>
-                  <span className="[font-size:max(1.5rem,14px)] [line-height:1.35] [font-weight:500]">{a.title}</span>
-                </li>
-              ))}
-            </ul>
-            <span className="[margin-top:2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:1rem_1.8rem] [border-radius:999px] [background:var(--purple)] [color:#fff] [font-size:max(1.4rem,13px)] [font-weight:500]">Read the briefing <ArrowRight size={14} /></span>
-          </div>
-        </div>
+        {/* a preview of the email: one image (assets/newsletter-preview.webp, rendered at 3x from the card design), so it scales down cleanly */}
+        <img src={newsletterPreview} alt="" aria-hidden width={848} height={508} className="bnl__mock [display:block] [width:100%] [height:auto] [max-width:76rem] [justify-self:center] [margin:-2rem_0] [@media(max-width:_1099px)]:[margin:0_auto]" />
       </div>
     </section>
   );
