@@ -302,6 +302,26 @@ export function Body({ b }: { b: Block }) {
   }
 }
 
+
+/** “On this page”: a contained index inside the article column, placed after the opening paragraphs. */
+function Toc({ items }: { items: { id: string; text: string }[] }) {
+  return (
+    <nav className="ar__index [margin:4rem_0]! [padding:3.2rem_3.6rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#ece8f7] [@media(max-width:_640px)]:[padding:2.4rem_2rem]" aria-label="On this page">
+      <p className="[margin:0_0_1.6rem]! [font-size:max(1.8rem,16px)]! [font-weight:600] [color:var(--ink-2)]">On this page</p>
+      <ul className="[list-style:none] [margin:0]! [padding:0]! [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [column-gap:3.2rem] [row-gap:0.2rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [&>li]:[margin:0]! [&>li]:[padding:0]! [&>li::before]:[display:none]!">
+        {items.map((t) => (
+          <li key={t.id}>
+            <a href={`#${t.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', `#${t.id}`); }}
+              className="[display:flex] [align-items:flex-start] [gap:1rem] [padding:0.9rem_0] [font-size:max(1.6rem,15px)] [line-height:1.4] [color:#4a4f63] [text-decoration:none]! [border-bottom:1px_solid_#ece8f7] [transition:color_0.3s] [&:hover]:[color:var(--purple)] [&_svg]:[flex:none] [&_svg]:[margin-top:0.25em] [&_svg]:[color:var(--purple)]">
+              <ArrowRight size={14} aria-hidden />{t.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
   const a0 = getArticle(slug)!;
   const a = body ? { ...a0, body } : a0;
@@ -360,17 +380,18 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
           </figure>
         </div>
       )}
-      <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:max(26rem,_200px)_minmax(0,_1fr)_max(30rem,_260px)] [gap:6.4rem] [@media(min-width:1100px)_and_(max-width:1599px)]:[grid-template-columns:max(22rem,_190px)_minmax(0,_1fr)_max(26rem,_250px)] [@media(min-width:1100px)_and_(max-width:1599px)]:[gap:4.8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
-        <aside className="ar__toc [position:sticky] [top:12rem] [align-self:start] [display:flex] [flex-direction:column] [gap:0.4rem] [&>small]:[font-family:var(--f-mono)] [&>small]:[font-size:max(1.2rem,12px)] [&>small]:[text-transform:uppercase] [&>small]:[letter-spacing:0.06em] [&>small]:[color:#636673] [&>small]:[margin-bottom:1rem] [&_a]:[position:relative] [&_a]:[padding:0.8rem_0_0.8rem_1.6rem] [&_a]:[font-size:max(1.6rem,15px)] [&_a]:[line-height:1.35] [&_a]:[color:#6b6f7c] [&_a]:[transition:color_0.3s] [&_a::before]:[content:''] [&_a::before]:[position:absolute] [&_a::before]:[left:0] [&_a::before]:[top:0] [&_a::before]:[bottom:0] [&_a::before]:[width:2px] [&_a::before]:[background:#ece8f7] [&_a_i]:[position:absolute] [&_a_i]:[left:0] [&_a_i]:[top:0] [&_a_i]:[bottom:0] [&_a_i]:[width:2px] [&_a_i]:[background:var(--purple)] [&_a_i]:[z-index:1] [@media(max-width:_1099px)]:[position:static]" aria-label="On this page">
-          <small>On this page</small>
-          {toc.map((t) => (
-            <a key={t.id} href={`#${t.id}`} className={act === t.id ? String.raw`is-on [.assess\_\_steps_span&]:[color:var(--navy)] [.assess\_\_steps_span&_b]:[background:var(--purple)] [.assess\_\_steps_span&_b]:[border-color:var(--purple)] [.assess\_\_steps_span&_b]:[color:#fff] [.assess\_\_steps_i&::after]:[transform:scaleX(1)] [.cx-read\_\_n_i&]:[width:2.4rem] [.cx-read\_\_n_i&]:[background:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.hw2\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[background:#fff] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[color:var(--purple)] [@media(max-width:_1099px)]:[.jyt\_\_tabs_button&]:[box-shadow:0_0.4rem_1.2rem_rgba(106,_65,_249,_0.14)] [.sg\_\_toc_button&]:[color:var(--purple)] [.sg\_\_toc_button&]:[border-left-color:var(--purple)] [.pg\_\_toc_button&]:[color:#fff] [.pg\_\_toc_button&_small]:[color:rgba(255,_255,_255,_0.7)] [.pg\_\_dots_i&]:[width:2.4rem] [.pg\_\_dots_i&]:[background:var(--purple)] [.stfd\_\_tabs_button&]:[color:#fff] [.se\_\_dots_i&]:[width:6.4rem] [.sw-anes\_\_bar_i&]:[background:var(--grad)] [.sw-body_circle&]:[fill:var(--purple)] [.sw-vial\_\_body_i&]:[background:var(--grad)] [.sw-vial\_\_body_i&_small]:[color:#fff] [.sw-wound\_\_grid_i&]:[background:#c9b8ff] [.sw-wound\_\_grid_i&]:[border-color:transparent] [.sw-cal_i&]:[background:var(--purple)] [.sw-cal_i&]:[color:#fff] [.sw-wells_i&]:[background:#e2d9ff] [.sw-wells_i&]:[border-color:#c9b8ff] [.sw-shot_i&]:[background:var(--purple)] [.sw-shot_i&]:[border-color:var(--purple)] [.lf\_\_seg_button&]:[color:#fff] [.tc\_\_why_li&]:[opacity:1] [.sl\_\_tabs_button&]:[color:#fff] [.ar\_\_toc_a&]:[color:var(--ink-2)] [.ct-needs_button&]:[color:#fff] [.wa\_\_zones_li&]:[background:var(--grad)] [.wa\_\_zones_li&]:[border-color:transparent] [.wa\_\_zones_li&_small]:[color:#fff] [.wa\_\_zones_li&_b]:[color:#fff] [.wa\_\_zones_li&_em]:[color:#fff] [.se\_\_dots_i&]:[background:var(--purple)] [.ct-needs_button&]:[background:var(--grad)] [.ct-needs_button&]:[border-color:transparent] [.sc-cal_i&]:[background:var(--purple)] [.sc-cal_i&]:[color:#fff] [.ccp_button&]:[background:var(--purple)] [.ccp_button&]:[color:#fff] [.pa-art\_\_seg_button&]:[background:var(--grad)] [.pa-art\_\_seg_button&]:[color:#fff] [.pa-art\_\_steps_li&]:[background:var(--purple)] [.pa-art\_\_steps_li&]:[border-color:var(--purple)] [.pa-art\_\_steps_li&]:[color:#fff] [.ab-orbit\_\_rings_line&]:[stroke:var(--purple)] [.ab-orbit\_\_rings_line&]:[stroke-width:2]` : ''} onClick={(e) => { e.preventDefault(); document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
-              {act === t.id && <motion.i layoutId="toc-bar" transition={{ type: 'spring', stiffness: 300, damping: 30 }} />}{t.text}
-            </a>
-          ))}
-        </aside>
+      <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_100rem)_max(30rem,_260px)] [justify-content:space-between] [gap:6.4rem] [@media(min-width:1100px)_and_(max-width:1599px)]:[grid-template-columns:minmax(0,_1fr)_max(26rem,_250px)] [@media(min-width:1100px)_and_(max-width:1599px)]:[gap:4.8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
         <article className={AR_BODY} ref={bodyRef}>
-          {(a.body ?? []).map((b, i) => <Body key={i} b={b} />)}
+          {(() => {
+            const body = a.body ?? [];
+            const cut = body.findIndex((b) => b.t === 'h2');
+            const at = cut < 0 ? body.length : cut;
+            return (<>
+              {body.slice(0, at).map((b, i) => <Body key={i} b={b} />)}
+              {toc.length > 1 && <Toc items={toc} />}
+              {body.slice(at).map((b, i) => <Body key={at + i} b={b} />)}
+            </>);
+          })()}
           {a.sources && (
             <section className="ar__src [margin-top:5.6rem]! [padding:3.2rem] [border-radius:2.4rem] [border:1px_solid_#ece8f7] [background:#fff]" aria-labelledby="ar-src-t">
               <h2 id="ar-src-t" className="[margin:0]! [display:flex] [align-items:center] [gap:1rem] [font-size:max(2.2rem,18px)]! [scroll-margin-top:12rem]"><BookOpen size={20} className="[color:var(--purple)]" aria-hidden /> Sources</h2>
