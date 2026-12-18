@@ -1,4 +1,5 @@
 'use client';
+import { rt } from '../components/BlogParts';
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Mail } from 'lucide-react';
@@ -34,7 +35,7 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'accessibility
         <div className="lg-hero__glow" aria-hidden />
         <Eyebrow>{doc.eyebrow}</Eyebrow>
         <SplitWords as="h1" className="lg-hero__title" lines={[doc.title]} animateNow />
-        <motion.p className="lg-hero__intro" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.35 }}>{doc.intro}</motion.p>
+        <motion.p className="lg-hero__intro" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.35 }}>{rt(doc.intro)}</motion.p>
         <motion.div className="lg-hero__meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.55 }}>
           <span><i aria-hidden /> Last updated {doc.updated}</span>
           <span>{doc.sections.length} sections</span>
@@ -64,13 +65,13 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'accessibility
               initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.8, ease: ease.out }}>
               <h2><span>{String(i + 1).padStart(2, '0')}</span>{s.h}</h2>
               {s.body.map((b, k) => Array.isArray(b)
-                ? <ul key={k}>{b.map((li) => <li key={li}>{li}</li>)}</ul>
+                ? <ul key={k}>{b.map((li) => <li key={li}>{rt(li)}</li>)}</ul>
                 : <p key={k}>{lead(b)}</p>)}
             </motion.section>
           ))}
           <div className="lg-cta">
             <span className="lg-cta__ico"><Mail size={20} /></span>
-            <div><b>Questions about this page?</b><p>Email info@affinitycorebillers.com and a person on our team will reply.</p></div>
+            <div><b>Questions about this page?</b><p>Email <a href="mailto:info@affinitycorebillers.com">info@affinitycorebillers.com</a> and a person on our team will reply.</p></div>
             <a href="mailto:info@affinitycorebillers.com" className="lg-cta__btn">Email us <ArrowUpRight size={16} /></a>
           </div>
         </article>
@@ -82,5 +83,5 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'accessibility
 /** `**Label.** rest` → bold lead-in + rest. */
 function lead(t: string) {
   const m = /^\*\*(.+?)\*\*\s*(.*)$/s.exec(t);
-  return m ? <><b className="lg-sec__lead [font-weight:600] [color:var(--ink-2)]">{m[1]}</b> {m[2]}</> : t;
+  return m ? <><b className="lg-sec__lead [font-weight:600] [color:var(--ink-2)]">{m[1]}</b> {rt(m[2])}</> : rt(t);
 }
