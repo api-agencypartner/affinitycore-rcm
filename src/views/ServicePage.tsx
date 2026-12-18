@@ -24,12 +24,11 @@ import docPhoto from '../assets/form-doctor.jpg';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
 import { ClaimFocus } from '../components/ClaimFocus';
-import { DenialHeroAura, DenialHeroPomio } from '../components/DenialHeroes';
+import { DenialHeroAura } from '../components/DenialHeroes';
 import { DenialDecoder, SpecialtyLens, DenialEngage, DenialProof } from '../components/DenialFolds';
-import { DENIAL_SEO } from '../data/denials-v2';
 import { ServiceHeroV2, DocReader } from '../components/ServiceV2';
-import { WhyReasons, WhyCompare } from '../components/WhyUs';
-import { WHY_DENIAL, WHY } from '../data/service-v2/why';
+import { WhyReasons } from '../components/WhyUs';
+import { WHY } from '../data/service-v2/why';
 import { getServiceV2, serviceV2Folds } from '../data/service-v2';
 import type { ServiceV2 } from '../data/service-v2/types';
 import { EhrWall } from '../components/CardiologyV2';
@@ -500,40 +499,4 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       </>}
     </main>
   );
-}
-
-/** Duplicate RCM page for layout tests (/services/revenue-cycle-management-2/, noindex). Same copy as the live page. */
-export function RcmCopyPage() {
-  const slug = 'revenue-cycle-management';
-  const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
-  return <ServicePageView s={s} copy={{ ...copy, source: `service:${slug}-copy`, jsonLd: false, specialtyFolds: {
-    ehr: 'with our own logins and a full audit trail',
-    statesLines: ['Revenue cycle management', 'in all 50 states, under', 'every Medicare contractor.'],
-  } }} />;
-}
-
-/** Denial-management duplicates for hero tests (Dec 2026, noindex): /services/denial-management-2/ (Aura, photo stack)
-    and /services/denial-management-3/ (Pomio, centred headline + work panel). Same page below the hero. */
-export function DenialHeroPage({ v }: { v: 'aura' | 'pomio' }) {
-  const slug = 'denial-management';
-  const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
-  const source = `service:${slug}-${v}`;
-  if (v === 'pomio') return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: <DenialHeroPomio /> }} />;
-  const base = copy.faqs ?? searchFaqs({ name: s.name, kind: 'service', faqs: s.faqs });
-  return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: <DenialHeroAura source={source} />, denialsV2: true,
-    title: DENIAL_SEO.title, workTitle: DENIAL_SEO.workTitle, faqs: [...DENIAL_SEO.faqs, ...base] }} />;
-}
-
-/** Denial-management duplicate for the "Why AffinityCore Billers" fold test (Dec 2026, noindex): /services/denial-management-4/.
-    Same page as the live one, with variation A (reasons) and variation B (comparison) after the testimonials. */
-export function DenialWhyPage() {
-  const slug = 'denial-management';
-  const v = getServiceV2(slug)!;
-  const { s, copy } = COPY_V2_SERVICES.includes(slug) ? serviceV2(slug) : { s: getService(slug), copy: {} as ServicePageCopy };
-  const source = `service:${slug}-why`;
-  const base = copy.faqs ?? searchFaqs({ name: s.name, kind: 'service', faqs: s.faqs });
-  const label = (t: string) => <p className="[margin:12rem_var(--gutter)_-10rem] [padding:1.2rem_2rem] [border-radius:1.2rem] [background:#111645] [color:#fff] [font-family:var(--f-mono)] [font-size:13px] [letter-spacing:0.06em] [text-transform:uppercase] [@media(max-width:_1099px)]:[margin:8rem_2rem_-6rem]">{t}</p>;
-  return <ServicePageView s={s} copy={{ ...copy, source, jsonLd: false, hero: <DenialHeroAura source={source} />, v2: v, denialsV2: true,
-    title: DENIAL_SEO.title, workTitle: DENIAL_SEO.workTitle, faqs: [...v.seo.faqs, ...base],
-    why: <>{label('Review only · Variation A: reasons')}<WhyReasons d={WHY_DENIAL} />{label('Review only · Variation B: comparison')}<WhyCompare d={WHY_DENIAL} /></> }} />;
 }
