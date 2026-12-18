@@ -205,7 +205,7 @@ export function BlogHub() {
             Rule changes, coding traps and denial fixes, written by the people who work them every day. Short, sourced, and useful at the front desk.
           </motion.p>
         </div>
-        <motion.article className="bf [display:grid] [grid-template-columns:minmax(0,_0.9fr)_minmax(0,_1fr)] [border-radius:3.2rem] [border:1px_solid_#ece8fa] [background:#fff] [overflow:hidden] [cursor:pointer] [box-shadow:0_3rem_8rem_-2rem_rgba(57,_28,_160,_0.16)] [transition:transform_0.6s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.6rem)] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]" onClick={() => go(`/blog/${feat.slug}`)} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.4 }}>
+        <motion.article className="[position:relative] bf [display:grid] [grid-template-columns:minmax(0,_0.9fr)_minmax(0,_1fr)] [border-radius:3.2rem] [border:1px_solid_#ece8fa] [background:#fff] [overflow:hidden] [cursor:pointer] [box-shadow:0_3rem_8rem_-2rem_rgba(57,_28,_160,_0.16)] [transition:transform_0.6s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.6rem)] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]" onClick={() => go(`/blog/${feat.slug}`)} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.4 }}>
           {feat.widget ? (
             <div className="bf__img [position:relative] [overflow:hidden] [background:#f8f6ff] [@media(max-width:_1099px)]:[aspect-ratio:16_/_9]">
               {/* Background image + the editable topic, hook and logo on top (taller feature background on desktop) */}
@@ -214,7 +214,7 @@ export function BlogHub() {
           ) : <BlogArt />}
           <div className="bf__body [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6] [display:flex] [flex-direction:column] [gap:1.2rem] [padding:3.2rem] [&_h2]:[font-weight:500] [&_h2]:[font-size:2.6rem] [&_h2]:[line-height:1.15] [&_h2]:[letter-spacing:-0.06rem] [&_h2]:[color:var(--ink-2)] [&_p]:[font-size:max(1.7rem,15px)] [&_p]:[line-height:1.55] [&_p]:[color:#5b5f72] [@media(max-width:_1099px)]:[padding:2.8rem] [@media(max-width:_1099px)]:[&_h2]:[font-size:2.6rem]">
             <small className="bk__meta [font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#636673]"><span className="bf__new [display:inline-block] [margin-right:0.6rem] [padding:0.3rem_0.8rem] [border-radius:2rem] [color:#fff] [background:var(--grad)] [border-color:transparent]">Latest</span> {feat.topic} · {feat.date} · {feat.read}</small>
-            <h2>{feat.title}</h2>
+            <h2><Link to={`/blog/${feat.slug}/`} onClick={(e) => e.stopPropagation()} className="bk__link [color:inherit] [text-decoration:none] [&:focus-visible]:[outline:none] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0] [&:focus-visible::after]:[box-shadow:0_0_0_3px_var(--purple)]">{feat.title}</Link></h2>
             <p>{feat.dek}</p>
             <span className="cs__more [margin-top:auto] [padding-top:1.2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.7rem,15px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.cs\_\_card:hover_&_svg]:[transform:translateX(0.5rem)]">Read article <ArrowRight size={18} /></span>
           </div>
