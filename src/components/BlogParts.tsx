@@ -6,30 +6,52 @@
  * Every text renders in the server HTML; accordions are <details> so answers are in the markup too.
  * BEM blocks: bp (body parts), bside, bshare, bauth, bnl.
  */
-import { useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { Check, X, ArrowRight, Plus, Link2, Mail, Lightbulb, Quote, CircleDollarSign, Users, FileCode2, ShieldCheck, Flame, Calculator, Award } from 'lucide-react';
-import { Button, Logo, SkinRange } from './ui';
-import { Link } from '../router';
+import { Button, Logo, Req, SkinRange } from './ui';
+import { Link, u as withBase } from '../router';
 import { ease, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
-import { subscribe } from '../data/lead';
+import { subscribe, saveStep1, isEmail, isPhone } from '../data/lead';
 import type { Article, Block } from '../data/insights';
 import type { Author } from '../data/blog-posts';
 import newsletterPreview from '../assets/newsletter-preview.webp';
 
 /** Inline text from the CMS: **bold** and [label](/path/ or https://…). Internal paths use the site router. */
 const LINK = '[color:var(--purple)] [text-decoration:underline] [text-decoration-color:#cfc3fb] [text-underline-offset:0.3rem] [transition:text-decoration-color_0.3s] [&:hover]:[text-decoration-color:var(--purple)]';
-export function rt(text: string): ReactNode {
-  if (!/\*\*|\]\(/.test(text)) return text;
+/** Plain URLs, www. and bare domains, emails, U.S. phone numbers and street addresses in CMS text become links. */
+const AUTO = /(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]’”]|www\.[^\s<>"]+[^\s<>".,;:!?)\]’”]|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b|\b\d{2,6}\s(?:[A-Z][A-Za-z.]*\s){1,4}(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Pkwy|Parkway|Ln|Lane|Way|Ct|Court|Hwy|Highway|Plaza|Pl|Place)\b\.?(?:,?\s(?:Suite|Ste\.?|#)\s?[\w-]+)?(?:,\s[A-Z][A-Za-z.]+(?:\s[A-Z][A-Za-z.]+)*)?(?:,\s[A-Z]{2}(?:\s\d{5})?)?|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|gov|edu|io|co|us)\b(?:\/[^\s<>"]*[^\s<>".,;:!?)\]’”])?)/g;
+const EXT = { target: '_blank', rel: 'noopener noreferrer' } as const;
+export function autoHref(m: string): { href: string; ext: boolean } {
+  if (/^[^\s@]+@[^\s@]+$/.test(m)) return { href: `mailto:${m}`, ext: false };
+  if (/^\d{2,6}\s/.test(m)) return { href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m)}`, ext: true };
+  const d = m.replace(/\D/g, '');
+  if (!/[a-z]/i.test(m) && (d.length === 10 || (d.length === 11 && d[0] === '1'))) return { href: `tel:+1${d.slice(-10)}`, ext: false };
+  return { href: /^https?:\/\//.test(m) ? m : `https://${m}`, ext: true };
+}
+function autolink(text: string, k: string | number): ReactNode[] {
+  const out: ReactNode[] = []; let last = 0, n = 0;
+  for (const mt of text.matchAll(AUTO)) {
+    const i = mt.index ?? 0;
+    if (i > last) out.push(text.slice(last, i));
+    const { href, ext } = autoHref(mt[0]);
+    out.push(<a key={`${k}-a${n++}`} href={href} className={LINK} {...(ext ? EXT : {})}>{mt[0]}</a>);
+    last = i + mt[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+export function rt(text: string | undefined): ReactNode {
+  if (!text) return text;
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
     const b = /^\*\*([^*]+)\*\*$/.exec(part);
-    if (b) return <strong key={i} className="[font-weight:600] [color:var(--ink-2)]">{b[1]}</strong>;
+    if (b) return <strong key={i} className="[font-weight:600] [color:var(--ink-2)]">{autolink(b[1], i)}</strong>;
     const l = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
     if (l) return l[2].startsWith('/')
       ? <Link key={i} to={l[2]} className={LINK}>{l[1]}</Link>
-      : <a key={i} href={l[2]} target="_blank" rel="noopener noreferrer" className={LINK}>{l[1]}</a>;
-    return part;
+      : <a key={i} href={l[2]} {...(/^(mailto|tel):/.test(l[2]) ? {} : EXT)} className={LINK}>{l[1]}</a>;
+    return <Fragment key={i}>{autolink(part, i)}</Fragment>;
   });
 }
 /** the same text without markup (JSON-LD, meta) */
@@ -103,7 +125,7 @@ function Compare({ b }: { b: Extract<Block, { t: 'compare' }> }) {
           {b.rows.map((r) => (
             <tr key={r[0]} className="[border-top:1px_solid_#ece8f7]">
               {r.map((c, i) => i === 0
-                ? <th key={i} scope="row" className="[text-align:left] [vertical-align:top] [padding:1.6rem_2rem] [font-weight:500] [color:var(--ink-2)] [width:24%]">{c}</th>
+                ? <th key={i} scope="row" className="[text-align:left] [vertical-align:top] [padding:1.6rem_2rem] [font-weight:500] [color:var(--ink-2)] [width:24%]">{rt(c)}</th>
                 : <td key={i} className={`[vertical-align:top] [padding:1.6rem_2rem] ${!!b.best && i === b.best ? '[background:#f6f2ff] [color:var(--ink-2)]' : '[color:#4a4f63]'}`}><Cell v={c} /></td>)}
             </tr>
           ))}
@@ -133,7 +155,7 @@ function Split({ b }: { b: Extract<Block, { t: 'split' }> }) {
     <div className={`bp-split [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_0.85fr)] [gap:4rem] [align-items:center] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[gap:2.4rem]`}>
       <div className={`[display:flex] [flex-direction:column] [gap:1.6rem] ${b.side === 'left' ? '[order:2] [@media(max-width:_767px)]:[order:0]' : ''}`}>
         {b.title && <h3 className={H3}>{b.title}</h3>}
-        {b.text.map((t, i) => <p key={i} className="[margin:0]!">{t}</p>)}
+        {b.text.map((t, i) => <p key={i} className="[margin:0]!">{rt(t)}</p>)}
       </div>
       <img src={libImg(b.img)} alt={b.alt} loading="lazy" className="[display:block] [width:100%] [aspect-ratio:0.95] [object-fit:cover] [border-radius:2.4rem]" />
     </div>
@@ -144,8 +166,8 @@ function InlineCta({ b }: { b: Extract<Block, { t: 'cta' }> }) {
   if (b.tone === 'light') return (
     <aside className="bp-cta bp-cta--light [position:relative] [isolation:isolate] [margin-top:4.8rem]! [display:grid] [grid-template-columns:minmax(0,_1fr)_22rem] [align-items:end] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#e3dbff] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]" aria-label={b.title}>
       <div className="[padding:3.6rem] [display:flex] [flex-direction:column] [gap:1.2rem] [@media(max-width:_640px)]:[padding:2.8rem_2.4rem]">
-        <p className="[margin:0]! [font-weight:500] [font-size:max(2.8rem,21px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:var(--ink-2)]">{b.title}</p>
-        <p className="[margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:#4a4f63]">{b.text}</p>
+        <p className="[margin:0]! [font-weight:500] [font-size:max(2.8rem,21px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:var(--ink-2)]">{rt(b.title)}</p>
+        <p className="[margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:#4a4f63]">{rt(b.text)}</p>
         <div className="[margin-top:0.8rem]"><Button>{b.button}</Button></div>
       </div>
       <img src={inlinePerson(b.person)} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [border-bottom-right-radius:2.4rem] [@media(max-width:_640px)]:[display:none]" />
@@ -156,8 +178,8 @@ function InlineCta({ b }: { b: Extract<Block, { t: 'cta' }> }) {
       <span aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [border-radius:2.4rem] [overflow:hidden]"><img src={fluted} alt="" className="[width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:screen] [opacity:0.3]" /></span>
       <div className="[padding:3.6rem] [display:flex] [flex-direction:column] [gap:1.2rem] [@media(max-width:_640px)]:[padding:2.8rem_2.4rem]">
         <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:max(1.4rem,13px)] [font-weight:500] [color:rgba(255,_255,_255,_0.85)]"><Logo light className="[width:10rem]!" /></span>
-        <p className="[margin:0]! [font-weight:500] [font-size:max(2.8rem,21px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:#fff]">{b.title}</p>
-        <p className="[margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:rgba(255,_255,_255,_0.88)]">{b.text}</p>
+        <p className="[&_a]:[color:inherit] [&_a]:[text-decoration-color:currentColor] [margin:0]! [font-weight:500] [font-size:max(2.8rem,21px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:#fff]">{rt(b.title)}</p>
+        <p className="[&_a]:[color:inherit] [&_a]:[text-decoration-color:currentColor] [margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:rgba(255,_255,_255,_0.88)]">{rt(b.text)}</p>
         <div className="[margin-top:0.8rem]"><Button light>{b.button}</Button></div>
       </div>
       <img src={inlinePerson(b.person)} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [filter:drop-shadow(0_1.6rem_3rem_rgba(20,_8,_90,_0.35))] [@media(max-width:_640px)]:[display:none]" />
@@ -227,7 +249,66 @@ function Slider({ id, label, value, min, max, step, fmt, onChange }: { id: strin
     </div>
   );
 }
-function CalcShell({ b, inputs, out, note }: { b: Extract<Block, { t: 'calc' }>; inputs: ReactNode; out: ReactNode; note: string }) {
+const FIELD = 'bp-calc__in [width:100%] [height:4.8rem] [padding:0_1.6rem] [border-radius:1.2rem] [border:1px_solid_rgba(255,_255,_255,_0.5)] [background:#fff] [color:var(--ink-2)] [font:inherit] [font-size:max(1.6rem,16px)] [outline:none] [&:focus-visible]:[box-shadow:0_0_0_3px_#fff] [aria-invalid:true]:[border-color:#ffd2d2]';
+const FLABEL = '[display:block] [font-size:max(1.4rem,14px)] [font-weight:500] [margin-bottom:0.6rem] [color:#fff] [&_.req]:[color:#fff]!';
+/** The calculator's own lead form: opens in the result panel, carries the slider values, confirms in place. */
+function CalcLead({ kind, values, onBack }: { kind: string; values: [string, string][]; onBack: () => void }) {
+  const [f, setF] = useState({ name: '', email: '', phone: '' });
+  const [err, setErr] = useState<Record<string, string>>({});
+  const [done, setDone] = useState(false);
+  const first = useRef<HTMLInputElement>(null);
+  const head = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { (done ? head.current : first.current)?.focus(); }, [done]);
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => { setF({ ...f, [k]: e.target.value }); if (err[k]) setErr({ ...err, [k]: '' }); };
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const er: Record<string, string> = {};
+    if (!f.name.trim()) er.name = 'Please enter your name.';
+    if (!isEmail(f.email)) er.email = 'Please enter a valid work email.';
+    if (f.phone.trim() && !isPhone(f.phone)) er.phone = 'Please enter a 10-digit phone number, or leave it blank.';
+    setErr(er);
+    if (Object.keys(er).length) { document.getElementById(`cl-${kind}-${Object.keys(er)[0]}`)?.focus(); return; }
+    const slug = window.location.pathname.replace(/\/$/, '').split('/').pop();
+    const source = `blog-calc:${kind}:${slug}`;
+    saveStep1({ name: f.name.trim(), email: f.email.trim(), phone: f.phone.trim() || undefined, source });
+    try { window.dispatchEvent(new CustomEvent('ac:calc-lead', { detail: { ...f, source, calculator: kind, values: Object.fromEntries(values) } })); } catch { /* noop */ }
+    setDone(true);
+  };
+  const summary = (
+    <dl className="bp-calc__sum [display:grid] [grid-template-columns:1fr_auto] [gap:0.6rem_1.6rem] [margin:0] [padding:1.6rem] [border-radius:1.2rem] [background:rgba(255,_255,_255,_0.1)] [font-size:max(1.4rem,14px)] [&_dt]:[color:rgba(255,_255,_255,_0.94)] [&_dd]:[margin:0] [&_dd]:[text-align:right] [&_dd]:[font-weight:600] [&_dd]:[font-variant-numeric:tabular-nums]">
+      {values.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}
+    </dl>
+  );
+  if (done) return (
+    <div className="bp-calc__done [position:relative] [display:flex] [flex-direction:column] [gap:1.6rem]" role="status">
+      <span aria-hidden className="[display:grid] [place-items:center] [width:4.8rem] [height:4.8rem] [border-radius:50%] [background:#fff] [color:var(--purple)]"><Check size={22} /></span>
+      <p ref={head} tabIndex={-1} className="[margin:0]! [font-weight:500] [font-size:max(2.4rem,19px)] [line-height:1.2] [outline:none]">Thanks, {f.name.trim().split(' ')[0]}. Your numbers are on their way.</p>
+      <p className="[margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:rgba(255,_255,_255,_0.88)]">We’ll check these figures against your real claims and email a written breakdown to {f.email.trim()} within one business day. Free, no contract.</p>
+      {summary}
+      <button type="button" onClick={onBack} className="[align-self:flex-start] [background:none] [border:0] [padding:0] [color:#fff] [font:inherit] [font-size:max(1.5rem,14px)] [text-decoration:underline] [text-underline-offset:0.3rem] [cursor:pointer]">Change my numbers</button>
+    </div>
+  );
+  return (
+    <form noValidate onSubmit={submit} className="bp-calc__form [position:relative] [display:flex] [flex-direction:column] [gap:1.6rem]" aria-label="Get your exact numbers">
+      <div>
+        <p className="[margin:0]! [font-weight:500] [font-size:max(2.4rem,19px)] [line-height:1.2]">Get your exact numbers</p>
+        <p className="[margin:0.6rem_0_0]! [font-size:max(1.5rem,14px)] [line-height:1.55] [color:rgba(255,_255,_255,_0.88)]">We’ll run these figures against a month of your real claims and email you the result. Free, no contract.</p>
+      </div>
+      {summary}
+      {([['name', 'Full name', 'text', 'name', true], ['email', 'Work email', 'email', 'email', true], ['phone', 'Phone (optional)', 'tel', 'tel', false]] as const).map(([k, l, t, ac, req]) => (
+        <div key={k}>
+          <label htmlFor={`cl-${kind}-${k}`} className={FLABEL}>{req ? <Req>{l}</Req> : l}</label>
+          <input ref={k === 'name' ? first : undefined} id={`cl-${kind}-${k}`} type={t} autoComplete={ac} required={req} value={f[k]} onChange={set(k)} aria-invalid={!!err[k] || undefined} aria-describedby={err[k] ? `cl-${kind}-${k}-e` : undefined} className={FIELD} />
+          {err[k] && <p id={`cl-${kind}-${k}-e`} className="[margin:0.6rem_0_0]! [font-size:max(1.4rem,14px)] [color:#fff] [font-weight:500]">{err[k]}</p>}
+        </div>
+      ))}
+      <Button light block type="submit" className="[width:calc(100%_-_6px)]!">Send me my numbers</Button>
+      <button type="button" onClick={onBack} className="[align-self:center] [background:none] [border:0] [padding:0] [color:#fff] [font:inherit] [font-size:max(1.5rem,14px)] [text-decoration:underline] [text-underline-offset:0.3rem] [cursor:pointer]">Back to the calculator</button>
+    </form>
+  );
+}
+function CalcShell({ b, inputs, out, note, values }: { b: Extract<Block, { t: 'calc' }>; inputs: ReactNode; out: ReactNode; note: string; values: [string, string][] }) {
+  const [lead, setLead] = useState(false);
   return (
     <section className="bp-calc [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_0.9fr)] [border-radius:2.4rem] [overflow:hidden] [border:1px_solid_#e3dbff] [box-shadow:0_2.4rem_6rem_-2rem_rgba(57,_28,_160,_0.18)] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]" aria-label={b.title}>
       <div className="[padding:3.2rem] [background:#fff] [display:flex] [flex-direction:column] [gap:2.2rem] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
@@ -240,9 +321,9 @@ function CalcShell({ b, inputs, out, note }: { b: Extract<Block, { t: 'calc' }>;
       </div>
       <div className={`[position:relative] [isolation:isolate] [padding:3.2rem] ${GRAD} [color:#fff] [display:flex] [flex-direction:column] [gap:2rem] [@media(max-width:_640px)]:[padding:2.4rem_2rem]`} aria-live="polite">
         <img src={fluted} alt="" aria-hidden className="[position:absolute] [inset:0] [z-index:-1] [width:100%] [height:100%] [object-fit:cover] [mix-blend-mode:screen] [opacity:0.28]" />
-        {out}
+        {lead ? <CalcLead kind={b.kind} values={values} onBack={() => setLead(false)} /> : <>{out}
         <p className="[margin:0]! [font-size:max(1.3rem,12px)] [line-height:1.5] [color:rgba(255,_255,_255,_0.78)]">{note}</p>
-        <div className="[margin-top:auto]"><Button light block className="[width:calc(100%_-_6px)]!">Get my exact numbers</Button></div>
+        <div className="[margin-top:auto]"><Button light block onClick={() => setLead(true)} className="[width:calc(100%_-_6px)]!">Get my exact numbers</Button></div></>}
       </div>
     </section>
   );
@@ -278,6 +359,7 @@ function CostCalc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
           <b className="[display:block] [font-weight:500] [font-size:max(4.4rem,32px)] [line-height:1.05] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">{usd(Math.abs(diff))}<span className="[font-size:0.4em] [letter-spacing:0]"> /yr</span></b>
         </div>
       </>}
+      values={[['Monthly collections', usd(coll)], ['Outsourced fee', `${fee}%`], ['Biller salary', usd(sal)], ['Benefits and taxes', `${ben}%`], ['Software', `${usd(sw)}/mo`], ['In-house per year', usd(inHouse)], ['Outsourced per year', usd(out)]]}
       note="Estimate only. In-house cost excludes training, cover for time off and the cost of denials that go unworked. Default salary: BLS median for medical records specialists, May 2025." />
   );
 }
@@ -311,6 +393,7 @@ function DenialCalc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
           <b className="[display:block] [font-weight:500] [font-size:max(4.4rem,32px)] [line-height:1.05] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">{usd(r.lostYr)}<span className="[font-size:0.4em] [letter-spacing:0]"> /yr</span></b>
         </div>
       </>}
+      values={[['Claims per month', claims.toLocaleString('en-US')], ['Average paid per claim', usd(val)], ['Denial rate', `${rate}%`], ['Never reworked', `${never}%`], ['Lost per year', usd(r.lostYr)]]}
       note="Estimate only, before the staff time spent reworking claims. Default share never reworked: Change Healthcare, 2020 Revenue Cycle Denials Index." />
   );
 }
@@ -325,7 +408,7 @@ function Codes({ b }: { b: Extract<Block, { t: 'codes' }> }) {
           <li key={c.code + c.label} className="[margin:0]! [padding:2rem] [border-radius:1.8rem] [background:#fff] [border:1px_solid_#ece8f7] [display:flex] [flex-direction:column] [gap:0.6rem] [&::before]:[display:none]!">
             <b className="[align-self:flex-start] [padding:0.4rem_1rem] [border-radius:0.8rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-weight:500] [font-size:max(1.6rem,15px)]">{c.code}</b>
             <span className="[font-weight:500] [font-size:max(1.6rem,15px)] [line-height:1.35] [color:var(--ink-2)]">{c.label}</span>
-            {c.note && <span className={SMALL}>{c.note}</span>}
+            {c.note && <span className={SMALL}>{rt(c.note)}</span>}
           </li>
         ))}
       </ul>
@@ -362,7 +445,7 @@ function Ranked({ b }: { b: Extract<Block, { t: 'ranked' }> }) {
                 <b className={`[font-weight:600] [font-size:max(2.2rem,18px)] [line-height:1.25] ${x.ours ? '[color:#fff]' : '[color:var(--ink-2)]'}`}><span className="[position:absolute] [width:1px] [height:1px] [overflow:hidden] [clip:rect(0,0,0,0)]">{i + 1}. </span>{x.name}</b>
                 {x.best && <span className={`[padding:0.4rem_1rem] [border-radius:999px] [font-size:max(1.3rem,12px)] [font-weight:500] ${x.ours ? '[background:#fff] [color:var(--purple)]' : '[background:#f1edff] [color:var(--purple)]'}`}>Best for {x.best}</span>}
               </div>
-              {x.text && <p className={`[margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.6] ${x.ours ? '[color:rgba(255,_255,_255,_0.9)]' : '[color:#4a4f63]'}`}>{x.text}</p>}
+              {x.text && <p className={`[margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.6] ${x.ours ? '[color:rgba(255,_255,_255,_0.9)]' : '[color:#4a4f63]'}`}>{rt(x.text)}</p>}
               {x.points && x.points.length > 0 && (
                 <ul className="[list-style:none] [margin:0.4rem_0_0]! [padding:0]! [display:flex] [flex-wrap:wrap] [gap:0.8rem]">
                   {x.points.map((pt) => <li key={pt} className={`[margin:0]! [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:999px] [font-size:max(1.4rem,13px)] [&::before]:[display:none]! ${x.ours ? '[background:rgba(255,_255,_255,_0.16)] [color:#fff]' : '[background:var(--panel)] [color:#4a4f63] [border:1px_solid_#ece8f7]'}`}><Check size={13} strokeWidth={3} aria-hidden />{pt}</li>)}
@@ -392,7 +475,7 @@ function Checklist({ b }: { b: Extract<Block, { t: 'checklist' }> }) {
             <label className="[display:flex] [gap:1.4rem] [align-items:flex-start] [padding:1.2rem] [border-radius:1.2rem] [cursor:pointer] [transition:background_0.3s] [&:hover]:[background:var(--panel)]">
               <input type="checkbox" checked={done[i]} onChange={() => setDone((d) => d.map((v, k) => (k === i ? !v : v)))} className="[position:absolute] [opacity:0] [width:1px] [height:1px]" />
               <span aria-hidden className="[flex:none] [display:grid] [place-items:center] [width:2.4rem] [height:2.4rem] [margin-top:0.2rem] [border-radius:0.7rem] [transition:background_0.25s,border-color_0.25s] [color:#fff]" style={{ background: done[i] ? 'var(--purple)' : '#fff', border: `1.5px solid ${done[i] ? 'var(--purple)' : '#cfc3fb'}` }}>{done[i] && <Check size={14} strokeWidth={3} />}</span>
-              <span className="[font-size:max(1.7rem,15px)] [line-height:1.55] [transition:color_0.25s]" style={{ color: done[i] ? '#8a8fa0' : '#2c2f40', textDecoration: done[i] ? 'line-through' : 'none' }}>{t}</span>
+              <span className="[font-size:max(1.7rem,15px)] [line-height:1.55] [transition:color_0.25s]" style={{ color: done[i] ? '#8a8fa0' : '#2c2f40', textDecoration: done[i] ? 'line-through' : 'none' }}>{rt(t)}</span>
             </label>
           </li>
         ))}
@@ -434,6 +517,7 @@ function UnitsCalc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
           <b className="[display:block] [font-weight:500] [font-size:max(4.4rem,32px)] [line-height:1.05] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">{units}<span className="[font-size:0.4em] [letter-spacing:0]"> {units === 1 ? 'unit' : 'units'}</span></b>
         </div>
       </>}
+      values={[['First timed code', `${a} min`], ['Second timed code', `${c} min`], ['Medicare billable units', String(units)]]}
       note="Medicare adds all timed minutes together, divides by 15, and bills one more unit when 8 or more minutes are left. Untimed codes such as evaluations don’t count toward the total." />
   );
 }
@@ -462,6 +546,7 @@ function ArCalc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
           <b className="[display:block] [font-weight:500] [font-size:max(4.4rem,32px)] [line-height:1.05] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums]">{usd(freed)}</b>
         </div>
       </>}
+      values={[['Monthly collections', usd(coll)], ['Days in A/R today', `${days}`], ['Target days', `${goal}`], ['Cash you could free up', usd(freed)]]}
       note="Estimate only: each day of A/R above target holds back roughly one day of collections. Payer mix and aged balances change the real figure." />
   );
 }
@@ -469,13 +554,13 @@ function ArCalc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
 /** Renders the Dec 2026 block types; returns null for the original ones (Blog.tsx handles those). */
 export function BlockPart({ b }: { b: Block }) {
   switch (b.t) {
-    case 'lead': return <p className="bp-lead [font-size:max(2.4rem,19px)]! [line-height:1.55]! [color:var(--ink-2)]! [font-weight:400]">{b.text}</p>;
+    case 'lead': return <p className="bp-lead [font-size:max(2.4rem,19px)]! [line-height:1.55]! [color:var(--ink-2)]! [font-weight:400]">{rt(b.text)}</p>;
     case 'h3': return <h3 className={`${H3} [margin-top:4rem]!`}>{b.text}</h3>;
     case 'takeaways': return (
       <aside className="bp-keys [position:relative] [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#e6dfff] [@media(max-width:_640px)]:[padding:2.4rem_2rem]" aria-label="Key takeaways">
         <p className="[margin:0]! [display:flex] [align-items:center] [gap:1rem] [font-weight:600] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]"><span className="[display:grid] [place-items:center] [width:3.6rem] [height:3.6rem] [border-radius:1rem] [background:var(--purple)] [color:#fff]" aria-hidden><Lightbulb size={18} /></span>Key takeaways</p>
         <ul className="[list-style:none] [margin:2rem_0_0]! [padding:0]! [display:flex] [flex-direction:column] [gap:1.2rem]">
-          {b.items.map((t, i) => <li key={i} className="[display:flex] [gap:1.2rem] [margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.55] [&::before]:[display:none]!"><Check size={18} strokeWidth={2.6} className="[flex:none] [margin-top:0.4rem] [color:var(--purple)]" aria-hidden />{t}</li>)}
+          {b.items.map((t, i) => <li key={i} className="[display:flex] [gap:1.2rem] [margin:0]! [font-size:max(1.7rem,15px)] [line-height:1.55] [&::before]:[display:none]!"><Check size={18} strokeWidth={2.6} className="[flex:none] [margin-top:0.4rem] [color:var(--purple)]" aria-hidden /><span>{rt(t)}</span></li>)}
         </ul>
       </aside>
     );
@@ -485,7 +570,7 @@ export function BlockPart({ b }: { b: Block }) {
     case 'quote': return (
       <figure className="bp-quote [margin-inline:0] [position:relative] [padding:3.2rem_0_3.2rem_7.2rem] [border-top:1px_solid_#ece8f7] [border-bottom:1px_solid_#ece8f7] [@media(max-width:_640px)]:[padding-left:0]">
         <Quote size={44} className="[position:absolute] [left:0] [top:3.2rem] [color:#c9bbff] [@media(max-width:_640px)]:[position:static] [@media(max-width:_640px)]:[margin-bottom:1.2rem]" aria-hidden />
-        <blockquote className="[margin:0] [font-weight:500] [font-size:max(3rem,22px)] [line-height:1.3] [letter-spacing:-0.06rem] [color:var(--ink-2)] [text-wrap:balance]">{b.text}</blockquote>
+        <blockquote className="[margin:0] [font-weight:500] [font-size:max(3rem,22px)] [line-height:1.3] [letter-spacing:-0.06rem] [color:var(--ink-2)] [text-wrap:balance]">{rt(b.text)}</blockquote>
         <figcaption className="[margin-top:1.6rem] [font-size:max(1.5rem,14px)] [color:var(--purple)] [font-weight:500]">{b.who}</figcaption>
       </figure>
     );
@@ -549,7 +634,12 @@ export function SideCta({ person = 2 }: { person?: number }) {
 /* ------------------------------------------------------------------ */
 export function ShareBar({ a, label = 'Share' }: { a: Article; label?: string }) {
   const [copied, setCopied] = useState(false);
-  const url = typeof window !== 'undefined' ? window.location.href.split('#')[0] : `https://rcm.affinitycore.co/blog/${a.slug}/`;
+  // Build the article's own address from its slug (base-path aware), not from location.href: after a client-side
+  // jump from the blog hub the address bar can still show the hub when this renders.
+  const path = withBase(`/blog/${a.slug}/`);
+  const [origin, setOrigin] = useState('https://rcm.affinitycore.co');
+  useEffect(() => { setOrigin(window.location.origin); }, []);
+  const url = `${origin}${path}`;
   const t = encodeURIComponent(a.title), u = encodeURIComponent(url);
   const btn = 'bshare__btn [display:inline-grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [border:1px_solid_#e3def5] [background:#fff] [color:var(--ink-2)] [cursor:pointer] [transition:background_0.3s,color_0.3s,border-color_0.3s] [&:hover]:[background:var(--purple)] [&:hover]:[color:#fff] [&:hover]:[border-color:var(--purple)]';
   return (
@@ -559,7 +649,7 @@ export function ShareBar({ a, label = 'Share' }: { a: Article; label?: string })
       <a className={btn} href={`https://twitter.com/intent/tweet?text=${t}&url=${u}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X"><XMark /></a>
       <a className={btn} href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><Facebook /></a>
       <a className={btn} href={`mailto:?subject=${t}&body=${u}`} aria-label="Share by email"><Mail size={16} /></a>
-      <button type="button" className={btn} aria-label={copied ? 'Link copied' : 'Copy link'} onClick={() => { navigator.clipboard?.writeText(url).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }).catch(() => {}); }}>
+      <button type="button" className={btn} aria-label={copied ? 'Link copied' : 'Copy link'} onClick={() => { const link = `${window.location.origin}${path}`; const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1800); }; (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(done).catch(() => { const t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch { /* noop */ } t.remove(); }); }}>
         {copied ? <Check size={16} /> : <Link2 size={16} />}
       </button>
       {copied && <span role="status" className="[font-size:max(1.3rem,12px)] [color:var(--purple)]">Link copied</span>}
@@ -611,7 +701,7 @@ export function Newsletter({ source }: { source: string; latest?: Article[] }) {
           <h2 id="bnl-t" className="[font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]">One email a month. Only what changed.</h2>
           <p className="[font-size:max(1.8rem,16px)] [line-height:1.6] [color:rgba(255,_255,_255,_0.88)] [max-width:56rem]">Payer rule changes, coding updates and one denial fix you can use the same week. Written by the team that works the claims.</p>
           <ul className="[list-style:none] [margin:0] [padding:0] [display:flex] [flex-wrap:wrap] [gap:1rem_2.4rem]">
-            {['Rule changes, in plain English', 'One denial fix a month', 'No sales emails'].map((t) => <li key={t} className="[display:flex] [align-items:center] [gap:0.8rem] [font-size:max(1.5rem,14px)]"><Check size={16} strokeWidth={2.6} aria-hidden />{t}</li>)}
+            {['Rule changes, in plain English', 'One denial fix a month', 'No sales emails'].map((t) => <li key={t} className="[display:flex] [align-items:center] [gap:0.8rem] [font-size:max(1.5rem,14px)]"><Check size={16} strokeWidth={2.6} aria-hidden /><span>{rt(t)}</span></li>)}
           </ul>
           {sent ? (
             <p role="status" className="[display:flex] [align-items:center] [gap:1rem] [padding:1.8rem_2.4rem] [border-radius:999px] [background:#fff] [color:var(--purple)] [font-weight:500] [font-size:max(1.7rem,15px)]"><Check size={18} /> You’re on the list. The next briefing lands next month.</p>
