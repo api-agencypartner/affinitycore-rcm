@@ -20,6 +20,8 @@ import newsletterPreview from '../assets/newsletter-preview.webp';
 
 /** Inline text from the CMS: **bold** and [label](/path/ or https://…). Internal paths use the site router. */
 const LINK = '[color:var(--purple)] [text-decoration:underline] [text-decoration-color:#cfc3fb] [text-underline-offset:0.3rem] [transition:text-decoration-color_0.3s] [&:hover]:[text-decoration-color:var(--purple)]';
+/** Blog CTAs open the contact page in a new tab, so the reader keeps their place in the article. */
+const openContact = () => { window.open(withBase('/contact/'), '_blank', 'noopener'); };
 /** Plain URLs, www. and bare domains, emails, U.S. phone numbers and street addresses in CMS text become links. */
 const AUTO = /(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]’”]|www\.[^\s<>"]+[^\s<>".,;:!?)\]’”]|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b|\b\d{2,6}\s(?:[A-Z][A-Za-z.]*\s){1,4}(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Pkwy|Parkway|Ln|Lane|Way|Ct|Court|Hwy|Highway|Plaza|Pl|Place)\b\.?(?:,?\s(?:Suite|SUITE|Ste\.?|STE\.?|#)\s?\w+(?:\s?-\s?\w+)?)?(?:,\s[A-Z][A-Za-z.]+(?:\s[A-Z][A-Za-z.]+)*)?(?:,\s[A-Z]{2}(?:\s\d{5})?)?|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|gov|edu|io|co|us)\b(?:\/[^\s<>"]*[^\s<>".,;:!?)\]’”])?)/g;
 const EXT = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -168,7 +170,7 @@ function InlineCta({ b }: { b: Extract<Block, { t: 'cta' }> }) {
       <div className="[padding:3.6rem] [display:flex] [flex-direction:column] [gap:1.2rem] [@media(max-width:_640px)]:[padding:2.8rem_2.4rem]">
         <p className="[margin:0]! [font-weight:500] [font-size:max(2.8rem,21px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:var(--ink-2)]">{rt(b.title)}</p>
         <p className="[margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:#4a4f63]">{rt(b.text)}</p>
-        <div className="[margin-top:0.8rem]"><Button>{b.button}</Button></div>
+        <div className="[margin-top:0.8rem]"><Button onClick={openContact}>{b.button}</Button></div>
       </div>
       <img src={inlinePerson(b.person)} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [border-bottom-right-radius:2.4rem] [@media(max-width:_640px)]:[display:none]" />
     </aside>
@@ -180,7 +182,7 @@ function InlineCta({ b }: { b: Extract<Block, { t: 'cta' }> }) {
         <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:max(1.4rem,13px)] [font-weight:500] [color:rgba(255,_255,_255,_0.85)]"><Logo light className="[width:10rem]!" /></span>
         <p className="[&_a]:[color:inherit] [&_a]:[text-decoration-color:currentColor] [margin:0]! [font-weight:500] [font-size:max(2.8rem,21px)] [line-height:1.15] [letter-spacing:-0.06rem] [color:#fff]">{rt(b.title)}</p>
         <p className="[&_a]:[color:inherit] [&_a]:[text-decoration-color:currentColor] [margin:0]! [font-size:max(1.6rem,15px)] [line-height:1.55] [color:rgba(255,_255,_255,_0.88)]">{rt(b.text)}</p>
-        <div className="[margin-top:0.8rem]"><Button light>{b.button}</Button></div>
+        <div className="[margin-top:0.8rem]"><Button light onClick={openContact}>{b.button}</Button></div>
       </div>
       <img src={inlinePerson(b.person)} alt="" aria-hidden className="[display:block] [width:100%] [height:auto] [margin-top:-6rem] [max-height:34rem] [object-fit:contain] [object-position:bottom] [filter:drop-shadow(0_1.6rem_3rem_rgba(20,_8,_90,_0.35))] [@media(max-width:_640px)]:[display:none]" />
     </aside>
@@ -621,7 +623,7 @@ export function SideCta({ person = 2 }: { person?: number }) {
       <Logo light className="[width:12rem]!" />
       <p className="[margin-top:2rem] [font-weight:500] [font-size:max(2.6rem,21px)] [line-height:1.15] [letter-spacing:-0.05rem]">Billing handled.<br />Claims out in 24 hours.</p>
       <p className="[margin-top:1rem] [font-size:max(1.5rem,14px)] [line-height:1.5] [color:rgba(255,_255,_255,_0.86)]">Denials worked in 48. One report a month. HIPAA compliant.</p>
-      <div className="[margin-top:2rem]"><Button light>Free assessment</Button></div>
+      <div className="[margin-top:2rem]"><Button light onClick={openContact}>Free assessment</Button></div>
       {/* the wave the photo stands on */}
       <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden className="[position:relative] [z-index:-1] [display:block] [width:calc(100%_+_4.8rem)] [height:5rem] [margin-top:2.4rem] [margin-bottom:-5rem]"><path d="M0 40 C 80 0 180 70 300 20 L300 60 L0 60 Z" fill="rgba(255,255,255,0.18)" /></svg>
       <img src={PEOPLE[person % PEOPLE.length]} alt="" aria-hidden className="[display:block] [width:84%] [max-height:36rem] [object-fit:contain] [object-position:bottom] [height:auto] [margin-top:-1rem] [filter:drop-shadow(0_1.2rem_2.4rem_rgba(20,_8,_90,_0.35))]" />
