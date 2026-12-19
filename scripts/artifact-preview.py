@@ -33,7 +33,7 @@ def fix_js(s):
 def fix_css(s): return s.replace('url(/_next/static/media/', 'url(../media/')
 NAV = """<script>addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented&&!a.dataset.pv)return;var h=a.getAttribute('href');if(!h||h[0]==='#')return;
 if(/^https?:/.test(h)){e.preventDefault();e.stopImmediatePropagation();window.open(h,'_blank')||(location.href=h);return}
-if(h[0]==='/'){e.preventDefault();e.stopImmediatePropagation();var m=h.match(/^\\/(%s)\\/?(#.*)?$/);location.href=m?document.baseURI+m[1]+'/index.html'+(m[2]||''):'%s'+h}},true)</script>""" % (PAGE_RE, LIVE)
+if(h[0]==='/'){e.preventDefault();e.stopImmediatePropagation();var m=h.match(/^\\/(%s)\\/?(#.*)?$/);location.href=m?document.baseURI+m[1]+'/index.html'+(m[2]||''):'%s'+h}},true)</script>""" % (PAGE_RE.replace('/', '\\/'), LIVE)
 def fix_html(s, base):
     s = s.replace('<head>', f'<head><base href="{base}">' + NAV, 1)
     s = re.sub(r'(\\?["\'(])/_next/', r'\1nx/', s)
@@ -56,7 +56,7 @@ for m in media: put(m, src=os.path.join(SRC, m))
 for p in publics: put(p, src=os.path.join(SRC, p))
 for i, pg in enumerate(PAGES):
     h = text(f'{pg}/index.html')
-    put(f'{pg}/index.html', fix_html(h, '../'))
+    put(f'{pg}/index.html', fix_html(h, '../' * (pg.count('/') + 1)))
     if i == 0: put('index.html', fix_html(h, './'))
 size = sum(os.path.getsize(os.path.join(DST, f)) for f in out)
 print(json.dumps({'files': len(out), 'MB': round(size / 1e6, 1)}))

@@ -24,6 +24,8 @@ export type CaseDetail = {
   results: { lines: string[]; lead: string; rows: [string, string, string, string][] };
   quote: { text: string; who: string; role: string; img: string; alt: string };
   team: { lines: string[]; lead: string; people: [string, string, string, string][] };
+  /** one line each: the problem, what we did, the result (templates A–C) */
+  brief?: [string, string, string];
   faqs: string[][];
 };
 
@@ -109,6 +111,11 @@ export const CASE_DETAIL: Record<string, CaseDetail> = {
         [face2, 'Priya Shah', 'Coding lead, CPC', 'Modifier audit and monthly feedback to providers.'],
       ],
     },
+    brief: [
+      '$2.3M in claims older than 90 days, stuck for six different reasons, with nobody assigned to work them.',
+      'We sorted every claim by why it was stuck, gave each cause an owner, and fixed what was creating new aged claims.',
+      '$1.6M recovered in 12 months. Days in A/R fell from 58 to 31 and the denial rate from 11% to 4%.',
+    ],
     faqs: [
       ['How much aged A/R can a group realistically recover?', 'It depends on why it is stuck and how close claims are to filing limits. In this case 70% of A/R over 90 days was recovered, because most of it was waiting on records or appeals rather than past timely filing.'],
       ['How long did it take to see results?', 'About $420K came back in the first 90 days. Recovery peaked in months four and five, once the records-request backlog was cleared.'],
