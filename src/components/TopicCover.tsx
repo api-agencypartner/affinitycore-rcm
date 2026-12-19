@@ -18,7 +18,7 @@ type Topic = { icon: string; photo: string; person: string };
 const C = covers as unknown as {
   topics: Record<string, Topic>;
   articles: Record<string, { photo?: string; person?: string }>;
-  people: Record<string, [number, number, number]>; // [width / height, face centre x, face width] (x and width as shares of the image width; image starts just above the head)
+  people: Record<string, [number, number, number, number?]>; // [width / height, face centre x, face width, optional size factor] (x and width as shares of the image width; image starts just above the head)
 };
 
 const ICONS: Record<string, string> = {
@@ -46,7 +46,7 @@ export function coverOf(a: Pick<Article, 'slug' | 'topic'>) {
   const t = C.topics[a.topic] ?? C.topics.Billing;
   const o = C.articles[a.slug] ?? {};
   const person = o.person ?? t.person;
-  return { icon: t.icon, photo: o.photo ?? t.photo, person, meta: C.people[person] ?? [0.5, 0.5, 0.25] };
+  return { icon: t.icon, photo: o.photo ?? t.photo, person, meta: (C.people[person] ?? [0.5, 0.5, 0.25]) as [number, number, number, number?] };
 }
 
 function Stage({ a, layout }: { a: Article; layout: Layout }) {
@@ -55,11 +55,12 @@ function Stage({ a, layout }: { a: Article; layout: Layout }) {
   const [lead, accent] = a.hook ?? [a.title, ''];
   // Every face is the same width; the figure stands on the bottom edge (anything below is cut by the frame) and
   // never runs past the right edge.
-  const [aspect, fx, fwShare] = c.meta;
-  const pw = s.fw / fwShare, ph = pw / aspect;
+  const [aspect, fx, fwShare, scale = 1] = c.meta;
+  const fw = s.fw * scale; // a person shot from further away gets a size factor so they read as large as the rest
+  const pw = fw / fwShare, ph = pw / aspect;
   const top = s.head + ph >= s.h ? s.head : s.h - ph;
   // keep the face clear of the circle photo and leave a small margin on the right so nothing touches the edge
-  const faceClear = s.circ[0] + s.circ[2] + 0.8 - fx * pw + 0.7 * s.fw;
+  const faceClear = s.circ[0] + s.circ[2] + 0.8 - fx * pw + 0.7 * fw;
   const left = Math.min(Math.max(s.face - fx * pw, faceClear), 97.5 - pw);
   const [dx, dy, dd] = s.disc, [cx, cy, cd] = s.circ;
   const abs: CSSProperties = { position: 'absolute' };
