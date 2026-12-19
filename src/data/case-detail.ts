@@ -24,8 +24,22 @@ export type CaseDetail = {
   results: { lines: string[]; lead: string; rows: [string, string, string, string][] };
   quote: { text: string; who: string; role: string; img: string; alt: string };
   team: { lines: string[]; lead: string; people: [string, string, string, string][] };
-  /** one line each: the problem, what we did, the result (templates A–C) */
+  /** one line each: the problem, what we did, the result */
   brief?: [string, string, string];
+  /** who the practice is, in two or three sentences */
+  about?: string;
+  aboutTitle?: string;
+  /** challenge → impact → what we fixed → result, one entry per problem */
+  chapters?: { problem: string; impact: string[]; fix: string; fixed: string[]; result: string }[];
+  /** one real claim, followed start to finish before and after (day, event) */
+  claim?: { title: string; before: [number, string][]; after: [number, string][]; beforeEnd: string; afterEnd: string };
+  /** recovery by payer: name, $K recovered, days in A/R before, after */
+  payers?: [string, number, number, number][];
+  /** what continues after the project */
+  ongoing?: string[];
+  /** how the numbers were measured */
+  method?: string;
+  takeaways?: string[];
   faqs: string[][];
 };
 
@@ -106,8 +120,8 @@ export const CASE_DETAIL: Record<string, CaseDetail> = {
       lines: ['The team on', 'the account.'],
       lead: 'Named people the group can call, not a ticket queue.',
       people: [
-        [face0, 'Maria Lopez', 'Account lead', 'Weekly KPI report and the monthly business review.'],
-        [face1, 'James Carter', 'A/R recovery lead', 'Ran the aged A/R workstreams and the payer follow-up cadence.'],
+        [face0, 'James Carter', 'Account lead', 'Weekly KPI report and the monthly business review.'],
+        [face1, 'Maria Lopez', 'A/R recovery lead', 'Ran the aged A/R workstreams and the payer follow-up cadence.'],
         [face2, 'Priya Shah', 'Coding lead, CPC', 'Modifier audit and monthly feedback to providers.'],
       ],
     },
@@ -116,6 +130,42 @@ export const CASE_DETAIL: Record<string, CaseDetail> = {
       'We sorted every claim by why it was stuck, gave each cause an owner, and fixed what was creating new aged claims.',
       '$1.6M recovered in 12 months. Days in A/R fell from 58 to 31 and the denial rate from 11% to 4%.',
     ],
+    aboutTitle: 'A physician-owned group with three clinics in North Texas.',
+    about: 'Lakeshore Medical Group is a physician-owned group with 24 physicians and advanced practice providers across three clinics in North Texas. It sends about 7,500 claims a month across cardiology, orthopedics and internal medicine, and about 40% of its patients are on Medicare or Medicare Advantage.',
+    chapters: [
+      {
+        problem: 'Nobody owned the aged A/R',
+        impact: ['$2.3M sat in A/R older than 90 days', 'Claims close to filing limits went unnoticed', 'Collections fell 15% in one quarter'],
+        fix: 'A/R split by why it was stuck',
+        fixed: ['Every open claim tagged by cause, payer, site and filing limit', 'Each cause given a named owner', 'Claims close to filing limits worked first'],
+        result: '$2.3M mapped in two weeks',
+      },
+      {
+        problem: 'Records requests sat in a shared inbox',
+        impact: ['640 claims on hold waiting for medical records', 'Requests answered after the payer’s deadline', 'The same claims denied twice'],
+        fix: 'A records-request desk',
+        fixed: ['One queue for every payer records request', 'Notes sent back within 48 hours', 'The claim resubmitted the same day'],
+        result: '640 requests cleared in 60 days',
+      },
+      {
+        problem: 'Three sites, three ways of billing',
+        impact: ['The same modifier error repeated at every site', 'No single report across the three locations', 'A six-day charge lag at the busiest clinic'],
+        fix: 'One workflow for three sites',
+        fixed: ['One charge-entry workflow and one set of scrubber rules', 'Modifier use checked against notes every month', 'One weekly report for all three sites'],
+        result: 'Claims out within 24 hours at every site',
+      },
+    ],
+    claim: {
+      title: 'Knee MRI, Medicare Advantage, $1,480',
+      before: [[0, 'Visit and MRI'], [6, 'Claim sent'], [34, 'Denied: no prior authorization on file'], [52, 'Payer asks for the medical records'], [118, 'Still unpaid, nobody assigned']],
+      after: [[0, 'Auth checked before the MRI was booked'], [1, 'Claim sent with the auth number'], [3, 'Accepted by the payer'], [19, 'Paid in full']],
+      beforeEnd: 'Unpaid on day 118',
+      afterEnd: 'Paid on day 19',
+    },
+    payers: [['Medicare', 420, 52, 27], ['Medicare Advantage', 390, 71, 34], ['Blue Cross Blue Shield', 310, 55, 29], ['UnitedHealthcare', 260, 63, 31], ['Aetna', 140, 49, 26], ['Medicaid and other', 80, 66, 38]],
+    ongoing: ['A one-page KPI report every Monday for all three sites', 'A monthly business review with the managing partner', 'A coding audit every quarter, with feedback to each provider', 'Every payment checked against the contract, short pays appealed', 'A named account lead and a direct phone line'],
+    method: 'All figures compare January with December 2026, taken from the group’s own athenaOne reports and payer remittances. Days in A/R is total A/R divided by average daily charges over the prior 90 days. Denial rate counts first-pass denials by claim. These figures are illustrative and the practice name has been changed.',
+    takeaways: ['Aged A/R is several problems at once. Sort it by cause before you work it.', 'Fix what creates new aged claims while the old ones are worked.', 'A records-request desk brings back money that looks lost.', 'One workflow across sites stops the same error repeating three times.'],
     faqs: [
       ['How much aged A/R can a group realistically recover?', 'It depends on why it is stuck and how close claims are to filing limits. In this case 70% of A/R over 90 days was recovered, because most of it was waiting on records or appeals rather than past timely filing.'],
       ['How long did it take to see results?', 'About $420K came back in the first 90 days. Recovery peaked in months four and five, once the records-request backlog was cleared.'],

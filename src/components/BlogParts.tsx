@@ -634,11 +634,11 @@ export function SideCta({ person = 2 }: { person?: number }) {
 /* ------------------------------------------------------------------ */
 /* Social share                                                        */
 /* ------------------------------------------------------------------ */
-export function ShareBar({ a, label = 'Share' }: { a: Article; label?: string }) {
+export function ShareBar({ a, label = 'Share', path: own }: { a: Pick<Article, 'slug' | 'title'>; label?: string; path?: string }) {
   const [copied, setCopied] = useState(false);
   // Build the article's own address from its slug (base-path aware), not from location.href: after a client-side
   // jump from the blog hub the address bar can still show the hub when this renders.
-  const path = withBase(`/blog/${a.slug}/`);
+  const path = withBase(own ?? `/blog/${a.slug}/`);
   const [origin, setOrigin] = useState('https://rcm.affinitycore.co');
   useEffect(() => { setOrigin(window.location.origin); }, []);
   const url = `${origin}${path}`;
