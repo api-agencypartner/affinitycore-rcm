@@ -4,8 +4,7 @@
  * MedCare MSO / athenahealth structure of summary → challenge with impact → what we fixed → results → ongoing).
  * Used by cases with an entry in data/case-detail.ts; others keep the short template.
  *
- * Order: Hero (result headline, practice facts, stats, photo + result chip) → chapter bar (fixed under the top nav from
- * the first scroll, scroll-spy, progress; a dropdown below 1100px) → In short (problem / what we did / result)
+ * Order: Hero (result headline, practice facts, stats, photo + result chip) → In short (problem / what we did / result)
  * → the file: sticky facts rail (practice card, services, CTA, share) beside the chapters:
  *   The practice → The challenge (where the money was stuck + problem cards: impact → what we fixed → result)
  *   → One claim, start to finish (before / with us toggle) → How we worked (workstreams + first 90 days)
@@ -15,10 +14,10 @@
  * Blog blocks reused: steps, checklist, takeaways (BlockPart) and ShareBar. No 01/02 numbering, no mono labels.
  * All figures are illustrative placeholders. BEM block: csf (csx kept on <main> for older scoped rules).
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import {
-  ArrowRight, Check, ChevronDown, ChevronLeft, Quote, Users, MapPin, Stethoscope, MonitorSmartphone, Briefcase, CircleAlert, Info,
+  ArrowRight, Check, ChevronLeft, Quote, Users, MapPin, Stethoscope, MonitorSmartphone, Briefcase, CircleAlert, Info,
   Hourglass, FileSearch, ShieldAlert, ShieldCheck, FileCode2, Building2, Banknote, ListFilter, PhoneCall, type LucideIcon,
 } from 'lucide-react';
 import { Button, SplitWords } from '../components/ui';
@@ -50,13 +49,6 @@ const CH = '[scroll-margin-top:16rem] [@media(max-width:_1099px)]:[scroll-margin
 const fact = (d: CaseDetail, k: string) => d.facts.find(([x]) => x === k)?.[1] ?? '';
 const fmtK = (n: number) => (n >= 1000 ? `$${(n / 1000).toFixed(2).replace(/\.?0+$/, '')}M` : `$${n}K`);
 
-const scrollToId = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const l = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
-  if (l) l.scrollTo(el, { offset: -140, duration: 1.1 }); else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  history.replaceState(null, '', `#${id}`);
-};
 
 export function CaseStudyDetail({ c, d }: { c: Case; d: CaseDetail }) {
   const others = CASES.filter((x) => x.slug !== c.slug).slice(0, 3);
@@ -73,15 +65,10 @@ export function CaseStudyDetail({ c, d }: { c: Case; d: CaseDetail }) {
     return () => setJsonLd(null);
   }, [c, d]);
 
-  const toc = useMemo(() => ([
-    ['csf-summary', 'Summary'], d.about ? ['csf-practice', 'The practice'] : null, ['csf-challenge', 'The challenge'], d.claim ? ['csf-claim', 'One claim'] : null,
-    ['csf-work', 'How we worked'], ['csf-results', 'Results'], d.ongoing ? ['csf-ongoing', 'What continues'] : null, ['csf-voice', 'In their words'],
-  ].filter(Boolean) as [string, string][]), [d]);
 
   return (
     <main className="page csx csf [overflow-x:clip]">
       <Hero c={c} d={d} />
-      <ChapterBar toc={toc} title={`${d.practice}`} />
       <Brief d={d} />
       <div className={`csf__file ${SEC} [padding-top:10rem]! [display:grid] [grid-template-columns:34rem_minmax(0,_1fr)] [gap:8rem] [align-items:start] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:6rem] [@media(max-width:_1099px)]:[padding-top:6rem]! [@media(min-width:_1100px)_and_(max-width:_1599px)]:[grid-template-columns:30rem_minmax(0,_1fr)] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[gap:5.6rem]`}>
         <Rail c={c} d={d} />
@@ -170,78 +157,6 @@ function Hero({ c, d }: { c: Case; d: CaseDetail }) {
         </motion.div>
       </motion.figure>
     </section>
-  );
-}
-
-/* ---------------- Chapter bar: fixed under the top nav from the first scroll ---------------- */
-function ChapterBar({ toc, title }: { toc: [string, string][]; title: string }) {
-  const off = useMotionOff();
-  const [on, setOn] = useState(false);
-  const [top, setTop] = useState(96);
-  const [active, setActive] = useState(toc[0][0]);
-  const [open, setOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const prog = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
-  const raf = useRef(0);
-  useEffect(() => {
-    const tick = () => {
-      raf.current = 0;
-      const y = window.scrollY;
-      setOn(y > 160 && !!document.getElementById(toc[0][0]) && (document.getElementById('assessment')?.getBoundingClientRect().top ?? 1e9) > 120);
-      // sit just below the top nav while it shows; take its place when it hides on scroll-down
-      const nav = document.querySelector('.nav-wrap')?.getBoundingClientRect();
-      setTop(Math.max(12, nav ? nav.bottom + 10 : 12));
-      const line = window.innerHeight * 0.35;
-      let cur = toc[0][0];
-      for (const [id] of toc) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < line) cur = id; }
-      setActive(cur);
-    };
-    const onScroll = () => { if (!raf.current) raf.current = requestAnimationFrame(tick); };
-    tick();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    // the nav slides in and out with a transition: keep following it for a moment after each scroll
-    const iv = window.setInterval(onScroll, 120);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); window.clearInterval(iv); if (raf.current) cancelAnimationFrame(raf.current); };
-  }, [toc]);
-  useEffect(() => { if (!on) setOpen(false); }, [on]);
-  const label = toc.find(([id]) => id === active)?.[1] ?? '';
-  return (
-    <AnimatePresence>
-      {on && (
-        <motion.nav aria-label="On this page" className="csf__bar [position:fixed] [z-index:45] [left:calc(var(--gutter)_-_3.2rem)] [right:calc(var(--gutter)_-_3.2rem)] [@media(max-width:_1099px)]:[left:1rem] [@media(max-width:_1099px)]:[right:1rem]"
-          style={{ top, transition: off ? undefined : 'top 0.35s cubic-bezier(.16,1,.3,1)' }}
-          initial={off ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4, ease: ease.out }}>
-          <div className="[position:relative] [display:flex] [align-items:center] [gap:2.4rem] [min-height:6.4rem] [padding:0.8rem_0.8rem_0.8rem_2.4rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.96)] [border:1px_solid_var(--lav-border)] [box-shadow:0_1.2rem_3.2rem_rgba(25,_37,_51,_0.1)] [overflow:hidden] [@media(max-width:_1099px)]:[border-radius:2rem] [@media(max-width:_1099px)]:[padding:0.6rem_0.6rem_0.6rem_1.6rem]">
-            <b className="[flex:none] [font-weight:500] [font-size:max(1.6rem,14px)] [color:var(--ink-2)] [white-space:nowrap] [@media(max-width:_1399px)]:[display:none]">{title}</b>
-            <ul className="[list-style:none] [margin:0] [padding:0] [display:flex] [gap:0.4rem] [flex:1] [min-width:0] [@media(max-width:_1099px)]:[display:none]">
-              {toc.map(([id, t]) => (
-                <li key={id}><a href={`#${id}`} onClick={(e) => { e.preventDefault(); scrollToId(id); }} aria-current={active === id ? 'location' : undefined}
-                  className={`[display:inline-flex] [align-items:center] [min-height:44px] [padding:0_1.4rem] [border-radius:999px] [font-size:max(1.5rem,13px)] [white-space:nowrap] [transition:background_0.3s,color_0.3s] ${active === id ? '[background:#f1edff] [color:var(--purple)] [font-weight:600]' : '[color:#4a4f63] [&:hover]:[color:var(--purple)]'}`}>{t}</a></li>
-              ))}
-            </ul>
-            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="csf-bar-list"
-              className="[display:none] [flex:1] [min-width:0] [min-height:44px] [align-items:center] [justify-content:space-between] [gap:1rem] [border:0] [background:none] [font:inherit] [cursor:pointer] [text-align:left] [@media(max-width:_1099px)]:[display:flex]">
-              <span className="[min-width:0]"><span className="[display:block] [font-size:12px] [color:#636673]">On this page</span><b className="[display:block] [font-weight:600] [font-size:max(1.6rem,15px)] [color:var(--ink-2)] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{label}</b></span>
-              <ChevronDown size={18} className={`[flex:none] [color:var(--purple)] [transition:rotate_0.3s] ${open ? '[rotate:180deg]' : ''}`} aria-hidden />
-            </button>
-            <div className="[flex:none] [@media(max-width:_480px)]:[display:none]"><Button>Get a free baseline</Button></div>
-            <motion.span aria-hidden className="[position:absolute] [left:0] [right:0] [bottom:0] [height:0.3rem] [background:var(--grad-x)] [transform-origin:0_50%]" style={{ scaleX: prog }} />
-          </div>
-          <AnimatePresence>
-            {open && (
-              <motion.ul id="csf-bar-list" className="[list-style:none] [margin:0.8rem_0_0] [padding:0.8rem] [border-radius:2rem] [background:#fff] [border:1px_solid_var(--lav-border)] [box-shadow:0_1.6rem_4rem_rgba(25,_37,_51,_0.14)]"
-                initial={off ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
-                {toc.map(([id, t]) => (
-                  <li key={id}><a href={`#${id}`} onClick={(e) => { e.preventDefault(); setOpen(false); scrollToId(id); }} aria-current={active === id ? 'location' : undefined}
-                    className={`[display:flex] [align-items:center] [justify-content:space-between] [min-height:48px] [padding:0_1.6rem] [border-radius:1.2rem] [font-size:max(1.7rem,15px)] ${active === id ? '[background:#f1edff] [color:var(--purple)] [font-weight:600]' : '[color:var(--ink-2)]'}`}>{t}{active === id && <Check size={16} aria-hidden />}</a></li>
-                ))}
-              </motion.ul>
-            )}
-          </AnimatePresence>
-        </motion.nav>
-      )}
-    </AnimatePresence>
   );
 }
 
