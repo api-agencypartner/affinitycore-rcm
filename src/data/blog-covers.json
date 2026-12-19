@@ -1,0 +1,492 @@
+{
+ "topics": {
+  "Billing": {
+   "icon": "receipt",
+   "photo": "calculator",
+   "person": "billing"
+  },
+  "Coding": {
+   "icon": "code",
+   "photo": "chart",
+   "person": "coding"
+  },
+  "Denials": {
+   "icon": "filex",
+   "photo": "rejected",
+   "person": "denials"
+  },
+  "Specialties": {
+   "icon": "steth",
+   "photo": "orthopedics",
+   "person": "specialties"
+  },
+  "Company guides": {
+   "icon": "building",
+   "photo": "dallas",
+   "person": "company"
+  },
+  "A/R": {
+   "icon": "hourglass",
+   "photo": "hourglass",
+   "person": "ar"
+  },
+  "Prior auth": {
+   "icon": "clipcheck",
+   "photo": "gastroenterology",
+   "person": "priorauth"
+  },
+  "Credentialing": {
+   "icon": "idcard",
+   "photo": "badge",
+   "person": "credentialing"
+  },
+  "Compliance": {
+   "icon": "shield",
+   "photo": "padlock",
+   "person": "compliance"
+  },
+  "Practice management": {
+   "icon": "gauge",
+   "photo": "desk",
+   "person": "practice"
+  }
+ },
+ "articles": {
+  "medical-billing-cost": {
+   "photo": "calculator",
+   "person": "billing"
+  },
+  "claim-denial-rate": {
+   "photo": "rejected",
+   "person": "denials"
+  },
+  "palliative-care-claim-denial-reasons": {
+   "photo": "palliative-care-billing",
+   "person": "coding"
+  },
+  "eob-denial-reason": {
+   "photo": "rejected",
+   "person": "ar"
+  },
+  "acp-billing-99497-99498-g2211-palliative-care": {
+   "photo": "palliative-care-billing",
+   "person": "credentialing"
+  },
+  "egd-cpt-codes-esophagogastroduodenoscopy": {
+   "photo": "gastroenterology",
+   "person": "company"
+  },
+  "right-knee-pain-icd-10-code-m25-561": {
+   "photo": "orthopedics",
+   "person": "specialties"
+  },
+  "skin-tag-icd-10-code-cpt-11200": {
+   "photo": "dermatology",
+   "person": "credentialing"
+  },
+  "87798-vs-87801-vs-87999-pcr-panel-billing": {
+   "photo": "molecular-lab-billing",
+   "person": "coding"
+  },
+  "complete-anesthesia-cpt-codes-guide": {
+   "photo": "anesthesia",
+   "person": "priorauth"
+  },
+  "cpt-code-93306-billing-guide": {
+   "photo": "internal-medicine",
+   "person": "specialties"
+  },
+  "icd-10-for-tick-bite-coding-guide": {
+   "photo": "infectious-disease-billing",
+   "person": "denials"
+  },
+  "cpt-90791-vs-cpt-90837": {
+   "photo": "psychiatry",
+   "person": "credentialing"
+  },
+  "common-wound-care-cpt-codes-and-when-to-use-them": {
+   "photo": "wound-care",
+   "person": "priorauth"
+  },
+  "urgent-care-cpt-codes-billing-guide": {
+   "photo": "urgent-care",
+   "person": "coding"
+  },
+  "icd-10-code-for-right-shoulder-pain": {
+   "photo": "sports-medicine-billing-services",
+   "person": "specialties"
+  },
+  "medicare-8-minute-rule": {
+   "photo": "physical-therapy-billing",
+   "person": "specialties"
+  },
+  "cpt-vs-icd-10-differences-medical-billing": {
+   "photo": "stethoscope",
+   "person": "compliance"
+  },
+  "cpt-code-99213-billing-guide": {
+   "photo": "primary-care-billing",
+   "person": "credentialing"
+  },
+  "importance-of-cpt-codes-in-medical-billing": {
+   "photo": "chart",
+   "person": "coding"
+  },
+  "cpt-code-97112-billing-guide": {
+   "photo": "rehab-billing",
+   "person": "specialties"
+  },
+  "cpt-code-78452-billing-guide": {
+   "photo": "radiology",
+   "person": "denials"
+  },
+  "palliative-care-billing-vs-hospice-billing": {
+   "photo": "hospice-billing-services",
+   "person": "practice"
+  },
+  "mppr-impact-orthopedic-practice-revenue": {
+   "photo": "orthopedics",
+   "person": "specialties"
+  },
+  "90-day-global-period-mistakes-orthopedic-practices": {
+   "photo": "spine-surgery-billing",
+   "person": "credentialing"
+  },
+  "oncology-rcm-partner-actually-delivers": {
+   "photo": "oncology",
+   "person": "denials"
+  },
+  "chosing-right-oncology-medical-billing-agency": {
+   "photo": "hematology-billing",
+   "person": "billing"
+  },
+  "how-oncology-practices-saves-revenue": {
+   "photo": "oncology",
+   "person": "priorauth"
+  },
+  "colonoscopy-billing-revenue-loss-gastroenterology-practices": {
+   "photo": "gastroenterology",
+   "person": "coding"
+  },
+  "outsourcing-dermatology-rcm-cost-reduce-ar": {
+   "photo": "dermatology",
+   "person": "ar"
+  },
+  "how-to-choose-anesthesia-billing-company": {
+   "photo": "anesthesia",
+   "person": "credentialing"
+  },
+  "upcoding-and-downcoding-in-medical-billing": {
+   "photo": "padlock",
+   "person": "compliance"
+  },
+  "orthopedic-practices-dme-bracing-audit-risk-reduction": {
+   "photo": "dme-billing",
+   "person": "compliance"
+  },
+  "types-of-medical-billing-systems": {
+   "photo": "desk",
+   "person": "billing"
+  },
+  "in-house-vs-outsourced-gastroenterology-billing-cost": {
+   "photo": "gastroenterology",
+   "person": "ar"
+  },
+  "explanation-of-benefits-guide": {
+   "photo": "calculator",
+   "person": "billing"
+  },
+  "in-house-vs-outsourced-medical-billing": {
+   "photo": "hourglass",
+   "person": "billing"
+  },
+  "prior-authorization-delays-gastroenterology-revenue-cost": {
+   "photo": "gastroenterology",
+   "person": "denials"
+  },
+  "top-mental-health-billing-companies-california": {
+   "photo": "mental-health",
+   "person": "practice"
+  },
+  "top-dermatology-billing-companies-in-texas": {
+   "photo": "dermatology",
+   "person": "company"
+  },
+  "best-behavioral-health-billing-companies-in-texas": {
+   "photo": "psychology-billing",
+   "person": "ar"
+  },
+  "top-anesthesia-medical-billing-companies-in-texas": {
+   "photo": "anesthesia",
+   "person": "compliance"
+  },
+  "top-hospice-medical-billing-companies-in-texas": {
+   "photo": "hospice-billing-services",
+   "person": "practice"
+  },
+  "top-hospice-medical-billing-companies-in-dallas": {
+   "photo": "dallas",
+   "person": "company"
+  },
+  "best-dermatology-rcm-companies": {
+   "photo": "dermatology",
+   "person": "billing"
+  },
+  "best-anesthesia-billing-companies": {
+   "photo": "anesthesia",
+   "person": "practice"
+  },
+  "best-behavioral-health-revenue-cycle-management-companies": {
+   "photo": "substance-abuse-billing-services",
+   "person": "company"
+  },
+  "top-revenue-cycle-management-companies-new-york": {
+   "photo": "desk",
+   "person": "compliance"
+  },
+  "top-revenue-cycle-management-companies-texas": {
+   "photo": "dallas",
+   "person": "priorauth"
+  },
+  "top-medical-billing-companies-in-florida": {
+   "photo": "family-practice-medical-billing",
+   "person": "ar"
+  },
+  "top-medical-coding-companies-dallas": {
+   "photo": "dallas",
+   "person": "coding"
+  },
+  "top-medical-billing-companies-in-new-york": {
+   "photo": "calculator",
+   "person": "company"
+  },
+  "top-accounts-receivable-recovery-companies-us": {
+   "photo": "hourglass",
+   "person": "denials"
+  },
+  "top-denied-claim-recovery-companies-in-the-us": {
+   "photo": "rejected",
+   "person": "practice"
+  },
+  "top-medical-billing-outsourcing-companies-2026": {
+   "photo": "contact",
+   "person": "billing"
+  },
+  "best-healthcare-claim-recovery-services": {
+   "photo": "padlock",
+   "person": "compliance"
+  },
+  "best-medical-billing-companies-california-by-specialty": {
+   "photo": "primary-care-billing",
+   "person": "priorauth"
+  },
+  "top-rcm-companies-california-2026": {
+   "photo": "internal-medicine",
+   "person": "company"
+  },
+  "best-claim-denial-management-companies-us": {
+   "photo": "rejected",
+   "person": "denials"
+  },
+  "top-hospice-medical-billing-companies-us-2026": {
+   "photo": "hospice-billing-services",
+   "person": "ar"
+  },
+  "best-medical-billing-companies-dallas-tx": {
+   "photo": "dallas",
+   "person": "billing"
+  },
+  "top-medical-billing-companies-california": {
+   "photo": "family-practice-medical-billing",
+   "person": "practice"
+  },
+  "top-10-medical-billing-companies-in-the-us": {
+   "photo": "dallas",
+   "person": "company"
+  },
+  "best-billing-outsourcing-companies-for-medical-practices": {
+   "photo": "desk",
+   "person": "coding"
+  },
+  "top-rcm-companies-for-2026": {
+   "photo": "contact",
+   "person": "priorauth"
+  }
+ },
+ "people": {
+  "denials": [
+   0.695,
+   0.3935
+  ],
+  "coding": [
+   0.774,
+   0.4797
+  ],
+  "practice": [
+   0.763,
+   0.6087
+  ],
+  "company": [
+   0.742,
+   0.4555
+  ],
+  "billing": [
+   1.001,
+   0.3218
+  ],
+  "ar": [
+   0.87,
+   0.5853
+  ],
+  "compliance": [
+   0.711,
+   0.46
+  ],
+  "priorauth": [
+   0.63,
+   0.466
+  ],
+  "credentialing": [
+   0.68,
+   0.5012
+  ],
+  "specialties": [
+   0.565,
+   0.4871
+  ]
+ },
+ "photos": {
+  "palliative-care-billing": {
+   "src": "src/assets/sp/palliative-care-billing.webp"
+  },
+  "gastroenterology": {
+   "src": "src/assets/sp/gastroenterology.webp"
+  },
+  "orthopedics": {
+   "src": "src/assets/sp/orthopedics.webp"
+  },
+  "dermatology": {
+   "src": "src/assets/sp/dermatology.webp"
+  },
+  "molecular-lab-billing": {
+   "src": "src/assets/sp/molecular-lab-billing.webp"
+  },
+  "anesthesia": {
+   "src": "src/assets/sp/anesthesia.webp"
+  },
+  "internal-medicine": {
+   "src": "src/assets/sp/internal-medicine.webp"
+  },
+  "infectious-disease-billing": {
+   "src": "src/assets/sp/infectious-disease-billing.webp"
+  },
+  "psychiatry": {
+   "src": "src/assets/sp/psychiatry.webp"
+  },
+  "wound-care": {
+   "src": "src/assets/sp/wound-care.webp"
+  },
+  "urgent-care": {
+   "src": "src/assets/sp/urgent-care.webp"
+  },
+  "sports-medicine-billing-services": {
+   "src": "src/assets/sp/sports-medicine-billing-services.webp"
+  },
+  "physical-therapy-billing": {
+   "src": "src/assets/sp/physical-therapy-billing.webp"
+  },
+  "primary-care-billing": {
+   "src": "src/assets/sp/primary-care-billing.webp"
+  },
+  "family-practice-medical-billing": {
+   "src": "src/assets/sp/family-practice-medical-billing.webp"
+  },
+  "rehab-billing": {
+   "src": "src/assets/sp/rehab-billing.webp"
+  },
+  "radiology": {
+   "src": "src/assets/sp/radiology.webp"
+  },
+  "hospice-billing-services": {
+   "src": "src/assets/sp/hospice-billing-services.webp"
+  },
+  "oncology": {
+   "src": "src/assets/sp/oncology.webp"
+  },
+  "hematology-billing": {
+   "src": "src/assets/sp/hematology-billing.webp"
+  },
+  "dme-billing": {
+   "src": "src/assets/sp/dme-billing.webp"
+  },
+  "mental-health": {
+   "src": "src/assets/sp/mental-health.webp"
+  },
+  "psychology-billing": {
+   "src": "src/assets/sp/psychology-billing.webp"
+  },
+  "substance-abuse-billing-services": {
+   "src": "src/assets/sp/substance-abuse-billing-services.webp"
+  },
+  "contact": {
+   "src": "src/assets/sp/contact.webp"
+  },
+  "spine-surgery-billing": {
+   "src": "src/assets/sp/spine-surgery-billing.webp"
+  },
+  "rejected": {
+   "src": "envato:rejected-application-for-marketing-director-positi-2026-09-22-17-06-49-utc.jpg",
+   "x": 0.19,
+   "y": 0.26,
+   "s": 0.5
+  },
+  "hourglass": {
+   "src": "envato:hourglass-flowing-with-coins-on-wooden-background-2026-09-23-21-00-03-utc.jpg",
+   "x": 0.2,
+   "y": 0.55,
+   "s": 0.95
+  },
+  "padlock": {
+   "src": "envato:money-security-padlock-securing-a-pile-of-hundred-2026-01-06-00-43-58-utc.jpg",
+   "x": 0.58,
+   "y": 0.32,
+   "s": 0.62
+  },
+  "badge": {
+   "src": "envato:hospital-id-doctor-hands-and-clinic-access-pass-o-2026-09-22-13-04-24-utc.jpg",
+   "x": 0.56,
+   "y": 0.5,
+   "s": 0.72
+  },
+  "stethoscope": {
+   "src": "envato:blue-stethoscope-lying-on-an-open-medical-book-2026-09-25-07-00-47-utc.jpg",
+   "x": 0.5,
+   "y": 0.42,
+   "s": 0.72
+  },
+  "dallas": {
+   "src": "envato:dallas-skyline-at-dusk-2026-09-24-12-59-58-utc.jpg",
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.85
+  },
+  "chart": {
+   "src": "envato:hand-writes-on-medical-chart-in-hospital-setting-2026-09-21-18-32-38-utc.JPG",
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.8
+  },
+  "calculator": {
+   "src": "src/assets/dn-phone.jpg",
+   "x": 0.32,
+   "y": 0.42,
+   "s": 0.95
+  },
+  "desk": {
+   "src": "envato:working-at-desk-with-laptop-and-phone-2026-09-22-20-46-30-utc.jpg",
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.85
+  }
+ }
+}

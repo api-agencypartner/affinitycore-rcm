@@ -7,10 +7,11 @@
  */
 import type { ReactNode } from 'react';
 import { Eyebrow } from '../components/ui';
-import { Body, AR_BODY, Card, SplitCover } from './Blog';
+import { Body, AR_BODY, Card } from './Blog';
+import { TopicCover } from '../components/TopicCover';
+import COVERS from '../data/blog-covers.json';
 import { SideCta, ShareBar, AuthorCard, Newsletter, PEOPLE, INLINE_PEOPLE, SIDE_PEOPLE } from '../components/BlogParts';
 import { ARTICLES, type Article, type Block } from '../data/insights';
-import { NEW_SOON } from '../data/blog-posts';
 import { BLOCK_USE } from '../data/blog-usage';
 import { Link } from '../router';
 import { AUTHORS } from '../data/blog-posts';
@@ -127,41 +128,54 @@ export function BlogComponentsPage() {
 }
 
 export function BlogThumbnailsPage() {
-  const withWidget = [...ARTICLES, ...NEW_SOON].filter((a) => a.widget);
-  const feat = withWidget[0];
+  const posts = ARTICLES.filter((a) => a.hook);
+  const topics = Object.keys(COVERS.topics);
+  const sample = (t: string) => posts.find((a) => a.topic === t) ?? ({ ...posts[0], topic: t, slug: 'sample-' + t } as Article);
+  const H2 = '[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]';
+  const CAP = '[font-size:max(1.5rem,14px)] [line-height:1.5] [color:#6b6f7c]';
+  const frame = (ratio: string, el: ReactNode) => <div className="[position:relative] [border-radius:2rem] [overflow:hidden]" style={{ aspectRatio: ratio }}>{el}</div>;
   return (
     <main className="dst [padding-bottom:12rem]">
-      <Head eyebrow="/ Design system" title="Blog thumbnails" lead={`All ${withWidget.length} blog cards on one page. A cover is three layers: one static background for every post, the topic chip, hook and logo from CMS fields, and the post’s own widget image.`} />
+      <Head eyebrow="/ Design system" title="Blog thumbnails" lead={`Topic covers for all ${posts.length} articles. Every cover is built from the article’s topic and hook: the topic sets the icon, the circle photo and the team member; an article can override the photo and the person in data/blog-covers.json. Nothing is uploaded per post.`} />
       <section className={`${WRAP} [margin-top:6.4rem]`} aria-labelledby="dst-anat">
-        <h2 id="dst-anat" className="[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]">Cover anatomy</h2>
+        <h2 id="dst-anat" className={H2}>Cover anatomy</h2>
         <div className="[margin-top:2.4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
-          {[
-            ['1. Static background', 'public/blog/cover-bg.webp: the same file for every post (fixed in Strapi).', <img key="bg" src={u('/blog/cover-bg.webp')} alt="" className="[width:100%] [aspect-ratio:16_/_9] [object-fit:cover] [border-radius:2rem] [border:1px_solid_#ece8f7]" />],
-            ['2. Widget (uploaded per post)', 'public/blog/widgets/<slug>.webp: the card only, transparent background, about 1,100 px wide.', <div key="w" className="[aspect-ratio:16_/_9] [border-radius:2rem] [border:1px_dashed_#cfc3fb] [display:grid] [place-items:center] [background:repeating-conic-gradient(#f4f1ff_0_25%,_#fff_0_50%)_0_0/2rem_2rem]"><img src={u(feat.widget!)} alt="" className="[max-width:70%] [max-height:80%] [object-fit:contain]" /></div>],
-            ['3. Result', 'Topic chip + hook (topic, hook fields) + logo on the left, the widget on the right.', <div key="r" className="[aspect-ratio:16_/_9] [border-radius:2rem] [overflow:hidden]"><SplitCover a={feat} widget={u(feat.widget!)} /></div>],
-          ].map(([t, d, el]) => (
-            <figure key={t as string} className="[margin:0] [display:flex] [flex-direction:column] [gap:1.2rem]">
+          {([
+            ['Card, 16:9', 'Blog hub cards and the featured post. Topic, hook (two lines), the topic icon streaking to the photo, the team member, logo.', frame('16 / 9', <TopicCover a={posts[0]} />)],
+            ['Article hero, 16:7', 'Wide layout above the article. Below 768 px it switches to the card layout.', frame('16 / 7', <TopicCover a={posts[0]} layout="wide" />)],
+            ['Share image, 1200 × 630', 'Rendered to public/blog/og/<slug>.webp by scripts/blog-og.js after the build.', frame('1200 / 630', <TopicCover a={posts[0]} layout="og" />)],
+          ] as [string, string, ReactNode][]).map(([t, d, el]) => (
+            <figure key={t} className="[margin:0] [display:flex] [flex-direction:column] [gap:1.2rem]">
               {el}
-              <figcaption><b className="[display:block] [font-weight:600] [color:var(--ink-2)] [font-size:max(1.7rem,15px)]">{t}</b><span className="[font-size:max(1.5rem,14px)] [line-height:1.5] [color:#6b6f7c]">{d}</span></figcaption>
+              <figcaption><b className="[display:block] [font-weight:600] [color:var(--ink-2)] [font-size:max(1.7rem,15px)]">{t}</b><span className={CAP}>{d}</span></figcaption>
             </figure>
           ))}
         </div>
       </section>
+      <section className={`${WRAP} [margin-top:8rem]`} aria-labelledby="dst-topics">
+        <h2 id="dst-topics" className={H2}>Topic presets ({topics.length})</h2>
+        <ul className="[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(5,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]">
+          {topics.map((t) => {
+            const c = COVERS.topics[t as keyof typeof COVERS.topics];
+            return (
+              <li key={t} className="[display:flex] [flex-direction:column] [gap:0.8rem]">
+                {frame('16 / 9', <TopicCover a={sample(t)} />)}
+                <span className={CAP}><b className="[color:var(--ink-2)] [font-weight:600]">{t}</b> · icon {c.icon} · photo {c.photo} · person {c.person}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
       <section className={`${WRAP} [margin-top:8rem]`} aria-labelledby="dst-cards">
-        <h2 id="dst-cards" className="[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]">Cards ({withWidget.length})</h2>
+        <h2 id="dst-cards" className={H2}>Cards ({posts.length})</h2>
         <div className="bl__grid [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:2.4rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">
-          {withWidget.map((a, k) => <Card key={a.slug} a={a} k={k} still />)}
+          {posts.map((a, k) => <Card key={a.slug} a={a} k={k} still />)}
         </div>
       </section>
-      <section className={`${WRAP} [margin-top:8rem]`} aria-labelledby="dst-widgets">
-        <h2 id="dst-widgets" className="[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]">Widget images</h2>
-        <ul className="[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(auto-fill,_minmax(22rem,_1fr))] [gap:1.6rem]">
-          {withWidget.map((a) => (
-            <li key={a.slug} className="[display:flex] [flex-direction:column] [gap:0.8rem]">
-              <span className="[aspect-ratio:4_/_3] [border-radius:1.6rem] [display:grid] [place-items:center] [background:repeating-conic-gradient(#f4f1ff_0_25%,_#fff_0_50%)_0_0/2rem_2rem] [border:1px_solid_#ece8f7]"><img src={u(a.widget!)} alt="" loading="lazy" className="[max-width:84%] [max-height:84%] [object-fit:contain]" /></span>
-              <code className="[font-family:var(--f-mono)] [font-size:max(1.2rem,11px)] [color:#6b6f7c] [word-break:break-all]">{a.widget}</code>
-            </li>
-          ))}
+      <section className={`${WRAP} [margin-top:8rem]`} aria-labelledby="dst-og">
+        <h2 id="dst-og" className={H2}>Share images ({posts.length})</h2>
+        <ul className="dst-og [list-style:none] [margin:2.4rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
+          {posts.map((a) => <li key={a.slug} data-og={a.slug}>{frame('1200 / 630', <TopicCover a={a} layout="og" />)}</li>)}
         </ul>
       </section>
     </main>
