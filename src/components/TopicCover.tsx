@@ -5,7 +5,7 @@
  * entry only needs topic + hook; photo and person are optional overrides.
  *
  * Positions are measured from the signed-off wide cover and scale with the stage width (cqi), so every cover is the
- * same picture at any size. Layouts: card 16:9, wide 16:7 (article hero), og 1200×630 (share image, card arrangement).
+ * same picture at any size. Layouts: card 16:9, wide 16:7 (article hero), og 1200×630 (share image); the icon bar sits between the headline and the person in all three.
  */
 import type { CSSProperties } from 'react';
 import covers from '../data/blog-covers.json';
@@ -36,9 +36,9 @@ const ICONS: Record<string, string> = {
 
 /** All sizes in cqi (share of the stage width). h = stage height. */
 const L: Record<Layout, { h: number; pad: number; tTop: number; tSize: number; hTop: number; hSize: number; hW: number; disc: [number, number, number]; circ: [number, number, number]; head: number; face: number; fw: number; logo: number }> = {
-  card: { h: 56.25, pad: 6, tTop: 6, tSize: 2.9, hTop: 11.5, hSize: 5.4, hW: 52, disc: [6, 32.5, 12], circ: [47, 34, 9], head: 8, face: 72, fw: 10.4, logo: 14 },
-  wide: { h: 43.75, pad: 4, tTop: 4.2, tSize: 1.45, hTop: 7.6, hSize: 4.3, hW: 34, disc: [43.3, 16.6, 10.6], circ: [65, 17.9, 8], head: 7.9, face: 77, fw: 7.7, logo: 11 },
-  og: { h: 52.5, pad: 5, tTop: 5, tSize: 2.2, hTop: 9.5, hSize: 4.8, hW: 50, disc: [5, 32, 10.5], circ: [43, 33.25, 8], head: 7, face: 73, fw: 9.8, logo: 12 },
+  card: { h: 56.25, pad: 6, tTop: 6, tSize: 2.9, hTop: 11.5, hSize: 5.9, hW: 34, disc: [44, 23, 10], circ: [60, 24.25, 7.5], head: 9, face: 82, fw: 9.2, logo: 14 },
+  wide: { h: 43.75, pad: 4, tTop: 4.2, tSize: 1.45, hTop: 7.6, hSize: 4.8, hW: 34, disc: [43.3, 16.6, 10.6], circ: [65, 17.9, 8], head: 7.9, face: 77, fw: 7.7, logo: 11 },
+  og: { h: 52.5, pad: 5, tTop: 5, tSize: 2.2, hTop: 9.5, hSize: 5.5, hW: 34, disc: [43, 21, 10], circ: [60, 22.25, 7.5], head: 8, face: 81, fw: 8.8, logo: 12 },
 };
 const q = (n: number) => `${n}cqi`;
 
@@ -58,7 +58,7 @@ function Stage({ a, layout }: { a: Article; layout: Layout }) {
   const [aspect, fx, fwShare] = c.meta;
   const pw = s.fw / fwShare, ph = pw / aspect;
   const top = s.head + ph >= s.h ? s.head : s.h - ph;
-  const left = Math.min(Math.max(s.face - fx * pw, s.circ[0] + s.circ[2] + 0.6), 100 - pw);
+  const left = Math.min(Math.max(s.face - fx * pw, s.circ[0] + s.circ[2] * 0.5), 100 - pw);
   const [dx, dy, dd] = s.disc, [cx, cy, cd] = s.circ;
   const abs: CSSProperties = { position: 'absolute' };
   return (
