@@ -309,74 +309,8 @@ export function NinetyDays({ c }: { c: Case }) {
   );
 }
 
+/** every case uses the long template; data/case-detail.ts adds to it, resolveCase() fills the gaps from the base case */
 export function CaseStudyPage({ slug }: { slug: string }) {
   const c = getCase(slug)!;
-  const detail = getCaseDetail(slug);
-  if (detail) return <CaseStudyDetail c={c} d={detail} />;
-  return <CaseStudyShort c={c} slug={slug} />;
-}
-
-function CaseStudyShort({ c, slug }: { c: Case; slug: string }) {
-  const others = CASES.filter((x) => x.slug !== slug).slice(0, 3);
-  useEffect(() => setMeta(`${c.specialty} Case Study: ${c.title}`, `${c.tag}. ${c.challenge[0]}`), [c]);
-  return (
-    <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
-      <section className="sp-hero csd-hero [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [padding:16.4rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[min-height:0] [align-items:center]">
-        <div className="sp-hero__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
-          <motion.nav className="crumbs [display:flex] [align-items:center] [gap:1rem] [font-family:var(--f-mono)] [font-size:max(1.4rem,14px)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#636673] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:0.4rem] [&_a]:[color:var(--purple)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} aria-label="Breadcrumb">
-            <Link to="/case-studies"><ChevronLeft size={16} /> Case studies</Link><span>/</span><span>{c.specialty}</span>
-          </motion.nav>
-          <motion.p className="cs__tag [font-family:var(--f-mono)] [font-size:max(1.3rem,13px)] [text-transform:uppercase] [letter-spacing:0.06em] [color:var(--purple)] [.csd-hero_&]:[margin-top:-1.2rem]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>{c.tag}</motion.p>
-          <SplitWords as="h1" className="page-title csd-title [font-weight:500] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [font-size:5.6rem] [@media(max-width:_1099px)]:[font-size:3.8rem]" animateNow delay={0.3} stagger={0.05} lines={[c.title]} />
-          <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.75 }}>{c.challenge[0]}</motion.p>
-          <motion.div className="csd-svcs [display:flex] [flex-wrap:wrap] [align-items:center] [gap:1rem] [&_small]:[width:100%] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.2rem,12px)] [&_small]:[text-transform:uppercase] [&_small]:[letter-spacing:0.06em] [&_small]:[color:#636673]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.9 }}>
-            <small>Services used</small>
-            {c.services.map((s) => <Link key={s} to={`/services/${s}`} className="csd-chip [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:1rem_1.6rem] [border-radius:4rem] [border:1px_solid_var(--lav-border)] [font-size:max(1.6rem,15px)] [color:var(--ink-2)] [transition:background_0.3s,_border-color_0.3s,_color_0.3s] [&:hover]:[color:#fff] [&:hover]:[background:var(--grad)] [&:hover]:[border-color:transparent]">{svc(s)?.name} <ArrowRight size={14} /></Link>)}
-          </motion.div>
-        </div>
-        <motion.div className="csd-stage" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: ease.out, delay: 0.3 }}>
-          <Board c={c} />
-        </motion.div>
-      </section>
-
-      <IntroBlock d={caseIntro(c)} />
-
-      <section className="csp container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:12rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [gap:6rem] [align-items:center] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:8rem] [@media(max-width:_1099px)]:[gap:3.2rem]">
-        <Reveal className="csp__photo csp__photo--cx [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [aspect-ratio:auto] [border-radius:3.2rem] [overflow:hidden]"><CaseCover c={c} big /></Reveal>
-        <div className="csp__info [display:flex] [flex-direction:column] [gap:2.4rem] [&_dl]:[border-top:1px_solid_#ece8f7] [&_dl>div]:[display:grid] [&_dl>div]:[grid-template-columns:16rem_1fr] [&_dl>div]:[gap:2rem] [&_dl>div]:[padding:2rem_0] [&_dl>div]:[border-bottom:1px_solid_#ece8f7] [&_dt]:[font-family:var(--f-mono)] [&_dt]:[font-size:max(1.3rem,13px)] [&_dt]:[text-transform:uppercase] [&_dt]:[letter-spacing:0.06em] [&_dt]:[color:#636673] [&_dt]:[padding-top:0.3rem] [&_dd]:[font-size:max(2rem,16px)] [&_dd]:[color:var(--ink-2)] [@media(max-width:_1099px)]:[&_dl>div]:[grid-template-columns:11rem_1fr] [@media(max-width:_1099px)]:[&_dd]:[font-size:max(1.7rem,15px)]">
-          <Eyebrow>/ The practice</Eyebrow>
-          <dl>{c.profile.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        </div>
-      </section>
-
-      <section className="ff container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem]">
-        <div className="ff__head [display:flex] [flex-direction:column] [gap:1.2rem]">
-          <Eyebrow>/ What we found, what we fixed</Eyebrow>
-          <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Three problems.', 'Three fixes at the source.']} stagger={0.04} />
-        </div>
-        <ol className="ff__rows [margin-top:4rem] [display:flex] [flex-direction:column] [gap:1.6rem] [list-style:none]">
-          {c.challenge.map((p, i) => (
-            <motion.li key={i} className="ff__row [display:grid] [grid-template-columns:6rem_minmax(0,_1fr)_8rem_minmax(0,_1.2fr)] [align-items:center] [gap:2.4rem] [padding:3.2rem] [border-radius:2.8rem] [border:1px_solid_#ece8fa] [background:#fff] [&_small]:[display:block] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.2rem,12px)] [&_small]:[text-transform:uppercase] [&_small]:[letter-spacing:0.06em] [&_small]:[color:#636673] [&_small]:[margin-bottom:0.8rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:1.6rem] [@media(max-width:_1099px)]:[padding:2.4rem]" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.08 }}>
-              <span className="ff__n [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [color:#69657a]">0{i + 1}</span>
-              <div className="ff__found [&_p]:[font-size:max(1.9rem,16px)] [&_p]:[line-height:1.5] [&_p]:[color:var(--ink-2)]"><small>Found</small><p>{p}</p></div>
-              <motion.span className="ff__arrow [justify-self:center] [display:grid] [place-items:center] [width:4.8rem] [height:4.8rem] [border-radius:50%] [color:#fff] [background:var(--grad)] [box-shadow:0_0.8rem_2rem_rgba(106,_65,_249,_0.3)] [@media(max-width:_1099px)]:[justify-self:start] [@media(max-width:_1099px)]:[width:40px] [@media(max-width:_1099px)]:[height:40px] [@media(max-width:_1099px)]:[&_svg]:[rotate:90deg]" initial={{ scale: 0, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={vp} transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.3 + i * 0.08 }} aria-hidden><ArrowRight size={20} strokeWidth={2.2} /></motion.span>
-              <div className="ff__fixed [padding:2.4rem] [border-radius:2rem] [background:var(--panel)] [border:1px_solid_#efebfb] [&_small]:[color:var(--purple)] [&_b]:[display:block] [&_b]:[font-weight:500] [&_b]:[font-size:2.2rem] [&_b]:[color:var(--ink-2)] [&_p]:[margin-top:0.6rem] [&_p]:[font-size:max(1.6rem,15px)] [&_p]:[line-height:1.5] [&_p]:[color:#5b5f72]"><small>Fixed</small><b>{c.did[i].title}</b><p>{c.did[i].body}</p></div>
-            </motion.li>
-          ))}
-        </ol>
-      </section>
-
-      <NinetyDays c={c} />
-
-      <section className="cs container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem]">
-        <div className="cs__head [display:flex] [justify-content:space-between] [align-items:flex-end] [gap:2rem] [&>div]:[display:flex] [&>div]:[flex-direction:column] [&>div]:[gap:1.2rem] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start]">
-          <div><Eyebrow>/ More case studies</Eyebrow><SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Other practices,', 'same four numbers.']} stagger={0.04} /></div>
-          <Link to="/case-studies" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">All case studies <ArrowRight size={18} /></Link>
-        </div>
-        <div className="cs__grid cs__grid--3 [display:grid] [margin-top:4rem] [.csl_&]:[margin-top:3.2rem] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">{others.map((o, k) => <CaseCard key={o.slug} c={o} k={k} />)}</div>
-      </section>
-
-      <CTA eyebrow="/ Your practice next" lines={['Want numbers like these?', 'Start with a free baseline.']} />
-    </main>
-  );
+  return <CaseStudyDetail c={c} d={getCaseDetail(slug)} />;
 }
