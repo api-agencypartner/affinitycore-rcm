@@ -18,7 +18,7 @@ type Topic = { icon: string; photo: string; person: string };
 const C = covers as unknown as {
   topics: Record<string, Topic>;
   articles: Record<string, { photo?: string; person?: string }>;
-  people: Record<string, [number, number]>; // [width / height, face centre x as a share of width]
+  people: Record<string, [number, number, number]>; // [width / height, face centre x, face width] (x and width as shares of the image width; image starts just above the head)
 };
 
 const ICONS: Record<string, string> = {
@@ -35,10 +35,10 @@ const ICONS: Record<string, string> = {
 };
 
 /** All sizes in cqi (share of the stage width). h = stage height. */
-const L: Record<Layout, { h: number; pad: number; tTop: number; tSize: number; hTop: number; hSize: number; hW: number; disc: [number, number, number]; circ: [number, number, number]; head: number; face: number; logo: number }> = {
-  card: { h: 56.25, pad: 6, tTop: 6, tSize: 2.9, hTop: 11.5, hSize: 5.4, hW: 52, disc: [6, 32.5, 12], circ: [47, 34, 9], head: 8, face: 72, logo: 14 },
-  wide: { h: 43.75, pad: 4, tTop: 4.2, tSize: 1.45, hTop: 7.6, hSize: 4.3, hW: 34, disc: [43.3, 16.6, 10.6], circ: [65, 17.9, 8], head: 7.9, face: 77, logo: 11 },
-  og: { h: 52.5, pad: 5, tTop: 5, tSize: 2.2, hTop: 9.5, hSize: 4.8, hW: 50, disc: [5, 32, 10.5], circ: [43, 33.25, 8], head: 7, face: 73, logo: 12 },
+const L: Record<Layout, { h: number; pad: number; tTop: number; tSize: number; hTop: number; hSize: number; hW: number; disc: [number, number, number]; circ: [number, number, number]; head: number; face: number; fw: number; logo: number }> = {
+  card: { h: 56.25, pad: 6, tTop: 6, tSize: 2.9, hTop: 11.5, hSize: 5.4, hW: 52, disc: [6, 32.5, 12], circ: [47, 34, 9], head: 8, face: 72, fw: 10.4, logo: 14 },
+  wide: { h: 43.75, pad: 4, tTop: 4.2, tSize: 1.45, hTop: 7.6, hSize: 4.3, hW: 34, disc: [43.3, 16.6, 10.6], circ: [65, 17.9, 8], head: 7.9, face: 77, fw: 7.7, logo: 11 },
+  og: { h: 52.5, pad: 5, tTop: 5, tSize: 2.2, hTop: 9.5, hSize: 4.8, hW: 50, disc: [5, 32, 10.5], circ: [43, 33.25, 8], head: 7, face: 73, fw: 9.8, logo: 12 },
 };
 const q = (n: number) => `${n}cqi`;
 
@@ -46,19 +46,23 @@ export function coverOf(a: Pick<Article, 'slug' | 'topic'>) {
   const t = C.topics[a.topic] ?? C.topics.Billing;
   const o = C.articles[a.slug] ?? {};
   const person = o.person ?? t.person;
-  return { icon: t.icon, photo: o.photo ?? t.photo, person, meta: C.people[person] ?? [0.75, 0.5] };
+  return { icon: t.icon, photo: o.photo ?? t.photo, person, meta: C.people[person] ?? [0.5, 0.5, 0.25] };
 }
 
 function Stage({ a, layout }: { a: Article; layout: Layout }) {
   const s = L[layout];
   const c = coverOf(a);
   const [lead, accent] = a.hook ?? [a.title, ''];
-  const H = s.h - s.head; // person image height: head top to the stage bottom
-  const left = s.face - c.meta[1] * H * c.meta[0];
+  // Every face is the same width; the figure stands on the bottom edge (anything below is cut by the frame) and
+  // never runs past the right edge.
+  const [aspect, fx, fwShare] = c.meta;
+  const pw = s.fw / fwShare, ph = pw / aspect;
+  const top = s.head + ph >= s.h ? s.head : s.h - ph;
+  const left = Math.min(Math.max(s.face - fx * pw, s.circ[0] + s.circ[2] + 0.6), 100 - pw);
   const [dx, dy, dd] = s.disc, [cx, cy, cd] = s.circ;
   const abs: CSSProperties = { position: 'absolute' };
   return (
-    <div className={`tcv__stage tcv--${layout} [position:relative] [width:100%] [container-type:inline-size] [color:#fff]`} style={{ aspectRatio: `100 / ${s.h}` }}>
+    <div className={`tcv__stage tcv--${layout} [position:relative] [overflow:hidden] [width:100%] [container-type:inline-size] [color:#fff]`} style={{ aspectRatio: `100 / ${s.h}` }}>
       <span className="tcv__topic" style={{ ...abs, left: q(s.pad), top: q(s.tTop), fontSize: q(s.tSize), fontWeight: 500, opacity: 0.8, zIndex: 3 }}>{a.topic}</span>
       <span className="tcv__hook" style={{ ...abs, left: q(s.pad), top: q(s.hTop), width: q(s.hW), fontSize: q(s.hSize), fontWeight: 600, lineHeight: 1.06, letterSpacing: '-0.02em', zIndex: 3, textWrap: 'balance' } as CSSProperties}>
         {lead}{accent && <><br />{accent}</>}
@@ -69,7 +73,7 @@ function Stage({ a, layout }: { a: Article; layout: Layout }) {
       </span>
       <span aria-hidden className="tcv__photo" style={{ ...abs, left: q(cx), top: q(cy), width: q(cd), height: q(cd), borderRadius: '50%', backgroundImage: `url(${u(`/blog/cover/photo/${c.photo}.webp`)})`, backgroundSize: 'cover', backgroundPosition: 'center', zIndex: 3 }} />
       <img aria-hidden alt="" className="tcv__person" src={u(`/blog/cover/people/${c.person}.webp`)} loading="lazy" decoding="async"
-        style={{ ...abs, bottom: 0, left: q(left), height: q(H), width: 'auto', maxWidth: 'none', zIndex: 2 }} />
+        style={{ ...abs, top: q(top), left: q(left), width: q(pw), height: 'auto', maxWidth: 'none', zIndex: 2 }} />
       <Logo light className="tcv__logo [&_path]:[fill:#fff]!" />
       <style>{`.tcv--${layout} .tcv__logo{position:absolute;left:${q(s.pad)};bottom:${q(s.pad * 0.9)};width:${q(s.logo)}!important;z-index:3}`}</style>
     </div>
