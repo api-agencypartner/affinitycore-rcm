@@ -58,7 +58,9 @@ function Stage({ a, layout }: { a: Article; layout: Layout }) {
   const [aspect, fx, fwShare] = c.meta;
   const pw = s.fw / fwShare, ph = pw / aspect;
   const top = s.head + ph >= s.h ? s.head : s.h - ph;
-  const left = Math.min(Math.max(s.face - fx * pw, s.circ[0] + s.circ[2] * 0.5), 100 - pw);
+  // keep the face clear of the circle photo and leave a small margin on the right so nothing touches the edge
+  const faceClear = s.circ[0] + s.circ[2] + 0.8 - fx * pw + 0.7 * s.fw;
+  const left = Math.min(Math.max(s.face - fx * pw, faceClear), 97.5 - pw);
   const [dx, dy, dd] = s.disc, [cx, cy, cd] = s.circ;
   const abs: CSSProperties = { position: 'absolute' };
   return (

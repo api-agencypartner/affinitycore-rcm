@@ -66,7 +66,7 @@
   },
   "eob-denial-reason": {
    "photo": "rejected",
-   "person": "p60"
+   "person": "billing"
   },
   "acp-billing-99497-99498-g2211-palliative-care": {
    "photo": "palliative-care-billing",
@@ -86,11 +86,11 @@
   },
   "87798-vs-87801-vs-87999-pcr-panel-billing": {
    "photo": "molecular-lab-billing",
-   "person": "p07"
+   "person": "denials"
   },
   "complete-anesthesia-cpt-codes-guide": {
    "photo": "anesthesia",
-   "person": "p08"
+   "person": "p02"
   },
   "cpt-code-93306-billing-guide": {
    "photo": "internal-medicine",
@@ -106,11 +106,11 @@
   },
   "common-wound-care-cpt-codes-and-when-to-use-them": {
    "photo": "wound-care",
-   "person": "p21"
+   "person": "coding"
   },
   "urgent-care-cpt-codes-billing-guide": {
    "photo": "urgent-care",
-   "person": "p22"
+   "person": "specialties"
   },
   "icd-10-code-for-right-shoulder-pain": {
    "photo": "sports-medicine-billing-services",
@@ -118,7 +118,7 @@
   },
   "medicare-8-minute-rule": {
    "photo": "physical-therapy-billing",
-   "person": "p44"
+   "person": "p59"
   },
   "cpt-vs-icd-10-differences-medical-billing": {
    "photo": "stethoscope",
@@ -134,11 +134,11 @@
   },
   "cpt-code-97112-billing-guide": {
    "photo": "rehab-billing",
-   "person": "practice"
+   "person": "p24"
   },
   "cpt-code-78452-billing-guide": {
    "photo": "radiology",
-   "person": "credentialing"
+   "person": "p33"
   },
   "palliative-care-billing-vs-hospice-billing": {
    "photo": "hospice-billing-services",
@@ -146,11 +146,11 @@
   },
   "mppr-impact-orthopedic-practice-revenue": {
    "photo": "orthopedics",
-   "person": "p25"
+   "person": "p05"
   },
   "90-day-global-period-mistakes-orthopedic-practices": {
    "photo": "spine-surgery-billing",
-   "person": "p27"
+   "person": "p01"
   },
   "oncology-rcm-partner-actually-delivers": {
    "photo": "oncology",
@@ -162,15 +162,15 @@
   },
   "how-oncology-practices-saves-revenue": {
    "photo": "oncology",
-   "person": "p40"
+   "person": "p06"
   },
   "colonoscopy-billing-revenue-loss-gastroenterology-practices": {
    "photo": "gastroenterology",
-   "person": "p45"
+   "person": "p13"
   },
   "outsourcing-dermatology-rcm-cost-reduce-ar": {
    "photo": "dermatology",
-   "person": "p48"
+   "person": "p14"
   },
   "how-to-choose-anesthesia-billing-company": {
    "photo": "anesthesia",
@@ -182,7 +182,7 @@
   },
   "orthopedic-practices-dme-bracing-audit-risk-reduction": {
    "photo": "dme-billing",
-   "person": "p19"
+   "person": "compliance"
   },
   "types-of-medical-billing-systems": {
    "photo": "desk",
@@ -198,15 +198,15 @@
   },
   "in-house-vs-outsourced-medical-billing": {
    "photo": "hourglass",
-   "person": "ar"
+   "person": "p26"
   },
   "prior-authorization-delays-gastroenterology-revenue-cost": {
    "photo": "gastroenterology",
-   "person": "priorauth"
+   "person": "p12"
   },
   "top-mental-health-billing-companies-california": {
    "photo": "mental-health",
-   "person": "company"
+   "person": "p03"
   },
   "top-dermatology-billing-companies-in-texas": {
    "photo": "dermatology",
@@ -230,19 +230,19 @@
   },
   "best-dermatology-rcm-companies": {
    "photo": "dermatology",
-   "person": "p55"
+   "person": "p20"
   },
   "best-anesthesia-billing-companies": {
    "photo": "anesthesia",
-   "person": "p56"
+   "person": "p15"
   },
   "best-behavioral-health-revenue-cycle-management-companies": {
    "photo": "substance-abuse-billing-services",
-   "person": "p50"
+   "person": "p16"
   },
   "top-revenue-cycle-management-companies-new-york": {
    "photo": "desk",
-   "person": "p10"
+   "person": "p17"
   },
   "top-revenue-cycle-management-companies-texas": {
    "photo": "dallas",
@@ -250,11 +250,11 @@
   },
   "top-medical-billing-companies-in-florida": {
    "photo": "family-practice-medical-billing",
-   "person": "p34"
+   "person": "p18"
   },
   "top-medical-coding-companies-dallas": {
    "photo": "dallas",
-   "person": "p35"
+   "person": "p28"
   },
   "top-medical-billing-companies-in-new-york": {
    "photo": "calculator",
@@ -262,35 +262,35 @@
   },
   "top-accounts-receivable-recovery-companies-us": {
    "photo": "hourglass",
-   "person": "p37"
+   "person": "p29"
   },
   "top-denied-claim-recovery-companies-in-the-us": {
    "photo": "rejected",
-   "person": "p38"
+   "person": "p30"
   },
   "top-medical-billing-outsourcing-companies-2026": {
    "photo": "contact",
-   "person": "p39"
+   "person": "p41"
   },
   "best-healthcare-claim-recovery-services": {
    "photo": "padlock",
-   "person": "p43"
+   "person": "p49"
   },
   "best-medical-billing-companies-california-by-specialty": {
    "photo": "primary-care-billing",
-   "person": "p46"
+   "person": "p32"
   },
   "top-rcm-companies-california-2026": {
    "photo": "internal-medicine",
-   "person": "p47"
+   "person": "p36"
   },
   "best-claim-denial-management-companies-us": {
    "photo": "rejected",
-   "person": "p62"
+   "person": "p42"
   },
   "top-hospice-medical-billing-companies-us-2026": {
    "photo": "hospice-billing-services",
-   "person": "p23"
+   "person": "p51"
   },
   "best-medical-billing-companies-dallas-tx": {
    "photo": "dallas",
@@ -314,11 +314,6 @@
   }
  },
  "people": {
-  "ar": [
-   0.8708,
-   0.5853,
-   0.3324
-  ],
   "billing": [
    0.8988,
    0.3218,
@@ -329,20 +324,10 @@
    0.4797,
    0.2953
   ],
-  "company": [
-   0.7319,
-   0.4555,
-   0.3128
-  ],
   "compliance": [
    0.5768,
    0.46,
    0.3229
-  ],
-  "credentialing": [
-   0.6801,
-   0.5012,
-   0.3488
   ],
   "denials": [
    0.5778,
@@ -373,21 +358,6 @@
    0.6682,
    0.5542,
    0.3056
-  ],
-  "p07": [
-   0.8835,
-   0.6343,
-   0.2857
-  ],
-  "p08": [
-   0.6177,
-   0.5082,
-   0.3509
-  ],
-  "p10": [
-   0.6975,
-   0.5282,
-   0.4294
   ],
   "p12": [
    0.7181,
@@ -424,50 +394,20 @@
    0.5656,
    0.2843
   ],
-  "p19": [
-   0.544,
-   0.3069,
-   0.3392
-  ],
   "p20": [
    0.5913,
    0.3389,
    0.273
-  ],
-  "p21": [
-   0.773,
-   0.5644,
-   0.2977
-  ],
-  "p22": [
-   0.9641,
-   0.4061,
-   0.2687
-  ],
-  "p23": [
-   1.006,
-   0.2931,
-   0.2573
   ],
   "p24": [
    0.5384,
    0.5397,
    0.336
   ],
-  "p25": [
-   0.8945,
-   0.7534,
-   0.3064
-  ],
   "p26": [
    0.505,
    0.6062,
    0.3675
-  ],
-  "p27": [
-   0.6286,
-   0.6759,
-   0.3741
   ],
   "p28": [
    0.516,
@@ -494,40 +434,10 @@
    0.5179,
    0.3082
   ],
-  "p34": [
-   0.5685,
-   0.4735,
-   0.4608
-  ],
-  "p35": [
-   0.7607,
-   0.5023,
-   0.3318
-  ],
   "p36": [
    0.5544,
    0.5266,
    0.4102
-  ],
-  "p37": [
-   0.964,
-   0.4033,
-   0.346
-  ],
-  "p38": [
-   0.8177,
-   0.5489,
-   0.2923
-  ],
-  "p39": [
-   1.0487,
-   0.3745,
-   0.2622
-  ],
-  "p40": [
-   0.5505,
-   0.4385,
-   0.3219
   ],
   "p41": [
    0.5626,
@@ -539,45 +449,10 @@
    0.3831,
    0.3093
   ],
-  "p43": [
-   0.8291,
-   0.4642,
-   0.3995
-  ],
-  "p44": [
-   0.7755,
-   0.3774,
-   0.311
-  ],
-  "p45": [
-   0.632,
-   0.5281,
-   0.4271
-  ],
-  "p46": [
-   0.8135,
-   0.5162,
-   0.3722
-  ],
-  "p47": [
-   0.6929,
-   0.5396,
-   0.4747
-  ],
-  "p48": [
-   0.7098,
-   0.4796,
-   0.3197
-  ],
   "p49": [
    0.561,
    0.3695,
    0.3322
-  ],
-  "p50": [
-   0.6746,
-   0.5824,
-   0.3073
   ],
   "p51": [
    0.869,
@@ -599,40 +474,10 @@
    0.607,
    0.2829
   ],
-  "p55": [
-   0.5188,
-   0.3876,
-   0.3131
-  ],
-  "p56": [
-   0.5531,
-   0.5397,
-   0.462
-  ],
   "p59": [
    0.6447,
    0.5184,
    0.2828
-  ],
-  "p60": [
-   0.9212,
-   0.1267,
-   0.1791
-  ],
-  "p62": [
-   0.9132,
-   0.4046,
-   0.3088
-  ],
-  "practice": [
-   0.7623,
-   0.6087,
-   0.3344
-  ],
-  "priorauth": [
-   0.6293,
-   0.466,
-   0.4194
   ],
   "specialties": [
    0.5633,
