@@ -310,9 +310,9 @@ function Toc({ items }: { items: { id: string; text: string }[] }) {
       <p className="[margin:0_0_1.6rem]! [font-size:max(1.8rem,16px)]! [font-weight:600] [color:var(--ink-2)]">Table of contents</p>
       <ol style={{ '--rows': Math.ceil(items.length / 2) } as CSSProperties} className="[list-style:none] [margin:0]! [padding:0]! [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [grid-template-rows:repeat(var(--rows),_auto)] [grid-auto-flow:column] [column-gap:3.2rem] [row-gap:0.2rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[grid-template-rows:none] [@media(max-width:_767px)]:[grid-auto-flow:row] [&>li]:[margin:0]! [&>li]:[padding:0]! [&>li::before]:[display:none]!">
         {items.map((t, n) => (
-          <li key={t.id}>
+          <li key={t.id} className="[display:flex]">
             <a href={`#${t.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', `#${t.id}`); }}
-              className="[display:flex] [align-items:flex-start] [gap:1rem] [padding:0.9rem_0] [font-size:max(1.6rem,15px)] [line-height:1.4] [color:#4a4f63] [text-decoration:none]! [border-bottom:1px_solid_#ece8f7] [transition:color_0.3s] [&:hover]:[color:var(--purple)] [&>b]:[flex:none] [&>b]:[min-width:2.4rem] [&>b]:[font-weight:600] [&>b]:[color:var(--purple)] [&>b]:[font-variant-numeric:tabular-nums]">
+              className="[flex:1] [display:flex] [align-items:flex-start] [gap:1rem] [padding:0.9rem_0] [font-size:max(1.6rem,15px)] [line-height:1.4] [color:#4a4f63] [text-decoration:none]! [border-bottom:1px_solid_#ece8f7] [transition:color_0.3s] [&:hover]:[color:var(--purple)] [&>b]:[flex:none] [&>b]:[min-width:2.4rem] [&>b]:[font-weight:600] [&>b]:[color:var(--purple)] [&>b]:[font-variant-numeric:tabular-nums]">
               <b>{n + 1}.</b>{t.text}
             </a>
           </li>
