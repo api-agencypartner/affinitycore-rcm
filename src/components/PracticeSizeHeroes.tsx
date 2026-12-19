@@ -23,7 +23,7 @@ import { SPECIALTIES } from '../data/specialties';
 
 type Img = string | { src: string };
 const src = (i: Img) => (typeof i === 'string' ? i : i.src);
-const MONO = '[font-family:var(--f-mono)] [font-size:max(1.2rem,11px)] [letter-spacing:0.06em] [text-transform:uppercase]';
+const MONO = '[font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [letter-spacing:0.06em] [text-transform:uppercase]';
 const CARD = '[background:#fff] [border-radius:2rem] [box-shadow:0_2.4rem_6rem_rgba(40,_20,_120,_0.14)] [border:1px_solid_#efecf7]';
 
 function useLive(ref: React.RefObject<HTMLElement | null>) {
@@ -91,7 +91,7 @@ export function SmallWeek({ alt, featured }: { alt: string; featured?: string[] 
   const max = 64;
   const late = us ? 0 : 40;
   return (
-    <div ref={ref} className="psw [position:relative] [width:100%] [height:100%] [display:grid] [grid-template-rows:minmax(0,_1fr)_auto] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-rows:30rem_auto] [@media(max-width:_640px)]:[grid-template-rows:24rem_auto]">
+    <div ref={ref} className="psw [position:relative] [width:100%] [height:100%] [display:grid] [grid-template-rows:minmax(0,_1fr)_auto] [gap:1.6rem] [@media(max-width:_1099px)]:[grid-template-rows:36rem_auto] [@media(max-width:_640px)]:[grid-template-rows:30rem_auto]">
       <motion.figure className="psw__photo [position:relative] [isolation:isolate] [margin:0] [border-radius:2.4rem] [overflow:hidden] [min-height:24rem]"
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: ease.out, delay: 0.2 }}>
         <img src={src(smallHero)} alt={alt} fetchPriority="high" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [object-position:78%_22%]" />
@@ -130,7 +130,7 @@ export function SmallWeek({ alt, featured }: { alt: string; featured?: string[] 
                   <motion.span className={`[display:block] [width:100%] [border-radius:0.8rem] ${!us && w.d === 'Thu' ? '[background:repeating-linear-gradient(135deg,_#8a6bff_0_6px,_#6a41f9_6px_12px)]' : '[background:var(--grad)]'}`}
                     initial={false} animate={{ height: `${(v / max) * 100}%` }} transition={off ? { duration: 0 } : { duration: 0.8, ease: ease.out }} />
                 </div>
-                <span className="[display:flex] [justify-content:space-between] [font-size:max(1.2rem,11px)] [color:#6b6f7c]"><span>{w.d}</span><b className="[font-weight:500] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{v}</b></span>
+                <span className="[display:flex] [justify-content:space-between] [font-size:max(1.2rem,12px)] [color:#6b6f7c]"><span>{w.d}</span><b className="[font-weight:500] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{v}</b></span>
               </div>
             );
           })}
@@ -185,25 +185,32 @@ export function PrivateKeys({ alt, featured }: { alt: string; featured?: string[
             initial={off ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, ease: ease.out, delay: 0.8 }} />
           <line x1={pts[m][0]} x2={pts[m][0]} y1={-6} y2={H} stroke="#6a41f9" strokeOpacity="0.25" strokeDasharray="3 4" />
           <circle cx={pts[m][0]} cy={pts[m][1]} r="5.5" fill="#fff" stroke="#6a41f9" strokeWidth="2.4" />
-          {MONTHS.map(([l], i) => <text key={l} x={pts[i][0]} y={H + 16} textAnchor="middle" fontSize="10" fill={i === m ? '#192533' : '#8b8fa0'} fontFamily="var(--f-mono)">{l.toUpperCase()}</text>)}
+          {MONTHS.map(([l], i) => <text key={l} x={pts[i][0]} y={H + 16} textAnchor="middle" fontSize="12" fill={i === m ? '#192533' : '#6b6f7c'} fontFamily="var(--f-mono)">{l.toUpperCase()}</text>)}
         </svg>
       </motion.div>
 
       {/* what stays yours: switches that can't be switched off */}
-      <motion.ul className={`psk__keys ${CARD} [position:absolute] [z-index:3] [left:2.4rem] [bottom:2.4rem] [width:50%] [list-style:none] [margin:0] [padding:1.2rem_1.6rem]`}
+      <motion.ul className={`psk__keys ${CARD} [position:absolute] [z-index:3] [left:2.4rem] [bottom:2.4rem] [width:min(max(50%,_250px),_calc(100%_-_4.8rem))] [list-style:none] [margin:0] [padding:1.2rem_1.6rem]`}
         initial={off ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: ease.out, delay: 0.7 }}>
         {KEEP.map((k, i) => (
           <li key={k} className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem] [padding:1rem_0] [border-top:1px_solid_#f1eef8] [first:border-top:0]">
-            <span className="[display:flex] [align-items:center] [gap:0.8rem] [font-size:max(1.5rem,14px)] [color:var(--ink-2)]"><Lock size={15} className="[color:var(--purple)]" />{k}</span>
+            {/* tapping a switch swaps the row's label to "Always yours" in place, so nothing overlaps (QA Dec 19) */}
+            <span className="[display:flex] [align-items:center] [gap:0.8rem] [min-width:0] [font-size:max(1.5rem,14px)] [color:var(--ink-2)]"><Lock size={15} className="[flex:none] [color:var(--purple)]" />
+              <AnimatePresence mode="wait" initial={false}>
+                {nudge === i
+                  ? <motion.span key="a" className="[font-weight:500] [color:var(--purple)]" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>Always yours</motion.span>
+                  : <motion.span key="k" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>{k}</motion.span>}
+              </AnimatePresence>
+            </span>
             <span className="[position:relative] [display:flex] [align-items:center] [gap:0.8rem]">
-              <AnimatePresence>{nudge === i && (
-                <motion.span className={`${MONO} [position:absolute] [right:5.6rem] [white-space:nowrap] [color:var(--purple)]`} initial={{ opacity: 0, x: 6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>Always yours</motion.span>
-              )}</AnimatePresence>
               <motion.button type="button" role="switch" aria-checked="true" aria-label={`${k}: stays yours`}
                 onClick={() => { setNudge(i); window.setTimeout(() => setNudge((n) => (n === i ? null : n)), 1600); }}
-                className="[position:relative] [width:4.4rem] [height:2.6rem] [border:0] [border-radius:999px] [background:var(--purple)] [cursor:pointer] [padding:0]"
+                className="psk__switch [display:grid] [place-items:center] [width:44px] [height:44px] [margin:-0.9rem_-0.4rem] [border:0] [background:none] [cursor:pointer] [padding:0]"
                 animate={nudge === i && !off ? { x: [0, -4, 4, -2, 0] } : { x: 0 }} transition={{ duration: 0.45 }}>
-                <span className="[position:absolute] [right:0.3rem] [top:0.3rem] [width:2rem] [height:2rem] [border-radius:50%] [background:#fff] [display:grid] [place-items:center] [color:var(--purple)]"><Check size={12} strokeWidth={3} /></span>
+                {/* 44px hit area around the 44×26 track */}
+                <span className="[position:relative] [display:block] [width:4.4rem] [height:2.6rem] [border-radius:999px] [background:var(--purple)]">
+                  <span className="[position:absolute] [right:0.3rem] [top:0.3rem] [width:2rem] [height:2rem] [border-radius:50%] [background:#fff] [display:grid] [place-items:center] [color:var(--purple)]"><Check size={12} strokeWidth={3} /></span>
+                </span>
               </motion.button>
             </span>
           </li>

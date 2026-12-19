@@ -19,7 +19,7 @@ import type { PracticeSize } from '../data/practice-size';
 import flutedPurple from '../assets/fluted-purple.jpg';
 import grainLav from '../assets/grain-lavender.jpg';
 
-const MONO = '[font-family:var(--f-mono)] [font-size:max(1.2rem,11px)] [letter-spacing:0.08em] [text-transform:uppercase]';
+const MONO = '[font-family:var(--f-mono)] [font-size:max(1.2rem,12px)] [letter-spacing:0.08em] [text-transform:uppercase]';
 const H2S = 'h-56 [font-weight:500] [font-size:4.8rem] [line-height:1.06] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.2rem]';
 const LEAD = '[font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]';
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:8rem]';
@@ -110,7 +110,7 @@ export function PszReport({ p }: { p: PracticeSize }) {
               <span className={`${MONO} [color:var(--purple)]`}>{p.slug === 'large' ? 'Weekly report · Week 47' : 'Monthly report · Nov'}</span>
               <b className="[display:block] [margin-top:0.4rem] [font-weight:500] [font-size:max(2.2rem,18px)] [color:var(--ink-2)]">{r.name}</b>
             </div>
-            <span className={`${MONO} [color:#8a8fa0]`}>Sample numbers</span>
+            <span className={`${MONO} [color:#636673]`}>Sample numbers</span>
           </div>
 
           <div role="tablist" aria-label="Report view" className="psz-rep__tabs [margin-top:2.4rem] [display:flex] [flex-wrap:wrap] [gap:0.4rem] [padding:0.4rem] [border-radius:999px] [background:#fff] [border:1px_solid_var(--lav-border)] [width:fit-content] [max-width:100%]">
@@ -130,7 +130,7 @@ export function PszReport({ p }: { p: PracticeSize }) {
                       <li key={label}>
                         <div className="[display:flex] [justify-content:space-between] [gap:1.2rem] [font-size:max(1.5rem,14px)] [color:var(--ink-2)]">
                           <span>{label}</span>
-                          <span className="[font-variant-numeric:tabular-nums] [white-space:nowrap]"><b className="[font-weight:600]">{days.toFixed(1)} days</b> <span className="[color:#8a8fa0]">· target {target}</span></span>
+                          <span className="[font-variant-numeric:tabular-nums] [white-space:nowrap]"><b className="[font-weight:600]">{days.toFixed(1)} days</b> <span className="[color:#636673]">· target {target}</span></span>
                         </div>
                         <div className="[position:relative] [margin-top:0.8rem] [height:1rem] [border-radius:999px] [background:#ebe6fb]">
                           <motion.span className="[position:absolute] [left:0] [top:0] [bottom:0] [border-radius:999px] [background:var(--grad-x)]" initial={off ? false : { width: 0 }} animate={{ width: `${(days / (target * 1.25)) * 100}%` }} transition={{ duration: 0.9, ease: ease.out }} />
@@ -164,7 +164,7 @@ export function PszReport({ p }: { p: PracticeSize }) {
                       <div className="[display:flex] [align-items:flex-end] [gap:0.8rem] [height:16rem] [margin-top:1.2rem]">
                         {r.denials.map(([m, n], i) => (
                           <div key={m} className="[flex:1] [display:flex] [flex-direction:column] [align-items:center] [justify-content:flex-end] [gap:0.4rem] [height:100%]">
-                            <span className="[font-size:max(1.2rem,11px)] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{n}%</span>
+                            <span className="[font-size:max(1.2rem,12px)] [color:var(--ink-2)] [font-variant-numeric:tabular-nums]">{n}%</span>
                             <motion.span className={`[width:100%] [border-radius:0.6rem] ${i === r.denials.length - 1 ? '[background:var(--purple)]' : '[background:#d9cffd]'}`} initial={off ? false : { height: 0 }} animate={{ height: `${(n / maxDen) * 100}%` }} transition={{ duration: 0.8, ease: ease.out, delay: i * 0.05 }} />
                             <span className={`${MONO} [color:#6b6f7c]`}>{m}</span>
                           </div>
@@ -238,7 +238,7 @@ function Vault({ protect }: { protect: [string, string][] }) {
       style={{ left: `${at[0]}%`, top: `${at[1]}%` }}>
       <span className="[display:block] [transition:opacity_0.4s]" style={{ opacity: dim ? 0.45 : 1 }}>
       <b className="[display:block] [font-weight:500] [font-size:max(1.5rem,13px)] [@media(max-width:_640px)]:[font-size:12px]">{title}</b>
-      <span className={`[display:block] [margin-top:0.2rem] [font-size:max(1.2rem,11px)] [color:rgba(255,_255,_255,_0.82)] [@media(max-width:_640px)]:[display:none]`}>{sub}</span>
+      <span className={`[display:block] [margin-top:0.2rem] [font-size:max(1.2rem,12px)] [color:rgba(255,_255,_255,_0.82)] [@media(max-width:_640px)]:[display:none]`}>{sub}</span>
       </span>
     </div>
   );
@@ -283,7 +283,7 @@ function Vault({ protect }: { protect: [string, string][] }) {
           {open ? <KeyRound size={22} /> : <Lock size={22} />}
         </button>
         <button type="button" role="switch" aria-checked={open} aria-label="EHR access" onClick={() => setOpen((o) => !o)}
-          className="psz-vault__switch [position:absolute] [translate:-50%_0] [display:inline-flex] [align-items:center] [gap:0.8rem] [white-space:nowrap] [cursor:pointer] [font-family:inherit] [font-size:max(1.2rem,11px)] [font-weight:500] [color:#fff] [padding:0.4rem_0.5rem_0.4rem_1rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.16)] [border:1px_solid_rgba(255,_255,_255,_0.38)] [backdrop-filter:blur(8px)] [transition:background_0.3s] [&:hover]:[background:rgba(255,_255,_255,_0.26)]"
+          className="psz-vault__switch [position:absolute] [translate:-50%_0] [display:inline-flex] [align-items:center] [gap:0.8rem] [white-space:nowrap] [cursor:pointer] [font-family:inherit] [font-size:max(1.2rem,12px)] [font-weight:500] [color:#fff] [padding:0.4rem_0.5rem_0.4rem_1rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.16)] [border:1px_solid_rgba(255,_255,_255,_0.38)] [backdrop-filter:blur(8px)] [transition:background_0.3s] [&:hover]:[background:rgba(255,_255,_255,_0.26)]"
           style={{ left: `${N.gate[0]}%`, top: `calc(${N.gate[1]}% + 4rem)` }}>
           EHR access
           <span className="[position:relative] [flex:none] [width:2.8rem] [height:1.6rem] [border-radius:999px] [transition:background_0.3s]" style={{ background: open ? '#fff' : 'rgba(255,255,255,0.28)' }} aria-hidden>

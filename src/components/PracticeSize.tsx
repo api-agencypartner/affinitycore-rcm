@@ -26,6 +26,7 @@ import { Link, u } from '../router';
 import { dur, ease, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
 import { SIZES, type PracticeSize } from '../data/practice-size';
+import { setConcerns } from '../data/lead';
 import smallHero from '../assets/ps/small-hero.webp';
 import privateHero from '../assets/ps/private-hero.webp';
 import largeHero from '../assets/ps/large-hero.webp';
@@ -127,6 +128,13 @@ export function PszFamiliar({ p }: { p: PracticeSize }) {
   const [t, setT] = useState<boolean[]>(() => p.symptoms.items.map(() => false));
   const n = t.filter(Boolean).length;
   const off = useMotionOff();
+  // the ticked items travel to the assessment form (QA Dec 19)
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    setConcerns(p.symptoms.items.flatMap((it, j) => (t[j] ? [p.symptoms.heads?.[j] ?? it] : [])));
+  }, [t, p]);
+  const toggle = (i: number) => setT((v) => v.map((x, j) => (j === i ? !x : x)));
   return (
     <section id="familiar" className="psz-fam [scroll-margin-top:10rem]" aria-labelledby="psz-fam-t">
       <div className="[display:flex] [flex-direction:column] [gap:1.6rem] [max-width:80rem]">
@@ -137,7 +145,7 @@ export function PszFamiliar({ p }: { p: PracticeSize }) {
       <ul className="psz-fam__list [margin-top:4rem] [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1.2rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
         {p.symptoms.items.map((it, i) => (
           <li key={it}>
-            <button type="button" aria-pressed={t[i]} onClick={() => setT((v) => v.map((x, j) => (j === i ? !x : x)))}
+            <button type="button" aria-pressed={t[i]} onClick={() => toggle(i)}
               className={`psz-fam__item [width:100%] [min-height:8.8rem] [display:flex] [align-items:flex-start] [gap:1.6rem] [padding:2.4rem] [border-radius:1.8rem] [text-align:left] [font-size:max(1.7rem,15px)] [line-height:1.45] [transition:background_0.3s,_border-color_0.3s,_color_0.3s] [border-width:1px] [border-style:solid] ${t[i] ? '[background:var(--panel)] [border-color:#b9a5ff] [color:var(--ink-2)]' : '[background:#fff] [border-color:#eeebf4] [color:#4a4f63] [&:hover]:[border-color:#d6cbfd]'}`}>
               <span className={`[flex:none] [display:grid] [place-items:center] [width:2.6rem] [height:2.6rem] [margin-top:0.1rem] [border-radius:0.8rem] [transition:background_0.3s] ${t[i] ? '[background:var(--purple)] [color:#fff]' : '[border:1.5px_solid_#dedaea]'}`} aria-hidden>{t[i] && <Check size={15} strokeWidth={3} />}</span>
               <span className="[display:flex] [flex-direction:column] [gap:0.4rem]">
@@ -156,7 +164,7 @@ export function PszFamiliar({ p }: { p: PracticeSize }) {
             <Button light>Get my free review</Button>
           </motion.div>
         ) : (
-          <p className="[font-size:max(1.5rem,14px)] [color:#8a8fa0]">{n === 0 ? 'Tap the ones that apply.' : `${n} ticked. ${3 - n} more and it’s time to talk.`}</p>
+          <p className="[font-size:max(1.5rem,14px)] [color:#636673]">{n === 0 ? 'Tap the ones that apply.' : `${n} ticked. ${3 - n} more and it’s time to talk.`}</p>
         )}
       </div>
     </section>

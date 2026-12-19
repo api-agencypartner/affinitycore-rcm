@@ -97,3 +97,23 @@ html.motion-off *, html.motion-off *::before, html.motion-off *::after { animati
   .rail__route { margin-bottom: calc(8rem + 56px); }
   .rail__lab { width: max(22rem, 180px); }
 }
+
+/* Touch targets (QA Dec 19 2026, WCAG 2.5.5 / Apple 44pt): on touch-size screens every control we own is at least 44×44px.
+   Unlayered so it wins over the fixed heights in the utilities. */
+@media (max-width: 1099px) {
+  .nav__logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav__search, .nav__burger, .nav__phone { min-width: 44px; min-height: 44px; }
+  .psw__toggle button, .psz-vault__switch, .est__cta, .faq__q { min-height: 44px; }
+  .psz-vault__gate { min-width: 44px; min-height: 44px; }
+  .faq__tel, .stf__more a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot__cols a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot__cols > div { gap: 0 !important; }
+}
+@media (max-width: 1099px) {
+  .foot__contact a, .foot__social a { min-width: 44px; min-height: 44px; }
+  .foot__news input, footer form input[type="email"] { min-height: 44px; }
+  .motion-toggle { min-height: 44px; }
+}
+@media (max-width: 1099px) {
+  .foot__reach a { min-height: 44px; }
+}

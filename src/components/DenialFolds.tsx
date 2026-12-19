@@ -62,11 +62,11 @@ export function DenialDecoder() {
           <div className="[display:flex] [align-items:flex-start] [justify-content:space-between] [gap:1.6rem] [padding-bottom:2rem] [border-bottom:2px_solid_var(--ink-2)]">
             <div>
               <b className="[display:block] [font-weight:600] [font-size:max(2rem,16px)] [color:var(--ink-2)]">Remittance advice</b>
-              <span className={`${MONO} [display:block] [margin-top:0.6rem] [font-size:max(1.2rem,11px)] [color:#5f6373]`}>Payer: Aetna · ERA 835 · Check 004418</span>
+              <span className={`${MONO} [display:block] [margin-top:0.6rem] [font-size:max(1.2rem,12px)] [color:#5f6373]`}>Payer: Aetna · ERA 835 · Check 004418</span>
             </div>
-            <span className={`${MONO} [font-size:max(1.2rem,11px)] [color:#5f6373] [text-align:right] [@media(max-width:_640px)]:[display:none]`}>Sample Cardiology Group<br />NPI 1234567893</span>
+            <span className={`${MONO} [font-size:max(1.2rem,12px)] [color:#5f6373] [text-align:right] [@media(max-width:_640px)]:[display:none]`}>Sample Cardiology Group<br />NPI 1234567893</span>
           </div>
-          <div className={`${MONO} [display:grid] [grid-template-columns:8rem_minmax(0,_1fr)_9rem_9rem_10rem] [gap:1.2rem] [padding:1.4rem_1.2rem_1rem] [font-size:max(1.1rem,10px)] [color:#5f6373] [@media(max-width:_640px)]:[grid-template-columns:6.4rem_minmax(0,_1fr)_8.4rem] [@media(max-width:_640px)]:[&>:nth-child(3)]:[display:none] [@media(max-width:_640px)]:[&>:nth-child(4)]:[display:none]`} aria-hidden>
+          <div className={`${MONO} [display:grid] [grid-template-columns:8rem_minmax(0,_1fr)_9rem_9rem_10rem] [gap:1.2rem] [padding:1.4rem_1.2rem_1rem] [font-size:max(1.1rem,12px)] [color:#5f6373] [@media(max-width:_640px)]:[grid-template-columns:6.4rem_minmax(0,_1fr)_8.4rem] [@media(max-width:_640px)]:[&>:nth-child(3)]:[display:none] [@media(max-width:_640px)]:[&>:nth-child(4)]:[display:none]`} aria-hidden>
             <span>CPT</span><span>Service</span><span className="[text-align:right]">Billed</span><span className="[text-align:right]">Paid</span><span className="[text-align:right]">Adj. code</span>
           </div>
           <ul className="[list-style:none]" role="tablist" aria-label="Denied lines on the remittance">
@@ -169,11 +169,11 @@ export function SpecialtyLens({ copy, featured }: { copy?: { eyebrow: string; li
           <Eyebrow>{d.eyebrow}</Eyebrow>
           <SplitWords className={H2} lines={d.lines} />
           <p className={`${LEAD} [max-width:52rem]`}>{d.lead}</p>
-          <ul className="spl__list [list-style:none] [margin-top:2rem] [border-top:1px_solid_#ece8f8] [@media(max-width:_1099px)]:[mask-image:linear-gradient(90deg,#000_82%,transparent)] [@media(max-width:_1099px)]:[-webkit-mask-image:linear-gradient(90deg,#000_82%,transparent)] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[overflow-x:auto] [@media(max-width:_1099px)]:[gap:0.8rem] [@media(max-width:_1099px)]:[border-top:0] [@media(max-width:_1099px)]:[margin:0.8rem_-2rem_0] [@media(max-width:_1099px)]:[padding:0.4rem_2rem] [@media(max-width:_1099px)]:[scrollbar-width:none] [@media(max-width:_1099px)]:[&::-webkit-scrollbar]:[display:none]" role="tablist" aria-label="Specialties">
+          <ul className="spl__list [list-style:none] [margin-top:2rem] [border-top:1px_solid_#ece8f8] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[flex-wrap:wrap] [@media(max-width:_1099px)]:[gap:0.8rem] [@media(max-width:_1099px)]:[border-top:0] [@media(max-width:_1099px)]:[margin-top:0.8rem]" role="tablist" aria-label="Specialties">
             {list.map((x, k) => (
               <li key={x.slug} className="[@media(max-width:_1099px)]:[flex:0_0_auto]" role="presentation">
                 <button type="button" role="tab" id={`spl-tab-${k}`} aria-selected={k === i} aria-controls="spl-panel" tabIndex={k === i ? 0 : -1} onKeyDown={tabKeys(list.length, i, (n) => pick(n))} onClick={(e) => pick(k, e.currentTarget.parentElement)} onMouseEnter={() => { setI(k); setHeld(true); }}
-                  className={`spl__item [width:100%] [display:flex] [align-items:center] [gap:2rem] [padding:1.05rem_0] [border-bottom:1px_solid_#ece8f8] [text-align:left] [transition:color_0.3s,_padding_0.4s_cubic-bezier(.16,1,.3,1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [@media(max-width:_1099px)]:[padding:1.1rem_1.8rem] [@media(max-width:_1099px)]:[border:1px_solid_#e6e1f7] [@media(max-width:_1099px)]:[border-radius:99rem] [@media(max-width:_1099px)]:[white-space:nowrap] [@media(max-width:_1099px)]:[gap:0] ${k === i ? '[color:var(--purple)] [padding-left:1.2rem] [@media(max-width:_1099px)]:[background:var(--purple)] [@media(max-width:_1099px)]:[color:#fff] [@media(max-width:_1099px)]:[border-color:var(--purple)]' : '[color:var(--ink-2)]'}`}>
+                  className={`spl__item [width:100%] [display:flex] [align-items:center] [gap:2rem] [padding:1.05rem_0] [border-bottom:1px_solid_#ece8f8] [text-align:left] [transition:color_0.3s,_padding_0.4s_cubic-bezier(.16,1,.3,1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [@media(max-width:_1099px)]:[min-height:44px] [@media(max-width:_1099px)]:[padding:1.1rem_1.8rem] [@media(max-width:_1099px)]:[border:1px_solid_#e6e1f7] [@media(max-width:_1099px)]:[border-radius:99rem] [@media(max-width:_1099px)]:[white-space:nowrap] [@media(max-width:_1099px)]:[gap:0] ${k === i ? '[color:var(--purple)] [padding-left:1.2rem] [@media(max-width:_1099px)]:[background:var(--purple)] [@media(max-width:_1099px)]:[color:#fff] [@media(max-width:_1099px)]:[border-color:var(--purple)]' : '[color:var(--ink-2)]'}`}>
                   <span className="[flex:1] [font-weight:500] [font-size:max(2.4rem,16px)] [letter-spacing:-0.04rem] [@media(max-width:_1099px)]:[font-size:15px] [@media(max-width:_1099px)]:[font-weight:400]">{x.name}</span>
                   <ArrowRight size={20} aria-hidden className={`[transition:opacity_0.3s] [@media(max-width:_1099px)]:[display:none] ${k === i ? '[opacity:1]' : '[opacity:0]'}`} />
                 </button>
@@ -194,7 +194,7 @@ export function SpecialtyLens({ copy, featured }: { copy?: { eyebrow: string; li
               initial={off ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: ease.out }}>
               <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem]">
                 <b className="[font-weight:500] [font-size:max(2.8rem,20px)] [letter-spacing:-0.04rem]">{x.name}</b>
-                <button type="button" onClick={() => go(`/specialties/${x.slug}`)} aria-label={`${x.name} billing services`} className="[flex:none] [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
+                <button type="button" onClick={() => go(`/specialties/${x.slug}`)} aria-label={`${x.name} billing services`} className="[flex:none] [display:grid] [place-items:center] [width:max(4.4rem,44px)] [height:max(4.4rem,44px)] [border-radius:50%] [background:#fff] [color:var(--purple)] [transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:rotate(-45deg)]"><ArrowRight size={18} /></button>
               </div>
               <p className="[margin-top:1.2rem] [font-size:max(1.7rem,15px)] [line-height:1.5] [color:rgba(255,255,255,.92)] [max-width:56rem]">{x.watch}</p>
               <div className="[display:flex] [flex-wrap:wrap] [gap:0.8rem] [margin-top:2rem]">
@@ -300,14 +300,14 @@ function QueueArt({ q }: { q: EngageData['queue'] }) {
     <div className="dng__queue [border-radius:1.8rem_0_3.2rem_0] [background:#fff] [border:1px_solid_#ece8f8] [border-right:0] [border-bottom:0] [padding:2.4rem_2.4rem_2.8rem] [box-shadow:0_3rem_6rem_-3rem_rgba(57,28,160,.3)]">
       <div className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.2rem]">
         <b className="[font-weight:500] [font-size:max(1.6rem,14px)] [color:var(--ink-2)]">{q.title}</b>
-        <span className={`${MONO} [font-size:max(1.1rem,10px)] [color:#5f6373]`}>{q.sort}</span>
+        <span className={`${MONO} [font-size:max(1.1rem,12px)] [color:#5f6373]`}>{q.sort}</span>
       </div>
       <ul className="[list-style:none] [margin-top:1.6rem] [display:flex] [flex-direction:column] [gap:0.8rem]">
         {q.rows.map(([c, label, right], k) => (
           <li key={c + label} className={`[display:grid] [grid-template-columns:auto_minmax(0,_1fr)_auto] [align-items:center] [gap:1.2rem] [padding:1.2rem_1.4rem] [border-radius:1.2rem] ${k === 0 ? '[background:#f1ecff]' : '[background:#faf9ff]'}`}>
-            <span className={`${MONO} [padding:0.4rem_0.8rem] [border-radius:0.6rem] [font-size:max(1.1rem,10px)] ${k === 0 ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:var(--ink-2)] [box-shadow:inset_0_0_0_1px_#e6e1f2]'}`}>{c}</span>
+            <span className={`${MONO} [padding:0.4rem_0.8rem] [border-radius:0.6rem] [font-size:max(1.1rem,12px)] ${k === 0 ? '[background:var(--purple)] [color:#fff]' : '[background:#fff] [color:var(--ink-2)] [box-shadow:inset_0_0_0_1px_#e6e1f2]'}`}>{c}</span>
             <span className="[min-width:0] [font-size:max(1.4rem,13px)] [color:var(--ink-2)] [white-space:nowrap] [overflow:hidden] [text-overflow:ellipsis]">{label}</span>
-            <span className={`${MONO} [font-size:max(1.1rem,10px)] ${k === 0 ? '[color:var(--purple)]' : '[color:#5f6373]'}`}>{right}</span>
+            <span className={`${MONO} [font-size:max(1.1rem,12px)] ${k === 0 ? '[color:var(--purple)]' : '[color:#5f6373]'}`}>{right}</span>
           </li>
         ))}
       </ul>
@@ -327,7 +327,7 @@ function ClaimArt() {
       <div ref={form} className="[position:absolute] [left:0] [top:0] [width:92rem] [transform-origin:0_0] [pointer-events:none]" style={{ transform: `scale(${k})` }}>
         <Form active="" typed />
       </div>
-      <span className={`${MONO} [position:absolute] [right:1.2rem] [bottom:1.2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:99rem] [background:var(--purple)] [color:#fff] [font-size:max(1.1rem,10px)] [box-shadow:0_0.8rem_2rem_-0.6rem_rgba(80,40,220,.6)]`}><Check size={11} strokeWidth={3.4} />Scrubbed · ready</span>
+      <span className={`${MONO} [position:absolute] [right:1.2rem] [bottom:1.2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.6rem_1.2rem] [border-radius:99rem] [background:var(--purple)] [color:#fff] [font-size:max(1.1rem,12px)] [box-shadow:0_0.8rem_2rem_-0.6rem_rgba(80,40,220,.6)]`}><Check size={11} strokeWidth={3.4} />Scrubbed · ready</span>
     </div>
   );
 }

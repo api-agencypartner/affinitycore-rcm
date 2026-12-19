@@ -60,7 +60,7 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
 
   /* Content-led layout (small practices, Dec 2026): long-form sections between the shared folds. */
   if (a) return (
-    <>
+    <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <PszHero p={p} />
       <PszSizes p={p} />
       <PszFacts p={p} />
@@ -74,11 +74,11 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
       <PscGroup a={a} g={a.groups.cost} />
       <PszTerms p={p} />
       {closing}
-    </>
+    </main>
   );
 
   return (
-    <>
+    <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <PszHero p={p} />
       <PszSizes p={p} />
       <PszFacts p={p} />
@@ -104,6 +104,6 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
       <Assessment monthly={p.monthly} source={`practice-size:${p.slug}`} />
       <FAQ items={p.faqs} lines={p.faqLines} />
       <CTA eyebrow={p.cta.eyebrow} lines={p.cta.lines} />
-    </>
+    </main>
   );
 }

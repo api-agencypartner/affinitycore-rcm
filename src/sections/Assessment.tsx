@@ -25,7 +25,7 @@ const TARGET_AR = 40;
 const money = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : `$${Math.round(n / 1000).toLocaleString('en-US')}k`);
 
 function Rolling({ value, className }: { value: number; className?: string }) {
-  const sp = useSpring(0, { stiffness: 70, damping: 20, mass: 0.6 });
+  const sp = useSpring(value, { stiffness: 70, damping: 20, mass: 0.6 }); // starts on the real number (no $0k flash)
   const txt = useTransform(sp, (v) => money(Math.max(0, v)));
   useEffect(() => { sp.set(value); }, [value, sp]);
   return <motion.span className={className}>{txt}</motion.span>;
@@ -196,6 +196,7 @@ export function Assessment({ monthly, specialty, formFirst, source, calc, includ
   const inView = useInView(left, { once: true, amount: 0.3 });
 
   const lead = useLead();
+  const concerns = lead.concerns ?? []; // ticked on a practice-size page's "Sound familiar?" checklist
   const [step, setStep] = useState<1 | 2>(1);
   const [name, setName] = useState(lead.name ?? '');
   const [phone, setPhone] = useState(lead.phone ?? '');
@@ -206,7 +207,7 @@ export function Assessment({ monthly, specialty, formFirst, source, calc, includ
   const first = name.trim().replace(/^dr\.?\s+/i, '').split(/\s+/)[0] ?? '';
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (step === 1) { saveStep1({ name, phone, email, source: src }); setStep(2); return; }
+    if (step === 1) { saveStep1({ name, phone, email, source: src, ...(concerns.length ? { concerns } : {}) }); setStep(2); return; }
     rememberName(name);
     setSent(true);
     setTimeout(() => go('/thank-you'), 650);
@@ -259,6 +260,18 @@ export function Assessment({ monthly, specialty, formFirst, source, calc, includ
           </AnimatePresence>
           <input type="hidden" name="estimate" value={estimate} />
           <input type="hidden" name="source" value={src} />
+          {concerns.length > 0 && (
+            <>
+              <input type="hidden" name="concerns" value={concerns.join('; ')} />
+              {/* carried over from "Sound familiar?" so the visitor sees we kept what they ticked (QA Dec 19) */}
+              <div className="assess__concerns [display:flex] [flex-wrap:wrap] [align-items:center] [gap:0.6rem] [margin-bottom:1.6rem]">
+                <span className="[font-size:max(1.4rem,13px)] [color:#5b5f72] [margin-right:0.4rem]">You ticked:</span>
+                {concerns.map((c) => (
+                  <span key={c} className="[display:inline-flex] [align-items:center] [padding:0.5rem_1.2rem] [border-radius:999px] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [font-size:max(1.4rem,13px)] [color:var(--ink-2)]">{c}</span>
+                ))}
+              </div>
+            </>
+          )}
           <AnimatePresence mode="wait" initial={false}>
             {step === 1 ? (
               <motion.div key="s1" className="assess__grid [display:grid] [grid-template-columns:1fr_1fr] [gap:1.4rem_1.6rem] [&_label]:[display:flex] [&_label]:[flex-direction:column] [&_label]:[gap:0.6rem] [&_label]:[font-size:max(1.5rem,14px)] [&_label]:[color:var(--navy)] [&_input]:[width:100%] [&_input]:[height:4.6rem] [&_input]:[padding-inline:1.4rem] [&_input]:[border-radius:0.8rem] [&_input]:[border:1px_solid_#e8e5f3] [&_input]:[background:#fff] [&_input]:[font-family:inherit] [&_input]:[font-weight:inherit] [&_input]:[font-style:inherit] [&_input]:[line-height:inherit] [&_input]:[font-size:max(1.5rem,14px)] [&_input]:[color:var(--navy)] [&_input]:[outline:none] [&_input]:[transition:border-color_0.3s,_box-shadow_0.3s] [&_input]:[appearance:none] [&_select]:[width:100%] [&_select]:[height:4.6rem] [&_select]:[padding-inline:1.4rem] [&_select]:[border-radius:0.8rem] [&_select]:[border:1px_solid_#e8e5f3] [&_select]:[background:#fff] [&_select]:[font-family:inherit] [&_select]:[font-weight:inherit] [&_select]:[font-style:inherit] [&_select]:[line-height:inherit] [&_select]:[font-size:max(1.5rem,14px)] [&_select]:[color:var(--navy)] [&_select]:[outline:none] [&_select]:[transition:border-color_0.3s,_box-shadow_0.3s] [&_select]:[appearance:none] [&_input::placeholder]:[color:#a8a6b6] [&_input:focus]:[border-color:var(--purple)] [&_input:focus]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.12)] [&_select:focus]:[border-color:var(--purple)] [&_select:focus]:[box-shadow:0_0_0_0.4rem_rgba(106,_65,_249,_0.12)] [@media(max-width:_1099px)]:[grid-template-columns:1fr] [@media(max-width:_1099px)]:[&_input]:[font-size:16px] [@media(max-width:_1099px)]:[&_input]:[height:5rem] [@media(max-width:_1099px)]:[&_select]:[font-size:16px] [@media(max-width:_1099px)]:[&_select]:[height:5rem] [@media(max-width:_1099px)]:[&_label]:[font-size:14px] [&_input:-webkit-autofill:focus]:[box-shadow:0_0_0_1000px_#fff_inset,_0_0_0_0.4rem_rgba(106,_65,_249,_0.12)]!" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.4, ease: ease.out }}>

@@ -319,7 +319,7 @@ function SitesFig({ f }: { f: Extract<ArtFigure, { kind: 'sites' }> }) {
           })}
         </ul>
         <span aria-hidden className="[position:absolute] [top:-2.8rem] [bottom:-0.8rem] [width:0] [border-left:1.5px_dashed_#a996f5] [pointer-events:none]" style={{ left: `calc(10.8rem + (100% - 16.8rem) * ${f.target / max})` }}>
-          <span className="[position:absolute] [top:0] [left:0.6rem] [white-space:nowrap] [font-size:max(1.2rem,11px)] [color:#6b6f7c]">Target {f.target} days</span>
+          <span className="[position:absolute] [top:0] [left:0.6rem] [white-space:nowrap] [font-size:max(1.2rem,12px)] [color:#6b6f7c]">Target {f.target} days</span>
         </span>
       </div>
       <p className={CAP}>{f.caption}</p>
@@ -374,7 +374,7 @@ function GanttFig({ f }: { f: Extract<ArtFigure, { kind: 'gantt' }> }) {
       <div className="[margin-top:2.8rem]">
         <div className="[position:relative] [display:grid] [grid-template-columns:20rem_minmax(0,_1fr)] [row-gap:1rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[row-gap:0.4rem]">
           <span className="[@media(max-width:_640px)]:[display:none]" />
-          <div className="[position:relative] [display:grid] [grid-template-columns:repeat(13,_minmax(0,_1fr))] [font-size:max(1.2rem,11px)] [color:#6b6f7c] [padding-bottom:0.8rem] [border-bottom:1px_solid_var(--lav-border)]">
+          <div className="[position:relative] [display:grid] [grid-template-columns:repeat(13,_minmax(0,_1fr))] [font-size:max(1.2rem,12px)] [color:#6b6f7c] [padding-bottom:0.8rem] [border-bottom:1px_solid_var(--lav-border)]">
             {Array.from({ length: f.weeks }, (_, i) => <span key={i} className="[text-align:center] [font-variant-numeric:tabular-nums]"><span className={String.raw`[@media(max-width:_640px)]:[display:none] [.psc\_\_aside_&]:[display:none]`}>W</span>{i + 1}</span>)}
           </div>
           {f.bars.map((b, i) => (
@@ -392,7 +392,7 @@ function GanttFig({ f }: { f: Extract<ArtFigure, { kind: 'gantt' }> }) {
           <p className="[display:none] [@media(max-width:_640px)]:[display:flex] [margin-top:1.2rem] [align-items:flex-start] [gap:0.8rem] [font-size:15px] [line-height:1.5] [color:var(--ink-2)]"><BarChart3 size={16} className="[flex:none] [margin-top:0.3rem] [color:var(--purple)]" aria-hidden />{f.marks.map((m) => `${m.label} (week ${m.at})`).join(', ')}</p>
           <div className="[position:relative] [height:4.4rem] [@media(max-width:_640px)]:[display:none]">
             {f.marks.map((m) => (
-              <span key={m.at} className={String.raw`[position:absolute] [top:50%] [translate:-50%_-50%] [white-space:nowrap] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [transition:background-color_.4s,color_.4s,scale_.4s] [border-radius:999px] [border:1px_solid_#d9cfff] [font-size:max(1.3rem,11px)] [@media(max-width:_640px)]:[padding:0.4rem_0.7rem] [font-weight:500] [.psc\_\_aside_&]:[padding:0.3rem_0.8rem]! [.psc\_\_aside_&]:[&_svg]:[display:none] [.psc\_\_aside_&]:[font-size:max(1.2rem,11px)]!`}
+              <span key={m.at} className={String.raw`[position:absolute] [top:50%] [translate:-50%_-50%] [white-space:nowrap] [display:inline-flex] [align-items:center] [gap:0.6rem] [padding:0.5rem_1rem] [transition:background-color_.4s,color_.4s,scale_.4s] [border-radius:999px] [border:1px_solid_#d9cfff] [font-size:max(1.3rem,12px)] [@media(max-width:_640px)]:[padding:0.4rem_0.7rem] [font-weight:500] [.psc\_\_aside_&]:[padding:0.3rem_0.8rem]! [.psc\_\_aside_&]:[&_svg]:[display:none] [.psc\_\_aside_&]:[font-size:max(1.2rem,12px)]!`}
                 style={{ background: w >= m.at ? 'var(--purple)' : '#fff', color: w >= m.at ? '#fff' : 'var(--purple)', scale: live && w === m.at ? 1.08 : 1, ...(m.at >= f.weeks ? { right: 0, translate: '0 -50%' } : { left: `calc(${((m.at - 0.5) / f.weeks) * 100}%)` }) }}><BarChart3 size={13} aria-hidden />{m.label}</span>
             ))}
           </div>
@@ -474,12 +474,13 @@ function Section({ s, first, hideFigure }: { s: ArtSection; first: boolean; hide
       {s.items && layout === 'stack' && (
         <div className="psc__stack [margin-top:4rem] [display:flex] [flex-direction:column] [border-top:1px_solid_var(--lav-border)]">
           {s.items.map((it, i) => (
-            <motion.div key={it.h} {...fade(i)} className={`[display:grid] ${it.icon ? '[grid-template-columns:auto_minmax(0,_1fr)]' : '[grid-template-columns:minmax(0,_1fr)]'} [gap:2.4rem] [padding:3.2rem_0] [border-bottom:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[gap:1.6rem]`}>
-              {it.icon && <Ico name={it.icon} />}
-              <div>
+            <motion.div key={it.h} {...fade(i)} className="[padding:3.2rem_0] [border-bottom:1px_solid_var(--lav-border)]">
+              {/* icon and heading share one line (QA Dec 19) */}
+              <div className="psc__head [display:flex] [align-items:center] [gap:1.6rem]">
+                {it.icon && <Ico name={it.icon} />}
                 <h3 className={H3}>{it.h}</h3>
-                {it.p.map((t, j) => <p key={j} className={`${P} [margin-top:1.2rem]`}>{t}</p>)}
               </div>
+              {it.p.map((t, j) => <p key={j} className={`${P} [margin-top:1.2rem]`}>{t}</p>)}
             </motion.div>
           ))}
         </div>
@@ -489,8 +490,10 @@ function Section({ s, first, hideFigure }: { s: ArtSection; first: boolean; hide
         <div className="psc__grid [margin-top:4rem] [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:1px] [background:var(--lav-border)] [border:1px_solid_var(--lav-border)] [border-radius:2.4rem] [overflow:hidden] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)]">
           {s.items.map((it, i) => (
             <motion.div key={it.h} {...fade(i)} className="[padding:3.2rem] [background:#fff] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
-              <Ico name={it.icon} />
-              <h3 className={`${H3} [margin-top:2rem]`}>{it.h}</h3>
+              <div className="psc__head [display:flex] [align-items:center] [gap:1.6rem]">
+                <Ico name={it.icon} />
+                <h3 className={H3}>{it.h}</h3>
+              </div>
               {it.p.map((t, j) => <p key={j} className={`${P} [margin-top:1rem]`}>{t}</p>)}
             </motion.div>
           ))}

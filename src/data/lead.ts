@@ -6,7 +6,7 @@
  */
 import { useSyncExternalStore } from 'react';
 
-export type Lead = { name?: string; email?: string; phone?: string };
+export type Lead = { name?: string; email?: string; phone?: string; concerns?: string[] };
 let lead: Lead = {};
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
@@ -17,6 +17,11 @@ export const isPhone = (v: string) => v.replace(/\D/g, '').length >= 10;
 export const prefillLead = (contact: string) => {
   const v = contact.trim();
   lead = { ...lead, ...(isEmail(v) ? { email: v } : { phone: v }) };
+  emit();
+};
+/** Practice-size "Sound familiar?" checklist: the ticked problems travel to the assessment form (chip + hidden `concerns` field). */
+export const setConcerns = (concerns: string[]) => {
+  lead = { ...lead, concerns };
   emit();
 };
 export const useLead = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => lead, () => lead);
