@@ -18,7 +18,7 @@ import { Testimonials } from '../sections/Testimonials';
 import { StateShape } from '../components/USMap';
 import { Assessment } from '../sections/Assessment';
 import { CTA, FAQ } from '../sections/Closing';
-import { Proof } from './ServicesHub';
+import { RelatedReads } from '../components/ChildFolds';
 import { Link } from '../router';
 import { ease, vp } from '../motion';
 import { getState, STATES, type StatePage as State } from '../data/states';
@@ -32,7 +32,6 @@ import { an } from '../data/article';
 import { COPY_FINAL, twoLines } from '../data/copy-final';
 import { finalDesc, finalTitle } from '../data/seo-final';
 
-const REGION: Record<string, string> = { texas: 'Texas|Dallas|Houston|Austin', florida: 'Florida|Miami|Tampa|Orlando', california: 'California|Los Angeles|San Diego' };
 
 function Hero({ s }: { s: State }) {
   return (
@@ -197,7 +196,7 @@ export function StatePage({ slug }: { slug: string }) {
       <Services s={s} />
       <Coverage s={s} />
       <MidCta title={`Billing for ${an(s.name)} ${s.name} practice? Let’s look at your numbers.`} body={`We’ll review a month of your claims against ${s.name} payer rules and show you the dollars, line by line. Free, no contract.`} />
-      <Proof region={REGION[s.slug]} />
+      <RelatedReads words={[s.name]} avoid={STATES.filter((x) => x.slug !== s.slug).map((x) => x.name)} eyebrow={`/ Guides for ${s.name} practices`} />
       <Testimonials />
       <Switching what={`${an(s.name)} ${s.name} practice’s billing`} title={fin.live} />
       <OtherStates s={s} />

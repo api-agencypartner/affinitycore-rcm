@@ -110,12 +110,31 @@ function pick(s: SpecialtyFull): Article[] {
 }
 
 export function SpecialtyReads({ s }: { s: SpecialtyFull }) {
-  const list = pick(s);
+  return <Reads list={pick(s)} eyebrow={`/ Guides for ${plain(s)} practices`} lines={['Read before', 'your next claim run.']} />;
+}
+
+/** Blog fold (Dec 20 2026, replaces the case-study cards on the services hub, service, state and fallback specialty pages):
+ *  three published articles, ranked by the words given (service, specialty or state), newest first on a tie. */
+export function RelatedReads({ words = [], avoid = [], eyebrow = '/ From the blog', lines = ['Guides from', 'our billing team.'] }: { words?: string[]; avoid?: string[]; eyebrow?: string; lines?: string[] }) {
+  const ws = words.map((w) => w.toLowerCase()).filter((w) => w.length > 2);
+  const av = avoid.map((w) => w.toLowerCase());
+  const score = (a: Article) => {
+    const text = `${a.title} ${a.dek} ${a.topic}`.toLowerCase();
+    let v = a.body || a.ext ? 100 : 0; // published articles only, in practice
+    for (const w of ws) if (text.includes(w)) v += 6;
+    for (const w of av) if (text.includes(w)) v -= 20; // e.g. guides written for another state
+    return v;
+  };
+  const list = ARTICLES.map((a, i) => [a, score(a), i] as const).sort((x, y) => y[1] - x[1] || x[2] - y[2]).slice(0, 3).map(([a]) => a);
+  return <Reads list={list} eyebrow={eyebrow} lines={lines} />;
+}
+
+function Reads({ list, eyebrow, lines }: { list: Article[]; eyebrow: string; lines: string[] }) {
   return (
     <section className="cs container sr [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem]">
       <div className="cs__head [display:flex] [justify-content:space-between] [align-items:flex-end] [gap:2rem] [&>div]:[display:flex] [&>div]:[flex-direction:column] [&>div]:[gap:1.2rem] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start]">
-        <div><Eyebrow>{`/ Guides for ${plain(s)} practices`}</Eyebrow><SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Read before', 'your next claim run.']} stagger={0.04} /></div>
-        <Link to="/blog" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">All articles <ArrowRight size={18} /></Link>
+        <div><Eyebrow>{eyebrow}</Eyebrow><SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={lines} /></div>
+        <Link to="/blog" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [min-height:44px] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)]">All articles <ArrowRight size={18} aria-hidden /></Link>
       </div>
       <div className="bl__grid sr__grid [@media(max-width:_767px)]:[&:not(.is-all)>:nth-child(n+4)]:[display:none] [.sr_&]:[margin-top:4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">{list.map((a, k) => <Card key={a.slug} a={a} k={k} />)}</div>
     </section>

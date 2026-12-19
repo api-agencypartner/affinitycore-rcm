@@ -12,10 +12,8 @@ import { SERVICES, STATIONS } from '../data/services';
 import { ease, vp } from '../motion';
 // Perf: pre-blurred copy of fluted-purple.jpg replaces a live backdrop-filter blur on these panels
 import fluted from '../assets/fluted-frost.jpg';
-import { CASES as CASE_DATA } from '../data/insights';
-import { CaseCard } from './CaseStudies';
 import { Assessment } from '../sections/Assessment';
-import { MidCta } from '../components/ChildFolds';
+import { MidCta, RelatedReads } from '../components/ChildFolds';
 import { useTouch } from '../components/useNarrow';
 import { serviceIcon } from '../sections/Nav';
 
@@ -557,25 +555,6 @@ function Engagement() {
 }
 
 /* ================= 6. Case studies (shared pop-out cards) ================= */
-/** Three case studies; when a service or specialty is given, the most relevant cases come first. */
-export function Proof({ service, specialty, region }: { service?: string; specialty?: string; region?: string } = {}) {
-  const inRegion = (c: (typeof CASE_DATA)[number]) => !!region && c.profile.some(([k, v]) => k === 'Location' && new RegExp(region, 'i').test(v));
-  const score = (c: (typeof CASE_DATA)[number]) => (specialty && c.specialty === specialty ? 2 : 0) + (service && c.services.includes(service) ? 1 : 0) + (inRegion(c) ? 3 : 0);
-  const pick = [...CASE_DATA].sort((a, b) => score(b) - score(a)).slice(0, 3);
-  return (
-    <section className="cs container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem]">
-      <div className="cs__head [display:flex] [justify-content:space-between] [align-items:flex-end] [gap:2rem] [&>div]:[display:flex] [&>div]:[flex-direction:column] [&>div]:[gap:1.2rem] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start]">
-        <div>
-          <Eyebrow>/ Case studies</Eyebrow>
-          <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Results in practices’', 'own numbers.']} stagger={0.04} />
-        </div>
-        <Link to="/case-studies" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">All case studies <ArrowRight size={18} /></Link>
-      </div>
-      <div className="cs__grid cs__grid--3 [display:grid] [margin-top:4rem] [.csl_&]:[margin-top:3.2rem] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]">{pick.map((c, k) => <CaseCard key={c.slug} c={c} k={k} />)}</div>
-    </section>
-  );
-}
-
 export const HUB_FAQS = [
   ['Can we start with just one service?', 'Yes. Many practices start with the stop that leaks the most, often denials or aged A/R, and add services once they see results in their own numbers.'],
   ['What’s the difference between full RCM and individual services?', 'Full RCM puts one team on every stop, from credentialing to collections, so root causes get fixed upstream. Individual services cover one area and plug into the team you already have.'],
@@ -593,7 +572,7 @@ export function ServicesHub() {
       <NeedPicker />
       <Engagement />
       <MidCta title="Not sure which way fits? We’ll tell you." body="We’ll review a month of your claims and show you whether full RCM or one service makes more sense. Free, no contract." />
-      <Proof />
+      <RelatedReads />
       <Assessment />
       <FAQ items={HUB_FAQS} eyebrow="/ Services FAQs" lines={['What practices ask', 'before choosing a service.']} />
       <CTA eyebrow="/ Not sure where to start?" lines={['We’ll find your leaks.', 'Free, in your own numbers.']} />

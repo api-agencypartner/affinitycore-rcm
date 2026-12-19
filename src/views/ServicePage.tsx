@@ -9,7 +9,7 @@ import { motion, AnimatePresence, useInView, useScroll, useTransform, useMotionV
 import { ArrowRight, Check, ChevronLeft } from 'lucide-react';
 import { Button, CountUp, Eyebrow, Reveal, SkinRange, SplitWords } from '../components/ui';
 import { CTA, FAQ } from '../sections/Closing';
-import { Proof } from './ServicesHub';
+import { RelatedReads } from '../components/ChildFolds';
 import { Assessment } from '../sections/Assessment';
 import { EhrStrip, TrustRow, MidCta, Switching, SpecialtyChips } from '../components/ChildFolds';
 import { searchFaqs, pageJsonLd, setJsonLd } from '../data/seo';
@@ -490,7 +490,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       <SpecialtyChips service={s.name} eyebrow={c.specialties?.eyebrow} heading={c.specialties?.heading} />
       {!c.specialtyFolds && <MidCta title={`See what better ${s.name.toLowerCase()} is worth to you.`} body={c.midBody ?? 'We’ll review a month of your claims and show you the dollars, line by line. Free, no contract.'} />}
       <Rail s={s} />
-      {!c.specialtyFolds && <Proof service={s.slug} />}
+      {!c.specialtyFolds && <RelatedReads words={s.name.split(/[\s/]+/).filter((w) => !/^(medical|billing|services?|management|revenue|cycle|and)$/i.test(w))} eyebrow={`/ ${s.name} guides`} />}
       {!c.specialtyFolds && <PageGuide g={serviceGuide(s, c.guide)} />}
       {c.specialtyFolds && <Testimonials />}
       <Assessment formFirst calc={s.calc} source={source} included={c.included} />

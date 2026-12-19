@@ -16,7 +16,6 @@ import { Problem, HowWeWork } from './ServicePage';
 import { Handle, LeakList, AlsoBilled } from '../components/SpecialtySimple';
 import { LeakFall, TwoClaims } from '../components/SpecialtyFolds';
 import { Included, EhrStrip, SpecialtyReads, TrustRow, MidCta, Switching } from '../components/ChildFolds';
-import { Proof } from './ServicesHub';
 import { SpecializedServices, OurSolution, EhrWall, RelatedServices, CARDIOLOGY_V2_FAQS } from '../components/CardiologyV2';
 import { CARDIOLOGY_B_META } from '../data/copy-v2/cardiology-b';
 import { getTemplate } from '../data/sp-template';
@@ -386,7 +385,7 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
       <Handle s={s} lines={c.handleLines} />
       <EhrStrip what={plain} copy={c.platformsCopy} />
       {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
-      <Proof specialty={s.name} />
+      <SpecialtyReads s={s} />
       <MidCta title="Want this on your own claims?" body={c.midBody ?? `Send us a month of ${plain} claims. We’ll show you every line we’d change and what it’s worth, free. Switching takes about 30 days, with no gap in billing.`} />
       <PageGuide g={specialtyGuide(s, c.guide)} />
       <AlsoBilled s={s} />
