@@ -62,119 +62,119 @@
   },
   "palliative-care-claim-denial-reasons": {
    "photo": "palliative-care-billing",
-   "person": "coding"
+   "person": "p02"
   },
   "eob-denial-reason": {
    "photo": "rejected",
-   "person": "ar"
+   "person": "p09"
   },
   "acp-billing-99497-99498-g2211-palliative-care": {
    "photo": "palliative-care-billing",
-   "person": "credentialing"
+   "person": "coding"
   },
   "egd-cpt-codes-esophagogastroduodenoscopy": {
    "photo": "gastroenterology",
-   "person": "company"
+   "person": "p03"
   },
   "right-knee-pain-icd-10-code-m25-561": {
    "photo": "orthopedics",
-   "person": "specialties"
+   "person": "p05"
   },
   "skin-tag-icd-10-code-cpt-11200": {
    "photo": "dermatology",
-   "person": "credentialing"
+   "person": "p06"
   },
   "87798-vs-87801-vs-87999-pcr-panel-billing": {
    "photo": "molecular-lab-billing",
-   "person": "coding"
+   "person": "p07"
   },
   "complete-anesthesia-cpt-codes-guide": {
    "photo": "anesthesia",
-   "person": "priorauth"
+   "person": "p08"
   },
   "cpt-code-93306-billing-guide": {
    "photo": "internal-medicine",
-   "person": "specialties"
+   "person": "p12"
   },
   "icd-10-for-tick-bite-coding-guide": {
    "photo": "infectious-disease-billing",
-   "person": "denials"
+   "person": "p13"
   },
   "cpt-90791-vs-cpt-90837": {
    "photo": "psychiatry",
-   "person": "credentialing"
+   "person": "p20"
   },
   "common-wound-care-cpt-codes-and-when-to-use-them": {
    "photo": "wound-care",
-   "person": "priorauth"
+   "person": "p21"
   },
   "urgent-care-cpt-codes-billing-guide": {
    "photo": "urgent-care",
-   "person": "coding"
+   "person": "p22"
   },
   "icd-10-code-for-right-shoulder-pain": {
    "photo": "sports-medicine-billing-services",
-   "person": "specialties"
+   "person": "p41"
   },
   "medicare-8-minute-rule": {
    "photo": "physical-therapy-billing",
-   "person": "specialties"
+   "person": "p44"
   },
   "cpt-vs-icd-10-differences-medical-billing": {
    "photo": "stethoscope",
-   "person": "compliance"
+   "person": "p52"
   },
   "cpt-code-99213-billing-guide": {
    "photo": "primary-care-billing",
-   "person": "credentialing"
+   "person": "p54"
   },
   "importance-of-cpt-codes-in-medical-billing": {
    "photo": "chart",
-   "person": "coding"
+   "person": "p59"
   },
   "cpt-code-97112-billing-guide": {
    "photo": "rehab-billing",
-   "person": "specialties"
+   "person": "practice"
   },
   "cpt-code-78452-billing-guide": {
    "photo": "radiology",
-   "person": "denials"
+   "person": "credentialing"
   },
   "palliative-care-billing-vs-hospice-billing": {
    "photo": "hospice-billing-services",
-   "person": "practice"
+   "person": "specialties"
   },
   "mppr-impact-orthopedic-practice-revenue": {
    "photo": "orthopedics",
-   "person": "specialties"
+   "person": "p25"
   },
   "90-day-global-period-mistakes-orthopedic-practices": {
    "photo": "spine-surgery-billing",
-   "person": "credentialing"
+   "person": "p27"
   },
   "oncology-rcm-partner-actually-delivers": {
    "photo": "oncology",
-   "person": "denials"
+   "person": "p28"
   },
   "chosing-right-oncology-medical-billing-agency": {
    "photo": "hematology-billing",
-   "person": "billing"
+   "person": "p29"
   },
   "how-oncology-practices-saves-revenue": {
    "photo": "oncology",
-   "person": "priorauth"
+   "person": "p40"
   },
   "colonoscopy-billing-revenue-loss-gastroenterology-practices": {
    "photo": "gastroenterology",
-   "person": "coding"
+   "person": "p45"
   },
   "outsourcing-dermatology-rcm-cost-reduce-ar": {
    "photo": "dermatology",
-   "person": "ar"
+   "person": "p48"
   },
   "how-to-choose-anesthesia-billing-company": {
    "photo": "anesthesia",
-   "person": "credentialing"
+   "person": "p49"
   },
   "upcoding-and-downcoding-in-medical-billing": {
    "photo": "padlock",
@@ -182,135 +182,135 @@
   },
   "orthopedic-practices-dme-bracing-audit-risk-reduction": {
    "photo": "dme-billing",
-   "person": "compliance"
+   "person": "p19"
   },
   "types-of-medical-billing-systems": {
    "photo": "desk",
-   "person": "billing"
+   "person": "p01"
   },
   "in-house-vs-outsourced-gastroenterology-billing-cost": {
    "photo": "gastroenterology",
-   "person": "ar"
+   "person": "p30"
   },
   "explanation-of-benefits-guide": {
    "photo": "calculator",
-   "person": "billing"
+   "person": "p51"
   },
   "in-house-vs-outsourced-medical-billing": {
    "photo": "hourglass",
-   "person": "billing"
+   "person": "ar"
   },
   "prior-authorization-delays-gastroenterology-revenue-cost": {
    "photo": "gastroenterology",
-   "person": "denials"
+   "person": "priorauth"
   },
   "top-mental-health-billing-companies-california": {
    "photo": "mental-health",
-   "person": "practice"
+   "person": "company"
   },
   "top-dermatology-billing-companies-in-texas": {
    "photo": "dermatology",
-   "person": "company"
+   "person": "p14"
   },
   "best-behavioral-health-billing-companies-in-texas": {
    "photo": "psychology-billing",
-   "person": "ar"
+   "person": "p15"
   },
   "top-anesthesia-medical-billing-companies-in-texas": {
    "photo": "anesthesia",
-   "person": "compliance"
+   "person": "p16"
   },
   "top-hospice-medical-billing-companies-in-texas": {
    "photo": "hospice-billing-services",
-   "person": "practice"
+   "person": "p17"
   },
   "top-hospice-medical-billing-companies-in-dallas": {
    "photo": "dallas",
-   "person": "company"
+   "person": "p18"
   },
   "best-dermatology-rcm-companies": {
    "photo": "dermatology",
-   "person": "billing"
+   "person": "p55"
   },
   "best-anesthesia-billing-companies": {
    "photo": "anesthesia",
-   "person": "practice"
+   "person": "p56"
   },
   "best-behavioral-health-revenue-cycle-management-companies": {
    "photo": "substance-abuse-billing-services",
-   "person": "company"
+   "person": "p50"
   },
   "top-revenue-cycle-management-companies-new-york": {
    "photo": "desk",
-   "person": "compliance"
+   "person": "p10"
   },
   "top-revenue-cycle-management-companies-texas": {
    "photo": "dallas",
-   "person": "priorauth"
+   "person": "p32"
   },
   "top-medical-billing-companies-in-florida": {
    "photo": "family-practice-medical-billing",
-   "person": "ar"
+   "person": "p34"
   },
   "top-medical-coding-companies-dallas": {
    "photo": "dallas",
-   "person": "coding"
+   "person": "p35"
   },
   "top-medical-billing-companies-in-new-york": {
    "photo": "calculator",
-   "person": "company"
+   "person": "p36"
   },
   "top-accounts-receivable-recovery-companies-us": {
    "photo": "hourglass",
-   "person": "denials"
+   "person": "p37"
   },
   "top-denied-claim-recovery-companies-in-the-us": {
    "photo": "rejected",
-   "person": "practice"
+   "person": "p38"
   },
   "top-medical-billing-outsourcing-companies-2026": {
    "photo": "contact",
-   "person": "billing"
+   "person": "p39"
   },
   "best-healthcare-claim-recovery-services": {
    "photo": "padlock",
-   "person": "compliance"
+   "person": "p43"
   },
   "best-medical-billing-companies-california-by-specialty": {
    "photo": "primary-care-billing",
-   "person": "priorauth"
+   "person": "p46"
   },
   "top-rcm-companies-california-2026": {
    "photo": "internal-medicine",
-   "person": "company"
+   "person": "p47"
   },
   "best-claim-denial-management-companies-us": {
    "photo": "rejected",
-   "person": "denials"
+   "person": "p57"
   },
   "top-hospice-medical-billing-companies-us-2026": {
    "photo": "hospice-billing-services",
-   "person": "ar"
+   "person": "p23"
   },
   "best-medical-billing-companies-dallas-tx": {
    "photo": "dallas",
-   "person": "billing"
+   "person": "p24"
   },
   "top-medical-billing-companies-california": {
    "photo": "family-practice-medical-billing",
-   "person": "practice"
+   "person": "p26"
   },
   "top-10-medical-billing-companies-in-the-us": {
    "photo": "dallas",
-   "person": "company"
+   "person": "p33"
   },
   "best-billing-outsourcing-companies-for-medical-practices": {
    "photo": "desk",
-   "person": "coding"
+   "person": "p42"
   },
   "top-rcm-companies-for-2026": {
    "photo": "contact",
-   "person": "priorauth"
+   "person": "p53"
   }
  },
  "people": {
@@ -353,6 +353,226 @@
   "specialties": [
    0.565,
    0.4871
+  ],
+  "p01": [
+   0.8125,
+   0.3882
+  ],
+  "p02": [
+   0.885,
+   0.5061
+  ],
+  "p03": [
+   0.8988,
+   0.6472
+  ],
+  "p05": [
+   0.7288,
+   0.517
+  ],
+  "p06": [
+   0.7625,
+   0.5542
+  ],
+  "p07": [
+   0.8825,
+   0.6343
+  ],
+  "p08": [
+   0.6725,
+   0.5082
+  ],
+  "p09": [
+   1.1362,
+   0.5741
+  ],
+  "p10": [
+   0.6987,
+   0.5282
+  ],
+  "p12": [
+   0.9275,
+   0.5748
+  ],
+  "p13": [
+   0.7875,
+   0.4772
+  ],
+  "p14": [
+   0.625,
+   0.4247
+  ],
+  "p15": [
+   0.6112,
+   0.4163
+  ],
+  "p16": [
+   0.7262,
+   0.5006
+  ],
+  "p17": [
+   0.5875,
+   0.5462
+  ],
+  "p18": [
+   0.825,
+   0.5656
+  ],
+  "p19": [
+   0.6937,
+   0.3069
+  ],
+  "p20": [
+   0.845,
+   0.3389
+  ],
+  "p21": [
+   0.7738,
+   0.5644
+  ],
+  "p22": [
+   0.9637,
+   0.4061
+  ],
+  "p23": [
+   1.005,
+   0.2931
+  ],
+  "p24": [
+   0.6575,
+   0.5397
+  ],
+  "p25": [
+   0.8938,
+   0.7534
+  ],
+  "p26": [
+   0.645,
+   0.6062
+  ],
+  "p27": [
+   0.6325,
+   0.6759
+  ],
+  "p28": [
+   0.6575,
+   0.5726
+  ],
+  "p29": [
+   0.5737,
+   0.5517
+  ],
+  "p30": [
+   0.7063,
+   0.6382
+  ],
+  "p32": [
+   0.5663,
+   0.5195
+  ],
+  "p33": [
+   0.7575,
+   0.5179
+  ],
+  "p34": [
+   0.5675,
+   0.4735
+  ],
+  "p35": [
+   0.705,
+   0.5023
+  ],
+  "p36": [
+   0.555,
+   0.5266
+  ],
+  "p37": [
+   0.965,
+   0.4033
+  ],
+  "p38": [
+   0.8187,
+   0.5489
+  ],
+  "p39": [
+   1.0475,
+   0.3745
+  ],
+  "p40": [
+   0.6875,
+   0.4507
+  ],
+  "p41": [
+   0.63,
+   0.5165
+  ],
+  "p42": [
+   0.7438,
+   0.3831
+  ],
+  "p43": [
+   0.8275,
+   0.4642
+  ],
+  "p44": [
+   0.775,
+   0.3774
+  ],
+  "p45": [
+   0.6312,
+   0.5281
+  ],
+  "p46": [
+   0.8125,
+   0.5162
+  ],
+  "p47": [
+   0.6937,
+   0.5396
+  ],
+  "p48": [
+   0.71,
+   0.4796
+  ],
+  "p49": [
+   0.67,
+   0.3695
+  ],
+  "p50": [
+   0.7175,
+   0.5824
+  ],
+  "p51": [
+   0.8688,
+   0.5506
+  ],
+  "p52": [
+   0.695,
+   0.4571
+  ],
+  "p53": [
+   0.6288,
+   0.4515
+  ],
+  "p54": [
+   0.805,
+   0.607
+  ],
+  "p55": [
+   0.7212,
+   0.3798
+  ],
+  "p56": [
+   0.5537,
+   0.5397
+  ],
+  "p57": [
+   1.0088,
+   0.6506
+  ],
+  "p59": [
+   0.63,
+   0.5113
   ]
  },
  "photos": {
