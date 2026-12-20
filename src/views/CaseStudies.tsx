@@ -16,7 +16,7 @@ import fluted from '../assets/fluted-frost.jpg';
 import { finalDesc, finalTitle } from '../data/seo-final';
 import { getCaseDetail, resolveCase } from '../data/case-detail';
 import { PROBLEMS, HUB, LOGOS, casesFor, problemsOf, type ProblemKey } from '../data/case-hub';
-import { PracticeLogo } from '../components/PracticeLogo';
+import { PracticeLogo, PracticeMark } from '../components/PracticeLogo';
 import { tabKeys } from '../components/tabKeys';
 import { CaseStudyDetail } from './CaseStudyDetail';
 
@@ -151,47 +151,13 @@ const pLabel = (k: ProblemKey) => PROBLEMS.find((p) => p.key === k)?.label ?? k;
 /** the one result a case leads with: the first hero stat of the resolved case */
 const lead = (c: Case) => resolveCase(c, getCaseDetail(c.slug)).hero.stats[0] ?? ['', ''];
 const Logo2 = ({ c, size, className }: { c: Case; size?: 'sm' | 'md' | 'lg'; className?: string }) => { const l = LOGOS[c.slug]; return l ? <PracticeLogo {...l} size={size} className={className} /> : <b className={className}>{c.specialty}</b>; };
-/** soft purple grade over every case photo, so the white logo always reads */
-const GRADE = '[position:absolute] [inset:0] [pointer-events:none] [background:linear-gradient(180deg,_rgba(20,_11,_48,_0.55)_0%,_rgba(20,_11,_48,_0.08)_42%,_rgba(20,_11,_48,_0.1)_60%,_rgba(40,_18,_120,_0.55)_100%)]';
 
-/* ---------------- Hero: a slow wall of practices and their results (looks only, nothing to click) ---------------- */
-type Tile = { k: 'photo' | 'stat' | 'logo'; c: Case };
-function WallTile({ t }: { t: Tile }) {
-  const [v, l] = lead(t.c);
-  if (t.k === 'photo') return (
-    <div className="csw__tile [position:relative] [flex:none] [width:36rem] [height:26rem] [border-radius:2.4rem] [overflow:hidden] [background:#ece6ff] [@media(max-width:_640px)]:[width:26rem] [@media(max-width:_640px)]:[height:19rem]">
-      <img src={t.c.photo} alt="" loading="lazy" className="[width:100%] [height:100%] [object-fit:cover]" style={t.c.pos ? { objectPosition: t.c.pos } : undefined} />
-      <span className={GRADE} />
-      <Logo2 c={t.c} size="sm" className="[position:absolute] [left:2rem] [top:2rem] [color:#fff]" />
-      <span className="[position:absolute] [left:1.6rem] [bottom:1.6rem] [padding:1rem_1.4rem] [border-radius:1.4rem] [background:rgba(255,_255,_255,_0.94)]"><b className="[display:block] [font-weight:500] [font-size:2.4rem] [line-height:1.05] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [white-space:nowrap]">{v}</b><span className="[font-size:max(1.3rem,12px)] [color:#3d4152]">{l}</span></span>
-    </div>
-  );
-  if (t.k === 'stat') return (
-    <div className="csw__tile [flex:none] [display:flex] [flex-direction:column] [justify-content:space-between] [width:26rem] [height:26rem] [padding:2.4rem] [border-radius:2.4rem] [background:var(--grad)] [color:#fff] [@media(max-width:_640px)]:[width:19rem] [@media(max-width:_640px)]:[height:19rem] [@media(max-width:_640px)]:[padding:1.8rem]">
-      <Logo2 c={t.c} size="sm" />
-      <span><b className="[display:block] [font-weight:500] [font-size:4rem] [line-height:1] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums] [white-space:nowrap] [@media(max-width:_640px)]:[font-size:3rem]">{v}</b><span className="[display:block] [margin-top:0.6rem] [font-size:max(1.5rem,13px)] [color:rgba(255,_255,_255,_0.9)]">{l}</span></span>
-    </div>
-  );
-  return (
-    <div className="csw__tile [flex:none] [display:grid] [place-items:center] [width:26rem] [height:26rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_var(--lav-border)] [color:var(--ink-2)] [@media(max-width:_640px)]:[width:19rem] [@media(max-width:_640px)]:[height:19rem]">
-      <Logo2 c={t.c} size="md" />
-    </div>
-  );
-}
-
+/* ---------------- Hero: headline, button, a moving rail of practice logos (nothing to click) ---------------- */
 function CaseHero() {
   const off = useMotionOff();
   const n = CASES.length;
-  /* two rows, each case shown once per row in a different form; rows drift in opposite directions */
-  const rowA: Tile[] = CASES.flatMap((c, i): Tile[] => [{ k: i % 2 ? 'stat' : 'photo', c }, { k: i % 2 ? 'photo' : 'logo', c: CASES[(i + 2) % n] }]);
-  const rowB: Tile[] = [...CASES].reverse().flatMap((c, i): Tile[] => [{ k: i % 2 ? 'photo' : 'stat', c: CASES[(i + 1) % n] }, { k: i % 2 ? 'logo' : 'photo', c }]);
-  const Row = ({ tiles, rev }: { tiles: Tile[]; rev?: boolean }) => (
-    <div className="csw__row [overflow:hidden] [mask-image:linear-gradient(90deg,_transparent,_#000_8%,_#000_92%,_transparent)]">
-      <div className="csw__track [display:flex] [gap:1.6rem] [width:max-content]" style={off ? undefined : { animation: `${rev ? 'csw-rev' : 'payer-marquee'} ${tiles.length * 7}s linear infinite` }}>
-        {[...tiles, ...tiles].map((t, i) => <WallTile key={i} t={t} />)}
-      </div>
-    </div>
-  );
+  /* repeat the logos until one half of the track is wider than the screen, then loop the track by half */
+  const half = Array.from({ length: Math.max(2, Math.ceil(12 / n)) }, () => CASES).flat();
   return (
     <section className="csh2 [position:relative] [padding:15rem_0_0] [overflow:hidden] [@media(max-width:_1099px)]:[padding-top:12rem]" aria-label="Case studies">
       <div className="[padding-inline:var(--gutter)] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [@media(max-width:_1099px)]:[padding-inline:2rem]">
@@ -202,12 +168,19 @@ function CaseHero() {
           <Button>Get a free revenue assessment</Button>
         </motion.div>
       </div>
-      <motion.div className="csw [margin-top:8rem] [display:flex] [flex-direction:column] [gap:1.6rem] [@media(max-width:_1099px)]:[margin-top:5.6rem]" aria-hidden
-        initial={off ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.5 }}>
-        <Row tiles={rowA} />
-        <Row tiles={rowB} rev />
+      <motion.div className="csw [margin-top:8rem] [@media(max-width:_1099px)]:[margin-top:6rem]" initial={off ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.8 }}>
+        <p className="[text-align:center] [font-size:max(1.5rem,14px)] [color:#636673]">Practices in these case studies</p>
+        <div className="csw__row [margin-top:2.8rem] [overflow:hidden] [mask-image:linear-gradient(90deg,_transparent,_#000_12%,_#000_88%,_transparent)]">
+          <ul className="csw__track [list-style:none] [margin:0] [padding:0] [display:flex] [width:max-content]" style={off ? undefined : { animation: `payer-marquee ${half.length * 4}s linear infinite` }} aria-label={CASES.map((c) => LOGOS[c.slug]?.name ?? c.specialty).join(', ')}>
+            {[...half, ...half].map((c, i) => (
+              <li key={i} className="[flex:none] [padding:0_4.8rem] [color:#3d4152] [opacity:0.85] [@media(max-width:_640px)]:[padding:0_2.8rem]" aria-hidden={i >= n}>
+                <Logo2 c={c} size="md" />
+              </li>
+            ))}
+          </ul>
+        </div>
       </motion.div>
-      <a href="#cases" className="csh2__cue [display:flex] [flex-direction:column] [align-items:center] [gap:0.8rem] [width:max-content] [min-height:44px] [margin:4.8rem_auto_0] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]" onClick={(e) => { e.preventDefault(); document.getElementById('cases')?.scrollIntoView({ behavior: off ? 'auto' : 'smooth' }); }}>
+      <a href="#cases" className="csh2__cue [display:flex] [flex-direction:column] [align-items:center] [gap:0.8rem] [width:max-content] [min-height:44px] [margin:5.6rem_auto_0] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]" onClick={(e) => { e.preventDefault(); document.getElementById('cases')?.scrollIntoView({ behavior: off ? 'auto' : 'smooth' }); }}>
         See all {(CASE_WORDS[n] ?? String(n)).toLowerCase()} case studies
         <motion.span className="[display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [border:1px_solid_var(--lav-border)]" animate={off ? undefined : { y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}><ArrowDown size={18} aria-hidden /></motion.span>
       </a>
@@ -272,22 +245,28 @@ function ProblemIndex() {
   );
 }
 
-/** case card: the practice’s logo on its photo, then the result, the headline and what was fixed */
+/** thumbnail made from the practice’s own brand: its colour, its logo centred, its mark large and faint at the edge */
+function Thumb({ c }: { c: Case }) {
+  const l = LOGOS[c.slug];
+  if (!l) return <span className="csg__thumb [display:grid] [place-items:center] [aspect-ratio:16_/_10] [background:var(--grad)] [color:#fff] [font-weight:600]">{c.specialty}</span>;
+  return (
+    <span className="csg__thumb [position:relative] [display:grid] [place-items:center] [aspect-ratio:16_/_10] [overflow:hidden]" style={{ background: l.bg, color: l.fg }}>
+      <PracticeMark mark={l.mark} className="csgx [position:absolute] [right:-6%] [bottom:-22%] [width:58%] [height:auto] [opacity:0.09]" />
+      <PracticeLogo {...l} size="xl" className="[position:relative]" />
+    </span>
+  );
+}
+
+/** case card: the practice’s brand thumbnail, then what was fixed, the result and the headline */
 function HubCard({ c }: { c: Case }) {
   /* lead with the first figure the headline doesn’t already say */
   const stats = resolveCase(c, getCaseDetail(c.slug)).hero.stats;
   const [v, l] = stats.find(([x]) => !c.title.includes(x)) ?? stats[0] ?? ['', ''];
   return (
-    <Link to={`/case-studies/${c.slug}`} className="csg__card [display:flex] [flex-direction:column] [height:100%] [border-radius:2.4rem] [overflow:hidden] [background:#fff] [border:1px_solid_var(--lav-border)] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s,transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.4rem)] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2rem_4.8rem_rgba(106,_65,_249,_0.12)] [&_img]:[transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [&:hover_img]:[transform:scale(1.04)]">
-      <span className="csg__thumb [position:relative] [display:block] [aspect-ratio:16_/_11] [overflow:hidden] [background:#ece6ff]">
-        <img src={c.photo} alt={c.alt} loading="lazy" className="[width:100%] [height:100%] [object-fit:cover]" style={c.pos ? { objectPosition: c.pos } : undefined} />
-        <span className={GRADE} />
-        <Logo2 c={c} size="lg" className="[position:absolute] [left:2.4rem] [top:2.4rem] [color:#fff]" />
-        <span className="[position:absolute] [left:2.4rem] [bottom:2rem] [display:flex] [flex-wrap:wrap] [gap:0.6rem]">
-          {[c.specialty, ...problemsOf(c).slice(0, 2).map(pLabel)].map((x) => <span key={x} className="[display:inline-flex] [align-items:center] [min-height:2.8rem] [padding:0_1.1rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.92)] [font-size:max(1.3rem,12px)] [color:var(--ink-2)] [white-space:nowrap]">{x}</span>)}
-        </span>
-      </span>
+    <Link to={`/case-studies/${c.slug}`} className="csg__card [display:flex] [flex-direction:column] [height:100%] [border-radius:2.4rem] [overflow:hidden] [background:#fff] [border:1px_solid_var(--lav-border)] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s,transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.4rem)] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2rem_4.8rem_rgba(106,_65,_249,_0.12)] [&_.csgx]:[transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [&:hover_.csgx]:[transform:scale(1.06)_rotate(-4deg)]">
+      <Thumb c={c} />
       <span className="[display:flex] [flex-direction:column] [gap:1rem] [flex:1] [padding:2.4rem_2.4rem_2.6rem]">
+        <span className="[display:flex] [flex-wrap:wrap] [gap:0.6rem] [margin-bottom:0.6rem]">{[c.specialty, ...problemsOf(c).slice(0, 2).map(pLabel)].map((x) => <span key={x} className={PILL}>{x}</span>)}</span>
         <span className="[display:flex] [align-items:baseline] [flex-wrap:wrap] [gap:0.4rem_1rem]">
           <b className="[font-weight:500] [font-size:3.6rem] [line-height:1] [letter-spacing:-0.1rem] [color:var(--purple)] [font-variant-numeric:tabular-nums] [white-space:nowrap]">{v}</b>
           <span className="[font-size:max(1.5rem,14px)] [color:#636673]">{l}</span>

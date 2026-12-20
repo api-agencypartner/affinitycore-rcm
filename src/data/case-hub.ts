@@ -50,11 +50,11 @@ export const problemResult = (k: ProblemKey, stats: (c: Case) => [string, string
   return undefined;
 };
 
-/** practice logos (invented practices, drawn in components/PracticeLogo.tsx) */
-export const LOGOS: Record<string, { mark: 'lake' | 'heart' | 'star' | 'flower' | 'hills'; name: string; sub: string }> = {
-  'multi-specialty-group-aged-ar': { mark: 'lake', name: 'Lakeshore', sub: 'Medical Group' },
-  'cardiology-group-denials': { mark: 'heart', name: 'Prairie Heart', sub: 'Associates' },
-  'urgent-care-ar': { mark: 'star', name: 'Lone Star', sub: 'Urgent Care' },
-  'behavioral-health-coding': { mark: 'flower', name: 'Bluebonnet', sub: 'Counseling' },
-  'orthopedic-asc-auth': { mark: 'hills', name: 'Hill Country', sub: 'Orthopedics' },
+/** practice brands (invented practices; marks drawn in components/PracticeLogo.tsx). `bg` + `fg` colour the case thumbnail. */
+export const LOGOS: Record<string, { mark: 'lake' | 'heart' | 'star' | 'flower' | 'hills'; name: string; sub: string; bg: string; fg: string }> = {
+  'multi-specialty-group-aged-ar': { mark: 'lake', name: 'Lakeshore', sub: 'Medical Group', bg: '#0e4a63', fg: '#ffffff' },
+  'cardiology-group-denials': { mark: 'heart', name: 'Prairie Heart', sub: 'Associates', bg: '#f3e6cf', fg: '#8a2432' },
+  'urgent-care-ar': { mark: 'star', name: 'Lone Star', sub: 'Urgent Care', bg: '#b4302a', fg: '#ffffff' },
+  'behavioral-health-coding': { mark: 'flower', name: 'Bluebonnet', sub: 'Counseling', bg: '#2f3f9e', fg: '#ffffff' },
+  'orthopedic-asc-auth': { mark: 'hills', name: 'Hill Country', sub: 'Orthopedics', bg: '#2f5d3a', fg: '#f4eedc' },
 };
