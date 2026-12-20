@@ -66,3 +66,4 @@ Data in `src/data/service-v2/why.ts`.
 - Legal review recommended before launch.
 
 - Case studies (Dec 20 2026): all five cases on /case-studies/ use invented practice names, logos and illustrative figures, with no on-page disclaimer. Replace them with approved client stories (or put a disclaimer back) before launch.
+- Testimonials (Dec 20 2026): the four homepage testimonial avatars are RAW (UI8) stock portraits, not the people quoted. Replace with real photos from the clients, or go back to initials, before launch.

@@ -2,7 +2,7 @@ import { useNarrow } from '../components/useNarrow';
 import { useHomeCopy } from '../copyContext';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { go, goAnchor } from '../router';
 import { Eyebrow, SplitWords } from '../components/ui';
 import { ease, vp } from '../motion';
@@ -104,7 +104,7 @@ function SpecialtyFinder() {
         )}
       </AnimatePresence>
 
-      <div className="sfind__pop-list [&_button:focus-visible]:[outline:2px_solid_var(--purple)] [&_button:focus-visible]:[outline-offset:2px]! [display:flex] [flex-wrap:wrap] [justify-content:center] [align-items:center] [gap:0.8rem] [font-size:max(1.5rem,14px)] [color:#636673] [&_button]:[padding:0.6rem_1.4rem] [&_button]:[border-radius:2rem] [&_button]:[border:1px_solid_var(--lav-border)] [&_button]:[background:#fff] [&_button]:[color:var(--ink-2)] [&_button]:[font-size:max(1.5rem,14px)] [&_button]:[transition:border-color_0.3s,_color_0.3s] [&_button:hover]:[border-color:var(--purple)] [&_button:hover]:[color:var(--purple)]" aria-label="Popular specialties">
+      <div className="sfind__pop-list [&_button:focus-visible]:[outline:2px_solid_var(--purple)] [&_button:focus-visible]:[outline-offset:2px]! [display:flex] [flex-wrap:nowrap] [white-space:nowrap] [justify-content:center] [&>*]:[flex:none] [@media(max-width:_767px)]:[justify-content:flex-start] [@media(max-width:_767px)]:[overflow-x:auto] [@media(max-width:_767px)]:[max-width:100%] [@media(max-width:_767px)]:[padding:0.4rem_0.2rem] [@media(max-width:_767px)]:[scrollbar-width:none] [@media(max-width:_767px)]:[mask-image:linear-gradient(90deg,_#000_85%,_transparent)] [align-items:center] [gap:0.8rem] [font-size:max(1.5rem,14px)] [color:#636673] [&_button]:[padding:0.6rem_1.4rem] [&_button]:[border-radius:2rem] [&_button]:[border:1px_solid_var(--lav-border)] [&_button]:[background:#fff] [&_button]:[color:var(--ink-2)] [&_button]:[font-size:max(1.5rem,14px)] [&_button]:[transition:border-color_0.3s,_color_0.3s] [&_button:hover]:[border-color:var(--purple)] [&_button:hover]:[color:var(--purple)]" aria-label="Popular specialties">
         <span>Popular:</span>
         {POPULAR.map((slug) => {
           const s = getSpecialtyLite(slug)!;
@@ -128,10 +128,10 @@ export function Specialities() {
       <div className="spec__stage [position:relative] [width:157rem] [height:81.2rem] [margin-top:3.6rem] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[display:flex] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:center]">
         {/* Center: circle grows, clinicians rise out of it. Circle + photo move together, and the
             photo is clipped by the circle's own bottom arc so the two always line up. */}
-        <motion.div className="spec__center [position:absolute] [left:49.2rem] [top:0] [width:58.6rem] [height:73rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[left:auto] [@media(max-width:_1099px)]:[width:min(58.6rem,_90vw)] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[aspect-ratio:58.6_/_73] [@media(max-width:_1099px)]:[scale:1]" initial="hidden" whileInView="show" viewport={vp}>
-          <motion.div className="spec__circle [position:absolute] [left:0] [top:14.4rem] [width:58.6rem] [height:58.6rem] [border-radius:50%] [background:var(--purple)] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[aspect-ratio:1] [@media(max-width:_1099px)]:[top:20%]" variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { duration: 1.3, ease: ease.out } } }} />
-          <div className="spec__clip [position:absolute] [inset:0] [border-radius:0_0_29.3rem_29.3rem] [overflow:hidden]">
-            <motion.img className="spec__people [position:absolute] [left:0] [top:2.3rem] [width:58.6rem] [height:70.7rem] [@media(max-width:_1099px)]:[width:100%] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[top:0]" src={people} alt="Two smiling clinicians in purple scrubs"
+        <motion.div className="spec__center [position:absolute] [left:49.2rem] [top:0] [width:58.6rem] [height:73rem] [&::before]:[content:''] [&::before]:[position:absolute] [&::before]:[inset:0] [@media(max-width:_1099px)]:[position:relative] [@media(max-width:_1099px)]:[left:auto] [@media(max-width:_1099px)]:[width:min(58.6rem,_90vw)] [aspect-ratio:58.6_/_73] [@media(max-width:_1099px)]:[height:auto] [@media(max-width:_1099px)]:[scale:1]" initial="hidden" whileInView="show" viewport={vp}>
+          <motion.div className="spec__circle [position:absolute] [left:0] [top:19.726%] [width:100%] [aspect-ratio:1] [border-radius:50%] [background:var(--purple)]" variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { duration: 1.3, ease: ease.out } } }} />
+          <div className="spec__clip [position:absolute] [inset:0] [border-radius:0_0_50%_50%_/_0_0_40.137%_40.137%] [overflow:hidden]">
+            <motion.img className="spec__people [position:absolute] [left:0] [top:3.151%] [width:100%] [height:auto] [aspect-ratio:586_/_707]" src={people} alt="Two smiling clinicians in purple scrubs"
               variants={{ hidden: { y: '30%', opacity: 0 }, show: { y: '0%', opacity: 1, transition: { duration: 1.4, ease: ease.out, delay: 0.3 } } }} />
           </div>
         </motion.div>
@@ -156,12 +156,11 @@ export function Specialities() {
                   animate={{ clipPath: active === i ? 'inset(0% 0% 0% 0%)' : (c.side < 0 ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)') }}
                   transition={{ duration: 0.6, ease: ease.out }} />
                 <span className="spec-card__icon [width:7.2rem] [height:7.2rem] [flex-shrink:0] [display:grid] [place-items:center] [color:var(--purple)] [transition:color_0.35s] [&_svg]:[width:5.6rem] [&_svg]:[height:5.6rem] [&_svg]:[stroke-width:1.3] [.spec-card.is-active_&]:[color:#fff]"><Icon /></span>
-                <div className="[min-width:0] [&>h3]:[padding-right:4rem]">
+                <div className="[min-width:0]">
                   <h3>{s.name}</h3>
                   <p>{c.body}</p>
                 </div>
                 {/* Link cue: the card opens its specialty page */}
-                <span className="spec-card__go [position:absolute] [top:2.4rem] [right:2.4rem] [width:3.6rem] [height:3.6rem] [border-radius:50%] [display:grid] [place-items:center] [background:#f4f0ff] [color:var(--purple)] [transition:background_0.35s,_color_0.35s,_transform_0.4s_cubic-bezier(.16,1,.3,1)] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [.spec-card.is-active_&]:[background:#fff] [.spec-card.is-active_&]:[color:var(--purple)] [.spec-card:hover_&]:[transform:rotate(45deg)] [@media(max-width:_1099px)]:[width:32px] [@media(max-width:_1099px)]:[height:32px] [@media(max-width:_1099px)]:[top:16px] [@media(max-width:_1099px)]:[right:16px]" aria-hidden><ArrowUpRight /></span>
               </motion.article>
             );
           })}

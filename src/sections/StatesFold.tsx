@@ -11,14 +11,12 @@ import { USMap } from '../components/USMap';
 import { STATES, FEATURED } from '../data/states';
 import { Link } from '../router';
 import { ease, vp } from '../motion';
-import { useTouch } from '../components/useNarrow';
 import { StateFlag } from '../components/StateFlag';
 
 /** pills: the ten most populous states as flag + name pills (used by the cardiology variation) instead of three detail rows. */
 /** wide: specialty template. Half-and-half columns for a bigger map, a 3-line heading and only the top 5 state pills. */
 export function StatesFold({ pills = false, dark = false, wide = false }: { pills?: boolean; dark?: boolean; wide?: boolean } = {}) {
   const hc = useHomeCopy();
-  const touch = useTouch();
   const [active, setActive] = useState<string | null>(null);
   const body = (
     <section className="stf container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem]" id="states">
@@ -56,11 +54,10 @@ export function StatesFold({ pills = false, dark = false, wide = false }: { pill
               ))}
             </ul>
           )}
-          <p className="stf__more [display:flex] [flex-wrap:wrap] [align-items:center] [gap:0.8rem] [margin-top:0.8rem] [font-size:max(1.6rem,15px)] [color:#5b5f72] [&_svg]:[color:var(--purple)] [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6]"><MapPin size={16} /> Every state has its own page. <Link to="/states" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">See all 50 states <ArrowRight size={16} /></Link></p>
+          <p className="stf__more [display:flex] [flex-wrap:wrap] [align-items:center] [gap:0.8rem] [margin-top:0.8rem] [font-size:max(1.6rem,15px)] [color:#5b5f72] [&_svg]:[color:var(--purple)] [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6]"><MapPin size={16} /> We work with practices across the U.S. <Link to="/states" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">See all 50 states <ArrowRight size={16} /></Link></p>
         </div>
         <motion.div className="stf__map [position:relative] [min-width:0] [@media(max-width:_1099px)]:[order:-1]" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 1, ease: ease.out }}>
           <USMap active={active} onActive={setActive} />
-          <p className="stf__hint [margin-top:1.6rem] [text-align:center] [font-size:max(1.8rem,16px)] [color:#6b6f7c]">{touch ? 'Tap any state to open its page.' : 'Hover any state, click to open its page.'}</p>
         </motion.div>
       </div>
     </section>

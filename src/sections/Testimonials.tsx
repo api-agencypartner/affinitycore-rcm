@@ -2,13 +2,17 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Arrow, Eyebrow, Reveal, SplitWords } from '../components/ui';
 import { ease, vp } from '../motion';
+import james from '../assets/testi/james.webp';
+import emily from '../assets/testi/emily.webp';
+import robert from '../assets/testi/robert.webp';
+import joshua from '../assets/testi/joshua.webp';
 
 // Client testimonials as published on rcm.affinitycore.co (verbatim excerpts).
 const QUOTES = [
-  { title: 'Fewer denials', quote: 'With AffinityCore Billers, we reduced claim denials and improved overall financial performance. Their precision and support have been invaluable to our practice.', name: 'Dr. James', role: 'Medical Director' },
-  { title: 'A smoother billing process', quote: 'AffinityCore Billers’ Revenue Cycle Management expertise has streamlined our billing process and significantly improved collections. Their team feels like an extension of ours.', name: 'Emily', role: 'Practice Administrator' },
-  { title: 'Enhancing healthcare operations with precision', quote: 'AffinityCore Billers has transformed the way we manage our healthcare services.', name: 'Robert T.', role: 'Chief Medical Officer' },
-  { title: 'A partner since 2020', quote: 'AffinityCore Billers has been our trusted partner since 2020, providing scalable, cost-effective solutions with 24/7 global coverage. Their adaptability and ownership have freed us to focus on high-impact projects.', name: 'Joshua Arnaldo', role: 'Director, Global Data Operations' },
+  { title: 'Fewer denials', quote: 'With AffinityCore Billers, we reduced claim denials and improved overall financial performance. Their precision and support have been invaluable to our practice.', photo: james, name: 'Dr. James', role: 'Medical Director' },
+  { title: 'A smoother billing process', quote: 'AffinityCore Billers’ Revenue Cycle Management expertise has streamlined our billing process and significantly improved collections. Their team feels like an extension of ours.', photo: emily, name: 'Emily', role: 'Practice Administrator' },
+  { title: 'Enhancing healthcare operations with precision', quote: 'AffinityCore Billers has transformed the way we manage our healthcare services.', photo: robert, name: 'Robert T.', role: 'Chief Medical Officer' },
+  { title: 'A partner since 2020', quote: 'AffinityCore Billers has been our trusted partner since 2020, providing scalable, cost-effective solutions with 24/7 global coverage. Their adaptability and ownership have freed us to focus on high-impact projects.', photo: joshua, name: 'Joshua Arnaldo', role: 'Director, Global Data Operations' },
 ];
 const initials = (n: string) => n.replace(/^Dr\.\s*/, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const Star = () => <svg viewBox="0 0 20 20" aria-hidden><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" /></svg>;
@@ -75,7 +79,7 @@ export function Testimonials() {
                   <motion.span key={k === i ? `on-${i}` : 'off'} initial={{ opacity: 0.2 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>{q.quote}</motion.span>
                 </AnimatePresence>
               </blockquote>
-              <figcaption><span className="testi-card__av [width:6.4rem] [height:6.4rem] [border-radius:50%] [display:grid] [place-items:center] [background:#ece6ff] [color:var(--purple)] [font-weight:600] [font-size:max(2rem,16px)] [flex-shrink:0]" aria-hidden>{initials(q.name)}</span><span><b>{q.name}</b>{q.role}</span></figcaption>
+              <figcaption>{q.photo ? <img className="testi-card__photo [width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:cover] [flex-shrink:0] [box-shadow:0_0_0_0.4rem_#fff,_0_0_0_0.5rem_var(--lav-border)]" src={q.photo} alt="" width={64} height={64} loading="lazy" decoding="async" /> : <span className="testi-card__av [width:6.4rem] [height:6.4rem] [border-radius:50%] [display:grid] [place-items:center] [background:#ece6ff] [color:var(--purple)] [font-weight:600] [font-size:max(2rem,16px)] [flex-shrink:0]" aria-hidden>{initials(q.name)}</span>}<span><b>{q.name}</b>{q.role}</span></figcaption>
             </motion.figure>
             </motion.div>
           ))}
