@@ -212,9 +212,9 @@ function ProblemIndex() {
   const list = casesFor(t.key);
   return (
     <section id="cases" className={`csp ${SEC} [scroll-margin-top:8rem]`} aria-labelledby="csp-t">
-      <div className="csp__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_0.75fr)] [gap:4rem] [align-items:end] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:1.6rem]">
+      <div className="csp__head [display:flex] [justify-content:space-between] [align-items:flex-end] [gap:4rem_6.4rem] [@media(max-width:_1099px)]:[flex-direction:column] [@media(max-width:_1099px)]:[align-items:flex-start] [@media(max-width:_1099px)]:[gap:1.6rem]">
         <div id="csp-t"><SplitWords as="h2" className={H2} lines={[HUB.problems.title]} /></div>
-        <p className={`${LEAD} [max-width:52rem]`}>{HUB.problems.lead}</p>
+        <p className={`${LEAD} [flex:0_1_52rem] [max-width:52rem] [@media(max-width:_1099px)]:[flex:none]`}>{HUB.problems.lead}</p>
       </div>
       <div role="tablist" aria-label="Case studies by problem" className="csp__tabs [margin-top:4rem] [display:flex] [flex-wrap:wrap] [gap:0.8rem] [@media(max-width:_767px)]:[flex-wrap:nowrap] [@media(max-width:_767px)]:[overflow-x:auto] [@media(max-width:_767px)]:[margin-inline:-2rem] [@media(max-width:_767px)]:[padding:0_2rem_0.4rem] [@media(max-width:_767px)]:[scrollbar-width:none] [@media(max-width:_767px)]:[&>button]:[flex:none]">
         {tabs.map((x, j) => {
