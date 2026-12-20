@@ -16,7 +16,7 @@ import fluted from '../assets/fluted-frost.jpg';
 import { finalDesc, finalTitle } from '../data/seo-final';
 import { getCaseDetail, resolveCase } from '../data/case-detail';
 import { PROBLEMS, HUB, LOGOS, casesFor, problemsOf, type ProblemKey } from '../data/case-hub';
-import { PracticeLogo, PracticeMark } from '../components/PracticeLogo';
+import { PracticeLogo } from '../components/PracticeLogo';
 import { tabKeys } from '../components/tabKeys';
 import { CaseStudyDetail } from './CaseStudyDetail';
 
@@ -159,7 +159,8 @@ function CaseHero() {
   /* repeat the logos until one half of the track is wider than the screen, then loop the track by half */
   const half = Array.from({ length: Math.max(2, Math.ceil(12 / n)) }, () => CASES).flat();
   return (
-    <section className="csh2 [position:relative] [padding:15rem_0_0] [overflow:hidden] [@media(max-width:_1099px)]:[padding-top:12rem]" aria-label="Case studies">
+    <section className="csh2 [position:relative] [isolation:isolate] [padding:15rem_0_6rem] [overflow:hidden] [@media(max-width:_1099px)]:[padding-top:12rem]" aria-label="Case studies">
+      <span className="[position:absolute] [inset:0] [z-index:-1] [background:radial-gradient(45%_55%_at_12%_18%,_rgba(138,_107,_255,_0.16),_transparent_70%),_radial-gradient(40%_50%_at_90%_26%,_rgba(106,_65,_249,_0.13),_transparent_70%),_linear-gradient(180deg,_#f6f3ff_0%,_#fbfaff_60%,_#fff_100%)]" aria-hidden />
       <div className="[padding-inline:var(--gutter)] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [@media(max-width:_1099px)]:[padding-inline:2rem]">
         <motion.span className={KICK} initial={off ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out }}>{HUB.hero.kick}</motion.span>
         <SplitWords as="h1" className="[font-weight:500] [font-size:8rem] [line-height:1.02] [letter-spacing:-0.24rem] [color:var(--ink-3)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:5.2rem] [@media(max-width:_640px)]:[font-size:4.2rem]" lines={HUB.hero.lines} bold={HUB.hero.bold} animateNow delay={0.2} stagger={0.06} />
@@ -226,7 +227,6 @@ function ProblemIndex() {
               {on && <motion.span layoutId="csp-pill" className="[position:absolute] [inset:-1px] [z-index:-1] [border-radius:999px] [background:var(--grad)]" transition={off ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 32 }} />}
               <I size={17} strokeWidth={1.8} aria-hidden className={on ? '' : '[color:var(--purple)]'} />
               {x.label}
-              <span className={`[font-size:max(1.3rem,12px)] [font-variant-numeric:tabular-nums] ${on ? '[color:rgba(255,_255,_255,_0.85)]' : '[color:#636673]'}`}>{casesFor(x.key).length}</span>
             </button>
           );
         })}
@@ -234,7 +234,7 @@ function ProblemIndex() {
       <div id="csp-panel" role="tabpanel" aria-labelledby={`csp-tab-${t.key}`} className="[margin-top:2.4rem]">
         <p className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">{t.line}</p>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={t.key} className="csg [margin-top:2.4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]"
+          <motion.div key={t.key} className="csg [margin-top:2.4rem] [display:flex] [flex-direction:column] [gap:2.4rem]"
             initial={off ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={off ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: ease.out }}>
             {list.map((c) => <HubCard key={c.slug} c={c} />)}
           </motion.div>
@@ -245,34 +245,44 @@ function ProblemIndex() {
   );
 }
 
-/** thumbnail made from the practice’s own brand: its colour, its logo centred, its mark large and faint at the edge */
+/** thumbnail made from the practice’s own brand: its colour with its logo centred */
 function Thumb({ c }: { c: Case }) {
   const l = LOGOS[c.slug];
-  if (!l) return <span className="csg__thumb [display:grid] [place-items:center] [aspect-ratio:16_/_10] [background:var(--grad)] [color:#fff] [font-weight:600]">{c.specialty}</span>;
+  if (!l) return <span className="csg__thumb [display:grid] [place-items:center] [min-height:36rem] [background:var(--grad)] [color:#fff] [font-weight:600]">{c.specialty}</span>;
   return (
-    <span className="csg__thumb [position:relative] [display:grid] [place-items:center] [aspect-ratio:16_/_10] [overflow:hidden]" style={{ background: l.bg, color: l.fg }}>
-      <PracticeMark mark={l.mark} className="csgx [position:absolute] [right:-6%] [bottom:-22%] [width:58%] [height:auto] [opacity:0.09]" />
-      <PracticeLogo {...l} size="xl" className="[position:relative]" />
+    <span className="csg__thumb [position:relative] [display:grid] [place-items:center] [height:100%] [min-height:44rem] [overflow:hidden] [@media(max-width:_1099px)]:[min-height:36rem] [@media(max-width:_767px)]:[min-height:0] [@media(max-width:_767px)]:[aspect-ratio:16_/_10]" style={{ background: l.bg, color: l.fg }}>
+      <PracticeLogo {...l} size="xl" className="csgl [position:relative]" />
     </span>
   );
 }
 
-/** case card: the practice’s brand thumbnail, then what was fixed, the result and the headline */
+/** case row: the practice’s brand tile beside its story (who, headline, what we fixed, three results), stacked on phones */
 function HubCard({ c }: { c: Case }) {
-  /* lead with the first figure the headline doesn’t already say */
-  const stats = resolveCase(c, getCaseDetail(c.slug)).hero.stats;
-  const [v, l] = stats.find(([x]) => !c.title.includes(x)) ?? stats[0] ?? ['', ''];
+  const d = resolveCase(c, getCaseDetail(c.slug));
+  const place = d.facts.find(([k]) => /location/i.test(k))?.[1];
+  const meta = [c.specialty, place, d.period].filter(Boolean).join(' · ');
   return (
-    <Link to={`/case-studies/${c.slug}`} className="csg__card [display:flex] [flex-direction:column] [height:100%] [border-radius:2.4rem] [overflow:hidden] [background:#fff] [border:1px_solid_var(--lav-border)] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s,transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.4rem)] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2rem_4.8rem_rgba(106,_65,_249,_0.12)] [&_.csgx]:[transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [&:hover_.csgx]:[transform:scale(1.06)_rotate(-4deg)]">
+    <Link to={`/case-studies/${c.slug}`} className="csg__card [display:grid] [grid-template-columns:minmax(0,_0.8fr)_minmax(0,_1.2fr)] [border-radius:3.2rem] [overflow:hidden] [background:#fff] [border:1px_solid_var(--lav-border)] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2.4rem_6rem_rgba(106,_65,_249,_0.12)] [&_.csgl]:[transition:transform_0.8s_cubic-bezier(.16,1,.3,1)] [&:hover_.csgl]:[transform:scale(1.04)] [&_.csga]:[transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover_.csga]:[transform:translateX(0.6rem)] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[border-radius:2.4rem]">
       <Thumb c={c} />
-      <span className="[display:flex] [flex-direction:column] [gap:1rem] [flex:1] [padding:2.4rem_2.4rem_2.6rem]">
-        <span className="[display:flex] [flex-wrap:wrap] [gap:0.6rem] [margin-bottom:0.6rem]">{[c.specialty, ...problemsOf(c).slice(0, 2).map(pLabel)].map((x) => <span key={x} className={PILL}>{x}</span>)}</span>
-        <span className="[display:flex] [align-items:baseline] [flex-wrap:wrap] [gap:0.4rem_1rem]">
-          <b className="[font-weight:500] [font-size:3.6rem] [line-height:1] [letter-spacing:-0.1rem] [color:var(--purple)] [font-variant-numeric:tabular-nums] [white-space:nowrap]">{v}</b>
-          <span className="[font-size:max(1.5rem,14px)] [color:#636673]">{l}</span>
+      <span className="csg__body [display:flex] [flex-direction:column] [padding:5.6rem_6.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[padding:4.8rem_5.2rem] [@media(min-width:_768px)_and_(max-width:_1099px)]:[padding:4rem] [@media(max-width:_767px)]:[padding:2.8rem_2.2rem]">
+        <span className="[font-size:max(1.7rem,15px)] [color:#636673]">{meta}</span>
+        <span className="[margin-top:1.4rem] [font-weight:500] [font-size:4.8rem] [line-height:1.08] [letter-spacing:-0.12rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:4.2rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:2.8rem] [@media(max-width:_640px)]:[font-size:2.4rem]">{c.title}</span>
+        <span className="[margin-top:2rem] [display:flex] [flex-wrap:wrap] [align-items:center] [gap:0.8rem_2.4rem] [font-size:max(1.7rem,15px)] [color:#4a4f63]">
+          <span className="[color:#636673]">Fixed</span>
+          {problemsOf(c).map((k) => { const p = PROBLEMS.find((x) => x.key === k)!; const I = P_ICONS[p.icon] ?? Check; return <span key={k} className="[display:inline-flex] [align-items:center] [gap:0.6rem] [color:var(--ink-2)]"><I size={16} strokeWidth={1.8} className="[color:var(--purple)]" aria-hidden />{p.label}</span>; })}
         </span>
-        <span className="[margin-top:0.4rem] [font-weight:500] [font-size:max(2.1rem,17px)] [line-height:1.3] [color:var(--ink-2)] [text-wrap:balance]">{c.title}</span>
-        <span className="[margin-top:auto] [padding-top:1rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]">Read case study <ArrowRight size={16} aria-hidden /></span>
+        <span className="csg__stats [margin-top:auto] [padding-top:4.8rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_480px)]:[grid-template-columns:minmax(0,_1fr)]">
+          {d.hero.stats.slice(0, 3).map(([v, l], i) => (
+            <span key={l} className={`[display:flex] [flex-direction:column] [gap:0.6rem] [padding:2.4rem_2.4rem_0_0] [border-top:1px_solid_var(--lav-border)] ${i ? '[padding-left:2.4rem] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_480px)]:[padding-left:0] [@media(max-width:_480px)]:[border-left:0] [@media(max-width:_480px)]:[padding-bottom:1.6rem]' : '[@media(max-width:_480px)]:[padding-bottom:1.6rem]'}`}>
+              <b className="[font-weight:500] [font-size:4.4rem] [line-height:1] [letter-spacing:-0.1rem] [color:var(--purple)] [font-variant-numeric:tabular-nums] [white-space:nowrap] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:3.6rem] [@media(max-width:_1099px)]:[font-size:3.2rem] [@media(max-width:_640px)]:[font-size:2.8rem]">{v}</b>
+              <span className="[font-size:max(1.6rem,14px)] [line-height:1.35] [color:#636673]">{l}</span>
+            </span>
+          ))}
+        </span>
+        <span className="[margin-top:4rem] [display:inline-flex] [align-items:center] [gap:1.2rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]">
+          Read the case study
+          <span className="csga [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [background:var(--grad)] [color:#fff]"><ArrowRight size={18} aria-hidden /></span>
+        </span>
       </span>
     </Link>
   );
