@@ -35,15 +35,9 @@ export const problemsOf = (c: Case): ProblemKey[] =>
 export const FEATURED = 'multi-specialty-group-aged-ar';
 
 export const HUB = {
-  hero: { lines: ['Results, measured', 'in practices’ own', 'numbers.'] },
-  problems: { kick: 'Start with your problem', title: 'What’s costing you money?', lead: 'Pick the problem that sounds like your practice. You’ll see the cases where we fixed it, and what changed.' },
+  hero: { kick: 'Case studies', lines: ['Real practices.', 'Real money back.'], bold: ['money', 'back.'], lead: 'Practices that handed their billing to AffinityCore Billers, and what changed in their own numbers: fewer denials, old claims paid, codes that match the note.' },
+  problems: { title: 'Find a practice with your problem.', lead: 'Pick what’s costing you money. Every case shows where the practice started and where it landed.' },
   note: 'All figures on these case studies are illustrative and practice names are changed until our clients approve their stories.',
-  faqs: [
-    ['Are these results typical?', 'They show what changed for each practice on the same four numbers we report every month. Your results depend on your specialty, payers and where your revenue is leaking, which is what the free assessment finds.'],
-    ['How do you measure the before and after?', 'We take a baseline from your own reports before we start, then compare the same reports at day 90 and beyond. Each case explains its method at the end of its results.'],
-    ['Can I talk to a practice you work with?', 'Yes. Once we know your specialty and size, we can set up a call with a practice owner or manager whose situation is close to yours.'],
-    ['Do you work with practices like mine?', 'We bill for small practices, private groups and large multi-site groups across specialties in all 50 states. Start with a free assessment and we’ll tell you honestly if we’re a fit.'],
-  ] as string[][],
 };
 
 export const casesFor = (k: ProblemKey | 'all') => (k === 'all' ? CASES : CASES.filter((c) => problemsOf(c).includes(k)));
@@ -54,4 +48,13 @@ export const problemResult = (k: ProblemKey, stats: (c: Case) => [string, string
   const list = [...casesFor(k)].sort((a, b) => Number(problemsOf(b)[0] === k) - Number(problemsOf(a)[0] === k));
   for (const c of list) { const hit = stats(c).find(([, l]) => p.match.test(l)); if (hit) return hit; }
   return undefined;
+};
+
+/** practice logos (invented practices, drawn in components/PracticeLogo.tsx) */
+export const LOGOS: Record<string, { mark: 'lake' | 'heart' | 'star' | 'flower' | 'hills'; name: string; sub: string }> = {
+  'multi-specialty-group-aged-ar': { mark: 'lake', name: 'Lakeshore', sub: 'Medical Group' },
+  'cardiology-group-denials': { mark: 'heart', name: 'Prairie Heart', sub: 'Associates' },
+  'urgent-care-ar': { mark: 'star', name: 'Lone Star', sub: 'Urgent Care' },
+  'behavioral-health-coding': { mark: 'flower', name: 'Bluebonnet', sub: 'Counseling' },
+  'orthopedic-asc-auth': { mark: 'hills', name: 'Hill Country', sub: 'Orthopedics' },
 };

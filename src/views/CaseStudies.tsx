@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, LayoutGroup, useInView, animate, useMotionValue, useTransform } from 'motion/react';
-import { ArrowRight, ChevronLeft, Check, MousePointerClick, FileX, Hourglass, FileCode, IdCard, ShieldCheck, Banknote, RefreshCcw, CircleCheckBig, Quote, LayoutGrid, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ChevronLeft, Check, MousePointerClick, FileX, Hourglass, FileCode, IdCard, ShieldCheck, Banknote, RefreshCcw, CircleCheckBig, Quote, LayoutGrid, ArrowDown, type LucideIcon } from 'lucide-react';
 import { Button, CountUp, Eyebrow, Logo, Reveal, SplitWords } from '../components/ui';
-import { CTA, FAQ } from '../sections/Closing';
+import { CTA } from '../sections/Closing';
 import { Assessment } from '../sections/Assessment';
 import { IntroBlock, caseIntro } from '../components/IntroBlock';
 import { Link, go } from '../router';
@@ -15,7 +15,9 @@ import { useMotionOff } from '../motionPref';
 import fluted from '../assets/fluted-frost.jpg';
 import { finalDesc, finalTitle } from '../data/seo-final';
 import { getCaseDetail, resolveCase } from '../data/case-detail';
-import { PROBLEMS, HUB, FEATURED, casesFor, problemsOf, problemResult, type ProblemKey } from '../data/case-hub';
+import { PROBLEMS, HUB, LOGOS, casesFor, problemsOf, type ProblemKey } from '../data/case-hub';
+import { PracticeLogo } from '../components/PracticeLogo';
+import { tabKeys } from '../components/tabKeys';
 import { CaseStudyDetail } from './CaseStudyDetail';
 
 const svc = (slug: string) => SERVICES.find((s) => s.slug === slug);
@@ -136,15 +138,8 @@ export function CaseCard({ c, k = 0, still }: { c: Case; k?: number; still?: boo
   );
 }
 
-const DEFS: [string, string, string][] = [
-  ['Denial rate', 'Denied claims ÷ claims submitted', 'How often payers say no the first time.'],
-  ['Days in A/R', 'Total A/R ÷ average daily charges', 'How long, on average, it takes to get paid.'],
-  ['Clean claim rate', 'Claims accepted on first submission ÷ claims submitted', 'How often a claim goes through without edits or rejections.'],
-  ['Net collection rate', 'Payments ÷ (charges − contractual adjustments)', 'How much of what you’re owed you actually collect.'],
-];
 
-const CASE_WORDS: Record<number, string> = { 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
-const DEF_ICONS: LucideIcon[] = [FileX, Hourglass, CircleCheckBig, Banknote];
+const CASE_WORDS: Record<number, string> = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' };
 const P_ICONS: Record<string, LucideIcon> = { FileX2: FileX, Hourglass, FileCode2: FileCode, IdCard, ShieldCheck, Banknote, RefreshCcw };
 
 const SEC = 'container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [@media(max-width:_1099px)]:[padding-top:10rem]';
@@ -153,126 +148,154 @@ const H2 = '[font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spac
 const LEAD = '[font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]';
 const PILL = '[display:inline-flex] [align-items:center] [min-height:3rem] [padding:0_1.2rem] [border-radius:999px] [background:#f4f0ff] [font-size:max(1.3rem,13px)] [color:#4a4f63] [white-space:nowrap]';
 const pLabel = (k: ProblemKey) => PROBLEMS.find((p) => p.key === k)?.label ?? k;
-/** the one result a card leads with: the first hero stat of the resolved case */
+/** the one result a case leads with: the first hero stat of the resolved case */
 const lead = (c: Case) => resolveCase(c, getCaseDetail(c.slug)).hero.stats[0] ?? ['', ''];
+const Logo2 = ({ c, size, className }: { c: Case; size?: 'sm' | 'md' | 'lg'; className?: string }) => { const l = LOGOS[c.slug]; return l ? <PracticeLogo {...l} size={size} className={className} /> : <b className={className}>{c.specialty}</b>; };
+/** soft purple grade over every case photo, so the white logo always reads */
+const GRADE = '[position:absolute] [inset:0] [pointer-events:none] [background:linear-gradient(180deg,_rgba(20,_11,_48,_0.55)_0%,_rgba(20,_11,_48,_0.08)_42%,_rgba(20,_11,_48,_0.1)_60%,_rgba(40,_18,_120,_0.55)_100%)]';
 
-/** “Pick your problem”: problem tiles filter the featured case + the grid below. `?problem=<key>` opens it filtered. */
+/* ---------------- Hero: a slow wall of practices and their results (looks only, nothing to click) ---------------- */
+type Tile = { k: 'photo' | 'stat' | 'logo'; c: Case };
+function WallTile({ t }: { t: Tile }) {
+  const [v, l] = lead(t.c);
+  if (t.k === 'photo') return (
+    <div className="csw__tile [position:relative] [flex:none] [width:36rem] [height:26rem] [border-radius:2.4rem] [overflow:hidden] [background:#ece6ff] [@media(max-width:_640px)]:[width:26rem] [@media(max-width:_640px)]:[height:19rem]">
+      <img src={t.c.photo} alt="" loading="lazy" className="[width:100%] [height:100%] [object-fit:cover]" style={t.c.pos ? { objectPosition: t.c.pos } : undefined} />
+      <span className={GRADE} />
+      <Logo2 c={t.c} size="sm" className="[position:absolute] [left:2rem] [top:2rem] [color:#fff]" />
+      <span className="[position:absolute] [left:1.6rem] [bottom:1.6rem] [padding:1rem_1.4rem] [border-radius:1.4rem] [background:rgba(255,_255,_255,_0.94)]"><b className="[display:block] [font-weight:500] [font-size:2.4rem] [line-height:1.05] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [white-space:nowrap]">{v}</b><span className="[font-size:max(1.3rem,12px)] [color:#3d4152]">{l}</span></span>
+    </div>
+  );
+  if (t.k === 'stat') return (
+    <div className="csw__tile [flex:none] [display:flex] [flex-direction:column] [justify-content:space-between] [width:26rem] [height:26rem] [padding:2.4rem] [border-radius:2.4rem] [background:var(--grad)] [color:#fff] [@media(max-width:_640px)]:[width:19rem] [@media(max-width:_640px)]:[height:19rem] [@media(max-width:_640px)]:[padding:1.8rem]">
+      <Logo2 c={t.c} size="sm" />
+      <span><b className="[display:block] [font-weight:500] [font-size:4rem] [line-height:1] [letter-spacing:-0.1rem] [font-variant-numeric:tabular-nums] [white-space:nowrap] [@media(max-width:_640px)]:[font-size:3rem]">{v}</b><span className="[display:block] [margin-top:0.6rem] [font-size:max(1.5rem,13px)] [color:rgba(255,_255,_255,_0.9)]">{l}</span></span>
+    </div>
+  );
+  return (
+    <div className="csw__tile [flex:none] [display:grid] [place-items:center] [width:26rem] [height:26rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_var(--lav-border)] [color:var(--ink-2)] [@media(max-width:_640px)]:[width:19rem] [@media(max-width:_640px)]:[height:19rem]">
+      <Logo2 c={t.c} size="md" />
+    </div>
+  );
+}
+
+function CaseHero() {
+  const off = useMotionOff();
+  const n = CASES.length;
+  /* two rows, each case shown once per row in a different form; rows drift in opposite directions */
+  const rowA: Tile[] = CASES.flatMap((c, i): Tile[] => [{ k: i % 2 ? 'stat' : 'photo', c }, { k: i % 2 ? 'photo' : 'logo', c: CASES[(i + 2) % n] }]);
+  const rowB: Tile[] = [...CASES].reverse().flatMap((c, i): Tile[] => [{ k: i % 2 ? 'photo' : 'stat', c: CASES[(i + 1) % n] }, { k: i % 2 ? 'logo' : 'photo', c }]);
+  const Row = ({ tiles, rev }: { tiles: Tile[]; rev?: boolean }) => (
+    <div className="csw__row [overflow:hidden] [mask-image:linear-gradient(90deg,_transparent,_#000_8%,_#000_92%,_transparent)]">
+      <div className="csw__track [display:flex] [gap:1.6rem] [width:max-content]" style={off ? undefined : { animation: `${rev ? 'csw-rev' : 'payer-marquee'} ${tiles.length * 7}s linear infinite` }}>
+        {[...tiles, ...tiles].map((t, i) => <WallTile key={i} t={t} />)}
+      </div>
+    </div>
+  );
+  return (
+    <section className="csh2 [position:relative] [padding:15rem_0_0] [overflow:hidden] [@media(max-width:_1099px)]:[padding-top:12rem]" aria-label="Case studies">
+      <div className="[padding-inline:var(--gutter)] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [@media(max-width:_1099px)]:[padding-inline:2rem]">
+        <motion.span className={KICK} initial={off ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out }}>{HUB.hero.kick}</motion.span>
+        <SplitWords as="h1" className="[font-weight:500] [font-size:8rem] [line-height:1.02] [letter-spacing:-0.24rem] [color:var(--ink-3)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:5.2rem] [@media(max-width:_640px)]:[font-size:4.2rem]" lines={HUB.hero.lines} bold={HUB.hero.bold} animateNow delay={0.2} stagger={0.06} />
+        <motion.p className={`${LEAD} [margin-top:2.4rem] [max-width:64rem]`} initial={off ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.5 }}>{HUB.hero.lead}</motion.p>
+        <motion.div className="[margin-top:3.2rem]" initial={off ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.65 }}>
+          <Button>Get a free revenue assessment</Button>
+        </motion.div>
+      </div>
+      <motion.div className="csw [margin-top:8rem] [display:flex] [flex-direction:column] [gap:1.6rem] [@media(max-width:_1099px)]:[margin-top:5.6rem]" aria-hidden
+        initial={off ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.5 }}>
+        <Row tiles={rowA} />
+        <Row tiles={rowB} rev />
+      </motion.div>
+      <a href="#cases" className="csh2__cue [display:flex] [flex-direction:column] [align-items:center] [gap:0.8rem] [width:max-content] [min-height:44px] [margin:4.8rem_auto_0] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]" onClick={(e) => { e.preventDefault(); document.getElementById('cases')?.scrollIntoView({ behavior: off ? 'auto' : 'smooth' }); }}>
+        See all {(CASE_WORDS[n] ?? String(n)).toLowerCase()} case studies
+        <motion.span className="[display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:50%] [border:1px_solid_var(--lav-border)]" animate={off ? undefined : { y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}><ArrowDown size={18} aria-hidden /></motion.span>
+      </a>
+    </section>
+  );
+}
+
+/* ---------------- Cases by problem: tabs + logo cards ---------------- */
 function ProblemIndex() {
   const off = useMotionOff();
-  const [k, setK] = useState<ProblemKey | 'all'>('all');
+  const tabs: { key: ProblemKey | 'all'; label: string; line: string; icon?: string }[] = [
+    { key: 'all', label: 'All', line: 'Every case, newest first.' },
+    ...PROBLEMS.filter((p) => casesFor(p.key).length > 0),
+  ];
+  const [i, setI] = useState(0);
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get('problem') as ProblemKey | null;
-    if (q && PROBLEMS.some((p) => p.key === q)) setK(q);
-  }, []);
-  const pick = (next: ProblemKey | 'all') => {
-    setK(next);
+    const q = new URLSearchParams(window.location.search).get('problem');
+    const j = tabs.findIndex((t) => t.key === q);
+    if (j > 0) setI(j);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const pick = (j: number) => {
+    setI(j);
     const u = new URL(window.location.href);
-    if (next === 'all') u.searchParams.delete('problem'); else u.searchParams.set('problem', next);
+    if (j === 0) u.searchParams.delete('problem'); else u.searchParams.set('problem', tabs[j].key);
     history.replaceState(history.state, '', u.toString());
   };
-  const tiles = PROBLEMS.map((p) => ({ ...p, list: casesFor(p.key) })).filter((p) => p.list.length > 0);
-  const list = casesFor(k);
-  const feat = list.find((c) => c.slug === FEATURED);
-  const rest = list.filter((c) => c !== feat);
+  const t = tabs[i];
+  const list = casesFor(t.key);
   return (
-    <section id="cases" className={`csp ${SEC}`} aria-labelledby="csp-t">
-      <div className="csp__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_0.8fr)] [gap:4rem] [align-items:end] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:1.6rem]">
-        <div><span className={KICK}>{HUB.problems.kick}</span><div id="csp-t"><SplitWords as="h2" className={H2} lines={[HUB.problems.title]} /></div></div>
-        <p className={`${LEAD} [max-width:56rem]`}>{HUB.problems.lead}</p>
+    <section id="cases" className={`csp ${SEC} [scroll-margin-top:8rem]`} aria-labelledby="csp-t">
+      <div className="csp__head [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_0.75fr)] [gap:4rem] [align-items:end] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:1.6rem]">
+        <div id="csp-t"><SplitWords as="h2" className={H2} lines={[HUB.problems.title]} /></div>
+        <p className={`${LEAD} [max-width:52rem]`}>{HUB.problems.lead}</p>
       </div>
-      <div className="csp__tiles [margin-top:4rem] [display:grid] [grid-template-columns:repeat(4,_minmax(0,_1fr))] [gap:1.2rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[gap:0.8rem]" role="group" aria-label="Filter case studies by problem">
-        {[{ key: 'all' as const, label: 'All case studies', line: 'Every result, side by side.', icon: '', list: casesFor('all') }, ...tiles].map((t, i) => {
-          const on = k === t.key;
-          const I = t.key === 'all' ? LayoutGrid : P_ICONS[t.icon] ?? Check;
-          const top = t.key === 'all' ? undefined : problemResult(t.key, (c) => resolveCase(c, getCaseDetail(c.slug)).hero.stats);
+      <div role="tablist" aria-label="Case studies by problem" className="csp__tabs [margin-top:4rem] [display:flex] [flex-wrap:wrap] [gap:0.8rem] [@media(max-width:_767px)]:[flex-wrap:nowrap] [@media(max-width:_767px)]:[overflow-x:auto] [@media(max-width:_767px)]:[margin-inline:-2rem] [@media(max-width:_767px)]:[padding:0_2rem_0.4rem] [@media(max-width:_767px)]:[scrollbar-width:none] [@media(max-width:_767px)]:[&>button]:[flex:none]">
+        {tabs.map((x, j) => {
+          const on = j === i;
+          const I = x.icon ? P_ICONS[x.icon] ?? Check : LayoutGrid;
           return (
-            <motion.button key={t.key} type="button" aria-pressed={on} onClick={() => pick(t.key)}
-              className={`csp__tile [display:flex] [flex-direction:column] [gap:1rem] [min-height:44px] [padding:2.2rem] [border-radius:2.4rem] [text-align:left] [@media(max-width:_640px)]:[padding:1.6rem] [@media(max-width:_640px)]:[border-radius:1.6rem] [@media(max-width:_640px)]:[gap:0.8rem] [font:inherit] [cursor:pointer] [transition:background_0.4s,border-color_0.4s,box-shadow_0.4s,transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.3rem)] ${on ? '[background:var(--grad)] [border:1px_solid_transparent] [color:#fff] [box-shadow:0_1.6rem_4rem_rgba(106,_65,_249,_0.28)]' : '[background:#fff] [border:1px_solid_var(--lav-border)] [color:var(--ink-2)] [&:hover]:[border-color:#cfc2ff]'}`}
-              initial={off ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.7, ease: ease.out, delay: (i % 4) * 0.05 }}>
-              <span className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1rem] [width:100%]">
-                <span className={`[display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] ${on ? '[background:rgba(255,_255,_255,_0.18)] [color:#fff]' : '[background:#f1edff] [color:var(--purple)]'}`} aria-hidden><I size={20} strokeWidth={1.8} /></span>
-                <span className={`[font-size:max(1.4rem,13px)] [font-weight:500] ${on ? '[color:rgba(255,_255,_255,_0.9)]' : '[color:#636673]'}`}>{t.list.length} {t.list.length === 1 ? 'case' : 'cases'}</span>
-              </span>
-              <b className="[margin-top:0.6rem] [font-weight:500] [font-size:max(2.2rem,18px)] [line-height:1.2] [@media(max-width:_640px)]:[margin-top:0] [@media(max-width:_640px)]:[font-size:16px]">{t.label}</b>
-              <span className={`[font-size:max(1.5rem,14px)] [line-height:1.45] [@media(max-width:_640px)]:[display:none] ${on ? '[color:rgba(255,_255,_255,_0.88)]' : '[color:#4a4f63]'}`}>{t.line}</span>
-              {top && <span className={`[margin-top:auto] [padding-top:1rem] [@media(max-width:_640px)]:[display:none] [font-size:max(1.5rem,14px)] [font-variant-numeric:tabular-nums] ${on ? '[color:#fff]' : '[color:var(--ink-2)]'}`}><b className="[font-weight:600]">{top[0]}</b> {top[1]}</span>}
-            </motion.button>
+            <button key={x.key} type="button" role="tab" id={`csp-tab-${x.key}`} aria-selected={on} aria-controls="csp-panel" tabIndex={on ? 0 : -1}
+              onClick={(e) => { pick(j); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }} onKeyDown={tabKeys(tabs.length, j, pick)}
+              className={`csp__tab [position:relative] [isolation:isolate] [display:inline-flex] [align-items:center] [gap:0.8rem] [min-height:48px] [padding:0_2rem_0_1.6rem] [border-radius:999px] [border:1px_solid_var(--lav-border)] [background:#fff] [font:inherit] [font-size:max(1.6rem,15px)] [cursor:pointer] [transition:color_0.3s,border-color_0.3s] ${on ? '[color:#fff] [border-color:transparent]' : '[color:var(--ink-2)] [&:hover]:[border-color:#cfc2ff]'}`}>
+              {on && <motion.span layoutId="csp-pill" className="[position:absolute] [inset:-1px] [z-index:-1] [border-radius:999px] [background:var(--grad)]" transition={off ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 32 }} />}
+              <I size={17} strokeWidth={1.8} aria-hidden className={on ? '' : '[color:var(--purple)]'} />
+              {x.label}
+              <span className={`[font-size:max(1.3rem,12px)] [font-variant-numeric:tabular-nums] ${on ? '[color:rgba(255,_255,_255,_0.85)]' : '[color:#636673]'}`}>{casesFor(x.key).length}</span>
+            </button>
           );
         })}
       </div>
-      <div className="csp__bar [display:flex] [flex-wrap:wrap] [align-items:center] [justify-content:space-between] [gap:1.2rem] [margin-top:4.8rem] [padding-bottom:2rem] [border-bottom:1px_solid_var(--lav-border)]" aria-live="polite">
-        <span className="[font-size:max(1.7rem,15px)] [color:var(--ink-2)]">{k === 'all' ? <>All <b className="[font-weight:600]">{list.length}</b> case studies</> : <>Showing <b className="[font-weight:600]">{list.length}</b> of {CASES.length} · {pLabel(k)}</>}</span>
-        {k !== 'all' && <button type="button" onClick={() => pick('all')} className="[min-height:44px] [padding:0_1.6rem] [border-radius:999px] [border:1px_solid_var(--lav-border)] [background:#fff] [font:inherit] [font-size:max(1.5rem,14px)] [color:var(--purple)] [cursor:pointer]">Show all case studies</button>}
+      <div id="csp-panel" role="tabpanel" aria-labelledby={`csp-tab-${t.key}`} className="[margin-top:2.4rem]">
+        <p className="[font-size:max(1.6rem,15px)] [color:#4a4f63]">{t.line}</p>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={t.key} className="csg [margin-top:2.4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2rem] [@media(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]"
+            initial={off ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={off ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: ease.out }}>
+            {list.map((c) => <HubCard key={c.slug} c={c} />)}
+          </motion.div>
+        </AnimatePresence>
       </div>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={k} initial={off ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={off ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.45, ease: ease.out }}>
-          {feat && <Featured c={feat} />}
-          {rest.length > 0 && (
-            <div className="csg [margin-top:2rem] [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:2rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
-              {rest.map((c, i) => <HubCard key={c.slug} c={c} wide={rest.length % 2 === 1 && i === rest.length - 1} />)}
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
       <p className="[margin-top:2.4rem] [font-size:max(1.4rem,13px)] [color:#636673]">{HUB.note}</p>
     </section>
   );
 }
 
-function Featured({ c }: { c: Case }) {
-  const d = resolveCase(c, getCaseDetail(c.slug));
-  const to = `/case-studies/${c.slug}`;
+/** case card: the practice’s logo on its photo, then the result, the headline and what was fixed */
+function HubCard({ c }: { c: Case }) {
+  /* lead with the first figure the headline doesn’t already say */
+  const stats = resolveCase(c, getCaseDetail(c.slug)).hero.stats;
+  const [v, l] = stats.find(([x]) => !c.title.includes(x)) ?? stats[0] ?? ['', ''];
   return (
-    <article className="csfe [margin-top:2rem] [display:grid] [grid-template-columns:minmax(0,_1.15fr)_minmax(0,_1fr)] [border-radius:3.2rem] [overflow:hidden] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
-      <Link to={to} className="csfe__photo [position:relative] [display:block] [min-height:52rem] [overflow:hidden] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[aspect-ratio:4_/_3] [@media(max-width:_640px)]:[aspect-ratio:auto] [&_img]:[transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [&:hover_img]:[transform:scale(1.03)]" aria-label={`Read the case study: ${c.title}`}>
-        <img src={d.hero.img} alt={d.hero.alt} loading="lazy" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [@media(max-width:_640px)]:[position:static] [@media(max-width:_640px)]:[display:block] [@media(max-width:_640px)]:[aspect-ratio:4_/_3] [@media(max-width:_640px)]:[height:auto]" style={{ objectPosition: d.hero.pos }} />
-        <ul className="csfe__figs [position:absolute] [left:2rem] [right:2rem] [bottom:2rem] [list-style:none] [margin:0] [padding:0] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:0.8rem] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_640px)]:[position:static] [@media(max-width:_640px)]:[padding:1.6rem_1.6rem_0] [@media(max-width:_640px)]:[gap:0.6rem]">
-          {d.hero.stats.slice(0, 3).map(([v, l]) => (
-            <li key={l} className="[padding:1.4rem_1.6rem] [border-radius:1.6rem] [background:rgba(255,_255,_255,_0.94)] [box-shadow:0_1rem_3rem_rgba(20,_11,_48,_0.16)] [@media(max-width:_640px)]:[display:flex] [@media(max-width:_640px)]:[align-items:baseline] [@media(max-width:_640px)]:[gap:1rem] [@media(max-width:_640px)]:[padding:1rem_1.4rem]">
-              <b className="[display:block] [font-weight:500] [font-size:3rem] [line-height:1.05] [letter-spacing:-0.06rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [white-space:nowrap] [@media(max-width:_640px)]:[font-size:2.4rem]">{v}</b>
-              <span className="[display:block] [margin-top:0.4rem] [font-size:max(1.4rem,13px)] [color:#3d4152]">{l}</span>
-            </li>
-          ))}
-        </ul>
-      </Link>
-      <div className="csfe__body [display:flex] [flex-direction:column] [gap:2rem] [padding:4.8rem] [@media(max-width:_1599px)]:[padding:3.6rem] [@media(max-width:_640px)]:[padding:2.8rem_2rem]">
-        <span className="[font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]">Featured case study</span>
-        <ul className="[list-style:none] [margin:0] [padding:0] [display:flex] [flex-wrap:wrap] [gap:0.6rem]">
-          {[c.specialty, ...problemsOf(c).map(pLabel), d.period].map((t) => <li key={t} className={PILL}>{t}</li>)}
-        </ul>
-        <h3 className="[font-weight:500] [font-size:4.4rem] [line-height:1.08] [letter-spacing:-0.1rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.4rem] [@media(max-width:_640px)]:[font-size:2.8rem]">{d.hero.lines.join(' ')}</h3>
-        <p className={LEAD}>{d.hero.sub}</p>
-        {d.quote && (
-          <figure className="[margin:0] [padding-top:2rem] [border-top:1px_solid_var(--lav-border)]">
-            <Quote size={22} className="[color:var(--purple)]" aria-hidden />
-            <blockquote className="[margin:0.8rem_0_0] [font-size:max(1.9rem,16px)] [line-height:1.45] [color:var(--ink-2)] [text-wrap:pretty]">“{d.quote.text}”</blockquote>
-            <figcaption className="[margin-top:1rem] [font-size:max(1.5rem,14px)] [color:#4a4f63]"><b className="[font-weight:500] [color:var(--ink-2)]">{d.quote.who}</b>, {d.quote.role}</figcaption>
-          </figure>
-        )}
-        <div className="[margin-top:auto] [padding-top:0.8rem]"><Button to={to}>Read the case study</Button></div>
-      </div>
-    </article>
-  );
-}
-
-function HubCard({ c, wide }: { c: Case; wide?: boolean }) {
-  const off = useMotionOff();
-  const [v, l] = lead(c);
-  return (
-    <motion.div className={wide ? '[grid-column:1_/_-1]' : ''} initial={off ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={vp} transition={{ duration: 0.8, ease: ease.out }}>
-      <Link to={`/case-studies/${c.slug}`} className={`csg__card [display:grid] ${wide ? '[grid-template-columns:minmax(0,_0.62fr)_minmax(0,_1fr)]' : '[grid-template-columns:minmax(0,_0.85fr)_minmax(0,_1fr)]'} [height:100%] [border-radius:2.4rem] [overflow:hidden] [background:#fff] [border:1px_solid_var(--lav-border)] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s,transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.4rem)] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2rem_4.8rem_rgba(106,_65,_249,_0.12)] [&_img]:[transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [&:hover_img]:[transform:scale(1.04)] [@media(max-width:_640px)]:[grid-template-columns:minmax(0,_1fr)]`}>
-        <span className="[position:relative] [display:block] [min-height:30rem] [overflow:hidden] [background:#ece6ff] [@media(max-width:_640px)]:[min-height:0] [@media(max-width:_640px)]:[aspect-ratio:16_/_10]">
-          <img src={c.photo} alt={c.alt} loading="lazy" className="[position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover]" style={c.pos ? { objectPosition: c.pos } : undefined} />
+    <Link to={`/case-studies/${c.slug}`} className="csg__card [display:flex] [flex-direction:column] [height:100%] [border-radius:2.4rem] [overflow:hidden] [background:#fff] [border:1px_solid_var(--lav-border)] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s,transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover]:[transform:translateY(-0.4rem)] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2rem_4.8rem_rgba(106,_65,_249,_0.12)] [&_img]:[transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [&:hover_img]:[transform:scale(1.04)]">
+      <span className="csg__thumb [position:relative] [display:block] [aspect-ratio:16_/_11] [overflow:hidden] [background:#ece6ff]">
+        <img src={c.photo} alt={c.alt} loading="lazy" className="[width:100%] [height:100%] [object-fit:cover]" style={c.pos ? { objectPosition: c.pos } : undefined} />
+        <span className={GRADE} />
+        <Logo2 c={c} size="lg" className="[position:absolute] [left:2.4rem] [top:2.4rem] [color:#fff]" />
+        <span className="[position:absolute] [left:2.4rem] [bottom:2rem] [display:flex] [flex-wrap:wrap] [gap:0.6rem]">
+          {[c.specialty, ...problemsOf(c).slice(0, 2).map(pLabel)].map((x) => <span key={x} className="[display:inline-flex] [align-items:center] [min-height:2.8rem] [padding:0_1.1rem] [border-radius:999px] [background:rgba(255,_255,_255,_0.92)] [font-size:max(1.3rem,12px)] [color:var(--ink-2)] [white-space:nowrap]">{x}</span>)}
         </span>
-        <span className="[display:flex] [flex-direction:column] [gap:1.2rem] [padding:2.8rem] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
-          <b className="[font-weight:500] [font-size:4.4rem] [line-height:1] [letter-spacing:-0.12rem] [color:var(--purple)] [font-variant-numeric:tabular-nums] [white-space:nowrap] [@media(max-width:_1599px)]:[font-size:3.6rem]">{v}</b>
-          <span className="[margin-top:-0.4rem] [font-size:max(1.5rem,14px)] [color:#636673]">{l}</span>
-          <span className="[margin-top:0.8rem] [font-weight:500] [font-size:max(2.2rem,18px)] [line-height:1.3] [color:var(--ink-2)] [text-wrap:balance]">{c.title}</span>
-          <span className="[display:flex] [flex-wrap:wrap] [gap:0.6rem]">{[c.specialty, ...problemsOf(c).map(pLabel)].map((t) => <span key={t} className={PILL}>{t}</span>)}</span>
-          <span className="[margin-top:auto] [padding-top:0.8rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]">Read case study <ArrowRight size={16} aria-hidden /></span>
+      </span>
+      <span className="[display:flex] [flex-direction:column] [gap:1rem] [flex:1] [padding:2.4rem_2.4rem_2.6rem]">
+        <span className="[display:flex] [align-items:baseline] [flex-wrap:wrap] [gap:0.4rem_1rem]">
+          <b className="[font-weight:500] [font-size:3.6rem] [line-height:1] [letter-spacing:-0.1rem] [color:var(--purple)] [font-variant-numeric:tabular-nums] [white-space:nowrap]">{v}</b>
+          <span className="[font-size:max(1.5rem,14px)] [color:#636673]">{l}</span>
         </span>
-      </Link>
-    </motion.div>
+        <span className="[margin-top:0.4rem] [font-weight:500] [font-size:max(2.1rem,17px)] [line-height:1.3] [color:var(--ink-2)] [text-wrap:balance]">{c.title}</span>
+        <span className="[margin-top:auto] [padding-top:1rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--purple)]">Read case study <ArrowRight size={16} aria-hidden /></span>
+      </span>
+    </Link>
   );
 }
 
@@ -280,45 +303,9 @@ export function CaseStudiesHub() {
   useEffect(() => setMeta('Medical Billing Case Studies', 'Before-and-after results from practices that handed their billing to AffinityCore Billers, sorted by the problem we fixed: denials, aged A/R, coding, credentialing, prior authorization and full revenue cycle.'), []);
   return (
     <main className="page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
-      <section className="xh csh [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1.05fr)] [gap:6rem] [align-items:center] [padding:14rem_var(--gutter)_6rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[gap:4rem]">
-        <div className="xh__copy [display:flex] [flex-direction:column] [gap:2.8rem]">
-          <motion.p className="eyebrow [font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [.hero\_\_copy_&]:[margin-bottom:1.2rem] [.stmac\_\_intro_&]:[grid-column:1_/_-1]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.2 }}>/ Case studies</motion.p>
-          <SplitWords as="h1" className="page-title [font-weight:500] [font-size:6.12rem] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [@media(max-width:_1099px)]:[font-size:4.32rem]" animateNow delay={0.3} stagger={0.05} lines={['Results, measured', 'in practices’ own', 'numbers.']} bold={['numbers.']} />
-          <motion.p className="page-sub [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63] [max-width:56rem] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.8 }}>
-            Every engagement starts with a baseline and ends with a 90-day readout on the same four numbers. Here’s where {CASE_WORDS[CASES.length] ?? CASES.length} practices started, and where they landed.
-          </motion.p>
-          <motion.div className="sh-hero__cta [display:flex] [align-items:center] [gap:3.2rem] [flex-wrap:wrap]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.95 }}>
-            <Button>Get a free revenue assessment</Button>
-            <Link to="#cases" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)] [.est\_\_carried_&]:[margin-top:0.6rem] [.est\_\_carried_&]:[font-size:max(1.5rem,14px)] [.est\_\_carried_&]:[color:#fff] [.est\_\_carried_&]:[text-decoration:underline] [.est\_\_carried_&]:[text-underline-offset:0.3em] [.est\_\_carried_&]:[opacity:0.85]">Browse case studies <ArrowRight size={18} /></Link>
-          </motion.div>
-        </div>
-        <motion.div className="xh__stage [position:relative] [.csh_&]:[align-self:center]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: ease.out, delay: 0.4 }}>
-          <Slope />
-        </motion.div>
-      </section>
-
+      <CaseHero />
       <ProblemIndex />
-
-      <section className="mdef container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:14rem] [display:grid] [grid-template-columns:minmax(0,_0.8fr)_minmax(0,_1.2fr)] [gap:6rem] [align-items:start] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[padding-top:10rem] [@media(max-width:_1099px)]:[gap:3.2rem]">
-        <div className="mdef__head [display:flex] [flex-direction:column] [gap:1.2rem] [position:sticky] [top:14rem] [@media(max-width:_1099px)]:[position:static]">
-          <span className={`${KICK} [margin-bottom:0]!`}>How we measure</span>
-          <SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={['Four numbers,', 'so you can check us.']} stagger={0.04} />
-          <Reveal as="p" className="body-18 [font-size:max(1.8rem,16px)] [line-height:1.6] [color:var(--navy)] [.testi\_\_intro_&]:[margin-top:0.8rem] [.faq\_\_intro_&]:[margin-top:0.8rem] [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6] [.tk\_\_head_&]:[margin-top:0.8rem] [.tk\_\_head_&]:[max-width:52rem] [.pw\_\_head_&]:[max-width:60rem] [.pw\_\_head_&]:[color:#4a4f63] [.ac\_\_copy_&]:[margin-top:0.8rem] [.mdef\_\_head_&]:[margin-top:0.8rem] [.mdef\_\_head_&]:[max-width:48rem] [.nl\_\_copy_&]:[margin-top:0.8rem]">The same four metrics appear in every monthly report, calculated the same way, from your own system.</Reveal>
-        </div>
-        <div className="mdef__grid [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:2rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
-          {DEFS.map(([t, f2, d], i) => (
-            <Reveal key={t} className="mdef__card [@media(max-width:_1099px)]:[font-size:16px]! [@media(max-width:_1099px)]:[line-height:1.6] [display:flex] [flex-direction:column] [gap:1.2rem] [padding:3.2rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_#efebfb] [&_b]:[font-weight:500] [&_b]:[font-size:2.8rem] [&_b]:[letter-spacing:-0.05rem] [&_b]:[color:var(--ink-2)] [&_code]:[font-family:var(--f-mono)] [&_code]:[font-size:max(1.4rem,14px)] [&_code]:[line-height:1.5] [&_code]:[color:var(--purple)] [&_code]:[background:#fff] [&_code]:[border:1px_solid_var(--lav-border)] [&_code]:[border-radius:1rem] [&_code]:[padding:1rem_1.2rem] [&_p]:[font-size:max(1.6rem,15px)] [&_p]:[line-height:1.5] [&_p]:[color:#5b5f72]" delay={i * 0.08}>
-              <span className="mdef__ico [display:grid] [place-items:center] [width:4.4rem] [height:4.4rem] [border-radius:1.2rem] [background:#fff] [border:1px_solid_var(--lav-border)] [color:var(--purple)]" aria-hidden>{(() => { const I = DEF_ICONS[i]; return <I size={20} strokeWidth={1.8} />; })()}</span>
-              <b>{t}</b>
-              <code>{f2}</code>
-              <p>{d}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       <Assessment source="case-studies" />
-      <FAQ items={HUB.faqs} lines={['Questions about', 'our results.']} />
       <CTA eyebrow="/ Your practice next" lines={['Get your own baseline,', 'free, in your own numbers.']} />
     </main>
   );
