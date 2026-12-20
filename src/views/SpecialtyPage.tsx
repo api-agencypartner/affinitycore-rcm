@@ -379,7 +379,7 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
         {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
         {proof && <GainsList name={lowerName(s.name)} heading={COPY_FINAL.specialties[s.slug]?.gains} />}
         <EhrWall t={tpl} heading={COPY_FINAL.specialties[s.slug]?.ehr} />
-        <HomeCopyCtx.Provider value={{ statesLines: proof ? statesHeading(label) : [`${label} billing in all 50 states,`, 'under every Medicare contractor.'], statesP: COPY_FINAL.specialties[s.slug]?.statesP }}><StatesFold pills dark wide={proof} /></HomeCopyCtx.Provider>
+        <HomeCopyCtx.Provider value={{ statesLines: proof ? statesHeading(label) : [`${label} billing in all 50 states,`, 'under every Medicare contractor.'], statesP: COPY_FINAL.specialties[s.slug]?.statesP }}><StatesFold /></HomeCopyCtx.Provider>
         <Assessment monthly={monthly} specialty={s.name} source={c.source ?? `specialty:${s.slug}`} />
       </>) : (<>
       <Handle s={s} lines={c.handleLines} />

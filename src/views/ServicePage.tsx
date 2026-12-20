@@ -472,7 +472,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
         <Testimonials />
         <SpecialtyLens copy={c.v2?.lens} />
         <EhrWall t={{ ehr: serviceV2Folds(s.slug).ehr }} />
-        <HomeCopyCtx.Provider value={{ statesLines: [serviceV2Folds(s.slug).states, 'in all 50 states, under', 'every Medicare contractor.'], statesP: COPY_FINAL.services[s.slug]?.statesP }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
+        <HomeCopyCtx.Provider value={{ statesLines: [serviceV2Folds(s.slug).states, 'in all 50 states, under', 'every Medicare contractor.'], statesP: COPY_FINAL.services[s.slug]?.statesP }}><StatesFold /></HomeCopyCtx.Provider>
         <DenialEngage data={c.v2?.slug === 'denial-management' ? undefined : c.v2?.engage} />
         <Assessment formFirst calc={s.calc} source={source} included={c.included} />
         <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
@@ -485,7 +485,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       {c.specialtyFolds && <><Switching what="your revenue cycle" /><Compare d={RCM_COMPARE} /></>}
       {c.specialtyFolds ? (<>
         <EhrWall t={{ ehr: c.specialtyFolds.ehr }} />
-        <HomeCopyCtx.Provider value={{ statesLines: c.specialtyFolds.statesLines }}><StatesFold pills dark wide /></HomeCopyCtx.Provider>
+        <HomeCopyCtx.Provider value={{ statesLines: c.specialtyFolds.statesLines }}><StatesFold /></HomeCopyCtx.Provider>
       </>) : <EhrStrip what={s.name.toLowerCase()} lines={c.platforms?.lines} copy={c.platforms?.copy} />}
       <SpecialtyChips service={s.name} eyebrow={c.specialties?.eyebrow} heading={c.specialties?.heading} />
       {!c.specialtyFolds && <MidCta title={`See what better ${s.name.toLowerCase()} is worth to you.`} body={c.midBody ?? 'We’ll review a month of your claims and show you the dollars, line by line. Free, no contract.'} />}
