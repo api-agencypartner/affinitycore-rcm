@@ -240,7 +240,6 @@ function ProblemIndex() {
           </motion.div>
         </AnimatePresence>
       </div>
-      <p className="[margin-top:2.4rem] [font-size:max(1.4rem,13px)] [color:#636673]">{HUB.note}</p>
     </section>
   );
 }

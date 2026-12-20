@@ -37,7 +37,6 @@ export const FEATURED = 'multi-specialty-group-aged-ar';
 export const HUB = {
   hero: { kick: 'Case studies', lines: ['Real practices.', 'Real money back.'], bold: ['money', 'back.'], lead: 'Practices that handed their billing to AffinityCore Billers, and what changed in their own numbers: fewer denials, old claims paid, codes that match the note.' },
   problems: { title: 'Find a practice with your problem.', lead: 'Pick what’s costing you money. Every case shows where the practice started and where it landed.' },
-  note: 'All figures on these case studies are illustrative and practice names are changed until our clients approve their stories.',
 };
 
 export const casesFor = (k: ProblemKey | 'all') => (k === 'all' ? CASES : CASES.filter((c) => problemsOf(c).includes(k)));

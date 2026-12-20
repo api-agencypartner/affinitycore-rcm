@@ -64,3 +64,5 @@ Data in `src/data/service-v2/why.ts`.
 - **DMCA**: register a designated agent with the U.S. Copyright Office to qualify for safe harbor (internal note from the docx, not shown on the site).
 - **Job applications**: the careers form collects résumés, but the new privacy policy no longer mentions applicant data (the old version did). Consider adding a line.
 - Legal review recommended before launch.
+
+- Case studies (Dec 20 2026): all five cases on /case-studies/ use invented practice names, logos and illustrative figures, with no on-page disclaimer. Replace them with approved client stories (or put a disclaimer back) before launch.
