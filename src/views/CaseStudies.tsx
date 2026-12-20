@@ -159,7 +159,7 @@ function CaseHero() {
   /* repeat the logos until one half of the track is wider than the screen, then loop the track by half */
   const half = Array.from({ length: Math.max(2, Math.ceil(12 / n)) }, () => CASES).flat();
   return (
-    <section className="csh2 [position:relative] [isolation:isolate] [padding:15rem_0_6rem] [overflow:hidden] [@media(max-width:_1099px)]:[padding-top:12rem]" aria-label="Case studies">
+    <section className="csh2 [position:relative] [isolation:isolate] [display:flex] [flex-direction:column] [justify-content:center] [min-height:100svh] [padding:14rem_0_6rem] [overflow:hidden] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[padding-top:14rem]" aria-label="Case studies">
       <span className="[position:absolute] [inset:0] [z-index:-1] [background:radial-gradient(45%_55%_at_12%_18%,_rgba(138,_107,_255,_0.16),_transparent_70%),_radial-gradient(40%_50%_at_90%_26%,_rgba(106,_65,_249,_0.13),_transparent_70%),_linear-gradient(180deg,_#f6f3ff_0%,_#fbfaff_60%,_#fff_100%)]" aria-hidden />
       <div className="[padding-inline:var(--gutter)] [display:flex] [flex-direction:column] [align-items:center] [text-align:center] [@media(max-width:_1099px)]:[padding-inline:2rem]">
         <motion.span className={KICK} initial={off ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: ease.out }}>{HUB.hero.kick}</motion.span>
@@ -250,7 +250,7 @@ function Thumb({ c }: { c: Case }) {
   const l = LOGOS[c.slug];
   if (!l) return <span className="csg__thumb [display:grid] [place-items:center] [min-height:36rem] [background:var(--grad)] [color:#fff] [font-weight:600]">{c.specialty}</span>;
   return (
-    <span className="csg__thumb [position:relative] [display:grid] [place-items:center] [height:100%] [min-height:44rem] [overflow:hidden] [@media(max-width:_1099px)]:[min-height:36rem] [@media(max-width:_767px)]:[min-height:0] [@media(max-width:_767px)]:[aspect-ratio:16_/_10]" style={{ background: l.bg, color: l.fg }}>
+    <span className="csg__thumb [position:relative] [display:grid] [place-items:center] [height:100%] [min-height:44rem] [overflow:hidden] [@media(max-width:_1099px)]:[min-height:0] [@media(max-width:_1099px)]:[aspect-ratio:21_/_8] [@media(max-width:_767px)]:[aspect-ratio:16_/_10]" style={{ background: l.bg, color: l.fg }}>
       <PracticeLogo {...l} size="xl" className="csgl [position:relative]" />
     </span>
   );
@@ -262,7 +262,7 @@ function HubCard({ c }: { c: Case }) {
   const place = d.facts.find(([k]) => /location/i.test(k))?.[1];
   const meta = [c.specialty, place, d.period].filter(Boolean).join(' · ');
   return (
-    <Link to={`/case-studies/${c.slug}`} className="csg__card [display:grid] [grid-template-columns:minmax(0,_0.8fr)_minmax(0,_1.2fr)] [border-radius:3.2rem] [overflow:hidden] [background:#fff] [border:1px_solid_var(--lav-border)] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2.4rem_6rem_rgba(106,_65,_249,_0.12)] [&_.csgl]:[transition:transform_0.8s_cubic-bezier(.16,1,.3,1)] [&:hover_.csgl]:[transform:scale(1.04)] [&_.csga]:[transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover_.csga]:[transform:translateX(0.6rem)] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[border-radius:2.4rem]">
+    <Link to={`/case-studies/${c.slug}`} className="csg__card [display:grid] [grid-template-columns:minmax(0,_0.8fr)_minmax(0,_1.2fr)] [border-radius:3.2rem] [overflow:hidden] [background:#fff] [border:1px_solid_var(--lav-border)] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2.4rem_6rem_rgba(106,_65,_249,_0.12)] [&_.csgl]:[transition:transform_0.8s_cubic-bezier(.16,1,.3,1)] [&:hover_.csgl]:[transform:scale(1.04)] [&_.csga]:[transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover_.csga]:[transform:translateX(0.6rem)] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[border-radius:2.4rem]">
       <Thumb c={c} />
       <span className="csg__body [display:flex] [flex-direction:column] [padding:5.6rem_6.4rem] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[padding:4.8rem_5.2rem] [@media(min-width:_768px)_and_(max-width:_1099px)]:[padding:4rem] [@media(max-width:_767px)]:[padding:2.8rem_2.2rem]">
         <span className="[font-size:max(1.7rem,15px)] [color:#636673]">{meta}</span>
@@ -271,13 +271,20 @@ function HubCard({ c }: { c: Case }) {
           <span className="[color:#636673]">Fixed</span>
           {problemsOf(c).map((k) => { const p = PROBLEMS.find((x) => x.key === k)!; const I = P_ICONS[p.icon] ?? Check; return <span key={k} className="[display:inline-flex] [align-items:center] [gap:0.6rem] [color:var(--ink-2)]"><I size={16} strokeWidth={1.8} className="[color:var(--purple)]" aria-hidden />{p.label}</span>; })}
         </span>
-        <span className="csg__stats [margin-top:auto] [padding-top:4.8rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [@media(max-width:_480px)]:[grid-template-columns:minmax(0,_1fr)]">
-          {d.hero.stats.slice(0, 3).map(([v, l], i) => (
-            <span key={l} className={`[display:flex] [flex-direction:column] [gap:0.6rem] [padding:2.4rem_2.4rem_0_0] [border-top:1px_solid_var(--lav-border)] ${i ? '[padding-left:2.4rem] [border-left:1px_solid_var(--lav-border)] [@media(max-width:_480px)]:[padding-left:0] [@media(max-width:_480px)]:[border-left:0] [@media(max-width:_480px)]:[padding-bottom:1.6rem]' : '[@media(max-width:_480px)]:[padding-bottom:1.6rem]'}`}>
-              <b className="[font-weight:500] [font-size:4.4rem] [line-height:1] [letter-spacing:-0.1rem] [color:var(--purple)] [font-variant-numeric:tabular-nums] [white-space:nowrap] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:3.6rem] [@media(max-width:_1099px)]:[font-size:3.2rem] [@media(max-width:_640px)]:[font-size:2.8rem]">{v}</b>
-              <span className="[font-size:max(1.6rem,14px)] [line-height:1.35] [color:#636673]">{l}</span>
-            </span>
-          ))}
+        <span className="csg__stats [margin-top:auto] [padding-top:4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem] [@media(max-width:_480px)]:[grid-template-columns:minmax(0,_1fr)]">
+          {d.hero.stats.slice(0, 3).map(([v, l]) => {
+            /* “14% → 6%” → result 6%, start 14%; a single figure has no start */
+            const [from, to] = v.includes('→') ? v.split('→').map((x) => x.trim()) : ['', v];
+            return (
+              <span key={l} className="[display:flex] [flex-direction:column] [gap:1rem] [padding:2rem_2.2rem] [border-radius:1.6rem] [background:var(--panel)] [border:1px_solid_#efebfb]">
+                <span className="[display:block] [font-size:max(1.5rem,13px)] [line-height:1.3] [color:#636673] [&::first-letter]:[text-transform:uppercase]">{l}</span>
+                <span className="[display:flex] [align-items:center] [flex-wrap:wrap] [gap:0.6rem_1rem]">
+                  <b className="[font-weight:500] [font-size:4rem] [line-height:1] [letter-spacing:-0.12rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [white-space:nowrap] [@media(min-width:_1100px)_and_(max-width:_1599px)]:[font-size:3.4rem] [@media(max-width:_1099px)]:[font-size:3.2rem]">{to}</b>
+                  {from && <span className="[display:inline-flex] [align-items:center] [min-height:2.6rem] [padding:0_1rem] [border-radius:999px] [background:#ece6ff] [font-size:max(1.3rem,12px)] [font-weight:500] [color:var(--purple)] [font-variant-numeric:tabular-nums] [white-space:nowrap]">from {from}</span>}
+                </span>
+              </span>
+            );
+          })}
         </span>
         <span className="[margin-top:4rem] [display:inline-flex] [align-items:center] [gap:1.2rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]">
           Read the case study
