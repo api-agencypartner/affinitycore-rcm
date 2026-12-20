@@ -56,7 +56,7 @@ const itemV = {
 
 function ServicesMenu() {
   return (
-    <div className="dd__services [display:grid] [grid-template-columns:1fr_30rem] [gap:2.4rem] [padding:2.4rem] [width:104rem]">
+    <div className="dd__services [display:grid] [grid-template-columns:minmax(0,_1fr)] [gap:2.4rem] [padding:2.4rem] [width:104rem]">
       <motion.ul className="dd__svc-list [display:grid] [grid-template-columns:1fr_1fr] [gap:0.4rem]" variants={list} initial="hidden" animate="show">
         {SERVICES.map(([icon, t, d]) => (
           <motion.li key={t} variants={itemV}>
@@ -67,12 +67,6 @@ function ServicesMenu() {
           </motion.li>
         ))}
       </motion.ul>
-      <motion.a href="#assessment" className="dd__feature [display:flex] [flex-direction:column] [gap:1.2rem] [padding:3.2rem] [border-radius:1.8rem] [color:#fff] [background:radial-gradient(120%_90%_at_100%_0%,_#8a6bff,_var(--purple)_50%,_#4b23d6)] [&_b]:[font-weight:500] [&_b]:[font-size:2.8rem] [&_b]:[line-height:1.1] [&>span:nth-of-type(2)]:[font-size:max(1.6rem,15px)] [&>span:nth-of-type(2)]:[line-height:1.5] [&>span:nth-of-type(2)]:[opacity:0.88]" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: ease.out, delay: 0.1 }}>
-        <span className="dd__feature-kicker [font-family:var(--f-mono)] [font-size:max(1.3rem,13px)] [letter-spacing:0.08em] [text-transform:uppercase] [opacity:0.8] [.dd\_\_insight_&]:[color:var(--purple)]">Free for practices</span>
-        <b>Revenue assessment</b>
-        <span>Find out where your revenue is leaking, with numbers from your own claims.</span>
-        <span className="dd__feature-link [margin-top:auto] [display:inline-flex] [align-items:center] [gap:0.8rem] [font-weight:600] [font-size:max(1.7rem,15px)] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.dd\_\_feature:hover_&_svg]:[transform:translateX(0.6rem)] [.dd\_\_insight_&]:[color:var(--purple)] [.dd\_\_insight_&]:[margin-top:0.8rem]">Get yours <ArrowRight /></span>
-      </motion.a>
       <a href={u('/services')} className="dd__foot [grid-column:1/-1] [margin-top:-0.8rem]! [display:flex] [justify-content:space-between] [align-items:center] [margin-top:1.6rem] [padding:1.6rem_2rem] [border-radius:1.4rem] [background:#f7f5ff] [font-size:max(1.7rem,15px)] [color:#4a4f63] [&_span]:[display:inline-flex] [&_span]:[align-items:center] [&_span]:[gap:0.6rem] [&_span]:[color:var(--purple)] [&_span]:[font-weight:600] [&_svg]:[width:1.8rem] [&_svg]:[height:1.8rem] [.dd\_\_states_&]:[margin-top:1.2rem]" onClick={() => closeAll()}>One team for the whole revenue cycle, or just the part you need. <span>View all {SVC_DATA.length} services <ArrowRight /></span></a>
     </div>
   );
