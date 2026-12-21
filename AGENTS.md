@@ -5,6 +5,9 @@
 - Read `README.md`, relevant source files and applicable notes in `docs/DESIGN-HISTORY.md`, `docs/CONTENT-TO-CONFIRM.md`, `docs/CASE-STUDY-TEMPLATE.md`, `docs/SPECIALTIES-EXPANSION.md` and `docs/PRACTICE-SIZE-JOB.md` as needed. Inspect current branch and changes; live code takes precedence over stale documentation, and reconcile discrepancies explicitly.
 - Repository: `api-agencypartner/affinitycore-rcm`. Live design reference: https://api-agencypartner.github.io/affinitycore-rcm/. Default branch: `main`.
 
+## Creative direction
+- Read `docs/CREATIVE-DIRECTION.md` for substantial new designs: reference patterns, concept exploration, layout originality, motion storyboarding and critique criteria. Reuse foundations, not whole compositions; use domain-specific visual metaphors. Adapt principles to other brands rather than copying AffinityCore styling.
+
 ## Preserve the established experience
 - Next.js App Router, React, TypeScript, Tailwind v4, Motion and Lenis. Keep static export and base-path-aware routing intact. Use existing dependencies rather than introducing new frameworks.
 - Reuse `src/components/ui.tsx`, design tokens in `src/app/base.css`, scaling and responsive conventions in `src/app/globals.css`, and existing page templates. Keep BEM hooks and Tailwind utilities consistent. Check for naming collisions.
