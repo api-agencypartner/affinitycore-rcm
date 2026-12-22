@@ -303,10 +303,10 @@ export function Body({ b }: { b: Block }) {
 }
 
 
-/** “Table of contents”: a numbered index card inside the article column, placed after the opening paragraphs. */
+/** “Table of contents”: a numbered index card inside the article column, placed before the opening paragraphs. */
 function Toc({ items }: { items: { id: string; text: string }[] }) {
   return (
-    <nav className="ar__index [margin:4.8rem_0]! [padding:3.2rem_3.6rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_#ece8f7] [box-shadow:0_0.2rem_0.6rem_rgba(23,_24,_27,_0.04),_0_2.4rem_6rem_-1.2rem_rgba(70,_40,_180,_0.18)] [@media(max-width:_640px)]:[padding:2.4rem_2rem]" aria-label="Table of contents">
+    <nav className="ar__index [margin:0_0_4.8rem]! [padding:3.2rem_3.6rem] [border-radius:2.4rem] [background:#fff] [border:1px_solid_#ece8f7] [box-shadow:0_0.2rem_0.6rem_rgba(23,_24,_27,_0.04),_0_2.4rem_6rem_-1.2rem_rgba(70,_40,_180,_0.18)] [@media(max-width:_640px)]:[padding:2.4rem_2rem]" aria-label="Table of contents">
       <p className="[margin:0_0_1.6rem]! [font-size:max(1.8rem,16px)]! [font-weight:600] [color:var(--ink-2)]">Table of contents</p>
       <ol style={{ '--rows': Math.ceil(items.length / 2) } as CSSProperties} className="[list-style:none] [margin:0]! [padding:0]! [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [grid-template-rows:repeat(var(--rows),_auto)] [grid-auto-flow:column] [column-gap:3.2rem] [row-gap:0.2rem] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_767px)]:[grid-template-rows:none] [@media(max-width:_767px)]:[grid-auto-flow:row] [&>li]:[margin:0]! [&>li]:[padding:0]! [&>li::before]:[display:none]!">
         {items.map((t, n) => (
@@ -327,7 +327,17 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
   const a = body ? { ...a0, body } : a0;
   const { scrollYProgress } = useScroll();
   const prog = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
-  const toc = (a.body ?? []).filter((b): b is Extract<Block, { t: 'h2' }> => b.t === 'h2');
+  const blocks = a.body ?? [];
+  const firstHeading = blocks.findIndex((b) => b.t === 'h2');
+  const summaryIndex = blocks.findIndex((b, i) =>
+    (firstHeading < 0 || i < firstHeading) && b.t === 'quote' &&
+    /^Quick (?:answer|summary):\s*/i.test(b.text));
+  const summaryId = 'quick-summary';
+  const headings = blocks.filter((b): b is Extract<Block, { t: 'h2' }> => b.t === 'h2');
+  const toc = [
+    ...(summaryIndex >= 0 && !headings.some((h) => h.id === summaryId) ? [{ id: summaryId, text: 'Quick summary' }] : []),
+    ...headings,
+  ];
   const [act, setAct] = useState(toc[0]?.id);
   const bodyRef = useRef<HTMLDivElement>(null);
   const au = authorOf(a);
@@ -382,16 +392,13 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
       )}
       <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_max(30rem,_260px)] [gap:8rem] [@media(min-width:1600px)]:[padding-inline:calc(var(--gutter)_+_(100%_-_2_*_var(--gutter))_/_12)] [@media(min-width:1100px)_and_(max-width:1599px)]:[grid-template-columns:minmax(0,_1fr)_max(26rem,_250px)] [@media(min-width:1100px)_and_(max-width:1599px)]:[gap:4.8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
         <article className={AR_BODY} ref={bodyRef}>
-          {(() => {
-            const body = a.body ?? [];
-            const cut = body.findIndex((b) => b.t === 'h2');
-            const at = cut < 0 ? body.length : cut;
-            return (<>
-              {body.slice(0, at).map((b, i) => <Body key={i} b={b} />)}
-              {toc.length > 1 && <Toc items={toc} />}
-              {body.slice(at).map((b, i) => <Body key={at + i} b={b} />)}
-            </>);
-          })()}
+          {toc.length > 0 && <Toc items={toc} />}
+          {blocks.map((b, i) => i === summaryIndex && b.t === 'quote' && !headings.some((h) => h.id === summaryId) ? (
+            <section key={i} aria-labelledby={summaryId}>
+              <h2 id={summaryId} className="[margin-top:0]!">Quick summary</h2>
+              <p className="[margin-top:1.6rem]">{rt(b.text.replace(/^Quick (?:answer|summary):\s*/i, ''))}</p>
+            </section>
+          ) : <Body key={i} b={b} />)}
           {a.sources && (
             <section className="ar__src [margin-top:5.6rem]! [padding:3.2rem] [border-radius:2.4rem] [border:1px_solid_#ece8f7] [background:#fff]" aria-labelledby="ar-src-t">
               <h2 id="ar-src-t" className="[margin:0]! [display:flex] [align-items:center] [gap:1rem] [font-size:max(2.2rem,18px)]! [scroll-margin-top:12rem]"><BookOpen size={20} className="[color:var(--purple)]" aria-hidden /> Sources</h2>
