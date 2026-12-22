@@ -399,12 +399,11 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
           {toc.length > 0 && <Toc items={toc} />}
           {blocks.map((b, i) => (
             <Fragment key={i}>
-              {hasIntro && i === 0 && <h2 id={introId} className="[margin-top:0]! [margin-bottom:2.4rem]">{hasSummary ? 'Introduction & Quick Summary' : 'Introduction'}</h2>}
+              {hasIntro && i === 0 && <h2 id={introId} className="[margin-top:0]! [margin-bottom:2.4rem]">Introduction</h2>}
               {hasSummary && i === summaryIndex && b.t === 'quote' ? (
-                <section aria-labelledby={summaryId} className="[margin-top:2.4rem]">
-                  <h3 id={summaryId} className="[scroll-margin-top:12rem] [font-size:max(2.4rem,20px)] [font-weight:500] [color:var(--ink-2)]">Quick summary</h3>
-                  <p className="[margin-top:1.6rem]">{rt(b.text.replace(/^Quick (?:answer|summary):\s*/i, ''))}</p>
-                </section>
+                <div id={summaryId} className="[scroll-margin-top:12rem]">
+                  <Body b={b} />
+                </div>
               ) : <Body b={b} />}
             </Fragment>
           ))}
