@@ -109,6 +109,8 @@ Every page ends **FAQ → CTA → Footer**. Section `id`s matter: `#assessment` 
 - New tokens go in `base.css :root`, not hard-coded across files.
 - The CardiologyV2 file shows the clean way for a new fold: shared constants `SEC`, `H2`, `LEAD`, `MONO` reused across its folds. Copy that pattern.
 
+**Blog typography (Dec 22 2026).** Use only four shared size tokens from `src/app/base.css`: `--blog-type-display` (page titles and major numeric results), `--blog-type-heading` (section headings, quotes, component headings), `--blog-type-body` (paragraphs, tables, inputs, buttons), and `--blog-type-small` (captions, labels, metadata). Keep Rethink Sans and Roboto Mono. Use weight, line-height, spacing and color for secondary hierarchy instead of additional sizes. The four-role scale applies to the blog hub, article template, reusable blog blocks and component reference; cover artwork text retains its proportional geometry and shared global header/footer retain their own styling. The component reference includes a live typography specimen.
+
 ## 6. Content and data
 
 All copy lives in `src/data/`. Views only lay it out. Change words in data, not in JSX, wherever the data exists.

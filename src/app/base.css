@@ -94,3 +94,23 @@
 @keyframes paPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes abpulse { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
 @keyframes vault-ping { 0% { opacity: .9; scale: 1; } 100% { opacity: 0; scale: 1.45; } }
+
+/* Blog typography: four shared roles, aligned with the site's rem scaling. Cover artwork uses its own proportional overlay geometry. */
+@layer overrides {
+ :root {
+  --blog-type-display: max(4.8rem, 32px);
+  --blog-type-heading: max(2.8rem, 22px);
+  --blog-type-body: max(1.9rem, 16px);
+  --blog-type-small: max(1.5rem, 14px);
+ }
+ @media (max-width: 1099px) {
+  :root { --blog-type-display: max(3.8rem, 30px); }
+ }
+ .blog-type .btn__label { font-size: var(--blog-type-body) !important; }
+ .blog-type .eyebrow { font-size: var(--blog-type-small) !important; }
+ .blog-type .ar__body :is(p, li, dd):not([class]) { font-size: var(--blog-type-body) !important; }
+ .blog-type .ar__body :is(small, sup, sub, figcaption):not([class]) { font-size: var(--blog-type-small); }
+ .blog-type .ar__body :is(strong, em, code, a) { overflow-wrap: anywhere; }
+ .blog-type .ar__body h3:not([class]) { font-size: var(--blog-type-heading); font-weight: 600; line-height: 1.3; }
+ .blog-type .ar__body .bp-quote blockquote { font-size: var(--blog-type-heading); }
+}

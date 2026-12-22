@@ -59,10 +59,10 @@ function Row({ s }: { s: Spec }) {
   return (
     <section id={id} className="dsb__row [display:grid] [grid-template-columns:30rem_minmax(0,_1fr)] [gap:6rem] [padding:6.4rem_0] [border-top:1px_solid_#ece8f7] [scroll-margin-top:12rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:2.4rem]">
       <div className="[display:flex] [flex-direction:column] [gap:1rem] [align-self:start] [position:sticky] [top:12rem] [@media(max-width:_1099px)]:[position:static]">
-        <h2 className="[font-weight:500] [font-size:max(2.6rem,20px)] [line-height:1.2] [color:var(--ink-2)]">{s.name}</h2>
-        <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:max(1.3rem,12px)]">{s.type}</code>
-        <p className="[font-size:max(1.5rem,14px)] [line-height:1.55] [color:#4a4f63]"><b className="[font-weight:600] [color:var(--ink-2)]">Fields:</b> {s.fields}</p>
-        <p className="[font-size:max(1.5rem,14px)] [line-height:1.55] [color:#6b6f7c]">{s.use}</p>
+        <h2 className="[font-weight:500] [font-size:var(--blog-type-heading)] [line-height:1.2] [color:var(--ink-2)]">{s.name}</h2>
+        <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:var(--blog-type-small)]">{s.type}</code>
+        <p className="[font-size:var(--blog-type-small)] [line-height:1.55] [color:#4a4f63]"><b className="[font-weight:600] [color:var(--ink-2)]">Fields:</b> {s.fields}</p>
+        <p className="[font-size:var(--blog-type-small)] [line-height:1.55] [color:#6b6f7c]">{s.use}</p>
       </div>
       <div className={`${AR_BODY} [max-width:110rem]`}>{s.demo.map((b, i) => <Body key={i} b={b} />)}</div>
     </section>
@@ -73,8 +73,8 @@ function Head({ eyebrow, title, lead, children }: { eyebrow: string; title: stri
   return (
     <header className={`${WRAP} [padding-top:16rem] [display:flex] [flex-direction:column] [gap:2rem] [@media(max-width:_1099px)]:[padding-top:12rem]`}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h1 className="[font-weight:500] [font-size:5.6rem] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:3.8rem]">{title}</h1>
-      <p className="[max-width:80rem] [font-size:max(1.8rem,16px)] [line-height:1.6] [color:#4a4f63]">{lead}</p>
+      <h1 className="[font-weight:500] [font-size:var(--blog-type-display)] [line-height:1.06] [letter-spacing:-0.14rem] [color:var(--ink-2)] [@media(max-width:_1099px)]:[font-size:var(--blog-type-display)]">{title}</h1>
+      <p className="[max-width:80rem] [font-size:var(--blog-type-body)] [line-height:1.6] [color:#4a4f63]">{lead}</p>
       {children}
     </header>
   );
@@ -84,40 +84,59 @@ const demoArticle = (ARTICLES.find((a) => a.body) ?? ARTICLES[0]) as Article;
 
 export function BlogComponentsPage() {
   return (
-    <main className="dsb [padding-bottom:12rem]">
+    <main className="blog-type dsb [padding-bottom:12rem]">
       <Head eyebrow="/ Design system" title="Blog components" lead={`Every block an article can use, ${SPECS.length} variants in all, each rendered live with its CMS fields. Content is data (data/insights.ts \`Block\`); the components live in components/BlogParts.tsx and views/Blog.tsx.`}>
         <nav aria-label="Components" className="[display:flex] [flex-wrap:wrap] [gap:0.8rem] [margin-top:1.6rem]">
-          {SPECS.map((s) => <a key={s.name} href={`#${s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="[padding:0.6rem_1.2rem] [border-radius:999px] [border:1px_solid_#e3dbff] [font-size:max(1.4rem,13px)] [color:var(--ink-2)] [transition:background_0.3s] [&:hover]:[background:#f1edff]">{s.name}</a>)}
+          {SPECS.map((s) => <a key={s.name} href={`#${s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="[padding:0.6rem_1.2rem] [border-radius:999px] [border:1px_solid_#e3dbff] [font-size:var(--blog-type-small)] [color:var(--ink-2)] [transition:background_0.3s] [&:hover]:[background:#f1edff]">{s.name}</a>)}
         </nav>
       </Head>
+      <section className={`${WRAP} [margin-top:6rem]`} aria-labelledby="blog-type-scale">
+        <h2 id="blog-type-scale" className="[font-size:var(--blog-type-heading)] [font-weight:500] [color:var(--ink-2)]">Typography</h2>
+        <p className="[margin-top:1rem] [font-size:var(--blog-type-body)] [color:#4a4f63]">Four shared sizes across the article components. Use weight, color and spacing to distinguish elements, not extra font sizes.</p>
+        <div className="[margin-top:2.4rem] [display:grid] [grid-template-columns:repeat(2,minmax(0,1fr))] [gap:1px] [background:#ece8f7] [border:1px_solid_#ece8f7] [border-radius:2.4rem] [overflow:hidden] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,1fr)]">
+          {([
+            ['Display', '48 / 34', 'Page titles & key figures', '[font-size:var(--blog-type-display)]'],
+            ['Heading', '28 / 25', 'Section headings & quotations', '[font-size:var(--blog-type-heading)]'],
+            ['Body', '19 / 17', 'Paragraphs, tables & controls', '[font-size:var(--blog-type-body)]'],
+            ['Small', '15 / 14', 'Labels, captions & metadata', '[font-size:var(--blog-type-small)]'],
+          ] as const).map(([name, size, usage, cls]) => (
+            <div key={name} className="[background:#fff] [padding:3.2rem] [display:flex] [flex-direction:column] [gap:1.2rem]">
+              <span className="[font-family:var(--f-mono)] [font-size:var(--blog-type-small)] [color:var(--purple)]">{name} · {size}px*</span>
+              <p className={`${cls} [font-weight:500] [line-height:1.2] [color:var(--ink-2)]`}>Better billing, in focus.</p>
+              <span className="[font-size:var(--blog-type-small)] [color:#4a4f63]">{usage}</span>
+            </div>
+          ))}
+        </div>
+        <p className="[margin-top:1.2rem] [font-size:var(--blog-type-small)] [color:#636673]">*Approximate sizes at 1920px desktop / below 1100px. The existing viewport-scaled rem system remains in place. Artwork overlays use their established proportional sizing.</p>
+      </section>
       <div className={`${WRAP} [margin-top:6rem]`}>
         {SPECS.map((s) => <Row key={s.name} s={s} />)}
         <section id="usage" className="[padding:6.4rem_0] [border-top:1px_solid_#ece8f7]">
-          <h2 className="[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]">Where they’re used</h2>
-          <p className="[margin-top:1rem] [max-width:72rem] [font-size:max(1.7rem,15px)] [line-height:1.6] [color:#4a4f63]">Across the {ARTICLES.filter((a) => a.ext).length} articles imported from the old blog. Open an example to see a block in a real article.</p>
+          <h2 className="[font-weight:500] [font-size:var(--blog-type-heading)] [color:var(--ink-2)]">Where they’re used</h2>
+          <p className="[margin-top:1rem] [max-width:72rem] [font-size:var(--blog-type-body)] [line-height:1.6] [color:#4a4f63]">Across the {ARTICLES.filter((a) => a.ext).length} articles imported from the old blog. Open an example to see a block in a real article.</p>
           <div className="[margin-top:2.4rem] [overflow-x:auto] [border-radius:1.6rem] [border:1px_solid_#ece8f7]">
-            <table className="[width:100%] [border-collapse:collapse] [font-size:max(1.5rem,14px)] [&_th]:[text-align:left] [&_th]:[padding:1.2rem_1.6rem] [&_th]:[background:var(--panel)] [&_th]:[font-weight:500] [&_th]:[color:#6b6f7c] [&_td]:[padding:1.2rem_1.6rem] [&_td]:[border-top:1px_solid_#ece8f7] [&_td]:[vertical-align:top] [&_code]:[font-family:var(--f-mono)] [&_code]:[color:var(--purple)] [&_a]:[color:var(--purple)] [&_a]:[text-decoration:underline]">
+            <table className="[width:100%] [border-collapse:collapse] [font-size:var(--blog-type-small)] [&_th]:[text-align:left] [&_th]:[padding:1.2rem_1.6rem] [&_th]:[background:var(--panel)] [&_th]:[font-weight:500] [&_th]:[color:#6b6f7c] [&_td]:[padding:1.2rem_1.6rem] [&_td]:[border-top:1px_solid_#ece8f7] [&_td]:[vertical-align:top] [&_code]:[font-family:var(--f-mono)] [&_code]:[color:var(--purple)] [&_a]:[color:var(--purple)] [&_a]:[text-decoration:underline]">
               <thead><tr><th>Block</th><th>Uses</th><th>Articles</th><th>Examples</th></tr></thead>
               <tbody>{BLOCK_USE.map(([k, n, p, ex]) => <tr key={k}><td><code>{k}</code></td><td>{n}</td><td>{p}</td><td>{ex.map((s, i) => <span key={s}>{i ? ', ' : ''}<Link to={`/blog/${s}/`}>{s}</Link></span>)}</td></tr>)}</tbody>
             </table>
           </div>
         </section>
         <section id="article-chrome" className="[padding:6.4rem_0] [border-top:1px_solid_#ece8f7] [display:flex] [flex-direction:column] [gap:4rem]">
-          <h2 className="[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]">Around the article</h2>
+          <h2 className="[font-weight:500] [font-size:var(--blog-type-heading)] [color:var(--ink-2)]">Around the article</h2>
           <div className="[display:grid] [grid-template-columns:repeat(auto-fill,_minmax(30rem,_1fr))] [gap:3.2rem]">
             {SIDE_PEOPLE.map((p) => (
               <div key={p} className="[display:flex] [flex-direction:column] [gap:1.2rem]">
-                <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:max(1.3rem,12px)]">{`<SideCta person={${p}} />`}</code>
+                <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:var(--blog-type-small)]">{`<SideCta person={${p}} />`}</code>
                 <SideCta person={p} />
               </div>
             ))}
           </div>
           <div className="[display:flex] [flex-direction:column] [gap:1.2rem]">
-            <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:max(1.3rem,12px)]">{'<ShareBar />'}</code>
+            <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:var(--blog-type-small)]">{'<ShareBar />'}</code>
             <ShareBar a={demoArticle} />
           </div>
           <div className="[display:flex] [flex-direction:column] [gap:1.2rem] [max-width:110rem]">
-            <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:max(1.3rem,12px)]">{'<AuthorCard />'}</code>
+            <code className="[align-self:flex-start] [padding:0.4rem_0.8rem] [border-radius:0.6rem] [background:#f1edff] [color:var(--purple)] [font-family:var(--f-mono)] [font-size:var(--blog-type-small)]">{'<AuthorCard />'}</code>
             <AuthorCard au={AUTHORS[0]} count={12} />
           </div>
         </section>
@@ -131,11 +150,11 @@ export function BlogThumbnailsPage() {
   const posts = ARTICLES.filter((a) => a.hook);
   const topics = Object.keys(COVERS.topics);
   const sample = (t: string) => posts.find((a) => a.topic === t) ?? ({ ...posts[0], topic: t, slug: 'sample-' + t } as Article);
-  const H2 = '[font-weight:500] [font-size:max(2.6rem,20px)] [color:var(--ink-2)]';
-  const CAP = '[font-size:max(1.5rem,14px)] [line-height:1.5] [color:#6b6f7c]';
+  const H2 = '[font-weight:500] [font-size:var(--blog-type-heading)] [color:var(--ink-2)]';
+  const CAP = '[font-size:var(--blog-type-small)] [line-height:1.5] [color:#6b6f7c]';
   const frame = (ratio: string, el: ReactNode) => <div className="[position:relative] [border-radius:2rem] [overflow:hidden]" style={{ aspectRatio: ratio }}>{el}</div>;
   return (
-    <main className="dst [padding-bottom:12rem]">
+    <main className="blog-type dst [padding-bottom:12rem]">
       <Head eyebrow="/ Design system" title="Blog thumbnails" lead={`Topic covers for all ${posts.length} articles. Each cover has one WebP artwork image (gradient, portrait, pill, icon and circle photo), plus editable category, hook and shared logo. The build generates artwork from data/blog-covers.json; editors can replace the image for each ratio with coverArtwork.`} />
       <section className={`${WRAP} [margin-top:6.4rem]`} aria-labelledby="dst-anat">
         <h2 id="dst-anat" className={H2}>Cover anatomy</h2>
@@ -147,7 +166,7 @@ export function BlogThumbnailsPage() {
           ] as [string, string, ReactNode][]).map(([t, d, el]) => (
             <figure key={t} className="[margin:0] [display:flex] [flex-direction:column] [gap:1.2rem]">
               {el}
-              <figcaption><b className="[display:block] [font-weight:600] [color:var(--ink-2)] [font-size:max(1.7rem,15px)]">{t}</b><span className={CAP}>{d}</span></figcaption>
+              <figcaption><b className="[display:block] [font-weight:600] [color:var(--ink-2)] [font-size:var(--blog-type-body)]">{t}</b><span className={CAP}>{d}</span></figcaption>
             </figure>
           ))}
         </div>
