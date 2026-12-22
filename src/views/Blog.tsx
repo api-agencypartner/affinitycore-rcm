@@ -1,6 +1,6 @@
 'use client';
 import { TopicCover } from '../components/TopicCover';
-import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { subscribe } from '../data/lead';
 import person1 from '../assets/person-1.webp';
 import person2 from '../assets/person-2.webp';
@@ -334,8 +334,12 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
     /^Quick (?:answer|summary):\s*/i.test(b.text));
   const summaryId = 'quick-summary';
   const headings = blocks.filter((b): b is Extract<Block, { t: 'h2' }> => b.t === 'h2');
+  const hasSummary = summaryIndex >= 0 && !headings.some((h) => h.id === summaryId);
+  const introEnd = firstHeading < 0 ? blocks.length : firstHeading;
+  const introId = 'article-introduction';
+  const hasIntro = introEnd > 0 && !headings.some((h) => h.id === introId);
   const toc = [
-    ...(summaryIndex >= 0 && !headings.some((h) => h.id === summaryId) ? [{ id: summaryId, text: 'Quick summary' }] : []),
+    ...(hasIntro ? [{ id: introId, text: hasSummary ? 'Introduction & Quick Summary' : 'Introduction' }] : []),
     ...headings,
   ];
   const [act, setAct] = useState(toc[0]?.id);
@@ -393,12 +397,17 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
       <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_max(30rem,_260px)] [gap:8rem] [@media(min-width:1600px)]:[padding-inline:calc(var(--gutter)_+_(100%_-_2_*_var(--gutter))_/_12)] [@media(min-width:1100px)_and_(max-width:1599px)]:[grid-template-columns:minmax(0,_1fr)_max(26rem,_250px)] [@media(min-width:1100px)_and_(max-width:1599px)]:[gap:4.8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
         <article className={AR_BODY} ref={bodyRef}>
           {toc.length > 0 && <Toc items={toc} />}
-          {blocks.map((b, i) => i === summaryIndex && b.t === 'quote' && !headings.some((h) => h.id === summaryId) ? (
-            <section key={i} aria-labelledby={summaryId}>
-              <h2 id={summaryId} className="[margin-top:0]!">Quick summary</h2>
-              <p className="[margin-top:1.6rem]">{rt(b.text.replace(/^Quick (?:answer|summary):\s*/i, ''))}</p>
-            </section>
-          ) : <Body key={i} b={b} />)}
+          {blocks.map((b, i) => (
+            <Fragment key={i}>
+              {hasIntro && i === 0 && <h2 id={introId} className="[margin-top:0]! [margin-bottom:2.4rem]">{hasSummary ? 'Introduction & Quick Summary' : 'Introduction'}</h2>}
+              {hasSummary && i === summaryIndex && b.t === 'quote' ? (
+                <section aria-labelledby={summaryId} className="[margin-top:2.4rem]">
+                  <h3 id={summaryId} className="[scroll-margin-top:12rem] [font-size:max(2.4rem,20px)] [font-weight:500] [color:var(--ink-2)]">Quick summary</h3>
+                  <p className="[margin-top:1.6rem]">{rt(b.text.replace(/^Quick (?:answer|summary):\s*/i, ''))}</p>
+                </section>
+              ) : <Body b={b} />}
+            </Fragment>
+          ))}
           {a.sources && (
             <section className="ar__src [margin-top:5.6rem]! [padding:3.2rem] [border-radius:2.4rem] [border:1px_solid_#ece8f7] [background:#fff]" aria-labelledby="ar-src-t">
               <h2 id="ar-src-t" className="[margin:0]! [display:flex] [align-items:center] [gap:1rem] [font-size:max(2.2rem,18px)]! [scroll-margin-top:12rem]"><BookOpen size={20} className="[color:var(--purple)]" aria-hidden /> Sources</h2>
