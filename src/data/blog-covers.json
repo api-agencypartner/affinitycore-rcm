@@ -23,22 +23,22 @@
   "Company guides": {
    "icon": "building",
    "photo": "dallas",
-   "person": "company"
+   "person": "p15"
   },
   "A/R": {
    "icon": "hourglass",
    "photo": "hourglass",
-   "person": "ar"
+   "person": "p26"
   },
   "Prior auth": {
    "icon": "clipcheck",
    "photo": "gastroenterology",
-   "person": "priorauth"
+   "person": "p12"
   },
   "Credentialing": {
    "icon": "idcard",
    "photo": "badge",
-   "person": "credentialing"
+   "person": "p24"
   },
   "Compliance": {
    "icon": "shield",
@@ -48,7 +48,7 @@
   "Practice management": {
    "icon": "gauge",
    "photo": "desk",
-   "person": "practice"
+   "person": "p16"
   }
  },
  "articles": {
@@ -314,7 +314,12 @@
   }
  },
  "people": {
-  "billing": [0.8988, 0.3218, 0.2184, 0.9],
+  "billing": [
+   0.8988,
+   0.3218,
+   0.2184,
+   0.9
+  ],
   "coding": [
    0.6769,
    0.4797,

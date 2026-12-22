@@ -4,7 +4,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out"
+    "start": "npx serve out",
+    "predev": "node scripts/blog-artwork.cjs",
+    "prebuild": "node scripts/blog-artwork.cjs",
+    "blog:artwork": "node scripts/blog-artwork.cjs"
   },
   "dependencies": {
     "lenis": "^1.3.11",

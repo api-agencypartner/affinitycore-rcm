@@ -136,12 +136,12 @@ export function BlogThumbnailsPage() {
   const frame = (ratio: string, el: ReactNode) => <div className="[position:relative] [border-radius:2rem] [overflow:hidden]" style={{ aspectRatio: ratio }}>{el}</div>;
   return (
     <main className="dst [padding-bottom:12rem]">
-      <Head eyebrow="/ Design system" title="Blog thumbnails" lead={`Topic covers for all ${posts.length} articles. Every cover is built from the article’s topic and hook: the topic sets the icon, the circle photo and the team member; an article can override the photo and the person in data/blog-covers.json. Nothing is uploaded per post.`} />
+      <Head eyebrow="/ Design system" title="Blog thumbnails" lead={`Topic covers for all ${posts.length} articles. Each cover has one WebP artwork image (gradient, portrait, pill, icon and circle photo), plus editable category, hook and shared logo. The build generates artwork from data/blog-covers.json; editors can replace the image for each ratio with coverArtwork.`} />
       <section className={`${WRAP} [margin-top:6.4rem]`} aria-labelledby="dst-anat">
         <h2 id="dst-anat" className={H2}>Cover anatomy</h2>
         <div className="[margin-top:2.4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">
           {([
-            ['Card, 16:9', 'Blog hub cards and the featured post. Topic, hook (two lines), the topic icon streaking to the photo, the team member, logo.', frame('16 / 9', <TopicCover a={posts[0]} />)],
+            ['Card, 16:9', 'Blog hub cards and the featured post. One composite artwork image; live category, hook and logo.', frame('16 / 9', <TopicCover a={posts[0]} />)],
             ['Article hero, 16:7', 'Wide layout above the article. Below 768 px it switches to the card layout.', frame('16 / 7', <TopicCover a={posts[0]} layout="wide" />)],
             ['Share image, 1200 × 630', 'Rendered to public/blog/og/<slug>.webp by scripts/blog-og.js after the build.', frame('1200 / 630', <TopicCover a={posts[0]} layout="og" />)],
           ] as [string, string, ReactNode][]).map(([t, d, el]) => (

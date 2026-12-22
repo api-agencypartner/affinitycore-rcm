@@ -179,6 +179,8 @@ export type Article = {
    *  right-hand container. The cover background (/blog/cover-bg.webp), the topic chip, the hook and the logo are fixed
    *  or come from `topic` and `hook`, so a writer only uploads this image in the CMS. The share image is /blog/og/<slug>.webp. */
   widget?: string;
+  /** Optional complete decorative image per ratio; the category, hook and logo remain live overlays. */
+  coverArtwork?: Partial<Record<'card' | 'wide' | 'og', string>>;
   /** scene thumbnail (components/BlogCover): the animated fallback when there's no image */
   cover?: Cover;
   /** text-on-image cover: a short hook (accent words in the 2nd item) — also the OG / featured image text */
