@@ -3,7 +3,7 @@
   "Billing": {
    "icon": "receipt",
    "photo": "calculator",
-   "person": "billing"
+   "person": "p54"
   },
   "Coding": {
    "icon": "code",
@@ -66,7 +66,7 @@
   },
   "eob-denial-reason": {
    "photo": "rejected",
-   "person": "billing"
+   "person": "p52"
   },
   "acp-billing-99497-99498-g2211-palliative-care": {
    "photo": "palliative-care-billing",
