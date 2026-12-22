@@ -402,7 +402,7 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
               {hasIntro && i === 0 && <h2 id={introId} className="[margin-top:0]! [margin-bottom:2.4rem]">Introduction</h2>}
               {hasSummary && i === summaryIndex && b.t === 'quote' ? (
                 <div id={summaryId} className="[scroll-margin-top:12rem]">
-                  <Body b={b} />
+                  <Body b={{ ...b, text: b.text.replace(/^Quick (?:answer|summary):\s*/i, ''), who: 'Quick Answer' }} />
                 </div>
               ) : <Body b={b} />}
             </Fragment>
