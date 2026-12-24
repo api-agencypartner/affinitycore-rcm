@@ -5,6 +5,7 @@
  */
 import type { CSSProperties } from 'react';
 import covers from '../data/blog-covers.json';
+import prepared from '../data/blog-prepared.json';
 import geometry from '../data/blog-cover-layouts.json';
 import type { Article } from '../data/insights';
 import { u } from '../router';
@@ -33,6 +34,14 @@ export function coverOf(a: Pick<Article, 'slug' | 'topic'>) {
 
 function Stage({ a, layout }: { a: Article; layout: Layout }) {
   const s = L[layout];
+  // Prepared covers already include the headline and logo. Keep CMS overrides and share cards editable.
+  if (layout !== 'og' && !a.coverArtwork?.[layout] && prepared.includes(a.slug)) {
+    return (
+      <div className={`tcv__stage tcv--${layout} [position:relative] [width:100%]`} style={{ aspectRatio: `100 / ${s.h}` }}>
+        <img alt="" className="tcv__artwork [position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [display:block]" src={u(`/blog/prepared/${layout}/${a.slug}.webp`)} loading="lazy" decoding="async" />
+      </div>
+    );
+  }
   const c = coverOf(a);
   const [lead, accent] = a.hook ?? [a.title, ''];
   // A CMS/editor can replace the complete art layer without flattening the text or logo.
