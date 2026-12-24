@@ -370,30 +370,28 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
   return (
     <main className="blog-type page [overflow-x:clip] [@media(max-width:_640px)]:[&:has(.mbar)]:[padding-bottom:7.2rem]">
       <motion.div className="ar__prog [will-change:transform] [position:fixed] [left:0] [right:0] [top:0] [height:0.4rem] [z-index:60] [background:linear-gradient(90deg,_#b7a3ff,_var(--purple))] [transform-origin:left]" style={{ scaleX: prog }} aria-hidden />
-      <header className="ar__head container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:16rem] [display:flex] [flex-direction:column] [gap:2.4rem] [@media(max-width:_1099px)]:[padding-top:12rem]">
-        <motion.nav className="crumbs [display:flex] [align-items:center] [gap:1rem] [font-family:var(--f-mono)] [font-size:var(--blog-type-small)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#636673] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:0.4rem] [&_a]:[color:var(--purple)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} aria-label="Breadcrumb">
-          <Link to="/blog"><ChevronLeft size={16} /> Blog</Link><span>/</span><span>{a.topic}</span>
-        </motion.nav>
-        <SplitWords as="h1" className="page-title ar__title [max-width:108rem] [font-weight:500] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [font-size:var(--blog-type-display)] [@media(max-width:_1099px)]:[font-size:var(--blog-type-display)]" animateNow delay={0.3} stagger={0.03} lines={[a.title]} />
-        <motion.p className="page-sub ar__dek [line-height:1.6] [color:#4a4f63] [max-width:80rem] [font-size:var(--blog-type-body)] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.6 }}>{a.dek}</motion.p>
-        <motion.div className="ar__by [display:flex] [flex-wrap:wrap] [align-items:center] [justify-content:space-between] [gap:2rem] [padding-top:2.4rem] [border-top:1px_solid_#ece8f7]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
-          <Link to={`/blog/author/${au.slug}`} className="[display:flex] [align-items:center] [gap:1.4rem]">
-            <AuthorAvatar au={au} size={5.2} />
-            <span className="[display:flex] [flex-direction:column] [gap:0.2rem]">
-              <b className="[font-weight:600] [font-size:var(--blog-type-body)] [color:var(--ink-2)]">{au.name}</b>
-              <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:var(--blog-type-small)] [color:#6b6f7c]">{live(a) && <>{a.date} · </>}<Clock size={13} aria-hidden /> {a.read}</span>
-            </span>
-          </Link>
-          <ShareBar a={a} />
-        </motion.div>
-      </header>
-      {(
-        <div className="ar__hero container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [margin-top:4.8rem]">
-          <figure className="[position:relative] [margin:0] [aspect-ratio:16_/_7] [border-radius:3.2rem] [overflow:hidden] [background:#f8f6ff] [@media(max-width:_767px)]:[aspect-ratio:16_/_9] [@media(max-width:_767px)]:[border-radius:2rem]">
-            <TopicCover a={a} hero />
-          </figure>
+      <header className="ar__head container [padding-inline:var(--gutter)] [padding-top:16rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_min(44%,_80rem)] [align-items:center] [gap:6rem] [@media(max-width:_1099px)]:[padding-inline:2rem] [@media(max-width:_1099px)]:[padding-top:12rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem]">
+        <div className="ar__intro [display:flex] [flex-direction:column] [gap:2.4rem]">
+          <motion.nav className="crumbs [display:flex] [align-items:center] [gap:1rem] [font-family:var(--f-mono)] [font-size:var(--blog-type-small)] [text-transform:uppercase] [letter-spacing:0.04em] [color:#636673] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:0.4rem] [&_a]:[color:var(--purple)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} aria-label="Breadcrumb">
+            <Link to="/blog"><ChevronLeft size={16} /> Blog</Link><span>/</span><span>{a.topic}</span>
+          </motion.nav>
+          <SplitWords as="h1" className="page-title ar__title [max-width:108rem] [overflow-wrap:anywhere] [&_.split-mask]:[max-width:100%] [font-weight:500] [line-height:1.06] [letter-spacing:-0.18rem] [color:var(--ink-3)] [font-size:var(--blog-type-display)] [@media(max-width:_1099px)]:[font-size:var(--blog-type-display)]" animateNow delay={0.3} stagger={0.03} lines={[a.title]} />
+          <motion.p className="page-sub ar__dek [line-height:1.6] [color:#4a4f63] [max-width:80rem] [font-size:var(--blog-type-body)] [.ab-hero\_\_copy_&]:[max-width:64rem]" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: ease.out, delay: 0.6 }}>{a.dek}</motion.p>
+          <motion.div className="ar__by [display:flex] [flex-wrap:wrap] [align-items:center] [justify-content:space-between] [gap:2rem] [padding-top:2.4rem] [border-top:1px_solid_#ece8f7]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
+            <Link to={`/blog/author/${au.slug}`} className="[display:flex] [align-items:center] [gap:1.4rem]">
+              <AuthorAvatar au={au} size={5.2} />
+              <span className="[display:flex] [flex-direction:column] [gap:0.2rem]">
+                <b className="[font-weight:600] [font-size:var(--blog-type-body)] [color:var(--ink-2)]">{au.name}</b>
+                <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:var(--blog-type-small)] [color:#6b6f7c]">{live(a) && <>{a.date} · </>}<Clock size={13} aria-hidden /> {a.read}</span>
+              </span>
+            </Link>
+            <ShareBar a={a} />
+          </motion.div>
         </div>
-      )}
+        <figure className="ar__hero [position:relative] [margin:0] [width:100%] [max-width:80rem] [aspect-ratio:16_/_9] [border-radius:2.4rem] [overflow:hidden] [background:#f8f6ff] [@media(max-width:_767px)]:[border-radius:2rem]">
+          <TopicCover a={a} />
+        </figure>
+      </header>
       <div className="ar__wrap container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_max(30rem,_260px)] [gap:8rem] [@media(min-width:1600px)]:[padding-inline:calc(var(--gutter)_+_(100%_-_2_*_var(--gutter))_/_12)] [@media(min-width:1100px)_and_(max-width:1599px)]:[grid-template-columns:minmax(0,_1fr)_max(26rem,_250px)] [@media(min-width:1100px)_and_(max-width:1599px)]:[gap:4.8rem] [margin-top:6rem] [padding-top:5rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)] [@media(max-width:_1099px)]:[gap:3.2rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]">
         <article className={AR_BODY} ref={bodyRef}>
           {toc.length > 0 && <Toc items={toc} />}
