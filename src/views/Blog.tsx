@@ -397,7 +397,7 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
           <TopicCover a={a} />
         </figure>
       </header>
-      <div className={`ar__wrap ${ARTICLE_GRID} [margin-top:4.8rem] [padding-top:4.8rem] [border-top:1px_solid_#ece8f7] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]`}>
+      <div className={`ar__wrap ${ARTICLE_GRID} [margin-top:4.8rem] [padding-top:4.8rem] [@media(max-width:_1099px)]:[margin-top:3.2rem] [@media(max-width:_1099px)]:[padding-top:3.2rem]`}>
         <article className={`${AR_BODY} [@media(min-width:_1100px)]:[grid-column:span_9]`} ref={bodyRef}>
           {toc.length > 0 && <Toc items={toc} />}
           {blocks.map((b, i) => (
