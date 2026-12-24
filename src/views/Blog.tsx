@@ -388,7 +388,9 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
                 <span className="[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:var(--blog-type-small)] [color:#6b6f7c]">{live(a) && <>{a.date} · </>}<Clock size={13} aria-hidden /> {a.read}</span>
               </span>
             </Link>
-            <ShareBar a={a} />
+            <div className="[@media(min-width:_1100px)]:[display:none]">
+              <ShareBar a={a} />
+            </div>
           </motion.div>
         </div>
         <figure className="ar__hero [@media(min-width:_1100px)]:[grid-column:span_5] [position:relative] [margin:0] [width:100%] [max-width:80rem] [aspect-ratio:16_/_9] [border-radius:2.4rem] [overflow:hidden] [background:#f8f6ff] [@media(max-width:_767px)]:[border-radius:2rem]">
@@ -427,7 +429,12 @@ export function ArticlePage({ slug, body }: { slug: string; body?: Block[] }) {
           </div>
           <AuthorCard au={au} count={ARTICLES.filter((x) => authorOf(x).slug === au.slug).length} />
         </article>
-        <aside className="ar__side [@media(min-width:_1100px)]:[grid-column:span_3] [position:sticky] [top:12rem] [align-self:start] [@media(max-width:_1099px)]:[display:none]" aria-label="Talk to us"><SideCta person={sidePersonFor(a.slug)} /></aside>
+        <aside className="ar__side [@media(min-width:_1100px)]:[grid-column:span_3] [position:sticky] [top:12rem] [align-self:start] [@media(max-width:_1099px)]:[display:none]" aria-label="Assessment and sharing">
+          <SideCta person={sidePersonFor(a.slug)} />
+          <div className="ar__share [margin-top:2.4rem] [text-align:center] [&_.bshare]:[justify-content:center] [&_.bshare>span:first-child]:[flex-basis:100%] [&_.bshare>span:first-child]:[margin:0_0_0.4rem]">
+            <ShareBar a={a} label="Share this article" />
+          </div>
+        </aside>
       </div>
       <section className="bl container [padding-inline:var(--gutter)] [@media(max-width:_1099px)]:[padding-inline:2rem] [padding-top:12rem] [@media(max-width:_1099px)]:[padding-top:8rem]">
         <div className="bl__head [display:flex] [flex-direction:column] [gap:2.4rem]"><Eyebrow>/ Keep reading</Eyebrow></div>
