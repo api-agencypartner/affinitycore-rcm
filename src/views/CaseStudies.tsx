@@ -110,31 +110,40 @@ export function CaseCover({ c, big }: { c: Case; big?: boolean }) {
   );
 }
 
-/** Compact case card: photo with one result widget, labels, one title. `still`: no own entrance (inside a grid that crossfades as a whole). */
+/** Compact case card (detail page “More results”): the practice’s brand tile like the hub, then who, headline and the lead result. */
 export function CaseCard({ c, k = 0, still }: { c: Case; k?: number; still?: boolean }) {
-  const enter = still ? {} : { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: vp, transition: { duration: 0.8, ease: ease.out, delay: (k % 4) * 0.08 } };
-  const { m, a, b, delta } = headline(c);
-  const to = `/case-studies/${c.slug}`;
+  const off = useMotionOff();
+  const enter = still || off ? {} : { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: vp, transition: { duration: 0.8, ease: ease.out, delay: (k % 4) * 0.08 } };
+  const d = resolveCase(c, getCaseDetail(c.slug));
+  const place = d.facts.find(([k2]) => /location/i.test(k2))?.[1];
+  const [v, label] = d.hero.stats[0] ?? ['', ''];
+  const [from, to] = v.includes('→') ? v.split('→').map((x) => x.trim()) : ['', v];
+  const l = LOGOS[c.slug];
   return (
-    <motion.article className="cc [display:flex] [flex-direction:column] [border-radius:2.4rem] [border:1px_solid_#ece8fa] [background:#fff] [overflow:hidden] [cursor:pointer] [outline:none] [transition:box-shadow_0.5s,_transform_0.5s_cubic-bezier(.16,1,.3,1),_border-color_0.4s] [&:hover]:[transform:translateY(-0.4rem)] [&:hover]:[border-color:#ddd3ff] [&:hover]:[box-shadow:0_2rem_4.8rem_rgba(106,_65,_249,_0.1)] [&:focus-visible]:[outline:2px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px]! [&_h3]:[font-weight:500] [&_h3]:[font-size:2.2rem] [&_h3]:[line-height:1.25] [&_h3]:[letter-spacing:-0.03rem] [&_h3]:[color:var(--ink-2)] [&_h3]:[text-wrap:balance] [@media(max-width:_640px)]:[&_h3]:[font-size:max(2rem,16px)]" onClick={() => go(to)} {...enter}
-      role="link" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') go(to); }}>
-      <div className="cc__photo [position:relative] [aspect-ratio:4_/_3] [overflow:hidden] [background:#ece6ff] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[transition:transform_1.2s_cubic-bezier(.16,1,.3,1)] [.cc:hover_&_img]:[transform:scale(1.04)] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0.8rem] [&::after]:[z-index:2] [&::after]:[border-radius:1.6rem] [&::after]:[border:1px_solid_rgba(255,_255,_255,_0.35)] [&::after]:[pointer-events:none]">
-        <img src={c.photo} alt={c.alt} loading="lazy" style={c.pos ? { objectPosition: c.pos } : undefined} />
-        {/* AffinityCore Billers layer: purple grade, fluted-glass band (the brand texture) and the logo's gradient mark */}
-        <span className="cc__grade [position:absolute] [inset:0] [z-index:1] [pointer-events:none] [background:linear-gradient(180deg,_rgba(106,_65,_249,_0)_45%,_rgba(40,_18,_120,_0.45)_100%),_#6a41f9] [mix-blend-mode:soft-light] [opacity:0.9]" aria-hidden />
-        <span className="cc__flute [position:absolute] [z-index:1] [top:0] [bottom:0] [right:0] [width:34%] [pointer-events:none] [background:repeating-linear-gradient(90deg,_rgba(255,_255,_255,_0.22)_0_0.6rem,_rgba(255,_255,_255,_0.04)_0.6rem_1.6rem),_linear-gradient(90deg,_rgba(138,_107,_255,_0.0),_rgba(138,_107,_255,_0.35))] [-webkit-backdrop-filter:blur(0.6rem)_saturate(1.2)] [backdrop-filter:blur(0.6rem)_saturate(1.2)] [-webkit-mask-image:linear-gradient(90deg,_transparent,_#000_40%)] [mask-image:linear-gradient(90deg,_transparent,_#000_40%)]" aria-hidden />
-        <span className="cc__mark [position:absolute] [z-index:3] [left:1.6rem] [top:1.6rem] [display:inline-flex] [align-items:center] [gap:0.8rem] [background:rgba(20,_11,_48,_0.55)] [-webkit-backdrop-filter:blur(0.8rem)] [backdrop-filter:blur(0.8rem)] [color:#fff] [font-family:var(--f-mono)] [font-size:max(1.1rem,11px)] [letter-spacing:0.06em] [text-transform:uppercase] [padding:0.9rem_1.4rem] [border-radius:1.2rem]" aria-hidden><Logo light /></span>
-        <span className="cc__chip [position:absolute] [left:1.2rem] [bottom:1.2rem] [display:flex] [flex-direction:column] [gap:0.2rem] [padding:1rem_1.4rem_1.1rem] [border-radius:1.6rem] [background:rgba(255,_255,_255,_0.94)] [box-shadow:0_0.8rem_2.4rem_rgba(20,_11,_48,_0.16)] [&_small]:[font-family:var(--f-mono)] [&_small]:[font-size:max(1.1rem,11px)] [&_small]:[letter-spacing:0.04em] [&_small]:[text-transform:uppercase] [&_small]:[color:#6b6f7c] [&>span]:[display:flex] [&>span]:[align-items:baseline] [&>span]:[gap:0.8rem] [&>span]:[font-variant-numeric:tabular-nums] [&_s]:[font-size:max(1.5rem,14px)] [&_s]:[color:#a3a6b8] [&_s]:[text-decoration-thickness:1px] [&_b]:[font-weight:600] [&_b]:[font-size:2.4rem] [&_b]:[letter-spacing:-0.03rem] [&_b]:[color:var(--ink-2)] [&_em]:[font-style:normal] [&_em]:[padding:0.2rem_0.8rem] [&_em]:[border-radius:1rem] [&_em]:[background:var(--grad-x)] [&_em]:[color:#fff] [&_em]:[font-size:max(1.25rem,12px)] [&_em]:[font-weight:600] [&_em]:[align-self:center] [z-index:3]">
-          <small>{m.label} · 90 days</small>
-          <span><s>{a}{m.unit}</s><b>{b}{m.unit}</b><em>{delta}</em></span>
+    <motion.div className="cc [display:flex]" {...enter}>
+      <Link to={`/case-studies/${c.slug}`} className="cc__link [display:flex] [flex-direction:column] [width:100%] [border-radius:2.4rem] [border:1px_solid_var(--lav-border)] [background:#fff] [overflow:hidden] [color:inherit] [text-decoration:none] [transition:box-shadow_0.5s,border-color_0.4s] [&:hover]:[border-color:#cfc2ff] [&:hover]:[box-shadow:0_2.4rem_6rem_rgba(106,_65,_249,_0.12)] [&_.ccl]:[transition:transform_0.8s_cubic-bezier(.16,1,.3,1)] [&:hover_.ccl]:[transform:scale(1.04)] [&_.cca]:[transition:transform_0.5s_cubic-bezier(.16,1,.3,1)] [&:hover_.cca]:[transform:translateX(0.6rem)]">
+        <span className="cc__thumb [display:grid] [place-items:center] [aspect-ratio:16_/_10] [overflow:hidden]" style={l ? { background: l.bg, color: l.fg } : { background: 'var(--grad)', color: '#fff' }}>
+          {l ? <PracticeLogo {...l} size="xl" className="ccl" /> : <b className="ccl [font-weight:600]">{c.specialty}</b>}
         </span>
-      </div>
-      <div className="cc__body [display:flex] [flex-direction:column] [gap:1.2rem] [flex:1] [padding:2.2rem]">
-        <ul className="cc__labels [display:flex] [flex-wrap:wrap] [gap:0.6rem] [&_li]:[border-radius:2rem] [&_li]:[background:#f4f0ff] [&_li]:[font-size:max(1.3rem,13px)] [&_li]:[color:#5b5f6e] [&_li:first-child]:[background:none] [&_li:first-child]:[border:1px_solid_#ddd3ff] [&_li:first-child]:[color:var(--purple)] [&_li:first-child]:[font-weight:500] [&_li]:[display:inline-flex] [&_li]:[align-items:center] [&_li]:[height:2.8rem] [&_li]:[padding:0_1.1rem] [&_li]:[line-height:1] [&_li:first-child]:[height:2.8rem] [&_li]:[padding-top:0.3rem]!">{labels(c).map((l) => <li key={l}>{l}</li>)}</ul>
-        <h3>{c.title}</h3>
-        <span className="cc__more [margin-top:auto] [padding-top:0.4rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:max(1.5rem,14px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.cc:hover_&_svg]:[transform:translateX(0.4rem)]">Read case study <ArrowRight size={16} /></span>
-      </div>
-    </motion.article>
+        <span className="cc__body [display:flex] [flex-direction:column] [flex:1] [padding:2.8rem] [@media(max-width:_640px)]:[padding:2.4rem_2rem]">
+          <span className="[font-size:max(1.5rem,14px)] [color:#636673]">{[c.specialty, place].filter(Boolean).join(' · ')}</span>
+          <span className="[margin-top:1rem] [font-weight:500] [font-size:2.6rem] [line-height:1.2] [letter-spacing:-0.04rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_640px)]:[font-size:max(2.2rem,18px)]">{c.title}</span>
+          {to && (
+            <span className="[margin-top:2.4rem] [display:flex] [flex-direction:column] [gap:0.8rem] [padding:1.8rem_2rem] [border-radius:1.6rem] [background:var(--panel)] [border:1px_solid_#efebfb]">
+              <span className="[font-size:max(1.4rem,13px)] [color:#636673] [&::first-letter]:[text-transform:uppercase]">{label}</span>
+              <span className="[display:flex] [align-items:center] [flex-wrap:wrap] [gap:0.6rem_1rem]">
+                <b className="[font-weight:500] [font-size:3.2rem] [line-height:1] [letter-spacing:-0.08rem] [color:var(--ink-2)] [font-variant-numeric:tabular-nums] [white-space:nowrap]">{to}</b>
+                {from && <span className="[display:inline-flex] [align-items:center] [min-height:2.6rem] [padding:0_1rem] [border-radius:999px] [background:#ece6ff] [font-size:max(1.3rem,12px)] [font-weight:500] [color:var(--purple)] [white-space:nowrap]">from {from}</span>}
+              </span>
+            </span>
+          )}
+          <span className="[margin-top:auto] [padding-top:2.4rem] [display:inline-flex] [align-items:center] [gap:1.2rem] [font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)]">
+            Read the case study
+            <span className="cca [display:grid] [place-items:center] [width:4rem] [height:4rem] [border-radius:50%] [background:var(--grad)] [color:#fff]"><ArrowRight size={17} aria-hidden /></span>
+          </span>
+        </span>
+      </Link>
+    </motion.div>
   );
 }
 
