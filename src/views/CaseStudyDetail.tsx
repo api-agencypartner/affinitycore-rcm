@@ -6,16 +6,16 @@
  * section without data is left out. Charts are chosen by kind (monthly / compare / rate / mix); see docs/CASE-STUDY-TEMPLATE.md.
  *
  * Order: Hero (result headline, practice facts, stats, photo + result chip) → In short (problem / what we did / result)
- * → the file: sticky facts rail (practice card, services, CTA, share) beside the chapters:
+ * → the file: sticky facts rail (practice card, services, CTA) beside the chapters:
  *   The practice → The challenge (where the money was stuck + problem cards: impact → what we fixed → result)
- *   → One claim, start to finish (before / with us toggle) → How we worked (workstreams + first 90 days)
- *   → The results (one chart per number, recovery by payer, every line in <details>, how we measured)
+ *   → One claim, start to finish (before and with us, side by side) → How we worked (workstreams + first 90 days)
+ *   → The results (one chart per number, recovery by payer, every line in a plain table, how we measured)
  *   → What continues (checklist) → In their words (quote + team) → Key takeaways
  * → More case studies → Assessment → FAQ → CTA.
- * Blog blocks reused: steps, checklist, takeaways (BlockPart) and ShareBar. No 01/02 numbering, no mono labels.
+ * Blog blocks reused: steps, checklist, takeaways (BlockPart). No 01/02 numbering, no mono labels.
  * All figures are illustrative placeholders. BEM block: csf (csx kept on <main> for older scoped rules).
  */
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight, Check, ChevronLeft, Quote, Users, MapPin, Stethoscope, MonitorSmartphone, Briefcase, CircleAlert, Info, Calendar, Landmark,
@@ -31,7 +31,7 @@ import { SERVICES } from '../data/services';
 import { ease, vp } from '../motion';
 import { useMotionOff } from '../motionPref';
 import { setJsonLd } from '../data/seo';
-import { BlockPart, ShareBar } from '../components/BlogParts';
+import { BlockPart } from '../components/BlogParts';
 import { CaseCard } from './CaseStudies';
 
 const ICONS: Record<string, LucideIcon> = { Hourglass, FileSearch, ShieldAlert, ShieldCheck, FileCode2, Building2, Banknote, ListFilter, PhoneCall };
@@ -205,9 +205,9 @@ function Rail({ c, d }: { c: Case; d: CaseView }) {
         {rows.length > 0 && (
           <dl className="[margin:2rem_0_0] [display:flex] [flex-direction:column] [gap:1.4rem] [@media(min-width:_641px)_and_(max-width:_1099px)]:[display:grid] [@media(min-width:_641px)_and_(max-width:_1099px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]">
             {rows.map(([k, v]) => { const I = factIcon(k); return (
-              <div key={k} className="[display:grid] [grid-template-columns:2rem_minmax(0,_1fr)] [gap:1rem]">
-                <I size={17} className="[margin-top:0.3rem] [color:var(--purple)]" aria-hidden />
-                <div><dt className="[font-size:max(1.4rem,13px)] [color:#636673]">{k}</dt><dd className="[margin:0.2rem_0_0] [font-size:max(1.6rem,15px)] [line-height:1.4] [color:var(--ink-2)]">{v}</dd></div>
+              <div key={k} className="[display:grid] [grid-template-columns:2rem_minmax(0,_1fr)] [column-gap:1rem]">
+                <dt className="[grid-column:1_/_-1] [display:grid] [grid-template-columns:subgrid] [align-items:center] [font-size:max(1.4rem,13px)] [color:#636673]"><I size={17} className="[color:var(--purple)]" aria-hidden />{k}</dt>
+                <dd className="[grid-column:2] [margin:0.2rem_0_0] [font-size:max(1.6rem,15px)] [line-height:1.4] [color:var(--ink-2)]">{v}</dd>
               </div>
             ); })}
           </dl>
@@ -221,9 +221,8 @@ function Rail({ c, d }: { c: Case; d: CaseView }) {
           </div>
         )}
       </div>
-      <div className="[display:flex] [flex-direction:column] [gap:1.6rem] [padding:0_0.4rem]">
+      <div className="[padding:0_0.4rem]">
         <Button block>Get a free baseline</Button>
-        <ShareBar a={{ slug: c.slug, title: c.title }} path={`/case-studies/${c.slug}/`} label="Share this case" />
       </div>
     </aside>
   );
@@ -273,14 +272,14 @@ function Challenge({ d }: { d: CaseView }) {
 function Breakdown({ b }: { b: NonNullable<CaseView['breakdown']> }) {
   const off = useMotionOff();
   const total = b.parts.reduce((s, [, n]) => s + n, 0);
-  const shades = ['#6a41f9', '#8a6bff', '#a993ff', '#c6b8ff', '#ddd4ff', '#ece6ff'];
+  const shades = ['#6a41f9', '#4b25d6', '#a993ff', '#c6b8ff', '#ddd4ff', '#ece6ff'];
   const pct = (n: number) => Math.round((n / total) * 100);
   return (
     <div className="csf__breakdown [margin-top:4rem] [padding:2.8rem] [border-radius:2.4rem] [background:var(--panel)] [border:1px_solid_var(--lav-border)] [@media(max-width:_640px)]:[padding:2.2rem_1.8rem]">
       <b className="[font-weight:500] [font-size:max(1.9rem,17px)] [color:var(--ink-2)]">{b.title}</b>
       <div className="[margin-top:2rem] [display:flex] [height:4.8rem] [border-radius:1.2rem] [overflow:hidden] [gap:0.3rem]" role="img" aria-label={b.parts.map(([l, n]) => `${l} ${fmtU(n, b.unit)}`).join(', ')}>
         {b.parts.map(([l, n], i) => (
-          <motion.span key={l} className="[display:grid] [place-items:center] [font-size:max(1.4rem,13px)] [font-weight:600] [white-space:nowrap] [overflow:hidden] [font-variant-numeric:tabular-nums] [min-width:0]" style={{ background: shades[i % shades.length], color: i % shades.length > 2 ? '#2b1f66' : '#fff' }}
+          <motion.span key={l} className="[display:grid] [place-items:center] [font-size:max(1.4rem,13px)] [font-weight:600] [white-space:nowrap] [overflow:hidden] [font-variant-numeric:tabular-nums] [min-width:0]" style={{ background: shades[i % shades.length], color: i % shades.length > 1 ? '#2b1f66' : '#fff' }}
             initial={off ? false : { flexGrow: 0.001 }} whileInView={{ flexGrow: n }} viewport={vp} transition={{ duration: 1.1, ease: ease.out, delay: i * 0.06 }}>{pct(n) >= 12 ? fmtU(n, b.unit) : ''}</motion.span>
         ))}
       </div>
@@ -293,43 +292,31 @@ function Breakdown({ b }: { b: NonNullable<CaseView['breakdown']> }) {
 
 /* ---------------- One claim, start to finish ---------------- */
 function OneClaim({ d }: { d: CaseView }) {
-  const off = useMotionOff();
   const cl = d.claim!;
-  const [after, setAfter] = useState(false);
-  const ev = after ? cl.after : cl.before;
-  const last = Math.max(cl.before[cl.before.length - 1]?.[0] ?? 0, cl.after[cl.after.length - 1]?.[0] ?? 0);
-  const maxDay = Math.max(60, Math.ceil(last / 30) * 30);
+  const col = (label: string, ev: [number, string][], end: string, good: boolean) => (
+    <div className={`csf__path [padding:2.8rem] [display:flex] [flex-direction:column] ${good ? '[background:var(--panel)]' : '[background:#fff]'} [@media(max-width:_640px)]:[padding:2.4rem_2rem]`}>
+      <span className={`[display:inline-flex] [align-items:center] [gap:0.6rem] [font-size:max(1.4rem,13px)] [font-weight:600] ${good ? '[color:var(--purple)]' : '[color:#636673]'}`}>
+        {good ? <Check size={14} strokeWidth={3} aria-hidden /> : <CircleAlert size={14} strokeWidth={2.4} aria-hidden />} {label}
+      </span>
+      <ol className="[list-style:none] [margin:2rem_0_0] [padding:0] [display:flex] [flex-direction:column]">
+        {ev.map(([day, t]) => (
+          <li key={`${day}-${t}`} className="[display:grid] [grid-template-columns:7.2rem_minmax(0,_1fr)] [gap:1.2rem] [padding:1.2rem_0] [border-top:1px_solid_var(--lav-border)] first:[border-top:0] first:[padding-top:0]">
+            <span className="[font-size:max(1.4rem,13px)] [font-weight:600] [color:var(--purple)] [font-variant-numeric:tabular-nums]">Day {day}</span>
+            <span className="[font-size:max(1.6rem,15px)] [line-height:1.45] [color:var(--ink-2)]">{t}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="[margin-top:auto] [padding-top:2rem] [font-weight:500] [font-size:max(1.7rem,15px)] [line-height:1.45] [color:var(--ink-2)]">{end}</p>
+    </div>
+  );
   return (
     <section id="csf-claim" className={CH} aria-labelledby="csf-claim-t">
       <span className={KICK}>One claim, start to finish</span>
       <h2 id="csf-claim-t" className={H2S}>The same claim, before and after.</h2>
-      <p className={`${LEAD} [margin-top:1.6rem] [max-width:70rem]`}>{cl.lead ?? 'A typical claim, followed day by day. Switch to see what happens to the same kind of claim now.'}</p>
-      <div className={`${CARD} [margin-top:4rem] [padding:3.2rem] [@media(max-width:_640px)]:[padding:2.4rem_1.8rem]`}>
-        <div className="[display:flex] [flex-wrap:wrap] [justify-content:space-between] [align-items:center] [gap:1.6rem]">
-          <span className="[display:inline-flex] [align-items:center] [gap:1rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]"><span className="[flex:none] [display:grid] [place-items:center] [width:4rem] [height:4rem] [border-radius:1.2rem] [background:#f1edff] [color:var(--purple)]"><FileSearch size={18} aria-hidden /></span>{cl.title}</span>
-          <div role="group" aria-label="Which version" className="[display:flex] [gap:0.4rem] [padding:0.4rem] [border-radius:999px] [border:1px_solid_var(--lav-border)] [background:var(--panel)]">
-            {[['Before', false], ['With AffinityCore Billers', true]].map(([l, v]) => (
-              <button key={String(l)} type="button" aria-pressed={after === v} onClick={() => setAfter(v as boolean)}
-                className={`[min-height:44px] [padding:0_1.6rem] [border:0] [border-radius:999px] [cursor:pointer] [font:inherit] [font-size:max(1.4rem,13px)] [white-space:nowrap] [transition:background_0.3s,color_0.3s] ${after === v ? '[background:var(--purple)] [color:#fff]' : '[background:transparent] [color:#4a4f63]'}`}>{l as string}</button>
-            ))}
-          </div>
-        </div>
-        <div className="[position:relative] [margin-top:4.8rem] [height:0.6rem] [border-radius:999px] [background:#ebe6fb]" aria-hidden>
-          <motion.span className="[position:absolute] [left:0] [top:0] [bottom:0] [border-radius:999px]" style={{ background: after ? 'var(--grad-x)' : '#b5a3ff' }}
-            animate={{ width: `${(ev[ev.length - 1][0] / maxDay) * 100}%` }} transition={{ duration: off ? 0 : 0.8, ease: ease.out }} />
-          {ev.map(([day], i) => <motion.span key={`${after}-${i}`} className="[position:absolute] [top:50%] [width:1.6rem] [height:1.6rem] [margin:-0.8rem_0_0_-0.8rem] [border-radius:50%] [background:#fff] [border:0.3rem_solid_var(--purple)]" style={{ left: `${(day / maxDay) * 100}%` }} initial={off ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.4, delay: off ? 0 : 0.2 }} />)}
-        </div>
-        <div className="[display:flex] [justify-content:space-between] [margin-top:1rem] [font-size:12px] [color:#636673]" aria-hidden><span>Day 0</span><span>Day {maxDay / 2}</span><span>Day {maxDay}</span></div>
-        <ol className="[list-style:none] [margin:3.2rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(auto-fit,_minmax(16rem,_1fr))] [gap:1.2rem]" aria-live="polite">
-          {ev.map(([day, t], i) => (
-            <motion.li key={`${after}-${i}`} className={`[padding:1.8rem] [border-radius:1.6rem] ${i === ev.length - 1 ? (after ? '[background:var(--grad)] [color:#fff]' : '[background:#f4f1fe] [color:var(--ink-2)] [border:1px_dashed_#b5a3ff]') : '[background:var(--panel)] [color:var(--ink-2)]'}`}
-              initial={off ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: off ? 0 : i * 0.06 }}>
-              <span className={`[display:block] [font-size:max(1.4rem,13px)] [font-weight:600] ${i === ev.length - 1 && after ? '[color:rgba(255,_255,_255,_0.9)]' : '[color:var(--purple)]'}`}>Day {day}</span>
-              <span className="[display:block] [margin-top:0.4rem] [font-size:max(1.6rem,15px)] [line-height:1.4]">{t}</span>
-            </motion.li>
-          ))}
-        </ol>
-        <p className="[margin-top:2.4rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--ink-2)]">{after ? cl.afterEnd : cl.beforeEnd}</p>
+      <p className={`${LEAD} [margin-top:1.6rem] [max-width:70rem]`}>{cl.lead ?? `A typical claim, followed day by day. ${cl.title}.`}</p>
+      <div className="[margin-top:4rem] [display:grid] [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] [border-radius:2.4rem] [border:1px_solid_var(--lav-border)] [overflow:hidden] [@media(max-width:_767px)]:[grid-template-columns:minmax(0,_1fr)] [&>div+div]:[border-left:1px_solid_var(--lav-border)] [@media(max-width:_767px)]:[&>div+div]:[border-left:0] [@media(max-width:_767px)]:[&>div+div]:[border-top:1px_solid_var(--lav-border)]">
+        {col('Before', cl.before, cl.beforeEnd, false)}
+        {col('With AffinityCore Billers', cl.after, cl.afterEnd, true)}
       </div>
     </section>
   );
@@ -385,9 +372,9 @@ function Results({ d, ends }: { d: CaseView; ends: [string, string] }) {
       )}
       {d.groups && <Groups g={d.groups} />}
       {r.rows.length > 0 && (
-        <details className="csf__table [margin-top:1.2rem] [border-radius:2.4rem] [border:1px_solid_var(--lav-border)] [overflow:hidden] [&[open]_summary_svg]:[rotate:90deg]">
-          <summary className="[display:flex] [align-items:center] [justify-content:space-between] [gap:1.6rem] [min-height:6.4rem] [padding:0_2.8rem] [cursor:pointer] [list-style:none] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--ink-2)] [&::-webkit-details-marker]:[display:none] [@media(max-width:_640px)]:[padding:0_2rem]">See every line, {ends[0] === 'Before' ? 'before and after' : `${ends[0]} against ${ends[1]}`} <ArrowRight size={18} className="[flex:none] [color:var(--purple)] [transition:rotate_0.3s]" aria-hidden /></summary>
-          <div className="[overflow-x:auto] [border-top:1px_solid_var(--lav-border)]">
+        <div className="csf__table [margin-top:1.2rem] [border-radius:2.4rem] [border:1px_solid_var(--lav-border)] [overflow:hidden]">
+          <h3 className="[display:flex] [align-items:center] [min-height:6.4rem] [padding:0_2.8rem] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--ink-2)] [@media(max-width:_640px)]:[padding:0_2rem]">Every line, {ends[0] === 'Before' ? 'before and after' : `${ends[0]} against ${ends[1]}`}</h3>
+          <div className="[overflow-x:auto] [border-top:1px_solid_var(--lav-border)]" tabIndex={0} role="region" aria-label="Every result line">
             <table className="[width:100%] [min-width:52rem] [border-collapse:collapse] [font-size:max(1.6rem,15px)] [font-variant-numeric:tabular-nums]">
               <thead className="[background:var(--panel)]"><tr>{['Metric', ends[0], ends[1], 'Change'].map((t) => <th key={t} scope="col" className="[text-align:left] [font-weight:500] [color:#636673] [padding:1.6rem_2.8rem]">{t}</th>)}</tr></thead>
               <tbody>{r.rows.map(([m, b, a, ch]) => (
@@ -395,7 +382,7 @@ function Results({ d, ends }: { d: CaseView; ends: [string, string] }) {
               ))}</tbody>
             </table>
           </div>
-        </details>
+        </div>
       )}
       {d.method && (
         <aside className="[margin-top:1.2rem] [display:grid] [grid-template-columns:4rem_minmax(0,_1fr)] [gap:1.6rem] [padding:2.4rem_2.8rem] [border-radius:2rem] [background:var(--panel)] [border-left:4px_solid_var(--purple)] [@media(max-width:_640px)]:[padding:2rem]" aria-label="How we measured">
