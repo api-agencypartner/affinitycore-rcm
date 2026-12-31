@@ -104,7 +104,7 @@ function Cover({ a, big }: { a: Article; big?: boolean }) {
   );
 }
 
-export function Card({ a, k, still, dek = true }: { a: Article; k: number; still?: boolean; dek?: boolean }) {
+export function Card({ a, k, still, dek = false }: { a: Article; k: number; still?: boolean; dek?: boolean }) {
   const on = live(a);
   const enter = still ? {} : { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: vp, transition: { duration: 0.8, ease: ease.out, delay: (k % 3) * 0.08 } };
   return (
@@ -212,10 +212,9 @@ export function BlogHub() {
               <TopicCover a={feat} />
             </div>
           )}
-          <div className="bf__body [@media(max-width:_1099px)]:[font-size:var(--blog-type-body)]! [@media(max-width:_1099px)]:[line-height:1.6] [display:flex] [flex-direction:column] [gap:1rem] [padding:2.4rem_2.8rem] [&_h2]:[font-weight:500] [&_h2]:[font-size:var(--blog-type-heading)] [&_h2]:[display:-webkit-box] [&_h2]:[-webkit-box-orient:vertical] [&_h2]:[-webkit-line-clamp:3] [&_h2]:[overflow:hidden] [&_p]:[display:-webkit-box] [&_p]:[-webkit-box-orient:vertical] [&_p]:[-webkit-line-clamp:3] [&_p]:[overflow:hidden] [@media(max-width:_1599px)]:[&_p]:[-webkit-line-clamp:2] [@media(max-width:_1599px)]:[&_h2]:[font-size:var(--blog-type-heading)] [@media(max-width:_1099px)]:[&_p]:[-webkit-line-clamp:unset] [&_h2]:[line-height:1.15] [&_h2]:[letter-spacing:-0.06rem] [&_h2]:[color:var(--ink-2)] [&_p]:[font-size:var(--blog-type-body)] [&_p]:[line-height:1.55] [&_p]:[color:#5b5f72] [@media(max-width:_1099px)]:[padding:2.8rem] [@media(max-width:_1099px)]:[&_h2]:[font-size:var(--blog-type-heading)]">
+          <div className="bf__body [@media(max-width:_1099px)]:[font-size:var(--blog-type-body)]! [@media(max-width:_1099px)]:[line-height:1.6] [display:flex] [flex-direction:column] [gap:1rem] [padding:2.4rem_2.8rem] [&_h2]:[font-weight:500] [&_h2]:[font-size:var(--blog-type-heading)] [&_h2]:[display:-webkit-box] [&_h2]:[-webkit-box-orient:vertical] [&_h2]:[-webkit-line-clamp:4] [&_h2]:[overflow:hidden] [@media(max-width:_1599px)]:[&_p]:[-webkit-line-clamp:2] [@media(max-width:_1599px)]:[&_h2]:[font-size:var(--blog-type-heading)] [@media(max-width:_1099px)]:[&_p]:[-webkit-line-clamp:unset] [&_h2]:[line-height:1.15] [&_h2]:[letter-spacing:-0.06rem] [&_h2]:[color:var(--ink-2)] [&_p]:[font-size:var(--blog-type-body)] [&_p]:[line-height:1.55] [&_p]:[color:#5b5f72] [@media(max-width:_1099px)]:[padding:2.8rem] [@media(max-width:_1099px)]:[&_h2]:[font-size:var(--blog-type-heading)]">
             <small className="bk__meta [font-family:var(--f-mono)] [font-size:var(--blog-type-small)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#636673]"><span className="bf__new [display:inline-block] [margin-right:0.6rem] [padding:0.3rem_0.8rem] [border-radius:2rem] [color:#fff] [background:var(--grad)] [border-color:transparent]">Latest</span> {feat.topic} · {feat.date} · {feat.read}</small>
             <h2><Link to={`/blog/${feat.slug}/`} onClick={(e) => e.stopPropagation()} className="bk__link [color:inherit] [text-decoration:none] [&:focus-visible]:[outline:none] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0] [&:focus-visible::after]:[box-shadow:0_0_0_3px_var(--purple)]">{feat.title}</Link></h2>
-            <p>{feat.dek}</p>
             <span className="cs__more [margin-top:auto] [padding-top:1.2rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:var(--blog-type-body)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.cs\_\_card:hover_&_svg]:[transform:translateX(0.5rem)]">Read article <ArrowRight size={18} /></span>
           </div>
         </motion.article>

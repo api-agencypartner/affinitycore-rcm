@@ -146,7 +146,7 @@ function Reads({ list, eyebrow, lines }: { list: Article[]; eyebrow: string; lin
         <div><Eyebrow>{eyebrow}</Eyebrow><SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={lines} /></div>
         <Link to="/blog" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [min-height:44px] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)]">All articles <ArrowRight size={18} aria-hidden /></Link>
       </div>
-      <div className="bl__grid sr__grid [@media(max-width:_767px)]:[&:not(.is-all)>:nth-child(n+4)]:[display:none] [.sr_&]:[margin-top:4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">{list.map((a, k) => <Card key={a.slug} a={a} k={k} dek={false} />)}</div>
+      <div className="bl__grid sr__grid [@media(max-width:_767px)]:[&:not(.is-all)>:nth-child(n+4)]:[display:none] [.sr_&]:[margin-top:4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">{list.map((a, k) => <Card key={a.slug} a={a} k={k} />)}</div>
     </section>
   );
 }
