@@ -117,3 +117,7 @@ html.motion-off *, html.motion-off *::before, html.motion-off *::after { animati
 @media (max-width: 1099px) {
   .foot__reach a { min-height: 44px; }
 }
+
+/* Links (Dec 31 2026): no underline at rest, underline on hover and keyboard focus only.
+   Unlayered, so it wins over the [text-decoration:underline] utilities; their colour and offset still apply on hover. */
+a:not(:hover):not(:focus-visible), .motion-toggle:not(:hover):not(:focus-visible) { text-decoration-line: none; }
