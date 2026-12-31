@@ -18,7 +18,7 @@ export function SitemapPage() {
       <header className="lg-hero container">
         <div className="lg-hero__glow" aria-hidden />
         <Eyebrow>/ Sitemap</Eyebrow>
-        <SplitWords as="h1" className="lg-hero__title" lines={['Every page on the site.']} animateNow />
+        <SplitWords as="h1" className="lg-hero__title" lines={['Find any page on the site.']} animateNow />
         <p className="lg-hero__intro">{SITE_GROUPS.reduce((n, g) => n + g.links.length + (g.sub ?? []).reduce((m, x) => m + x.links.length, 0), 0)} pages, grouped the way the menu is. Articles and case studies are listed on the <Link to="/blog" className="[color:var(--purple)] [text-decoration:underline]">blog</Link> and <Link to="/case-studies" className="[color:var(--purple)] [text-decoration:underline]">case studies</Link> pages. Jump to a section:</p>
         <nav aria-label="Sitemap sections" className="smap__jump [display:flex] [flex-wrap:wrap] [gap:0.8rem] [margin-top:0.8rem]">
           {SITE_GROUPS.map((g) => (
