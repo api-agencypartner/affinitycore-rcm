@@ -10,7 +10,7 @@ import { STATES } from './states';
 import { CASES, ARTICLES, isLive } from './insights';
 
 export type SiteLink = { label: string; to: string };
-export type SiteGroup = { id: string; title: string; links: SiteLink[]; sub?: { title: string; links: SiteLink[] }[] };
+export type SiteGroup = { id: string; title: string; links: SiteLink[]; sub?: { title: string; links: SiteLink[] }[]; /** listed in sitemap.xml only, not on the /sitemap/ page */ xmlOnly?: boolean };
 
 const bySlug = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name);
 const liveSpecialties = SPECIALTIES.filter((s) => getSpecialty(s.slug));
@@ -57,11 +57,13 @@ export const SITE_GROUPS: SiteGroup[] = [
   {
     id: 'case-studies',
     title: 'Case studies',
+    xmlOnly: true,
     links: [{ label: 'All case studies', to: '/case-studies' }, ...CASES.map((c) => ({ label: c.title, to: `/case-studies/${c.slug}` }))],
   },
   {
     id: 'blog',
     title: 'Blog',
+    xmlOnly: true,
     links: [{ label: 'All articles', to: '/blog' }, ...ARTICLES.filter(isLive).map((a) => ({ label: a.title, to: `/blog/${a.slug}` }))],
   },
   {
@@ -75,6 +77,9 @@ export const SITE_GROUPS: SiteGroup[] = [
     ],
   },
 ];
+
+/** groups shown on the /sitemap/ page (blog and case studies stay out: they have their own hubs) */
+export const PAGE_GROUPS = SITE_GROUPS.filter((g) => !g.xmlOnly);
 
 /** flat list of every path, for sitemap.xml */
 export const SITE_PATHS: string[] = [...new Set(SITE_GROUPS.flatMap((g) => [...g.links, ...(g.sub ?? []).flatMap((s) => s.links)]).map((l) => l.to))];
