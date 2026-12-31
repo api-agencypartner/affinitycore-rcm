@@ -5,6 +5,8 @@
  * → Services panel (state pages) → RCM by specialty (service pages) → EHR wall (specialty pages) → In-house vs AffinityCore Billers + pricing → Security and terms
  * → States we serve → Assessment → FAQ → CTA.
  */
+import { RelatedReads } from '../components/ChildFolds';
+import { STATES } from '../data/states';
 import { useEffect } from 'react';
 import { PszHero, PszSizes, PszFamiliar, PszChanges, PszSwitch, PszVideoCta, PszGuide } from '../components/PracticeSize';
 import { PszFacts, PszTerms, PszGroup } from '../components/PracticeSizeFolds';
@@ -53,6 +55,7 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
     <>
       <StatesFold />
       <Assessment monthly={p.monthly} source={`practice-size:${p.slug}`} />
+      <SizeReads slug={p.slug} />
       <FAQ items={p.faqs} lines={p.faqLines} />
       <CTA eyebrow={p.cta.eyebrow} lines={p.cta.lines} />
     </>
@@ -102,8 +105,15 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
       <PszTerms p={p} />
       <StatesFold />
       <Assessment monthly={p.monthly} source={`practice-size:${p.slug}`} />
+      <SizeReads slug={p.slug} />
       <FAQ items={p.faqs} lines={p.faqLines} />
       <CTA eyebrow={p.cta.eyebrow} lines={p.cta.lines} />
     </main>
   );
+}
+
+/** blog fold on the practice-size pages: guides that match the practice size, after the assessment and before the FAQ */
+const SIZE_WORDS: Record<string, string[]> = { small: ['small', 'solo', 'outsourc', 'cost'], private: ['private', 'independent', 'outsourc', 'in-house'], large: ['revenue cycle management', 'rcm companies', 'billing companies in the u.s', 'large practice', 'group practice'] };
+function SizeReads({ slug }: { slug: string }) {
+  return <RelatedReads words={SIZE_WORDS[slug] ?? []} avoid={STATES.map((x) => x.name)} eyebrow="/ From the blog" lines={['Guides for practices', 'like yours.']} />;
 }

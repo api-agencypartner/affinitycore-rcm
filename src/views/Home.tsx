@@ -1,4 +1,5 @@
 'use client';
+import { RelatedReads } from '../components/ChildFolds';
 import { useReady } from '../ready';
 import { SHOW_STATES } from '../data/states';
 import { Hero } from '../sections/Hero';
@@ -25,6 +26,7 @@ export function HomePage() {
       <Testimonials />
       {SHOW_STATES && <StatesFold />}
       <Assessment />
+      <RelatedReads />
       <FAQ />
       <CTA />
     </main>

@@ -385,12 +385,12 @@ export function SpecialtyPageView({ s, copy: c = {} }: { s: SpecialtyFull; copy?
       <Handle s={s} lines={c.handleLines} />
       <EhrStrip what={plain} copy={c.platformsCopy} />
       {s.leak ? <LeakList s={s} /> : <Problem s={s} />}
-      <SpecialtyReads s={s} />
       <MidCta title="Want this on your own claims?" body={c.midBody ?? `Send us a month of ${plain} claims. We’ll show you every line we’d change and what it’s worth, free. Switching takes about 30 days, with no gap in billing.`} />
       <PageGuide g={specialtyGuide(s, c.guide)} />
       <AlsoBilled s={s} />
       <Assessment monthly={monthly} specialty={s.name} source={c.source ?? `specialty:${s.slug}`} />
       </>)}
+      <SpecialtyReads s={s} />
       <FAQ items={faqs} eyebrow={`/ ${s.name} billing FAQs`} lines={s.faqLines} />
       {tpl && <RelatedServices name={label} t={tpl} related={s.related} />}
       <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />

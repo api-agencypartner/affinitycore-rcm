@@ -102,31 +102,39 @@ function pick(s: SpecialtyFull): Article[] {
     if (c?.code && codes.has(c.code)) v += 5;
     if ((s.auth || s.leak?.leaks.some((l) => /auth|approval/i.test(l.label))) && a.topic === 'Prior auth') v += 3;
     if (behavioral && /telehealth|90837/i.test(text + (c?.code ?? ''))) v += 4;
-    if (a.topic === 'Denials' || a.topic === 'Coding') v += 1;
-    if (a.body || a.ext) v += 10; // published articles first
     return v;
   };
-  return [...ARTICLES].sort((a, b) => score(b) - score(a)).slice(0, 3);
+  return rankReads(score);
 }
 
 export function SpecialtyReads({ s }: { s: SpecialtyFull }) {
   return <Reads list={pick(s)} eyebrow={`/ Guides for ${plain(s)} practices`} lines={['Read before', 'your next claim run.']} />;
 }
 
-/** Blog fold (Dec 20 2026, replaces the case-study cards on the services hub, service, state and fallback specialty pages):
- *  three published articles, ranked by the words given (service, specialty or state), newest first on a tie. */
+/** Blog fold (Dec 31 2026: home, service, specialty, state and practice-size pages, after the assessment and before the FAQ; no hub pages):
+ *  three published articles ranked by the words given (service, specialty, state or practice size), latest posts when nothing matches. */
 export function RelatedReads({ words = [], avoid = [], eyebrow = '/ From the blog', lines = ['Guides from', 'our billing team.'] }: { words?: string[]; avoid?: string[]; eyebrow?: string; lines?: string[] }) {
   const ws = words.map((w) => w.toLowerCase()).filter((w) => w.length > 2);
   const av = avoid.map((w) => w.toLowerCase());
   const score = (a: Article) => {
     const text = `${a.title} ${a.dek} ${a.topic}`.toLowerCase();
-    let v = a.body || a.ext ? 100 : 0; // published articles only, in practice
+    let v = 0;
     for (const w of ws) if (text.includes(w)) v += 6;
     for (const w of av) if (text.includes(w)) v -= 20; // e.g. guides written for another state
     return v;
   };
-  const list = ARTICLES.map((a, i) => [a, score(a), i] as const).sort((x, y) => y[1] - x[1] || x[2] - y[2]).slice(0, 3).map(([a]) => a);
+  const list = rankReads(score);
   return <Reads list={list} eyebrow={eyebrow} lines={lines} />;
+}
+
+/** Published articles only: the ones that match the page first (highest score), then the latest posts fill the rest,
+ *  so a page with no relevant guide still shows the three newest articles. */
+const time = (a: Article) => Date.parse(a.iso ?? a.date) || 0;
+function rankReads(score: (a: Article) => number, n = 3): Article[] {
+  const live = ARTICLES.filter((a) => a.body || a.ext).map((a) => [a, score(a), time(a)] as const);
+  const hits = live.filter((x) => x[1] > 0).sort((x, y) => y[1] - x[1] || y[2] - x[2]);
+  const rest = live.filter((x) => x[1] === 0).sort((x, y) => y[2] - x[2]);
+  return [...hits, ...rest].slice(0, n).map(([a]) => a);
 }
 
 function Reads({ list, eyebrow, lines }: { list: Article[]; eyebrow: string; lines: string[] }) {

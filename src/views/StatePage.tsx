@@ -196,12 +196,12 @@ export function StatePage({ slug }: { slug: string }) {
       <Services s={s} />
       <Coverage s={s} />
       <MidCta title={`Billing for ${an(s.name)} ${s.name} practice? Let’s look at your numbers.`} body={`We’ll review a month of your claims against ${s.name} payer rules and show you the dollars, line by line. Free, no contract.`} />
-      <RelatedReads words={[s.name]} avoid={STATES.filter((x) => x.slug !== s.slug).map((x) => x.name)} eyebrow={`/ Guides for ${s.name} practices`} />
       <Testimonials />
       <Switching what={`${an(s.name)} ${s.name} practice’s billing`} title={fin.live} />
       <OtherStates s={s} />
       <PageGuide g={stateGuide(s)} />
       <Assessment source={`state:${s.slug}`} />
+      <RelatedReads words={[s.name]} avoid={STATES.filter((x) => x.slug !== s.slug).map((x) => x.name)} eyebrow={`/ Guides for ${s.name} practices`} />
       <FAQ items={faqs} eyebrow={`/ ${s.name} billing FAQs`} lines={[`What ${s.name} practices ask`, 'before switching billers.']} />
       <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
     </main>

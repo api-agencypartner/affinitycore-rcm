@@ -41,6 +41,9 @@ import { isMotionOff, useMotionOff } from '../motionPref';
 import { COPY_FINAL } from '../data/copy-final';
 import { finalDesc, finalTitle } from '../data/seo-final';
 
+/** blog fold on service pages: three guides ranked by the service's own words, after the assessment and before the FAQ */
+const ServiceReads = ({ s }: { s: { name: string } }) => <RelatedReads words={s.name.split(/[\s/]+/).filter((w) => !/^(medical|billing|services?|management|revenue|cycle|and)$/i.test(w))} eyebrow={`/ ${s.name} guides`} />;
+
 const PHOTOS = { h1, h2, h3, doc: docPhoto };
 const fmt = (v: number, f: Fmt) => f === '$' ? `$${Math.round(v).toLocaleString('en-US')}` : f === '%' ? `${v}%` : f === 'd' ? `${v} days` : Math.round(v).toLocaleString('en-US');
 
@@ -475,6 +478,7 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
         <HomeCopyCtx.Provider value={{ statesLines: [serviceV2Folds(s.slug).states, 'in all 50 states, under', 'every Medicare contractor.'], statesP: COPY_FINAL.services[s.slug]?.statesP }}><StatesFold /></HomeCopyCtx.Provider>
         <DenialEngage data={c.v2?.slug === 'denial-management' ? undefined : c.v2?.engage} />
         <Assessment formFirst calc={s.calc} source={source} included={c.included} />
+        <ServiceReads s={s} />
         <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
         <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
       </>) : <>
@@ -490,10 +494,10 @@ export function ServicePageView({ s, copy: c = {} }: { s: ServiceFull; copy?: Se
       <SpecialtyChips service={s.name} eyebrow={c.specialties?.eyebrow} heading={c.specialties?.heading} />
       {!c.specialtyFolds && <MidCta title={`See what better ${s.name.toLowerCase()} is worth to you.`} body={c.midBody ?? 'We’ll review a month of your claims and show you the dollars, line by line. Free, no contract.'} />}
       <Rail s={s} />
-      {!c.specialtyFolds && <RelatedReads words={s.name.split(/[\s/]+/).filter((w) => !/^(medical|billing|services?|management|revenue|cycle|and)$/i.test(w))} eyebrow={`/ ${s.name} guides`} />}
       {!c.specialtyFolds && <PageGuide g={serviceGuide(s, c.guide)} />}
       {c.specialtyFolds && <Testimonials />}
       <Assessment formFirst calc={s.calc} source={source} included={c.included} />
+      <ServiceReads s={s} />
       <FAQ items={faqs} eyebrow={`/ ${s.name} FAQs`} lines={s.faqLines} />
       <CTA eyebrow={s.closing.eyebrow} lines={s.closing.lines} />
       </>}
