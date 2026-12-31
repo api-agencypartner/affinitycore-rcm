@@ -95,13 +95,11 @@ function pick(s: SpecialtyFull): Article[] {
   const name = s.name.toLowerCase();
   const behavioral = /mental|psychiatry/.test(s.slug);
   const score = (a: Article) => {
-    const text = `${a.title} ${a.dek}`.toLowerCase();
+    const text = a.title.toLowerCase();
     let v = 0;
-    if (text.includes(name) || (s.short && text.includes(s.short.toLowerCase()))) v += 6;
-    const c = a.cover as { code?: string } | undefined;
-    if (c?.code && codes.has(c.code)) v += 5;
-    if ((s.auth || s.leak?.leaks.some((l) => /auth|approval/i.test(l.label))) && a.topic === 'Prior auth') v += 3;
-    if (behavioral && /telehealth|90837/i.test(text + (c?.code ?? ''))) v += 4;
+    if (has(text, name) || (s.short && has(text, s.short.toLowerCase()))) v += 6;
+    if ([...codes].some((code) => code && has(text, code.toLowerCase()))) v += 5; // a guide about one of this specialty’s codes
+    if (behavioral && /telehealth|90837/i.test(text)) v += 4;
     return v;
   };
   return rankReads(score);
@@ -117,15 +115,19 @@ export function RelatedReads({ words = [], avoid = [], eyebrow = '/ From the blo
   const ws = words.map((w) => w.toLowerCase()).filter((w) => w.length > 2);
   const av = avoid.map((w) => w.toLowerCase());
   const score = (a: Article) => {
-    const text = `${a.title} ${a.dek} ${a.topic}`.toLowerCase();
+    const text = a.title.toLowerCase();
     let v = 0;
-    for (const w of ws) if (text.includes(w)) v += 6;
-    for (const w of av) if (text.includes(w)) v -= 20; // e.g. guides written for another state
+    for (const w of ws) if (has(text, w)) v += 6;
+    for (const w of av) if (has(text, w)) v -= 20; // e.g. guides written for another state
     return v;
   };
   const list = rankReads(score);
   return <Reads list={list} eyebrow={eyebrow} lines={lines} />;
 }
+
+/** Whole-word match in the article title (titles say what a guide is about; the dek mentions too much). */
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const has = (text: string, w: string) => new RegExp(`(^|[^a-z0-9])${esc(w.replace(/\//g, ''))}([^a-z0-9]|$)`).test(text.replace(/\//g, ''));
 
 /** Published articles only: the ones that match the page first (highest score), then the latest posts fill the rest,
  *  so a page with no relevant guide still shows the three newest articles. */
@@ -144,7 +146,7 @@ function Reads({ list, eyebrow, lines }: { list: Article[]; eyebrow: string; lin
         <div><Eyebrow>{eyebrow}</Eyebrow><SplitWords className="h-56 [font-weight:500] [font-size:5.6rem] [line-height:1.08] [letter-spacing:-0.12rem] [color:var(--ink-2)] [text-wrap:balance] [@media(max-width:_1099px)]:[font-size:3.8rem] [@media(max-width:_640px)]:[font-size:3.4rem]" lines={lines} /></div>
         <Link to="/blog" className="text-link [display:inline-flex] [align-items:center] [gap:0.8rem] [min-height:44px] [font-weight:500] [font-size:max(1.8rem,16px)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [&:hover_svg]:[transform:translateX(0.5rem)]">All articles <ArrowRight size={18} aria-hidden /></Link>
       </div>
-      <div className="bl__grid sr__grid [@media(max-width:_767px)]:[&:not(.is-all)>:nth-child(n+4)]:[display:none] [.sr_&]:[margin-top:4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">{list.map((a, k) => <Card key={a.slug} a={a} k={k} />)}</div>
+      <div className="bl__grid sr__grid [@media(max-width:_767px)]:[&:not(.is-all)>:nth-child(n+4)]:[display:none] [.sr_&]:[margin-top:4rem] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:2.4rem] [margin-top:3.2rem] [@media(max-width:_1099px)]:[grid-template-columns:minmax(0,_1fr)]">{list.map((a, k) => <Card key={a.slug} a={a} k={k} dek={false} />)}</div>
     </section>
   );
 }

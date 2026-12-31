@@ -113,7 +113,7 @@ export function PracticeSizePage({ slug }: { slug: SizeSlug }) {
 }
 
 /** blog fold on the practice-size pages: guides that match the practice size, after the assessment and before the FAQ */
-const SIZE_WORDS: Record<string, string[]> = { small: ['small', 'solo', 'outsourc', 'cost'], private: ['private', 'independent', 'outsourc', 'in-house'], large: ['revenue cycle management', 'rcm companies', 'billing companies in the u.s', 'large practice', 'group practice'] };
+const SIZE_WORDS: Record<string, string[]> = { small: ['small practice', 'small practices', 'solo'], private: ['private practice', 'private practices', 'independent'], large: ['large practice', 'large practices', 'group practice', 'group practices', 'multi-specialty'] };
 function SizeReads({ slug }: { slug: string }) {
   return <RelatedReads words={SIZE_WORDS[slug] ?? []} avoid={STATES.map((x) => x.name)} eyebrow="/ From the blog" lines={['Guides for practices', 'like yours.']} />;
 }

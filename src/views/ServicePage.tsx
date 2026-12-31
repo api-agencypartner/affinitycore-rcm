@@ -42,7 +42,7 @@ import { COPY_FINAL } from '../data/copy-final';
 import { finalDesc, finalTitle } from '../data/seo-final';
 
 /** blog fold on service pages: three guides ranked by the service's own words, after the assessment and before the FAQ */
-const ServiceReads = ({ s }: { s: { name: string } }) => <RelatedReads words={s.name.split(/[\s/]+/).filter((w) => !/^(medical|billing|services?|management|revenue|cycle|and)$/i.test(w))} eyebrow={`/ ${s.name} guides`} />;
+const ServiceReads = ({ s }: { s: { name: string } }) => <RelatedReads words={s.name.split('&').map((part) => part.trim().split(/\s+/).filter((w) => !/^(medical|billing|services?|management|revenue|cycle|and)$/i.test(w)).join(' ')).filter(Boolean)} eyebrow={`/ ${s.name} guides`} />;
 
 const PHOTOS = { h1, h2, h3, doc: docPhoto };
 const fmt = (v: number, f: Fmt) => f === '$' ? `$${Math.round(v).toLocaleString('en-US')}` : f === '%' ? `${v}%` : f === 'd' ? `${v} days` : Math.round(v).toLocaleString('en-US');

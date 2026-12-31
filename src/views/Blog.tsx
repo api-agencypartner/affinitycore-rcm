@@ -104,7 +104,7 @@ function Cover({ a, big }: { a: Article; big?: boolean }) {
   );
 }
 
-export function Card({ a, k, still }: { a: Article; k: number; still?: boolean }) {
+export function Card({ a, k, still, dek = true }: { a: Article; k: number; still?: boolean; dek?: boolean }) {
   const on = live(a);
   const enter = still ? {} : { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: vp, transition: { duration: 0.8, ease: ease.out, delay: (k % 3) * 0.08 } };
   return (
@@ -113,7 +113,7 @@ export function Card({ a, k, still }: { a: Article; k: number; still?: boolean }
       <div className="bk__body [@media(max-width:_1099px)]:[font-size:var(--blog-type-body)]! [@media(max-width:_1099px)]:[line-height:1.6] [display:flex] [flex-direction:column] [gap:1.2rem] [padding:2.8rem] [flex:1] [&_h3]:[font-weight:500] [&_h3]:[font-size:var(--blog-type-heading)] [&_h3]:[line-height:1.2] [&_h3]:[letter-spacing:-0.04rem] [&_h3]:[color:var(--ink-2)] [&_p]:[font-size:var(--blog-type-body)] [&_p]:[line-height:1.55] [&_p]:[color:#5b5f72]">
         <small className="bk__meta [font-family:var(--f-mono)] [font-size:var(--blog-type-small)] [text-transform:uppercase] [letter-spacing:0.06em] [color:#636673]">{a.topic} · {a.read}</small>
         <h3>{on ? <Link to={`/blog/${a.slug}/`} onClick={(e) => e.stopPropagation()} className="bk__link [color:inherit] [text-decoration:none] [&:focus-visible]:[outline:none] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0] [&::after]:[border-radius:2.4rem] [&:focus-visible::after]:[box-shadow:0_0_0_3px_var(--purple)]">{a.title}</Link> : a.title}</h3>
-        <p>{a.dek}</p>
+        {dek && <p>{a.dek}</p>}
         <span className="bk__by [display:flex] [align-items:center] [gap:1rem] [margin-top:0.4rem] [font-size:var(--blog-type-small)] [color:#6b6f7c]"><AuthorAvatar au={authorOf(a)} size={2.8} />{authorOf(a).name.split(',')[0]}{on && <> · {a.date}</>}</span>
         {on && <span className="cs__more [margin-top:auto] [padding-top:0.4rem] [display:inline-flex] [align-items:center] [gap:0.6rem] [font-weight:500] [font-size:var(--blog-type-body)] [color:var(--purple)] [&_svg]:[transition:transform_0.4s_cubic-bezier(.16,1,.3,1)] [.cs\_\_card:hover_&_svg]:[transform:translateX(0.5rem)]">Read article <ArrowRight size={18} /></span>}
       </div>
