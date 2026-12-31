@@ -171,7 +171,7 @@ export function DenialHeroAura({ source }: { source: string }) {
               ))}
             </ul>
             <div className="dha__hipaa [display:flex] [align-items:center] [gap:1.2rem] [order:-1] [padding-right:3.2rem] [border-right:1px_solid_#ece8f8] [@media(max-width:_640px)]:[padding-right:0] [@media(max-width:_640px)]:[border-right:0]">
-              <img src={hipaa} alt="" className="[flex:none] [width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7,0_0.8rem_2.4rem_rgba(40,20,120,.08)]" />
+              <img src={hipaa} alt="HIPAA compliant badge" className="[flex:none] [width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:contain] [background:#fff] [box-shadow:0_0_0_1px_#ebe7f7,0_0.8rem_2.4rem_rgba(40,20,120,.08)]" />
               <span className="[display:flex] [flex-direction:column] [gap:0.3rem] [text-align:left]">
                 <b className="[font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)] [white-space:nowrap]">HIPAA compliant</b>
                 <span className="[font-size:max(1.4rem,13px)] [color:#4a4f63] [white-space:nowrap]">BAA with every client</span>

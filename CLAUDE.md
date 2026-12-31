@@ -133,7 +133,7 @@ All copy lives in `src/data/`. Views only lay it out. Change words in data, not 
 
 **Fixed facts.** Phone 214-851-2698 (footer also lists 214-851-2695). Email info@affinitycorebillers.com. US-based, "working in your time zone", 30+ team, HIPAA compliant (BAA with every client), $20B+ collections managed, 40+ years RCM. Plano, TX office (CT). 10 services, 50 states; the specialty count is computed from the data (`SPECIALTIES.length`), never hard-coded.
 
-**SEO.** Each route sets title/description/canonical in its `page.tsx` (`generateMetadata`). Views also write JSON-LD (Service + BreadcrumbList + FAQPage) via `pageJsonLd()`. Copy must be in the server HTML: render text in markup, not only after interaction. Preview pages stay `noindex`. Not done yet: sitemap.xml, robots.txt, Organization JSON-LD, OG images for non-article pages.
+**SEO.** Each route sets title/description/canonical in its `page.tsx` (`generateMetadata`). Views also write JSON-LD (Service + BreadcrumbList + FAQPage) via `pageJsonLd()`. Copy must be in the server HTML: render text in markup, not only after interaction. Preview pages stay `noindex`. `/sitemap/` (HTML, linked in the footer legal row) and `sitemap.xml` + `robots.txt` (Dec 31 2026) are generated from `data/sitemap.ts`, which reads the same data as each route’s `generateStaticParams`; URLs use `NEXT_PUBLIC_SITE_URL` (default https://rcm.affinitycore.co, matching the canonicals). Thank-you, design-system and blog author pages are left out. Not done yet: Organization JSON-LD, OG images for non-article pages.
 
 **Forms.** The developer's build has the CRM integration; this repo is the design reference, so every form here must work end to end as UI (validation, states, routing) and expose clean hooks:
 - Hero capture → carries the email/phone into the Assessment form (`prefillLead`) and scrolls to `#assessment`.
@@ -157,7 +157,7 @@ All copy lives in `src/data/`. Views only lay it out. Change words in data, not 
 
 ## 8. Accessibility (WCAG 2.1/2.2 AA, done in Nov; keep it)
 
-Skip links, visible focus ring (3px purple, white on dark), fields get a purple border + 15% glow, keyboard-operable menus and dialogs, Pause animations toggle in the footer, contrast-checked text. Range inputs use `SkinRange` (invisible native input on top, at least 24px tall). Tab-style folds (row pickers, specialty lens) use `tabKeys()` from `components/tabKeys.ts`: roving tabindex, arrow/Home/End keys, panel labelled by its tab, no `aria-live`. Auto-rotating folds stop on hover, keyboard focus and Pause animations. Text on glass over photos: at least 60% white glass and `#3d4152` or darker. Required fields use `<Req>` + `required`. New interactive widgets need keyboard and screen-reader paths and a reduced-motion state.
+Skip links, visible focus ring (3px purple, white on dark), fields get a purple border + 15% glow, keyboard-operable menus and dialogs, Pause animations toggle in the footer, contrast-checked text. Range inputs use `SkinRange` (invisible native input on top, at least 24px tall). Tab-style folds (row pickers, specialty lens) use `tabKeys()` from `components/tabKeys.ts`: roving tabindex, arrow/Home/End keys, panel labelled by its tab, no `aria-live`. Auto-rotating folds stop on hover, keyboard focus and Pause animations. Text on glass over photos: at least 60% white glass and `#3d4152` or darker. Required fields use `<Req>` + `required`. Images (Dec 31 2026 audit of all pages): every content image has descriptive alt (HIPAA badge, cover artwork with baked-in text, specialty photos, MAC logos, people); purely decorative images (textures, glows, background photos, cut-outs beside a CTA) keep `alt=""` with `aria-hidden`; lucide icons stay `aria-hidden` and icon-only controls carry `aria-label`. One `h1` per page, no skipped heading levels. New interactive widgets need keyboard and screen-reader paths and a reduced-motion state.
 
 ## 9. Recipes
 
@@ -172,6 +172,6 @@ Skip links, visible focus ring (3px purple, white on dark), fields get a purple 
 ## 10. Open items (Nov 2026)
 
 - Client confirmations: `docs/CONTENT-TO-CONFIRM.md`, real case studies and photos, specialties count ("23" vs "25+"), pricing and switching-time answers.
-- Sitemap.xml + robots.txt + Organization JSON-LD; move to rcm.affinitycore.co (`NEXT_PUBLIC_BASE=''`), then Strapi (data shapes are ready) and AWS deploy by their DevOps.
+- Organization JSON-LD; move to rcm.affinitycore.co (`NEXT_PUBLIC_BASE=''`), then Strapi (data shapes are ready) and AWS deploy by their DevOps.
 - Hi-res footer badges (Clutch, CPC, HIPAA).
 - Next brand project: the parent site affinitycore.co (data operations) is a separate build; RCM links there open this site.

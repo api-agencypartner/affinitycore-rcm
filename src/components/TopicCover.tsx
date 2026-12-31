@@ -38,7 +38,7 @@ function Stage({ a, layout }: { a: Article; layout: Layout }) {
   if (layout !== 'og' && !a.coverArtwork?.[layout] && prepared.includes(a.slug)) {
     return (
       <div className={`tcv__stage tcv--${layout} [position:relative] [width:100%]`} style={{ aspectRatio: `100 / ${s.h}` }}>
-        <img alt="" className="tcv__artwork [position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [display:block]" src={u(`/blog/prepared/${layout}/${a.slug}.webp`)} loading="lazy" decoding="async" />
+        <img alt={`${a.topic} article cover: ${(a.hook ?? [a.title]).filter(Boolean).join(' ')}`} className="tcv__artwork [position:absolute] [inset:0] [width:100%] [height:100%] [object-fit:cover] [display:block]" src={u(`/blog/prepared/${layout}/${a.slug}.webp`)} loading="lazy" decoding="async" />
       </div>
     );
   }

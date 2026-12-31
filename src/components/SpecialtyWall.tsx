@@ -31,7 +31,7 @@ function Card({ s, copy }: { s: (typeof CARDS)[number]; copy: boolean }) {
   return (
     <Link to={`/specialties/${s.slug}`} tabIndex={copy ? -1 : undefined} aria-hidden={copy || undefined}
       className="spw__card [position:relative] [display:block] [aspect-ratio:4_/_5] [border-radius:2rem] [overflow:hidden] [isolation:isolate] [color:#fff] [box-shadow:0_1.6rem_4rem_-2rem_rgba(40,_20,_120,_0.45)] [&:focus-visible]:[outline:3px_solid_var(--purple)] [&:focus-visible]:[outline-offset:3px] [@media(max-width:_1099px)]:[border-radius:1.6rem]">
-      <img src={s.photo} alt="" loading="lazy" decoding="async"
+      <img src={s.photo} alt={`${s.name} practice`} loading="lazy" decoding="async"
         className="[position:absolute] [inset:0] [z-index:-2] [width:100%] [height:100%] [object-fit:cover] [transition:scale_1s_cubic-bezier(.16,1,.3,1)] [.spw\_\_card:hover_&]:[scale:1.06]" />
       <span className="[position:absolute] [inset:0] [z-index:-1] [background:linear-gradient(180deg,_rgba(20,_11,_48,_0)_35%,_rgba(20,_11,_48,_0.82)_100%)]" aria-hidden />
       <span className="[position:absolute] [left:1.6rem] [right:1.6rem] [bottom:1.4rem] [display:flex] [flex-direction:column] [gap:0.4rem]">

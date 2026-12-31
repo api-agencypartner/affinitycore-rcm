@@ -89,7 +89,7 @@ function Tile({ s, lens, focus, pics }: { s: SpecialtyLite; lens: RuleId | null;
     <>
       {photo && near && (
         <span className="xt__photo [position:absolute] [inset:0] [z-index:-1] [border-radius:inherit] [overflow:hidden] [opacity:0] [transition:opacity_0.4s_cubic-bezier(.4,0,.2,1)] [.xt.is-pic_&]:[opacity:1] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[scale:1.06] [&_img]:[transition:scale_1.2s_cubic-bezier(.16,1,.3,1)] [.xt.is-pic_&_img]:[scale:1] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:0] [&::after]:[background:linear-gradient(180deg,_rgba(20,_11,_48,_0.35)_0%,_rgba(20,_11,_48,_0.55)_45%,_rgba(20,_11,_48,_0.88)_100%)] [@media(prefers-reduced-motion:_reduce)]:[&_img]:[scale:1]!" aria-hidden>
-          <img src={photo} alt="" decoding="async" onLoad={() => setLoaded(true)} />
+          <img src={photo} alt={`${s.name} practice`} decoding="async" onLoad={() => setLoaded(true)} />
         </span>
       )}
       <span className="xt__top [display:flex] [align-items:center] [gap:1.2rem] [@media(max-width:_767px)]:[gap:0.8rem]">

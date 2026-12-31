@@ -77,7 +77,7 @@ function Hero() {
         {/* HIPAA */}
         <motion.div className={`ab-hero__hipaa ${CARD} [left:-50%] [bottom:22%] [animation-delay:-5s] [@media(max-width:_640px)]:[display:none]`} {...pin(1.5, -3)}>
           <div className="[display:flex] [align-items:center] [gap:1em] [padding:1em_1.8em_1em_1em] [border-radius:999px] [background:#fff] [box-shadow:0_2em_4em_-1.6em_rgba(40,_20,_120,_0.35)] [font-size:max(1.5em,_13px)] [color:var(--ink-2)]">
-            <img src={hipaa} alt="" className="[height:2.6em] [width:auto]" /><span><b className="[font-weight:500]">HIPAA compliant</b> · BAA with every client</span>
+            <img src={hipaa} alt="HIPAA compliant badge" className="[height:2.6em] [width:auto]" /><span><b className="[font-weight:500]">HIPAA compliant</b> · BAA with every client</span>
           </div>
         </motion.div>
 

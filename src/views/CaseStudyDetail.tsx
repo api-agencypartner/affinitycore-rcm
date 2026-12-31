@@ -562,7 +562,7 @@ function Voice({ d }: { d: CaseView }) {
           <ul className="[list-style:none] [margin:2.4rem_0_0] [padding:0] [display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:1.2rem] [@media(max-width:_1399px)]:[grid-template-columns:minmax(0,_1fr)]">
             {d.team.people.map(([img, n, role, line]) => (
               <li key={n} className={`${CARD} [display:grid] [grid-template-columns:6.4rem_minmax(0,_1fr)] [gap:1.6rem] [align-items:start] [padding:2rem]`}>
-                <img src={img} alt="" loading="lazy" className="[width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:cover] [background:#f1edff]" />
+                <img src={img} alt={`${n}, ${role}`} loading="lazy" className="[width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:cover] [background:#f1edff]" />
                 <span><b className="[display:block] [font-weight:500] [color:var(--ink-2)]">{n}</b><span className="[display:block] [font-size:max(1.4rem,13px)] [font-weight:500] [color:var(--purple)]">{role}</span><span className={`[display:block] [margin-top:0.6rem] ${SMALL}`}>{line}</span></span>
               </li>
             ))}

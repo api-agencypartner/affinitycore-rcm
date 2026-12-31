@@ -30,7 +30,7 @@ function Pill({ i, at, off }: { i: number; at: number; off: boolean }) {
         initial={off ? false : { scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.8, ease: ease.out, delay: at }} />
       {/* the person rises out of the pill: clipped at the bottom and sides only, so the head can break the top edge */}
       <span aria-hidden className="[position:absolute] [inset:0] [clip-path:inset(-200%_0_0_0_round_0_0_0.4em_0.4em)]">
-        <motion.img src={FACES[i]} alt="" decoding="async" className="[position:absolute] [left:50%] [bottom:0] [width:78%] [height:auto] [max-width:none] [translate:-50%_0]"
+        <motion.img src={FACES[i]} alt="AffinityCore Billers team member" decoding="async" className="[position:absolute] [left:50%] [bottom:0] [width:78%] [height:auto] [max-width:none] [translate:-50%_0]"
           initial={off ? false : { y: '60%', opacity: 0 }} animate={{ y: '0%', opacity: 1 }} transition={{ duration: 1, ease: ease.out, delay: at + 0.25 }} />
       </span>
     </span>

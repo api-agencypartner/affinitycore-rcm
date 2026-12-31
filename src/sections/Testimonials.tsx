@@ -79,7 +79,7 @@ export function Testimonials() {
                   <motion.span key={k === i ? `on-${i}` : 'off'} initial={{ opacity: 0.2 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>{q.quote}</motion.span>
                 </AnimatePresence>
               </blockquote>
-              <figcaption>{q.photo ? <img className="testi-card__photo [width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:cover] [flex-shrink:0] [box-shadow:0_0_0_0.4rem_#fff,_0_0_0_0.5rem_var(--lav-border)]" src={q.photo} alt="" width={64} height={64} loading="lazy" decoding="async" /> : <span className="testi-card__av [width:6.4rem] [height:6.4rem] [border-radius:50%] [display:grid] [place-items:center] [background:#ece6ff] [color:var(--purple)] [font-weight:600] [font-size:max(2rem,16px)] [flex-shrink:0]" aria-hidden>{initials(q.name)}</span>}<span><b>{q.name}</b>{q.role}</span></figcaption>
+              <figcaption>{q.photo ? <img className="testi-card__photo [width:6.4rem] [height:6.4rem] [border-radius:50%] [object-fit:cover] [flex-shrink:0] [box-shadow:0_0_0_0.4rem_#fff,_0_0_0_0.5rem_var(--lav-border)]" src={q.photo} alt={`Portrait of ${q.name}`} width={64} height={64} loading="lazy" decoding="async" /> : <span className="testi-card__av [width:6.4rem] [height:6.4rem] [border-radius:50%] [display:grid] [place-items:center] [background:#ece6ff] [color:var(--purple)] [font-weight:600] [font-size:max(2rem,16px)] [flex-shrink:0]" aria-hidden>{initials(q.name)}</span>}<span><b>{q.name}</b>{q.role}</span></figcaption>
             </motion.figure>
             </motion.div>
           ))}

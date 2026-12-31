@@ -89,7 +89,7 @@ export function PszHero({ p }: { p: PracticeSize }) {
         <motion.div className="psz-fan__cert [margin-top:2.4rem]" {...rise(1)}>
           <p className="[font-family:var(--f-mono)] [font-size:max(1.6rem,15px)] [line-height:1.4] [text-transform:uppercase] [color:var(--ink)] [letter-spacing:0.02em] [margin-bottom:1.2rem]">Certified by</p>
           <div className="[display:flex] [align-items:center] [gap:1.4rem]">
-            <span className="[display:grid] [place-items:center] [padding:0.9rem_1.62rem] [border:1px_solid_#ebe7f7] [border-radius:1.44rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)]"><img src={hipaa} alt="" className="[width:10.08rem] [height:5.58rem] [object-fit:contain]" /></span>
+            <span className="[display:grid] [place-items:center] [padding:0.9rem_1.62rem] [border:1px_solid_#ebe7f7] [border-radius:1.44rem] [background:#fff] [box-shadow:0_0.8rem_2.4rem_rgba(40,_20,_120,_0.06)]"><img src={hipaa} alt="HIPAA compliant badge" className="[width:10.08rem] [height:5.58rem] [object-fit:contain]" /></span>
             <span className="[display:flex] [flex-direction:column] [gap:0.2rem]"><b className="[font-weight:500] [font-size:max(1.6rem,15px)] [color:var(--ink-2)]">HIPAA compliant</b><small className="[font-size:max(1.3rem,13px)] [color:#6b6f7c]">BAA signed with every client</small></span>
           </div>
         </motion.div>
