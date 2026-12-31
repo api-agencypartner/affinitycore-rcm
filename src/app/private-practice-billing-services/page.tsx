@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PracticeSizePage } from '../../views/PracticeSizePage';
-import { withSeoFinal } from '../../data/seo-final';
-export const metadata: Metadata = withSeoFinal('/private-practice-billing-services/', { title: { absolute: 'Private Practice Billing Services | AffinityCore Billers' }, description: 'Private practice billing services for independent physicians: a named billing lead, every claim visible, underpayments recovered and no long contract.', alternates: { canonical: '/private-practice-billing-services/' } });
-export default function Page() { return <PracticeSizePage slug="private" />; }
+import { Redirect } from '../../components/Redirect';
+/* Old URL: the page lives at /medical-billing-for-private-practices/ (data/url-slugs.ts). */
+export const metadata: Metadata = { title: 'Page moved', robots: { index: false, follow: true }, alternates: { canonical: '/medical-billing-for-private-practices/' } };
+export default function Page() { return <Redirect to="/medical-billing-for-private-practices" label="private practice billing services" />; }

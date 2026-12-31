@@ -2,6 +2,7 @@
  * Organic-search helpers for child pages: search-intent FAQs and JSON-LD.
  * In Next.js, render the JSON-LD server-side in <head> (see HANDOFF "SEO phase").
  */
+import { toUrl } from './url-slugs';
 import { CONFIRM } from './specialtyKit';
 
 export const EHRS = ['Epic', 'athenahealth', 'eClinicalWorks', 'NextGen', 'ModMed', 'Greenway', 'Oracle Health', 'MEDITECH'];
@@ -37,6 +38,7 @@ const ORG = { '@type': 'Organization', name: 'AffinityCore Billers', url: 'https
 
 export function pageJsonLd(o: { name: string; description: string; path: string; crumb: [string, string]; faqs: string[][] }) {
   const base = 'https://rcm.affinitycore.co';
+  o = { ...o, path: toUrl(o.path), crumb: [o.crumb[0], toUrl(o.crumb[1])] };
   return {
     '@context': 'https://schema.org',
     '@graph': [

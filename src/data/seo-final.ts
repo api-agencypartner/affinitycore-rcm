@@ -1,3 +1,5 @@
+import { fromUrl, toUrl } from './url-slugs';
+
 /** Final SEO titles and meta descriptions from the marketing copy doc (Dec 2026). Overrides by route path. */
 export const SEO_FINAL: Record<string, { title?: string; description?: string }> = {
  "/services/": {
@@ -413,15 +415,19 @@ export const SEO_FINAL: Record<string, { title?: string; description?: string }>
 
 /** Merge the final SEO copy for a route into its metadata. */
 export function withSeoFinal<T extends { title?: unknown; description?: unknown }>(path: string, meta: T): T {
-  const f = SEO_FINAL[path];
-  if (!f) return meta;
-  return { ...meta, ...(f.title ? { title: { absolute: f.title } } : {}), ...(f.description ? { description: f.description } : {}) };
+  const f = SEO_FINAL[path] ?? SEO_FINAL[fromUrl(path)];
+  /* canonicals follow the public slugs (data/url-slugs.ts) */
+  const m = meta as T & { alternates?: { canonical?: string } };
+  if (m.alternates?.canonical) m.alternates = { ...m.alternates, canonical: toUrl(m.alternates.canonical) };
+  if (!f) return m;
+  return { ...m, ...(f.title ? { title: { absolute: f.title } } : {}), ...(f.description ? { description: f.description } : {}) };
 }
 
 /** Client-side title/description for views that still set document.title: use the final SEO copy for the current route. */
 const routeKey = () => {
   if (typeof window === 'undefined') return undefined;
-  const p = window.location.pathname.endsWith('/') ? window.location.pathname : `${window.location.pathname}/`;
+  const raw = fromUrl(window.location.pathname.replace(process.env.NEXT_PUBLIC_BASE ?? '', '') || '/');
+  const p = raw.endsWith('/') ? raw : `${raw}/`;
   return Object.keys(SEO_FINAL).filter((k) => k.length > 1 && p.endsWith(k)).sort((a, b) => b.length - a.length)[0];
 };
 export const finalTitle = (fallback: string) => { const k = routeKey(); return (k && SEO_FINAL[k].title) || fallback; };

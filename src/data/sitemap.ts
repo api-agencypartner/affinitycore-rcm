@@ -8,6 +8,7 @@ import { SERVICES } from './services';
 import { SPECIALTIES, GROUPS, getSpecialty } from './specialties';
 import { STATES } from './states';
 import { CASES, ARTICLES, isLive } from './insights';
+import { toUrl } from './url-slugs';
 
 export type SiteLink = { label: string; to: string };
 export type SiteGroup = { id: string; title: string; links: SiteLink[]; sub?: { title: string; links: SiteLink[] }[]; /** listed in sitemap.xml only, not on the /sitemap/ page */ xmlOnly?: boolean };
@@ -36,7 +37,7 @@ export const SITE_GROUPS: SiteGroup[] = [
     title: 'Who we help',
     links: [
       { label: 'Medical billing for small practices', to: '/medical-billing-for-small-practices' },
-      { label: 'Private practice billing services', to: '/private-practice-billing-services' },
+      { label: 'Private practice billing services', to: '/medical-billing-for-private-practices' },
       { label: 'Medical billing for large practices', to: '/medical-billing-for-large-practices' },
     ],
   },
@@ -82,4 +83,4 @@ export const SITE_GROUPS: SiteGroup[] = [
 export const PAGE_GROUPS = SITE_GROUPS.filter((g) => !g.xmlOnly);
 
 /** flat list of every path, for sitemap.xml */
-export const SITE_PATHS: string[] = [...new Set(SITE_GROUPS.flatMap((g) => [...g.links, ...(g.sub ?? []).flatMap((s) => s.links)]).map((l) => l.to))];
+export const SITE_PATHS: string[] = [...new Set(SITE_GROUPS.flatMap((g) => [...g.links, ...(g.sub ?? []).flatMap((s) => s.links)]).map((l) => toUrl(l.to)))];

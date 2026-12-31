@@ -2,6 +2,7 @@
 import { type ReactNode, type MouseEvent } from 'react';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
+import { toUrl } from './data/url-slugs';
 
 /**
  * Routing helpers on top of Next.js (App Router, static export).
@@ -10,7 +11,7 @@ import { usePathname } from 'next/navigation';
  */
 export const BASE = process.env.NEXT_PUBLIC_BASE ?? '';
 /** Prefix a site path with the deploy base path, for plain <a href> (Next's <Link> adds it itself). */
-export const u = (to: string) => (to.startsWith('/') ? `${BASE}${to}` : to);
+export const u = (to: string) => (to.startsWith('/') ? `${BASE}${toUrl(to)}` : to);
 const strip = (p: string) => (BASE && p.startsWith(BASE) ? p.slice(BASE.length) || '/' : p);
 const norm = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
 
@@ -22,7 +23,7 @@ export function useRoute() {
 /* Navigation is wired by the shell (it owns the Next router). */
 let pushImpl: (to: string) => void = (to) => { window.location.href = u(to); };
 export const setPush = (fn: (to: string) => void) => { pushImpl = fn; };
-export const go = (to: string) => pushImpl(to);
+export const go = (to: string) => pushImpl(toUrl(to));
 
 let scroller: (el: Element) => void = (el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 export const setScroller = (fn: (el: Element) => void) => { scroller = fn; };
@@ -47,7 +48,7 @@ export function Link({ to, children, className, onClick, ...rest }: {
   to: string; children: ReactNode; className?: string; onClick?: (e: MouseEvent) => void; [k: string]: unknown;
 }) {
   if (to.startsWith('/')) {
-    return <NextLink href={to} className={className} onClick={onClick} scroll={false} {...rest}>{children}</NextLink>;
+    return <NextLink href={toUrl(to)} className={className} onClick={onClick} scroll={false} {...rest}>{children}</NextLink>;
   }
   return (
     <a href={to} className={className} onClick={(e) => {

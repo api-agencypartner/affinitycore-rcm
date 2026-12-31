@@ -216,7 +216,7 @@ export const SIZES: PracticeSize[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: 'private',
-    path: '/private-practice-billing-services/',
+    path: '/medical-billing-for-private-practices/',
     name: 'Private practices',
     navLine: 'Independent and physician-owned. Stay in control, get paid like a group.',
     seo: {
